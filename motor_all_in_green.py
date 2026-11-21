@@ -1,29 +1,39 @@
 
 import os
 import json
+import re
+import html
 import base64
 import requests
 from datetime import datetime, timezone
 
-# ==================================================
+# =============================================
 # ALL IN GREEN - MOTOR PRINCIPAL
-# PRIMEIRA E SEGUNDA PARTE
-# ==================================================
+# =============================================
 
 BASE_URL = "https://api.goal-api.com/v1"
 
+# LIMPEZA DOS SECRETS
 API_KEY = os.getenv("FOOTBALL_API_KEY", "").strip()
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
-GITHUB_REF_NAME = os.getenv("GITHUB_REF_NAME", "main").strip()
+REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
+BRANCH = os.getenv("GITHUB_REF_NAME", "main").strip()
 
 STATE_FILE = "all_in_green_state.json"
+
+HEADERS = {
+    "Authorization": f"Bearer {API_KEY}"
+}
+
 MAX_STATS_REQUESTS = 10
 
-# CRITERIOS DA PRIMEIRA PARTE
+# =============================================
+# CRITÉRIOS DE ANÁLISE
+# =============================================
+
 FIRST_HALF = {
     "min": 20,
     "max": 45,
@@ -32,7 +42,6 @@ FIRST_HALF = {
     "shots": 6
 }
 
-# CRITERIOS DA SEGUNDA PARTE
 SECOND_HALF = {
     "min": 60,
     "max": 82,
@@ -41,159 +50,23 @@ SECOND_HALF = {
     "shots": 9
 }
 
-HEADERS = {
-    "Authorization": f"Bearer {API_KEY}"
-}
 
-session = requests.Session()
-session.headers.update(HEADERS)
-
-
-def get_json(url):
-    response = session.get(url, timeout=25)
-    response.raise_for_status()
-    return response.json()
-
-
-def get_live_matches():
-    data = get_json(f"{BASE_URL}/fixtures/live")
-
-    if isinstance(data, list):
-        return data
-
-    if isinstance(data, dict):
-        content = data.get("data", data)
-
-        if isinstance(content, dict):
-            return content.get("fixtures", [])
-
-        if isinstance(content, list):
-            return content
-
-    return []
-
-
-def get_match_minute(match):
-    for key in ("minute", "elapsed", "matchMinute"):
-        value = match.get(key)
-
-        if value is not None:
-            try:
-                return int(str(value).replace("'", "").strip())
-            except (ValueError, TypeError):
-                pass
-
-    return None
-
-
-def get_match_score(match):
-    home = match.get("homeScore")
-    away = match.get("awayScore")
-
-    if isinstance(home, dict):
-        home = home.get("current", home.get("total"))
-
-    if isinstance(away, dict):
-        away = away.get("current", away.get("total"))
-
-    if home is None or away is None:
-        score = match.get("score", {})
-
-        if isinstance(score, dict):
-            home = score.get("home", home)
-            away = score.get("away", away)
-
-    try:
-        return int(home), int(away)
-    except (ValueError, TypeError):
-        return None, None
-
-
-def get_fixture_id(match):
-    return (
-        match.get("id")
-        or match.get("fixtureId")
-        or match.get("fixture_id")
-    )
-
-
-def get_team_names(match):
-    home = match.get("homeTeam", match.get("home", {}))
-    away = match.get("awayTeam", match.get("away", {}))
-
-    if isinstance(home, dict):
-        home = home.get("name", "Casa")
-
-    if isinstance(away, dict):
-        away = away.get("name", "Fora")
-
-    return str(home), str(away)
-
-
-def get_statistics(fixture_id):
-    data = get_json(
-        f"{BASE_URL}/fixtures/{fixture_id}/statistics"
-    )
-
-    if isinstance(data, dict):
-        data = data.get("data", data)
-
-    if isinstance(data, dict):
-        match_data = data.get("match", data)
-        return match_data.get("fullTime", [])
-
-    return []
-
-
-def extract_stat_value(stat, team):
-    value = stat.get(team)
-
-    if isinstance(value, dict):
-        value = value.get("value", value.get("total"))
-
-    try:
-        return int(str(value).replace("%", "").strip())
-    except (ValueError, TypeError):
-        return 0
-
-
-def analyse_statistics(statistics):
-    dangerous = 0
-    target = 0
-    shots = 0
-
-    for stat in statistics:
-        if not isinstance(stat, dict):
-            continue
-
-        stat_type = str(
-            stat.get("type", stat.get("name", ""))
-        ).lower()
-
-        home = extract_stat_value(stat, "home")
-        away = extract_stat_value(stat, "away")
-        total = home + away
-
-        if "dangerous attack" in stat_type:
-            dangerous = total
-
-        elif "on target" in stat_type:
-            target = total
-
-        elif "off target" in stat_type:
-            shots = total
-
-    return dangerous, target, shots
-
+# =============================================
+# HISTÓRICO
+# =============================================
 
 def load_history():
-    if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
-        print("AVISO: historico sem configuracao GitHub.")
-        return {}
+
+    if not GITHUB_TOKEN or not REPOSITORY:
+        if os.path.exists(STATE_FILE):
+            with open(STATE_FILE, "r") as f:
+                return json.load(f)
+
+        return {"alerts": []}
 
     url = (
-        f"https://api.github.com/repos/"
-        f"{GITHUB_REPOSITORY}/contents/{STATE_FILE}"
+        f"https://api.github.com/repos/{REPOSITORY}"
+        f"/contents/{STATE_FILE}"
     )
 
     headers = {
@@ -201,27 +74,39 @@ def load_history():
         "Accept": "application/vnd.github+json"
     }
 
-    response = requests.get(url, headers=headers, timeout=20)
+    response = requests.get(
+        url,
+        headers=headers,
+        params={"ref": BRANCH},
+        timeout=20
+    )
 
     if response.status_code == 404:
-        print("Primeira execucao: historico inicializado.")
-        return {}
+        print("Primeira execução: histórico inicializado.")
+        return {"alerts": []}
 
     response.raise_for_status()
 
-    content = response.json().get("content", "")
-    decoded = base64.b64decode(content).decode("utf-8")
+    data = response.json()
 
-    return json.loads(decoded)
+    content = base64.b64decode(
+        data["content"]
+    ).decode("utf-8")
+
+    return json.loads(content)
 
 
 def save_history(history):
-    if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
+
+    if not GITHUB_TOKEN or not REPOSITORY:
+        with open(STATE_FILE, "w") as f:
+            json.dump(history, f, indent=2)
+
         return
 
     url = (
-        f"https://api.github.com/repos/"
-        f"{GITHUB_REPOSITORY}/contents/{STATE_FILE}"
+        f"https://api.github.com/repos/{REPOSITORY}"
+        f"/contents/{STATE_FILE}"
     )
 
     headers = {
@@ -229,31 +114,28 @@ def save_history(history):
         "Accept": "application/vnd.github+json"
     }
 
-    response = requests.get(url, headers=headers, timeout=20)
-
-    sha = None
-
-    if response.status_code == 200:
-        sha = response.json().get("sha")
-    elif response.status_code != 404:
-        response.raise_for_status()
-
-    content = base64.b64encode(
-        json.dumps(
-            history,
-            ensure_ascii=False,
-            indent=2
-        ).encode("utf-8")
+    encoded = base64.b64encode(
+        json.dumps(history, indent=2).encode("utf-8")
     ).decode("utf-8")
 
     payload = {
         "message": "Atualizar historico ALL IN GREEN",
-        "content": content,
-        "branch": GITHUB_REF_NAME
+        "content": encoded,
+        "branch": BRANCH
     }
 
-    if sha:
-        payload["sha"] = sha
+    check = requests.get(
+        url,
+        headers=headers,
+        params={"ref": BRANCH},
+        timeout=20
+    )
+
+    if check.status_code == 200:
+        payload["sha"] = check.json()["sha"]
+
+    elif check.status_code != 404:
+        check.raise_for_status()
 
     response = requests.put(
         url,
@@ -267,165 +149,446 @@ def save_history(history):
     print("Historico guardado no GitHub.")
 
 
-def send_telegram(message):
-    url = (
-        f"https://api.telegram.org/"
-        f"bot{BOT_TOKEN}/sendMessage"
-    )
+# =============================================
+# TELEGRAM
+# =============================================
 
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True
-    }
+def send_telegram(message):
+
+    url = (
+        f"https://api.telegram.org/bot{BOT_TOKEN}"
+        "/sendMessage"
+    )
 
     response = requests.post(
         url,
-        json=payload,
+        json={
+            "chat_id": CHAT_ID,
+            "text": message,
+            "parse_mode": "HTML"
+        },
         timeout=20
     )
 
     response.raise_for_status()
 
+    result = response.json()
 
-def get_phase(minute):
-    if FIRST_HALF["min"] <= minute <= FIRST_HALF["max"]:
-        return "FIRST_HALF", FIRST_HALF
+    if not result.get("ok"):
+        raise Exception("Erro no envio Telegram")
 
-    if SECOND_HALF["min"] <= minute <= SECOND_HALF["max"]:
-        return "SECOND_HALF", SECOND_HALF
+    print("ALERTA ENVIADO!")
 
-    return None, None
 
+# =============================================
+# API - JOGOS EM DIRETO
+# =============================================
+
+def get_live_matches():
+
+    url = f"{BASE_URL}/fixtures/live"
+
+    response = requests.get(
+        url,
+        headers=HEADERS,
+        timeout=25
+    )
+
+    if response.status_code == 401:
+        raise Exception(
+            "GOAL API: chave inválida ou autenticação recusada."
+        )
+
+    response.raise_for_status()
+
+    result = response.json()
+
+    data = result.get("data", [])
+
+    if isinstance(data, dict):
+
+        matches = (
+            data.get("fixtures")
+            or data.get("matches")
+            or data.get("live")
+            or []
+        )
+
+    else:
+        matches = data
+
+    return matches
+
+
+# =============================================
+# MINUTO DO JOGO
+# =============================================
+
+def get_minute(match):
+
+    for field in [
+        "matchMinute",
+        "matchElapsed"
+    ]:
+
+        value = match.get(field)
+
+        if value is not None:
+
+            found = re.search(
+                r"\d+",
+                str(value)
+            )
+
+            if found:
+                return int(found.group())
+
+    return None
+
+
+# =============================================
+# CONVERSÃO DE ESTATÍSTICAS
+# =============================================
+
+def number(value):
+
+    if isinstance(value, dict):
+        value = value.get("value", 0)
+
+    if isinstance(value, str):
+        value = value.replace("%", "").strip()
+
+    try:
+        return int(float(value))
+
+    except (ValueError, TypeError):
+        return 0
+
+
+def get_stat_pair(item):
+
+    home = item.get(
+        "home",
+        item.get("homeValue", 0)
+    )
+
+    away = item.get(
+        "away",
+        item.get("awayValue", 0)
+    )
+
+    return number(home), number(away)
+
+
+# =============================================
+# ESTATÍSTICAS DO JOGO
+# =============================================
+
+def get_statistics(fixture_id):
+
+    url = (
+        f"{BASE_URL}/fixtures/"
+        f"{fixture_id}/statistics"
+    )
+
+    response = requests.get(
+        url,
+        headers=HEADERS,
+        timeout=25
+    )
+
+    response.raise_for_status()
+
+    result = response.json()
+
+    if not result.get("success", False):
+        return None
+
+    data = result.get("data", {})
+
+    match_data = data.get("match", {})
+
+    if not match_data:
+        return None
+
+    stats = match_data.get("fullTime", [])
+
+    if not isinstance(stats, list):
+        return None
+
+    dangerous = 0
+    on_target = 0
+    off_target = 0
+
+    for item in stats:
+
+        stat_type = str(
+            item.get(
+                "type",
+                item.get("name", "")
+            )
+        ).lower()
+
+        home, away = get_stat_pair(item)
+
+        total = home + away
+
+        if "dangerous attack" in stat_type:
+            dangerous = total
+
+        elif "on target" in stat_type:
+            on_target = total
+
+        elif "off target" in stat_type:
+            off_target = total
+
+    return {
+        "dangerous": dangerous,
+        "target": on_target,
+        "shots": on_target + off_target
+    }
+
+
+# =============================================
+# ANÁLISE DO JOGO
+# =============================================
+
+def analyze_match(match):
+
+    minute = get_minute(match)
+
+    if minute is None:
+        return None
+
+    # MINUTOS PERMITIDOS: 20 A 82
+    if minute < 20 or minute > 82:
+        return None
+
+    # RESULTADO OBRIGATORIAMENTE 0-0
+    home_score = number(
+        match.get("homeTeamScore", 0)
+    )
+
+    away_score = number(
+        match.get("awayTeamScore", 0)
+    )
+
+    if home_score != 0 or away_score != 0:
+        return None
+
+    period = str(
+        match.get("matchPeriod", "")
+    ).upper()
+
+    if "FIRST" in period:
+
+        if not FIRST_HALF["min"] <= minute <= FIRST_HALF["max"]:
+            return None
+
+        criteria = FIRST_HALF
+        phase = "PRIMEIRA PARTE"
+
+    elif "SECOND" in period:
+
+        if not SECOND_HALF["min"] <= minute <= SECOND_HALF["max"]:
+            return None
+
+        criteria = SECOND_HALF
+        phase = "SEGUNDA PARTE"
+
+    else:
+        # Fallback caso a API não forneça o período
+        if minute <= 45:
+            criteria = FIRST_HALF
+            phase = "PRIMEIRA PARTE"
+
+        elif minute >= 60:
+            criteria = SECOND_HALF
+            phase = "SEGUNDA PARTE"
+
+        else:
+            return None
+
+    return {
+        "minute": minute,
+        "criteria": criteria,
+        "phase": phase
+    }
+
+
+# =============================================
+# MOTOR PRINCIPAL
+# =============================================
 
 def main():
+
     print("=============================================")
     print("ALL IN GREEN - MOTOR PRINCIPAL")
-    print("PRIMEIRA E SEGUNDA PARTE")
     print("=============================================")
 
-    if not API_KEY or not BOT_TOKEN or not CHAT_ID:
-        raise ValueError(
-            "Faltam secrets da API ou Telegram."
-        )
+    # VALIDAR CONFIGURAÇÕES
+    if not API_KEY:
+        raise Exception("FOOTBALL_API_KEY nao configurada.")
+
+    if not BOT_TOKEN:
+        raise Exception("TELEGRAM_BOT_TOKEN nao configurado.")
+
+    if not CHAT_ID:
+        raise Exception("TELEGRAM_CHAT_ID nao configurado.")
 
     history = load_history()
 
+    alerts = set(
+        history.get("alerts", [])
+    )
+
     matches = get_live_matches()
 
-    print(f"Jogos em direto: {len(matches)}")
+    print("Jogos em direto:", len(matches))
 
     eligible = []
 
     for match in matches:
-        minute = get_match_minute(match)
 
-        if minute is None:
+        analysis = analyze_match(match)
+
+        if analysis is None:
             continue
 
-        phase, criteria = get_phase(minute)
+        fixture_id = str(match.get("id"))
 
-        if phase is None:
+        if fixture_id == "None":
             continue
 
-        home_score, away_score = get_match_score(match)
+        phase_key = (
+            fixture_id + "_" + analysis["phase"]
+        )
 
-        if home_score != 0 or away_score != 0:
+        if phase_key in alerts:
             continue
 
-        fixture_id = get_fixture_id(match)
+        eligible.append(
+            (match, analysis, phase_key)
+        )
 
-        if not fixture_id:
-            continue
+    print("Jogos elegiveis:", len(eligible))
 
-        alert_key = f"{fixture_id}_{phase}"
+    requests_made = 0
 
-        if alert_key in history:
-            continue
+    for match, analysis, phase_key in eligible:
 
-        eligible.append((match, phase, criteria))
-
-    print(f"Jogos elegiveis: {len(eligible)}")
-
-    requests_count = 0
-
-    for match, phase, criteria in eligible:
-
-        if requests_count >= MAX_STATS_REQUESTS:
+        if requests_made >= MAX_STATS_REQUESTS:
             print("Limite de consultas atingido.")
             break
 
-        fixture_id = get_fixture_id(match)
-        minute = get_match_minute(match)
-        home, away = get_team_names(match)
+        fixture_id = match.get("id")
 
         try:
-            statistics = get_statistics(fixture_id)
-            requests_count += 1
 
-            dangerous, target, shots = analyse_statistics(
-                statistics
+            stats = get_statistics(fixture_id)
+
+            requests_made += 1
+
+            if stats is None:
+                print(
+                    "Estatisticas indisponiveis:",
+                    fixture_id
+                )
+                continue
+
+            criteria = analysis["criteria"]
+
+            dangerous_ok = (
+                stats["dangerous"]
+                >= criteria["dangerous"]
             )
 
-            dangerous_ok = dangerous >= criteria["dangerous"]
-            target_ok = target >= criteria["target"]
-            shots_ok = shots >= criteria["shots"]
+            target_ok = (
+                stats["target"]
+                >= criteria["target"]
+            )
 
-            indicators = sum([
+            shots_ok = (
+                stats["shots"]
+                >= criteria["shots"]
+            )
+
+            points = sum([
                 dangerous_ok,
                 target_ok,
                 shots_ok
             ])
 
-            if target_ok and indicators >= 2:
+            # REMATES À BALIZA OBRIGATÓRIOS
+            if not target_ok or points < 2:
+                continue
 
-                phase_name = (
-                    "PRIMEIRA PARTE"
-                    if phase == "FIRST_HALF"
-                    else "SEGUNDA PARTE"
+            home = html.escape(
+                str(
+                    match.get(
+                        "homeTeamName",
+                        "Casa"
+                    )
                 )
+            )
 
-                message = (
-                    "🟢 <b>ALL IN GREEN</b>\n\n"
-                    f"⚽ <b>{home} - {away}</b>\n"
-                    f"⏱ Minuto: {minute}'\n"
-                    "📊 Resultado: 0-0\n"
-                    f"📍 {phase_name}\n\n"
-                    f"🔥 Ataques perigosos: {dangerous}\n"
-                    f"🎯 Remates à baliza: {target}\n"
-                    f"🥅 Remates fora: {shots}\n\n"
-                    "📌 <b>Entrada elegível</b>"
+            away = html.escape(
+                str(
+                    match.get(
+                        "awayTeamName",
+                        "Fora"
+                    )
                 )
+            )
 
-                send_telegram(message)
+            message = (
+                "🟢 <b>ALL IN GREEN</b>\n\n"
+                "⚽ <b>JOGO 0-0</b>\n"
+                f"{home} - {away}\n\n"
+                f"⏱ Minuto: {analysis['minute']}\n"
+                f"📊 {analysis['phase']}\n\n"
+                "📈 <b>ESTATÍSTICAS</b>\n"
+                f"🔥 Ataques perigosos: {stats['dangerous']}\n"
+                f"🎯 Remates à baliza: {stats['target']}\n"
+                f"⚽ Remates totais: {stats['shots']}\n\n"
+                f"✅ Indicadores cumpridos: {points}/3\n\n"
+                "🟢 ALL IN GREEN"
+            )
 
-                history[f"{fixture_id}_{phase}"] = {
-                    "fixture_id": fixture_id,
-                    "home": home,
-                    "away": away,
-                    "minute": minute,
-                    "phase": phase,
-                    "dangerous": dangerous,
-                    "target": target,
-                    "shots": shots,
-                    "date": datetime.now(
-                        timezone.utc
-                    ).isoformat()
-                }
+            send_telegram(message)
 
-                print(
-                    f"ALERTA ENVIADO: {home} - {away} "
-                    f"({phase_name})"
-                )
+            alerts.add(phase_key)
 
-        except Exception as error:
-            print(f"ERRO NO JOGO: {fixture_id} {error}")
+            history["alerts"] = list(alerts)
 
-    save_history(history)
+            history["updated"] = datetime.now(
+                timezone.utc
+            ).isoformat()
+
+            save_history(history)
+
+        except Exception as e:
+
+            print(
+                "ERRO NO JOGO:",
+                fixture_id,
+                str(e)
+            )
 
     print("\nANALISE CONCLUIDA.")
 
 
+# =============================================
+# EXECUÇÃO
+# =============================================
+
 if __name__ == "__main__":
-    main()
+
+    try:
+        main()
+
+    except Exception as e:
+
+        print("ERRO GERAL:", str(e))
+
+        raise
