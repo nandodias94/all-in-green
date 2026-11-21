@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 
 # ==================================================
 # ALL IN GREEN - MOTOR PRINCIPAL
-# APENAS SEGUNDA PARTE | 0-0 | MINUTO 60-82
+# PRIMEIRA E SEGUNDA PARTE
 # ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -21,13 +21,21 @@ GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
 GITHUB_REF_NAME = os.getenv("GITHUB_REF_NAME", "main").strip()
 
 STATE_FILE = "all_in_green_state.json"
-
-MIN_MINUTE = 60
-MAX_MINUTE = 82
 MAX_STATS_REQUESTS = 10
 
-# Critérios estatísticos da segunda parte
+# CRITERIOS DA PRIMEIRA PARTE
+FIRST_HALF = {
+    "min": 20,
+    "max": 45,
+    "dangerous": 22,
+    "target": 2,
+    "shots": 6
+}
+
+# CRITERIOS DA SEGUNDA PARTE
 SECOND_HALF = {
+    "min": 60,
+    "max": 82,
     "dangerous": 38,
     "target": 4,
     "shots": 9
@@ -54,11 +62,13 @@ def get_live_matches():
         return data
 
     if isinstance(data, dict):
-        return (
-            data.get("data", {}).get("fixtures", [])
-            if isinstance(data.get("data"), dict)
-            else data.get("data", [])
-        )
+        content = data.get("data", data)
+
+        if isinstance(content, dict):
+            return content.get("fixtures", [])
+
+        if isinstance(content, list):
+            return content
 
     return []
 
@@ -66,6 +76,7 @@ def get_live_matches():
 def get_match_minute(match):
     for key in ("minute", "elapsed", "matchMinute"):
         value = match.get(key)
+
         if value is not None:
             try:
                 return int(str(value).replace("'", "").strip())
@@ -87,6 +98,7 @@ def get_match_score(match):
 
     if home is None or away is None:
         score = match.get("score", {})
+
         if isinstance(score, dict):
             home = score.get("home", home)
             away = score.get("away", away)
@@ -169,14 +181,14 @@ def analyse_statistics(statistics):
             target = total
 
         elif "off target" in stat_type:
-            shots += total
+            shots = total
 
     return dangerous, target, shots
 
 
 def load_history():
     if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
-        print("AVISO: histórico sem configuração GitHub.")
+        print("AVISO: historico sem configuracao GitHub.")
         return {}
 
     url = (
@@ -192,7 +204,7 @@ def load_history():
     response = requests.get(url, headers=headers, timeout=20)
 
     if response.status_code == 404:
-        print("Primeira execução: histórico inicializado.")
+        print("Primeira execucao: historico inicializado.")
         return {}
 
     response.raise_for_status()
@@ -220,13 +232,18 @@ def save_history(history):
     response = requests.get(url, headers=headers, timeout=20)
 
     sha = None
+
     if response.status_code == 200:
         sha = response.json().get("sha")
     elif response.status_code != 404:
         response.raise_for_status()
 
     content = base64.b64encode(
-        json.dumps(history, ensure_ascii=False, indent=2).encode("utf-8")
+        json.dumps(
+            history,
+            ensure_ascii=False,
+            indent=2
+        ).encode("utf-8")
     ).decode("utf-8")
 
     payload = {
@@ -244,13 +261,17 @@ def save_history(history):
         json=payload,
         timeout=20
     )
+
     response.raise_for_status()
 
     print("Historico guardado no GitHub.")
 
 
 def send_telegram(message):
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    url = (
+        f"https://api.telegram.org/"
+        f"bot{BOT_TOKEN}/sendMessage"
+    )
 
     payload = {
         "chat_id": CHAT_ID,
@@ -259,35 +280,56 @@ def send_telegram(message):
         "disable_web_page_preview": True
     }
 
-    response = requests.post(url, json=payload, timeout=20)
+    response = requests.post(
+        url,
+        json=payload,
+        timeout=20
+    )
+
     response.raise_for_status()
+
+
+def get_phase(minute):
+    if FIRST_HALF["min"] <= minute <= FIRST_HALF["max"]:
+        return "FIRST_HALF", FIRST_HALF
+
+    if SECOND_HALF["min"] <= minute <= SECOND_HALF["max"]:
+        return "SECOND_HALF", SECOND_HALF
+
+    return None, None
 
 
 def main():
     print("=============================================")
     print("ALL IN GREEN - MOTOR PRINCIPAL")
-    print("APENAS SEGUNDA PARTE | MINUTO 60-82")
+    print("PRIMEIRA E SEGUNDA PARTE")
     print("=============================================")
 
     if not API_KEY or not BOT_TOKEN or not CHAT_ID:
-        raise ValueError("Faltam secrets da API ou Telegram.")
+        raise ValueError(
+            "Faltam secrets da API ou Telegram."
+        )
 
     history = load_history()
 
     matches = get_live_matches()
+
     print(f"Jogos em direto: {len(matches)}")
 
     eligible = []
 
     for match in matches:
         minute = get_match_minute(match)
-        home_score, away_score = get_match_score(match)
 
         if minute is None:
             continue
 
-        if not MIN_MINUTE <= minute <= MAX_MINUTE:
+        phase, criteria = get_phase(minute)
+
+        if phase is None:
             continue
+
+        home_score, away_score = get_match_score(match)
 
         if home_score != 0 or away_score != 0:
             continue
@@ -297,18 +339,19 @@ def main():
         if not fixture_id:
             continue
 
-        alert_key = f"{fixture_id}_SECOND_HALF"
+        alert_key = f"{fixture_id}_{phase}"
 
         if alert_key in history:
             continue
 
-        eligible.append(match)
+        eligible.append((match, phase, criteria))
 
     print(f"Jogos elegiveis: {len(eligible)}")
 
     requests_count = 0
 
-    for match in eligible:
+    for match, phase, criteria in eligible:
+
         if requests_count >= MAX_STATS_REQUESTS:
             print("Limite de consultas atingido.")
             break
@@ -325,9 +368,9 @@ def main():
                 statistics
             )
 
-            dangerous_ok = dangerous >= SECOND_HALF["dangerous"]
-            target_ok = target >= SECOND_HALF["target"]
-            shots_ok = shots >= SECOND_HALF["shots"]
+            dangerous_ok = dangerous >= criteria["dangerous"]
+            target_ok = target >= criteria["target"]
+            shots_ok = shots >= criteria["shots"]
 
             indicators = sum([
                 dangerous_ok,
@@ -336,31 +379,45 @@ def main():
             ])
 
             if target_ok and indicators >= 2:
+
+                phase_name = (
+                    "PRIMEIRA PARTE"
+                    if phase == "FIRST_HALF"
+                    else "SEGUNDA PARTE"
+                )
+
                 message = (
                     "🟢 <b>ALL IN GREEN</b>\n\n"
                     f"⚽ <b>{home} - {away}</b>\n"
                     f"⏱ Minuto: {minute}'\n"
-                    "📊 Resultado: 0-0\n\n"
+                    "📊 Resultado: 0-0\n"
+                    f"📍 {phase_name}\n\n"
                     f"🔥 Ataques perigosos: {dangerous}\n"
                     f"🎯 Remates à baliza: {target}\n"
                     f"🥅 Remates fora: {shots}\n\n"
-                    "📌 <b>Entrada elegível - segunda parte</b>"
+                    "📌 <b>Entrada elegível</b>"
                 )
 
                 send_telegram(message)
 
-                history[f"{fixture_id}_SECOND_HALF"] = {
+                history[f"{fixture_id}_{phase}"] = {
                     "fixture_id": fixture_id,
                     "home": home,
                     "away": away,
                     "minute": minute,
+                    "phase": phase,
                     "dangerous": dangerous,
                     "target": target,
                     "shots": shots,
-                    "date": datetime.now(timezone.utc).isoformat()
+                    "date": datetime.now(
+                        timezone.utc
+                    ).isoformat()
                 }
 
-                print(f"ALERTA ENVIADO: {home} - {away}")
+                print(
+                    f"ALERTA ENVIADO: {home} - {away} "
+                    f"({phase_name})"
+                )
 
         except Exception as error:
             print(f"ERRO NO JOGO: {fixture_id} {error}")
