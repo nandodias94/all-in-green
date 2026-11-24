@@ -8,7 +8,7 @@ import requests
 from datetime import datetime, timezone
 
 # =============================================
-# ALL IN GREEN - MOTOR PRINCIPAL
+# ALL IN GREEN V2 - MOTOR PRINCIPAL
 # =============================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -44,7 +44,7 @@ FIRST_HALF = {
 
 SECOND_HALF = {
     "min": 60,
-    "max": 82,
+    "max": 80,
     "dangerous": 38,
     "target": 4,
     "shots": 9
@@ -119,7 +119,7 @@ def save_history(history):
     ).decode("utf-8")
 
     payload = {
-        "message": "Atualizar historico ALL IN GREEN",
+        "message": "Atualizar historico ALL IN GREEN V2",
         "content": encoded,
         "branch": BRANCH
     }
@@ -360,11 +360,11 @@ def analyze_match(match):
     if minute is None:
         return None
 
-    # MINUTOS PERMITIDOS: 20 A 82
-    if minute < 20 or minute > 82:
+    # MINUTOS PERMITIDOS: 20 A 80
+    if minute < 20 or minute > 80:
         return None
 
-    # RESULTADO OBRIGATORIAMENTE 0-0
+    # QUALQUER RESULTADO É PERMITIDO
     home_score = number(
         match.get("homeTeamScore", 0)
     )
@@ -372,9 +372,6 @@ def analyze_match(match):
     away_score = number(
         match.get("awayTeamScore", 0)
     )
-
-    if home_score != 0 or away_score != 0:
-        return None
 
     period = str(
         match.get("matchPeriod", "")
@@ -412,7 +409,9 @@ def analyze_match(match):
     return {
         "minute": minute,
         "criteria": criteria,
-        "phase": phase
+        "phase": phase,
+        "home_score": home_score,
+        "away_score": away_score
     }
 
 
@@ -423,7 +422,7 @@ def analyze_match(match):
 def main():
 
     print("=============================================")
-    print("ALL IN GREEN - MOTOR PRINCIPAL")
+    print("ALL IN GREEN V2 - MOTOR PRINCIPAL")
     print("=============================================")
 
     # VALIDAR CONFIGURAÇÕES
@@ -541,9 +540,15 @@ def main():
                 )
             )
 
+            score = (
+                f"{analysis['home_score']}"
+                f" - "
+                f"{analysis['away_score']}"
+            )
+
             message = (
-                "🟢 <b>ALL IN GREEN</b>\n\n"
-                "⚽ <b>JOGO 0-0</b>\n"
+                "🟢 <b>ALL IN GREEN V2</b>\n\n"
+                f"⚽ <b>RESULTADO: {score}</b>\n"
                 f"{home} - {away}\n\n"
                 f"⏱ Minuto: {analysis['minute']}\n"
                 f"📊 {analysis['phase']}\n\n"
@@ -552,7 +557,7 @@ def main():
                 f"🎯 Remates à baliza: {stats['target']}\n"
                 f"⚽ Remates totais: {stats['shots']}\n\n"
                 f"✅ Indicadores cumpridos: {points}/3\n\n"
-                "🟢 ALL IN GREEN"
+                "🟢 <b>OBJETIVO: MAIS UM GOLO</b>"
             )
 
             send_telegram(message)
