@@ -4,6 +4,7 @@ import json
 import re
 import html
 import base64
+import time
 import requests
 from datetime import datetime, timezone, timedelta
 
@@ -40,7 +41,7 @@ CANDIDATE_VALIDITY_MINUTES = 30
 PENDING_VALIDITY_MINUTES = 30
 
 # =============================================
-# CRITERIOS DE ANALISE - MANTIDOS
+# CRITERIOS DE ANALISE
 # =============================================
 
 FIRST_HALF = {
@@ -65,11 +66,14 @@ SECOND_HALF = {
 # =============================================
 
 def now_utc():
+
     return datetime.now(timezone.utc)
 
 
 def parse_datetime(value):
+
     try:
+
         result = datetime.fromisoformat(
             str(value).replace("Z", "+00:00")
         )
@@ -80,6 +84,7 @@ def parse_datetime(value):
         return result
 
     except (ValueError, TypeError):
+
         return None
 
 
@@ -92,9 +97,12 @@ def load_history():
     if not GITHUB_TOKEN or not REPOSITORY:
 
         if os.path.exists(STATE_FILE):
+
             with open(STATE_FILE, "r") as f:
                 history = json.load(f)
+
         else:
+
             history = {}
 
     else:
@@ -117,10 +125,12 @@ def load_history():
         )
 
         if response.status_code == 404:
+
             print("Primeira execucao: historico inicializado.")
             history = {}
 
         else:
+
             response.raise_for_status()
 
             data = response.json()
@@ -131,7 +141,7 @@ def load_history():
 
             history = json.loads(content)
 
-    # Compatibilidade com o historico V2 anterior
+    # Compatibilidade com historico anterior
     history.setdefault("alerts", [])
     history.setdefault("double_candidates", [])
     history.setdefault("pending_double", None)
@@ -146,7 +156,13 @@ def save_history(history):
     if not GITHUB_TOKEN or not REPOSITORY:
 
         with open(STATE_FILE, "w") as f:
-            json.dump(history, f, indent=2, ensure_ascii=False)
+
+            json.dump(
+                history,
+                f,
+                indent=2,
+                ensure_ascii=False
+            )
 
         return
 
@@ -182,9 +198,11 @@ def save_history(history):
     )
 
     if check.status_code == 200:
+
         payload["sha"] = check.json()["sha"]
 
     elif check.status_code != 404:
+
         check.raise_for_status()
 
     response = requests.put(
@@ -200,7 +218,7 @@ def save_history(history):
 
 
 # =============================================
-# TELEGRAM
+# TELEGRAM - ENVIAR MENSAGENS
 # =============================================
 
 def send_telegram(message):
@@ -210,28 +228,56 @@ def send_telegram(message):
         "/sendMessage"
     )
 
-    response = requests.post(
-        url,
-        json={
-            "chat_id": CHAT_ID,
-            "text": message,
-            "parse_mode": "HTML"
-        },
-        timeout=20
-    )
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": message,
+        "parse_mode": "HTML"
+    }
 
-    response.raise_for_status()
+    last_error = None
 
-    result = response.json()
+    # Tres tentativas em caso de falha de ligacao
+    for attempt in range(1, 4):
 
-    if not result.get("ok"):
-        raise Exception("Erro no envio Telegram")
+        try:
 
-    print("Mensagem enviada para Telegram.")
+            response = requests.post(
+                url,
+                json=payload,
+                timeout=20
+            )
+
+            response.raise_for_status()
+
+            result = response.json()
+
+            if not result.get("ok"):
+
+                raise Exception(
+                    "Erro no envio Telegram: "
+                    + str(result)
+                )
+
+            print("Mensagem enviada para Telegram.")
+
+            return True
+
+        except requests.exceptions.RequestException as e:
+
+            last_error = e
+
+            print(
+                f"Falha Telegram: tentativa {attempt}/3"
+            )
+
+            if attempt < 3:
+                time.sleep(3)
+
+    raise last_error
 
 
 # =============================================
-# RECEBER RESPOSTAS DO TELEGRAM
+# TELEGRAM - RECEBER MENSAGENS
 # =============================================
 
 def get_telegram_updates(offset):
@@ -256,24 +302,35 @@ def get_telegram_updates(offset):
     result = response.json()
 
     if not result.get("ok"):
-        raise Exception("Erro ao consultar mensagens Telegram")
+
+        raise Exception(
+            "Erro ao consultar mensagens Telegram"
+        )
 
     return result.get("result", [])
 
 
-def process_telegram_replies(history):
+# =============================================
+# PROCESSAR RESPOSTAS COM AS ODDS
+# =============================================
 
-    pending = history.get("pending_double")
+def process_telegram_replies(history):
 
     offset = int(
         history.get("telegram_update_offset", 0)
     )
 
     try:
+
         updates = get_telegram_updates(offset)
 
     except Exception as e:
-        print("Erro ao consultar respostas Telegram:", str(e))
+
+        print(
+            "Aviso: nao foi possivel consultar Telegram:",
+            str(e)
+        )
+
         return
 
     for update in updates:
@@ -281,7 +338,10 @@ def process_telegram_replies(history):
         update_id = update.get("update_id")
 
         if update_id is not None:
-            history["telegram_update_offset"] = update_id + 1
+
+            history["telegram_update_offset"] = (
+                update_id + 1
+            )
 
         message = update.get("message", {})
 
@@ -289,13 +349,18 @@ def process_telegram_replies(history):
             continue
 
         chat = message.get("chat", {})
-        received_chat_id = str(chat.get("id", ""))
+
+        received_chat_id = str(
+            chat.get("id", "")
+        )
 
         # Ignorar mensagens de outras conversas
         if received_chat_id != str(CHAT_ID):
             continue
 
-        text = str(message.get("text", "")).strip()
+        text = str(
+            message.get("text", "")
+        ).strip()
 
         if not text:
             continue
@@ -305,7 +370,7 @@ def process_telegram_replies(history):
         if not pending:
             continue
 
-        # Aceitar duas odds, por exemplo: 1.25 1.30
+        # Formato: 1.25 1.30
         match_odds = re.fullmatch(
             r"\s*(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s*",
             text
@@ -313,11 +378,20 @@ def process_telegram_replies(history):
 
         if not match_odds:
 
-            send_telegram(
-                "⚠️ <b>FORMATO INCORRETO</b>\n\n"
-                "Envia apenas as duas odds separadas por espaço.\n\n"
-                "Exemplo: <code>1.25 1.30</code>"
-            )
+            try:
+
+                send_telegram(
+                    "⚠️ <b>FORMATO INCORRETO</b>\n\n"
+                    "Envia apenas as duas odds separadas por espaço.\n\n"
+                    "Exemplo: <code>1.25 1.30</code>"
+                )
+
+            except Exception as e:
+
+                print(
+                    "Erro ao enviar aviso de formato:",
+                    str(e)
+                )
 
             continue
 
@@ -331,27 +405,48 @@ def process_telegram_replies(history):
 
         if odd_1 <= 1.0 or odd_2 <= 1.0:
 
-            send_telegram(
-                "⚠️ As duas odds têm de ser superiores a 1.00."
-            )
+            try:
+
+                send_telegram(
+                    "⚠️ As duas odds têm de ser superiores a 1.00."
+                )
+
+            except Exception as e:
+
+                print("Erro Telegram:", str(e))
 
             continue
 
-        combined_odd = round(odd_1 * odd_2, 3)
+        combined_odd = round(
+            odd_1 * odd_2,
+            3
+        )
 
-        if not MIN_COMBINED_ODD <= combined_odd <= MAX_COMBINED_ODD:
+        # Verificar intervalo pretendido
+        if not (
+            MIN_COMBINED_ODD
+            <= combined_odd
+            <= MAX_COMBINED_ODD
+        ):
 
-            send_telegram(
-                "🔴 <b>DUPLA FORA DO INTERVALO</b>\n\n"
-                f"Odd 1: {odd_1:.2f}\n"
-                f"Odd 2: {odd_2:.2f}\n"
-                f"Odd combinada: <b>{combined_odd:.3f}</b>\n\n"
-                "Intervalo pretendido: <b>1.50 a 1.70</b>\n\n"
-                "Envia outras duas odds."
-            )
+            try:
+
+                send_telegram(
+                    "🔴 <b>DUPLA FORA DO INTERVALO</b>\n\n"
+                    f"Odd 1: {odd_1:.2f}\n"
+                    f"Odd 2: {odd_2:.2f}\n"
+                    f"Odd combinada: <b>{combined_odd:.3f}</b>\n\n"
+                    "Intervalo pretendido: <b>1.50 a 1.70</b>\n\n"
+                    "Envia outras duas odds."
+                )
+
+            except Exception as e:
+
+                print("Erro Telegram:", str(e))
 
             continue
 
+        # Registar dupla validada
         accepted = {
             "date": now_utc().isoformat(),
             "match_1": pending["match_1"],
@@ -364,7 +459,6 @@ def process_telegram_replies(history):
 
         history["accepted_doubles"].append(accepted)
 
-        # Manter apenas os ultimos 100 registos
         history["accepted_doubles"] = (
             history["accepted_doubles"][-100:]
         )
@@ -380,26 +474,34 @@ def process_telegram_replies(history):
             if candidate.get("fixture_id") not in used_ids
         ]
 
+        # Limpar proposta pendente
         history["pending_double"] = None
 
-        send_telegram(
-            "🟢 <b>DUPLA VALIDADA</b>\n\n"
-            f"{html.escape(pending['match_1']['name'])}\n"
-            f"Odd: {odd_1:.2f}\n\n"
-            f"{html.escape(pending['match_2']['name'])}\n"
-            f"Odd: {odd_2:.2f}\n\n"
-            f"🎯 Odd combinada: <b>{combined_odd:.3f}</b>\n"
-            "✅ Dentro do intervalo 1.50–1.70\n\n"
-            "📁 Dupla guardada no historico."
-        )
+        try:
+
+            send_telegram(
+                "🟢 <b>DUPLA VALIDADA</b>\n\n"
+                f"{html.escape(pending['match_1']['name'])}\n"
+                f"Odd: {odd_1:.2f}\n\n"
+                f"{html.escape(pending['match_2']['name'])}\n"
+                f"Odd: {odd_2:.2f}\n\n"
+                f"🎯 Odd combinada: <b>{combined_odd:.3f}</b>\n"
+                "✅ Dentro do intervalo 1.50–1.70\n\n"
+                "📁 Dupla guardada no historico."
+            )
+
+        except Exception as e:
+
+            print(
+                "Dupla registada, mas falhou a confirmacao Telegram:",
+                str(e)
+            )
 
         print("Dupla validada:", combined_odd)
 
-    history["pending_double"] = pending
-
 
 # =============================================
-# LIMPEZA DE CANDIDATOS E DUPLAS PENDENTES
+# LIMPEZA DE CANDIDATOS E PROPOSTAS
 # =============================================
 
 def clean_double_state(history):
@@ -408,16 +510,24 @@ def clean_double_state(history):
 
     valid_candidates = []
 
-    for candidate in history.get("double_candidates", []):
+    for candidate in history.get(
+        "double_candidates",
+        []
+    ):
 
-        created = parse_datetime(candidate.get("created_at"))
+        created = parse_datetime(
+            candidate.get("created_at")
+        )
 
         if created is None:
             continue
 
         age = now - created
 
-        if age <= timedelta(minutes=CANDIDATE_VALIDITY_MINUTES):
+        if age <= timedelta(
+            minutes=CANDIDATE_VALIDITY_MINUTES
+        ):
+
             valid_candidates.append(candidate)
 
     history["double_candidates"] = valid_candidates
@@ -426,35 +536,62 @@ def clean_double_state(history):
 
     if pending:
 
-        created = parse_datetime(pending.get("created_at"))
+        created = parse_datetime(
+            pending.get("created_at")
+        )
 
-        if created is None or (
-            now - created
-        ) > timedelta(minutes=PENDING_VALIDITY_MINUTES):
-
-            send_telegram(
-                "⌛ <b>PROPOSTA DE DUPLA EXPIRADA</b>\n\n"
-                "Os jogos já não estão dentro do período de validade.\n"
-                "O bot irá procurar novos candidatos."
+        expired = (
+            created is None
+            or (
+                now - created
+            ) > timedelta(
+                minutes=PENDING_VALIDITY_MINUTES
             )
+        )
 
+        if expired:
+
+            # Limpar primeiro para nao restaurar a proposta
             history["pending_double"] = None
+
+            try:
+
+                send_telegram(
+                    "⌛ <b>PROPOSTA DE DUPLA EXPIRADA</b>\n\n"
+                    "Os jogos ja nao estao dentro do periodo de validade.\n"
+                    "O bot ira procurar novos candidatos."
+                )
+
+            except Exception as e:
+
+                print(
+                    "Aviso: nao foi possivel enviar "
+                    "notificacao de expiracao:",
+                    str(e)
+                )
 
 
 # =============================================
-# CRIAR CANDIDATOS
+# ADICIONAR CANDIDATO A DUPLA
 # =============================================
 
 def add_double_candidate(history, candidate):
 
-    candidates = history.get("double_candidates", [])
+    candidates = history.get(
+        "double_candidates",
+        []
+    )
 
-    fixture_id = str(candidate["fixture_id"])
+    fixture_id = str(
+        candidate["fixture_id"]
+    )
 
-    # Não repetir o mesmo jogo
     for existing in candidates:
 
-        if str(existing.get("fixture_id")) == fixture_id:
+        if str(
+            existing.get("fixture_id")
+        ) == fixture_id:
+
             return
 
     candidates.append(candidate)
@@ -463,7 +600,7 @@ def add_double_candidate(history, candidate):
 
 
 # =============================================
-# PROCURAR E ENVIAR DUPLA
+# CRIAR PROPOSTA DE DUPLA
 # =============================================
 
 def create_double_proposal(history):
@@ -471,10 +608,15 @@ def create_double_proposal(history):
     if history.get("pending_double"):
         return
 
-    candidates = history.get("double_candidates", [])
+    candidates = history.get(
+        "double_candidates",
+        []
+    )
 
     if len(candidates) < 2:
+
         print("A aguardar segundo jogo candidato.")
+
         return
 
     first = candidates[0]
@@ -483,7 +625,11 @@ def create_double_proposal(history):
 
     for candidate in candidates[1:]:
 
-        if candidate["fixture_id"] != first["fixture_id"]:
+        if (
+            candidate["fixture_id"]
+            != first["fixture_id"]
+        ):
+
             second = candidate
             break
 
@@ -498,7 +644,7 @@ def create_double_proposal(history):
 
     message = (
         "🟡 <b>ALL IN GREEN - DUPLA CANDIDATA</b>\n\n"
-        "Foram encontrados dois jogos com os critérios estatísticos V2.\n\n"
+        "Foram encontrados dois jogos com os criterios estatisticos V2.\n\n"
         "⚽ <b>JOGO 1</b>\n"
         f"{html.escape(first['name'])}\n"
         f"Resultado: {first['score']}\n"
@@ -511,10 +657,12 @@ def create_double_proposal(history):
         f"Indicadores: {second['points']}/3\n\n"
         "📩 <b>ENVIA AS DUAS ODDS</b>\n"
         "Exemplo: <code>1.25 1.30</code>\n\n"
-        "O bot calcula a odd combinada e verifica se fica entre 1.50 e 1.70.\n"
-        "⏳ Proposta válida durante 30 minutos."
+        "O bot calcula a odd combinada e verifica "
+        "se fica entre 1.50 e 1.70.\n"
+        "⏳ Proposta valida durante 30 minutos."
     )
 
+    # So guardar a proposta se a mensagem for enviada
     send_telegram(message)
 
     history["pending_double"] = pending
@@ -537,6 +685,7 @@ def get_live_matches():
     )
 
     if response.status_code == 401:
+
         raise Exception(
             "GOAL API: chave invalida ou autenticacao recusada."
         )
@@ -557,6 +706,7 @@ def get_live_matches():
         )
 
     else:
+
         matches = data
 
     return matches
@@ -595,15 +745,19 @@ def get_minute(match):
 def number(value):
 
     if isinstance(value, dict):
+
         value = value.get("value", 0)
 
     if isinstance(value, str):
+
         value = value.replace("%", "").strip()
 
     try:
+
         return int(float(value))
 
     except (ValueError, TypeError):
+
         return 0
 
 
@@ -676,12 +830,15 @@ def get_statistics(fixture_id):
         total = home + away
 
         if "dangerous attack" in stat_type:
+
             dangerous = total
 
         elif "on target" in stat_type:
+
             on_target = total
 
         elif "off target" in stat_type:
+
             off_target = total
 
     return {
@@ -702,9 +859,11 @@ def analyze_match(match):
     if minute is None:
         return None
 
+    # MINUTOS PERMITIDOS: 20 A 80
     if minute < 20 or minute > 80:
         return None
 
+    # QUALQUER RESULTADO E PERMITIDO
     home_score = number(
         match.get("homeTeamScore", 0)
     )
@@ -719,7 +878,12 @@ def analyze_match(match):
 
     if "FIRST" in period:
 
-        if not FIRST_HALF["min"] <= minute <= FIRST_HALF["max"]:
+        if not (
+            FIRST_HALF["min"]
+            <= minute
+            <= FIRST_HALF["max"]
+        ):
+
             return None
 
         criteria = FIRST_HALF
@@ -727,7 +891,12 @@ def analyze_match(match):
 
     elif "SECOND" in period:
 
-        if not SECOND_HALF["min"] <= minute <= SECOND_HALF["max"]:
+        if not (
+            SECOND_HALF["min"]
+            <= minute
+            <= SECOND_HALF["max"]
+        ):
+
             return None
 
         criteria = SECOND_HALF
@@ -735,15 +904,19 @@ def analyze_match(match):
 
     else:
 
+        # Fallback caso a API nao forneca o periodo
         if minute <= 45:
+
             criteria = FIRST_HALF
             phase = "PRIMEIRA PARTE"
 
         elif minute >= 60:
+
             criteria = SECOND_HALF
             phase = "SEGUNDA PARTE"
 
         else:
+
             return None
 
     return {
@@ -765,24 +938,36 @@ def main():
     print("ALL IN GREEN V2 - MOTOR + DUPLAS")
     print("=============================================")
 
+    # VALIDAR CONFIGURACOES
     if not API_KEY:
-        raise Exception("FOOTBALL_API_KEY nao configurada.")
+
+        raise Exception(
+            "FOOTBALL_API_KEY nao configurada."
+        )
 
     if not BOT_TOKEN:
-        raise Exception("TELEGRAM_BOT_TOKEN nao configurado.")
+
+        raise Exception(
+            "TELEGRAM_BOT_TOKEN nao configurado."
+        )
 
     if not CHAT_ID:
-        raise Exception("TELEGRAM_CHAT_ID nao configurado.")
+
+        raise Exception(
+            "TELEGRAM_CHAT_ID nao configurado."
+        )
 
     history = load_history()
 
-    # Primeiro, receber eventuais odds enviadas
+    # Processar respostas Telegram
     process_telegram_replies(history)
 
-    # Limpar candidatos e propostas antigas
+    # Limpar candidatos e propostas expiradas
     clean_double_state(history)
 
-    alerts = set(history.get("alerts", []))
+    alerts = set(
+        history.get("alerts", [])
+    )
 
     matches = get_live_matches()
 
@@ -797,13 +982,17 @@ def main():
         if analysis is None:
             continue
 
-        fixture_id = str(match.get("id"))
+        fixture_id = str(
+            match.get("id")
+        )
 
         if fixture_id == "None":
             continue
 
         phase_key = (
-            fixture_id + "_" + analysis["phase"]
+            fixture_id
+            + "_"
+            + analysis["phase"]
         )
 
         if phase_key in alerts:
@@ -820,10 +1009,14 @@ def main():
     for match, analysis, phase_key in eligible:
 
         if requests_made >= MAX_STATS_REQUESTS:
+
             print("Limite de consultas atingido.")
+
             break
 
-        fixture_id = str(match.get("id"))
+        fixture_id = str(
+            match.get("id")
+        )
 
         try:
 
@@ -832,21 +1025,29 @@ def main():
             requests_made += 1
 
             if stats is None:
-                print("Estatisticas indisponiveis:", fixture_id)
+
+                print(
+                    "Estatisticas indisponiveis:",
+                    fixture_id
+                )
+
                 continue
 
             criteria = analysis["criteria"]
 
             dangerous_ok = (
-                stats["dangerous"] >= criteria["dangerous"]
+                stats["dangerous"]
+                >= criteria["dangerous"]
             )
 
             target_ok = (
-                stats["target"] >= criteria["target"]
+                stats["target"]
+                >= criteria["target"]
             )
 
             shots_ok = (
-                stats["shots"] >= criteria["shots"]
+                stats["shots"]
+                >= criteria["shots"]
             )
 
             points = sum([
@@ -855,16 +1056,22 @@ def main():
                 shots_ok
             ])
 
-            # Remates a baliza obrigatorios
+            # REMATES A BALIZA OBRIGATORIOS
             if not target_ok or points < 2:
                 continue
 
             home_name = str(
-                match.get("homeTeamName", "Casa")
+                match.get(
+                    "homeTeamName",
+                    "Casa"
+                )
             )
 
             away_name = str(
-                match.get("awayTeamName", "Fora")
+                match.get(
+                    "awayTeamName",
+                    "Fora"
+                )
             )
 
             home = html.escape(home_name)
@@ -876,7 +1083,7 @@ def main():
                 f"{analysis['away_score']}"
             )
 
-            # ALERTA INDIVIDUAL - MANTIDO
+            # ALERTA INDIVIDUAL
             message = (
                 "🟢 <b>ALL IN GREEN V2</b>\n\n"
                 f"⚽ <b>RESULTADO: {score}</b>\n"
@@ -895,12 +1102,12 @@ def main():
 
             alerts.add(phase_key)
 
-            history["alerts"] = list(alerts)
-
-            # Guardar tambem como candidato a dupla
+            # GUARDAR CANDIDATO A DUPLA
             candidate = {
                 "fixture_id": fixture_id,
-                "name": f"{home_name} - {away_name}",
+                "name": (
+                    f"{home_name} - {away_name}"
+                ),
                 "score": score,
                 "minute": analysis["minute"],
                 "phase": analysis["phase"],
@@ -908,7 +1115,10 @@ def main():
                 "created_at": now_utc().isoformat()
             }
 
-            add_double_candidate(history, candidate)
+            add_double_candidate(
+                history,
+                candidate
+            )
 
             print(
                 "Candidato a dupla guardado:",
@@ -923,12 +1133,23 @@ def main():
                 str(e)
             )
 
-    # Procurar dois candidatos para formar uma dupla
-    create_double_proposal(history)
+    history["alerts"] = list(alerts)
+
+    # Procurar dois candidatos
+    try:
+
+        create_double_proposal(history)
+
+    except Exception as e:
+
+        print(
+            "Erro ao criar proposta de dupla:",
+            str(e)
+        )
 
     history["updated"] = now_utc().isoformat()
 
-    # Guardar todo o estado numa unica atualizacao
+    # GUARDAR TODO O ESTADO
     save_history(history)
 
     print("\nANALISE CONCLUIDA.")
@@ -941,10 +1162,14 @@ def main():
 if __name__ == "__main__":
 
     try:
+
         main()
 
     except Exception as e:
 
-        print("ERRO GERAL:", str(e))
+        print(
+            "ERRO GERAL:",
+            str(e)
+        )
 
         raise
