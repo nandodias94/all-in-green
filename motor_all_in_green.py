@@ -4,18 +4,15 @@ import json
 import re
 import html
 import base64
-import time
-import itertools
 import requests
 
 from datetime import datetime, timezone
-from math import floor
 
 # ==================================================
 # ALL GREEN POWER
 # MOTOR UNICO - FUTEBOL AO VIVO
 # MAXIMO 3 JOGOS
-# ODD TOTAL 1.50 - 2.20
+# SEM CONSULTA DE ODDS
 # ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -43,11 +40,7 @@ HEADERS = {
 # CONFIGURACAO PRINCIPAL
 # ==================================================
 
-MIN_COMBINED_ODD = 1.50
-MAX_COMBINED_ODD = 2.20
-
 MAX_GAMES = 3
-
 MAX_MATCHES_TO_ANALYZE = 8
 
 MIN_MINUTE = 20
@@ -55,15 +48,12 @@ MAX_MINUTE = 80
 
 MIN_QUALITY_SCORE = 4
 
-# Evitar jogos com grande diferenca no resultado
 MAX_SCORE_DIFFERENCE = 1
 
-# Estatisticas minimas
 MIN_DANGEROUS_ATTACKS = 25
 MIN_SHOTS_TARGET = 2
 MIN_TOTAL_SHOTS = 8
 
-# Intervalo entre analises
 REQUEST_TIMEOUT = 20
 
 # ==================================================
@@ -96,10 +86,7 @@ def goal_get(endpoint):
         raise Exception("GOAL API: chave invalida.")
 
     if response.status_code == 403:
-        raise Exception(
-            "GOAL API: acesso recusado. "
-            "Verifica o plano e as permissoes das odds."
-        )
+        raise Exception("GOAL API: acesso recusado ao endpoint.")
 
     if response.status_code == 429:
         raise Exception("GOAL API: limite de pedidos atingido.")
@@ -108,10 +95,14 @@ def goal_get(endpoint):
 
     result = response.json()
 
-    if result.get("success") is False:
-        raise Exception(str(result))
+    if isinstance(result, dict):
 
-    return result.get("data", [])
+        if result.get("success") is False:
+            raise Exception(str(result))
+
+        return result.get("data", [])
+
+    return result
 
 
 # ==================================================
@@ -377,6 +368,7 @@ def get_live_matches():
     if isinstance(data, dict):
 
         for key in ["fixtures", "matches", "live"]:
+
             if isinstance(data.get(key), list):
                 return data[key]
 
@@ -400,7 +392,6 @@ def normalize_stat_name(value):
 
 def extract_statistics(data):
 
-    # Formato utilizado nas respostas antigas da API
     if isinstance(data, dict):
 
         match_data = data.get("match", {})
@@ -417,7 +408,6 @@ def extract_statistics(data):
         if isinstance(stats, list):
             return stats
 
-    # Fallback para estruturas alternativas
     found = []
 
     def walk(node):
@@ -590,248 +580,103 @@ def analyze_quality(match, stats):
 
 
 # ==================================================
-# ODDS AO VIVO
+# MERCADOS SUGERIDOS
+# SEM CONSULTAR ODDS
 # ==================================================
 
-def extract_bookmakers(data):
+def suggest_markets(quality):
 
-    if isinstance(data, list):
-        return data
-
-    if isinstance(data, dict):
-
-        for key in [
-            "bookmakers",
-            "odds",
-            "liveOdds",
-            "data"
-        ]:
-
-            if isinstance(data.get(key), list):
-                return data[key]
-
-        if "bookmaker" in data:
-            return [data]
-
-    return []
-
-
-def valid_odd(value):
-
-    odd = number(value)
-
-    if not 1.01 <= odd <= MAX_COMBINED_ODD:
-        return None
-
-    return round(odd, 3)
-
-
-def extract_market_candidates(
-    fixture_id,
-    match,
-    quality,
-    bookmakers
-):
-
-    candidates = []
+    markets = []
 
     home_score = quality["home_score"]
     away_score = quality["away_score"]
 
     total_goals = home_score + away_score
 
+    # Sugestao de mais um golo
+    over_line = total_goals + 0.5
+
+    markets.append(
+        f"Mais de {over_line:.1f} golos"
+    )
+
+    # Ambas marcam - SIM
+    if (
+        (home_score > 0 and away_score == 0)
+        or
+        (away_score > 0 and home_score == 0)
+    ):
+
+        markets.append(
+            "Ambas marcam - SIM"
+        )
+
+    return markets
+
+
+# ==================================================
+# CRIAR CANDIDATOS
+# ==================================================
+
+def create_candidate(fixture_id, match, quality, stats):
+
     home_name, away_name = get_team_names(match)
 
-    for book in bookmakers:
+    markets = suggest_markets(quality)
 
-        bookmaker = str(
-            book.get("bookmaker", "Desconhecido")
-        )
-
-        # ------------------------------------------
-        # OVER / UNDER
-        # ------------------------------------------
-
-        over_under = book.get("overUnder", {})
-
-        if isinstance(over_under, dict):
-
-            for market, value in over_under.items():
-
-                key = str(market).lower()
-
-                if not key.startswith("o+"):
-                    continue
-
-                line_match = re.search(
-                    r"(\d+(?:\.\d+)?)",
-                    key
-                )
-
-                if not line_match:
-                    continue
-
-                line = float(line_match.group(1))
-
-                # O mercado tem de precisar de exatamente
-                # mais um golo para ser vencedor.
-                if total_goals != floor(line):
-                    continue
-
-                odd = valid_odd(value)
-
-                if odd is None:
-                    continue
-
-                candidates.append({
-                    "fixture_id": str(fixture_id),
-                    "name": f"{home_name} - {away_name}",
-                    "market": f"Mais de {line} golos",
-                    "odd": odd,
-                    "bookmaker": bookmaker,
-                    "quality": quality["score"],
-                    "minute": quality["minute"],
-                    "score": f"{home_score}-{away_score}",
-                    "type": "OVER"
-                })
-
-        # ------------------------------------------
-        # AMBAS MARCAM - SIM
-        # ------------------------------------------
-
-        if (
-            (home_score > 0 and away_score == 0)
-            or
-            (away_score > 0 and home_score == 0)
-        ):
-
-            odd = valid_odd(
-                book.get("btsYes")
-            )
-
-            if odd is not None:
-
-                candidates.append({
-                    "fixture_id": str(fixture_id),
-                    "name": f"{home_name} - {away_name}",
-                    "market": "Ambas marcam - SIM",
-                    "odd": odd,
-                    "bookmaker": bookmaker,
-                    "quality": quality["score"],
-                    "minute": quality["minute"],
-                    "score": f"{home_score}-{away_score}",
-                    "type": "BTTS"
-                })
-
-    return candidates
+    return {
+        "fixture_id": str(fixture_id),
+        "name": f"{home_name} - {away_name}",
+        "markets": markets,
+        "quality": quality["score"],
+        "minute": quality["minute"],
+        "score": (
+            f"{quality['home_score']}-"
+            f"{quality['away_score']}"
+        ),
+        "dangerous": stats["dangerous"],
+        "target": stats["target"],
+        "shots": stats["shots"],
+        "reasons": quality["reasons"]
+    }
 
 
 # ==================================================
-# ESCOLHER MELHOR CANDIDATO POR JOGO
+# ESCOLHER OS MELHORES JOGOS
 # ==================================================
 
-def best_candidates_per_match(candidates):
+def select_best_candidates(candidates):
 
-    grouped = {}
+    # Uma unica selecao por jogo.
+    # Prioridade: qualidade, remates enquadrados,
+    # ataques perigosos e volume de remates.
 
-    for candidate in candidates:
-
-        fixture_id = candidate["fixture_id"]
-
-        if fixture_id not in grouped:
-            grouped[fixture_id] = []
-
-        grouped[fixture_id].append(candidate)
-
-    best = []
-
-    for fixture_id, options in grouped.items():
-
-        # Uma única seleção por jogo
-        selected = max(
-            options,
-            key=lambda item: (
-                item["quality"],
-                -item["odd"]
-            )
-        )
-
-        best.append(selected)
-
-    return best
-
-
-# ==================================================
-# CONSTRUIR BOLETIM
-# ==================================================
-
-def create_ticket(candidates):
-
-    possible_tickets = []
-
-    for size in range(1, MAX_GAMES + 1):
-
-        for combination in itertools.combinations(
-            candidates,
-            size
-        ):
-
-            combined_odd = 1.0
-
-            for selection in combination:
-                combined_odd *= selection["odd"]
-
-            combined_odd = round(combined_odd, 3)
-
-            if not (
-                MIN_COMBINED_ODD
-                <= combined_odd
-                <= MAX_COMBINED_ODD
-            ):
-                continue
-
-            quality_total = sum(
-                selection["quality"]
-                for selection in combination
-            )
-
-            possible_tickets.append({
-                "selections": list(combination),
-                "odd": combined_odd,
-                "quality": quality_total,
-                "games": size
-            })
-
-    if not possible_tickets:
-        return None
-
-    # Primeiro qualidade, depois menor numero de jogos.
-    # Em igualdade, privilegia a odd mais próxima de 1.50.
-    possible_tickets.sort(
-        key=lambda ticket: (
-            ticket["quality"],
-            -ticket["games"],
-            -abs(ticket["odd"] - MIN_COMBINED_ODD)
+    candidates.sort(
+        key=lambda item: (
+            item["quality"],
+            item["target"],
+            item["dangerous"],
+            item["shots"]
         ),
         reverse=True
     )
 
-    return possible_tickets[0]
+    return candidates[:MAX_GAMES]
 
 
 # ==================================================
 # PREVENIR REPETICOES
 # ==================================================
 
-def is_ticket_new(ticket, history):
+def is_ticket_new(candidates, history):
 
     used = set(
         history.get("used_fixtures", [])
     )
 
-    for selection in ticket["selections"]:
+    for candidate in candidates:
 
-        if selection["fixture_id"] in used:
+        if candidate["fixture_id"] in used:
             return False
 
     return True
@@ -841,19 +686,19 @@ def is_ticket_new(ticket, history):
 # MENSAGEM TELEGRAM
 # ==================================================
 
-def build_message(ticket):
+def build_message(candidates):
 
     lines = [
         "🟢 <b>ALL GREEN POWER</b>",
         "",
-        "🔥 <b>RASPADINHA LIVE</b>",
+        "🔥 <b>BOLETIM LIVE</b>",
         "",
-        "📊 Seleções aprovadas pelo motor estatístico:",
+        "📊 Jogos aprovados pelo motor estatistico:",
         ""
     ]
 
     for index, selection in enumerate(
-        ticket["selections"],
+        candidates,
         start=1
     ):
 
@@ -862,24 +707,33 @@ def build_message(ticket):
             html.escape(selection["name"]),
             f"Resultado: {selection['score']}",
             f"Minuto: {selection['minute']}'",
-            f"Mercado: {html.escape(selection['market'])}",
-            f"Odd: <b>{selection['odd']:.2f}</b>",
-            f"Casa de apostas: {html.escape(selection['bookmaker'])}",
-            f"Indicadores: {selection['quality']}/6",
+            "Mercados sugeridos:"
+        ])
+
+        for market in selection["markets"]:
+            lines.append(
+                f"• {html.escape(market)}"
+            )
+
+        lines.extend([
+            f"Indicadores: <b>{selection['quality']}/6</b>",
+            f"Ataques perigosos: {selection['dangerous']:.0f}",
+            f"Remates enquadrados: {selection['target']:.0f}",
+            f"Total de remates: {selection['shots']:.0f}",
             ""
         ])
 
     lines.extend([
         "━━━━━━━━━━━━━━━━━━",
-        f"🎯 <b>ODD TOTAL: {ticket['odd']:.3f}</b>",
-        f"🎮 Jogos: {ticket['games']}/3",
+        f"🎮 <b>Jogos no boletim: {len(candidates)}/3</b>",
         "━━━━━━━━━━━━━━━━━━",
         "",
         "🧠 ALL GREEN POWER",
-        "Seleção automática por critérios estatísticos.",
+        "Selecao automatica por criterios estatisticos.",
         "",
-        "⚠️ A odd e a probabilidade real podem divergir.",
-        "Não existe garantia de acerto. Confirma sempre as odds antes de apostar."
+        "ℹ️ As odds nao sao consultadas pelo bot.",
+        "Confirma as odds e avalia o risco antes de apostar.",
+        "⚠️ Nao existe garantia de acerto."
     ])
 
     return "\n".join(lines)
@@ -895,8 +749,9 @@ def main():
     print("             ALL GREEN POWER")
     print("==============================================")
     print("Mercado: Futebol ao vivo")
-    print("Odd total: 1.50 - 2.20")
-    print("Maximo de jogos: 3")
+    print("Consulta de odds: DESATIVADA")
+    print("Maximo de jogos:", MAX_GAMES)
+    print("Qualidade minima:", MIN_QUALITY_SCORE, "/6")
     print("==============================================")
 
     if not API_KEY:
@@ -919,6 +774,7 @@ def main():
     print("Jogos ao vivo:", len(matches))
 
     if not matches:
+
         print("Sem jogos ao vivo.")
         save_history(history)
         return
@@ -965,16 +821,16 @@ def main():
     print("Jogos elegiveis:", len(eligible))
 
     if not eligible:
+
         print("Nenhum jogo elegivel.")
         save_history(history)
         return
 
     # ----------------------------------------------
-    # ANALISAR ESTATISTICAS E ODDS
+    # ANALISAR ESTATISTICAS
     # ----------------------------------------------
 
     all_candidates = []
-
     analyzed = 0
 
     for match in eligible:
@@ -1000,6 +856,7 @@ def main():
             if stats is None:
 
                 print("Sem estatisticas validas.")
+                analyzed += 1
                 continue
 
             quality = analyze_quality(
@@ -1010,9 +867,9 @@ def main():
             if quality is None:
 
                 print("Qualidade insuficiente.")
-
                 print("Estatisticas:", stats)
 
+                analyzed += 1
                 continue
 
             print(
@@ -1021,42 +878,19 @@ def main():
                 "/6"
             )
 
-            # Consultar odds reais em direto
-            odds_data = goal_get(
-                f"/fixtures/{fixture_id}/live-odds"
-            )
-
-            bookmakers = extract_bookmakers(
-                odds_data
-            )
-
-            if not bookmakers:
-
-                print("Sem odds ao vivo disponiveis.")
-                continue
-
-            candidates = extract_market_candidates(
+            candidate = create_candidate(
                 fixture_id,
                 match,
                 quality,
-                bookmakers
+                stats
             )
 
-            if candidates:
+            all_candidates.append(candidate)
 
-                all_candidates.extend(candidates)
-
-                print(
-                    "Mercados elegiveis:",
-                    len(candidates)
-                )
-
-            else:
-
-                print(
-                    "Nenhum mercado compativel "
-                    "com os criterios."
-                )
+            print(
+                "Mercados sugeridos:",
+                candidate["markets"]
+            )
 
             analyzed += 1
 
@@ -1068,26 +902,26 @@ def main():
                 str(error)
             )
 
-            # Erros de autenticacao ou acesso às odds
-            # devem impedir a emissão de boletins.
-            if (
-                "403" in str(error)
-                or "401" in str(error)
-                or "limite de pedidos" in str(error).lower()
-            ):
-                raise
-
+            analyzed += 1
             continue
 
     # ----------------------------------------------
     # ESCOLHER MELHORES CANDIDATOS
     # ----------------------------------------------
 
-    candidates = best_candidates_per_match(
+    print(
+        "\nCandidatos com qualidade:",
+        len(all_candidates)
+    )
+
+    candidates = select_best_candidates(
         all_candidates
     )
 
-    print("\nCandidatos finais:", len(candidates))
+    print(
+        "Candidatos selecionados:",
+        len(candidates)
+    )
 
     if not candidates:
 
@@ -1096,47 +930,40 @@ def main():
         return
 
     # ----------------------------------------------
-    # CONSTRUIR RASPADINHA
+    # PREVENIR REPETICOES
     # ----------------------------------------------
 
-    ticket = create_ticket(candidates)
-
-    if ticket is None:
-
-        print(
-            "Nenhuma combinacao atinge "
-            "a odd total pretendida."
-        )
-
-        save_history(history)
-        return
-
-    if not is_ticket_new(ticket, history):
+    if not is_ticket_new(candidates, history):
 
         print("Boletim com jogos ja utilizados.")
-
         save_history(history)
         return
 
     print("\n==============================================")
     print("BOLETIM ENCONTRADO")
-    print("Jogos:", ticket["games"])
-    print("Odd total:", ticket["odd"])
-    print("Qualidade:", ticket["quality"])
+    print("Jogos:", len(candidates))
+
+    for candidate in candidates:
+        print(
+            candidate["name"],
+            "| Qualidade:",
+            candidate["quality"],
+            "/6"
+        )
+
     print("==============================================")
 
     # ----------------------------------------------
     # ENVIAR PARA TELEGRAM
     # ----------------------------------------------
 
-    message = build_message(ticket)
+    message = build_message(candidates)
 
     send_telegram(message)
 
-    # Só guardar como enviado depois de confirmar
-    # que o Telegram aceitou a mensagem.
+    # Guardar apenas depois do envio confirmado.
 
-    for selection in ticket["selections"]:
+    for selection in candidates:
 
         history["used_fixtures"].append(
             selection["fixture_id"]
@@ -1144,10 +971,8 @@ def main():
 
     history["sent_tickets"].append({
         "date": now_iso(),
-        "odd": ticket["odd"],
-        "games": ticket["games"],
-        "quality": ticket["quality"],
-        "selections": ticket["selections"],
+        "games": len(candidates),
+        "selections": candidates,
         "status": "ENVIADO"
     })
 
