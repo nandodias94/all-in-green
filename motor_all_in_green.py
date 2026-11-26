@@ -5,17 +5,26 @@ import re
 import html
 import base64
 import time
+import itertools
 import requests
-from datetime import datetime, timezone, timedelta
 
-# =============================================
-# ALL IN GREEN V2 - MOTOR PRINCIPAL
-# INDIVIDUAIS + DUPLAS + POWER GREEN
-# =============================================
+from datetime import datetime, timezone
+from math import floor
+
+# ==================================================
+# ALL GREEN POWER
+# MOTOR UNICO - FUTEBOL AO VIVO
+# MAXIMO 3 JOGOS
+# ODD TOTAL 1.50 - 2.20
+# ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
 
-API_KEY = os.getenv("FOOTBALL_API_KEY", "").strip()
+API_KEY = (
+    os.getenv("FOOTBALL_API_KEY")
+    or os.getenv("GOAL_API_KEY", "")
+).strip()
+
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
@@ -23,104 +32,97 @@ GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
 BRANCH = os.getenv("GITHUB_REF_NAME", "main").strip()
 
-STATE_FILE = "all_in_green_state.json"
+STATE_FILE = "all_green_power_state.json"
 
 HEADERS = {
-    "Authorization": f"Bearer {API_KEY}"
+    "Authorization": f"Bearer {API_KEY}",
+    "Accept": "application/json"
 }
 
-MAX_STATS_REQUESTS = 10
-
-# =============================================
-# CONFIGURACAO DAS DUPLAS
-# =============================================
+# ==================================================
+# CONFIGURACAO PRINCIPAL
+# ==================================================
 
 MIN_COMBINED_ODD = 1.50
-MAX_COMBINED_ODD = 1.70
+MAX_COMBINED_ODD = 2.20
 
-CANDIDATE_VALIDITY_MINUTES = 30
-PENDING_VALIDITY_MINUTES = 30
+MAX_GAMES = 3
 
-# =============================================
-# CRITERIOS DE ANALISE ORIGINAIS
-# =============================================
+MAX_MATCHES_TO_ANALYZE = 8
 
-FIRST_HALF = {
-    "min": 20,
-    "max": 45,
-    "dangerous": 22,
-    "target": 2,
-    "shots": 6
-}
+MIN_MINUTE = 20
+MAX_MINUTE = 80
 
-SECOND_HALF = {
-    "min": 60,
-    "max": 80,
-    "dangerous": 38,
-    "target": 4,
-    "shots": 9
-}
+MIN_QUALITY_SCORE = 4
 
-# =============================================
-# POWER GREEN - CRITERIOS PREMIUM
-# =============================================
+# Evitar jogos com grande diferenca no resultado
+MAX_SCORE_DIFFERENCE = 1
 
-POWER_GREEN = {
-    "FIRST_HALF": {
-        "dangerous": 28,
-        "target": 3,
-        "shots": 8
-    },
-    "SECOND_HALF": {
-        "dangerous": 48,
-        "target": 5,
-        "shots": 11
-    }
-}
+# Estatisticas minimas
+MIN_DANGEROUS_ATTACKS = 25
+MIN_SHOTS_TARGET = 2
+MIN_TOTAL_SHOTS = 8
 
+# Intervalo entre analises
+REQUEST_TIMEOUT = 20
 
-# =============================================
+# ==================================================
 # TEMPO
-# =============================================
+# ==================================================
 
 def now_utc():
     return datetime.now(timezone.utc)
 
 
-def parse_datetime(value):
+def now_iso():
+    return now_utc().isoformat()
 
-    try:
 
-        result = datetime.fromisoformat(
-            str(value).replace("Z", "+00:00")
+# ==================================================
+# API GOAL
+# ==================================================
+
+def goal_get(endpoint):
+
+    url = f"{BASE_URL}{endpoint}"
+
+    response = requests.get(
+        url,
+        headers=HEADERS,
+        timeout=REQUEST_TIMEOUT
+    )
+
+    if response.status_code == 401:
+        raise Exception("GOAL API: chave invalida.")
+
+    if response.status_code == 403:
+        raise Exception(
+            "GOAL API: acesso recusado. "
+            "Verifica o plano e as permissoes das odds."
         )
 
-        if result.tzinfo is None:
-            result = result.replace(tzinfo=timezone.utc)
+    if response.status_code == 429:
+        raise Exception("GOAL API: limite de pedidos atingido.")
 
-        return result
+    response.raise_for_status()
 
-    except (ValueError, TypeError):
-        return None
+    result = response.json()
+
+    if result.get("success") is False:
+        raise Exception(str(result))
+
+    return result.get("data", [])
 
 
-# =============================================
-# HISTORICO
-# =============================================
+# ==================================================
+# HISTORICO LOCAL / GITHUB
+# ==================================================
 
 def load_history():
 
-    if not GITHUB_TOKEN or not REPOSITORY:
+    history = {}
 
-        if os.path.exists(STATE_FILE):
-
-            with open(STATE_FILE, "r") as f:
-                history = json.load(f)
-
-        else:
-            history = {}
-
-    else:
+    if GITHUB_TOKEN and REPOSITORY:
 
         url = (
             f"https://api.github.com/repos/{REPOSITORY}"
@@ -136,17 +138,10 @@ def load_history():
             url,
             headers=headers,
             params={"ref": BRANCH},
-            timeout=20
+            timeout=REQUEST_TIMEOUT
         )
 
-        if response.status_code == 404:
-
-            print("Primeira execucao: historico inicializado.")
-            history = {}
-
-        else:
-
-            response.raise_for_status()
+        if response.status_code == 200:
 
             data = response.json()
 
@@ -156,29 +151,44 @@ def load_history():
 
             history = json.loads(content)
 
-    # Compatibilidade com historico anterior
-    history.setdefault("alerts", [])
-    history.setdefault("double_candidates", [])
-    history.setdefault("pending_double", None)
-    history.setdefault("accepted_doubles", [])
-    history.setdefault("telegram_update_offset", 0)
+        elif response.status_code == 404:
+
+            print("Historico novo inicializado.")
+
+        else:
+            response.raise_for_status()
+
+    elif os.path.exists(STATE_FILE):
+
+        with open(STATE_FILE, "r", encoding="utf-8") as file:
+            history = json.load(file)
+
+    history.setdefault("sent_tickets", [])
+    history.setdefault("used_fixtures", [])
+    history.setdefault("updated", None)
 
     return history
 
 
 def save_history(history):
 
+    history["updated"] = now_iso()
+
+    history["sent_tickets"] = history["sent_tickets"][-200:]
+    history["used_fixtures"] = history["used_fixtures"][-500:]
+
     if not GITHUB_TOKEN or not REPOSITORY:
 
-        with open(STATE_FILE, "w") as f:
+        with open(STATE_FILE, "w", encoding="utf-8") as file:
 
             json.dump(
                 history,
-                f,
+                file,
                 indent=2,
                 ensure_ascii=False
             )
 
+        print("Historico local guardado.")
         return
 
     url = (
@@ -200,7 +210,7 @@ def save_history(history):
     ).decode("utf-8")
 
     payload = {
-        "message": "Atualizar historico ALL IN GREEN V2",
+        "message": "Atualizar historico ALL GREEN POWER",
         "content": encoded,
         "branch": BRANCH
     }
@@ -209,22 +219,20 @@ def save_history(history):
         url,
         headers=headers,
         params={"ref": BRANCH},
-        timeout=20
+        timeout=REQUEST_TIMEOUT
     )
 
     if check.status_code == 200:
-
         payload["sha"] = check.json()["sha"]
 
     elif check.status_code != 404:
-
         check.raise_for_status()
 
     response = requests.put(
         url,
         headers=headers,
         json=payload,
-        timeout=20
+        timeout=REQUEST_TIMEOUT
     )
 
     response.raise_for_status()
@@ -232,9 +240,9 @@ def save_history(history):
     print("Historico guardado no GitHub.")
 
 
-# =============================================
-# TELEGRAM - ENVIAR MENSAGENS
-# =============================================
+# ==================================================
+# TELEGRAM
+# ==================================================
 
 def send_telegram(message):
 
@@ -243,72 +251,15 @@ def send_telegram(message):
         "/sendMessage"
     )
 
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message,
-        "parse_mode": "HTML"
-    }
-
-    last_error = None
-
-    for attempt in range(1, 4):
-
-        try:
-
-            response = requests.post(
-                url,
-                json=payload,
-                timeout=20
-            )
-
-            response.raise_for_status()
-
-            result = response.json()
-
-            if not result.get("ok"):
-
-                raise Exception(
-                    "Erro no envio Telegram: "
-                    + str(result)
-                )
-
-            print("Mensagem enviada para Telegram.")
-
-            return True
-
-        except requests.exceptions.RequestException as e:
-
-            last_error = e
-
-            print(
-                f"Falha Telegram: tentativa {attempt}/3"
-            )
-
-            if attempt < 3:
-                time.sleep(3)
-
-    raise last_error
-
-
-# =============================================
-# TELEGRAM - RECEBER MENSAGENS
-# =============================================
-
-def get_telegram_updates(offset):
-
-    url = (
-        f"https://api.telegram.org/bot{BOT_TOKEN}"
-        "/getUpdates"
-    )
-
-    response = requests.get(
+    response = requests.post(
         url,
-        params={
-            "offset": offset,
-            "timeout": 0,
-            "allowed_updates": json.dumps(["message"])
+        json={
+            "chat_id": CHAT_ID,
+            "text": message,
+            "parse_mode": "HTML",
+            "disable_web_page_preview": True
         },
-        timeout=20
+        timeout=REQUEST_TIMEOUT
     )
 
     response.raise_for_status()
@@ -316,927 +267,898 @@ def get_telegram_updates(offset):
     result = response.json()
 
     if not result.get("ok"):
+        raise Exception(str(result))
 
-        raise Exception(
-            "Erro ao consultar mensagens Telegram"
-        )
+    print("Telegram: mensagem enviada.")
 
-    return result.get("result", [])
 
-
-# =============================================
-# PROCESSAR RESPOSTAS COM AS ODDS
-# =============================================
-
-def process_telegram_replies(history):
-
-    offset = int(
-        history.get("telegram_update_offset", 0)
-    )
-
-    try:
-
-        updates = get_telegram_updates(offset)
-
-    except Exception as e:
-
-        print(
-            "Aviso: nao foi possivel consultar Telegram:",
-            str(e)
-        )
-
-        return
-
-    for update in updates:
-
-        update_id = update.get("update_id")
-
-        if update_id is not None:
-
-            history["telegram_update_offset"] = (
-                update_id + 1
-            )
-
-        message = update.get("message", {})
-
-        if not message:
-            continue
-
-        chat = message.get("chat", {})
-
-        received_chat_id = str(
-            chat.get("id", "")
-        )
-
-        if received_chat_id != str(CHAT_ID):
-            continue
-
-        text = str(
-            message.get("text", "")
-        ).strip()
-
-        if not text:
-            continue
-
-        pending = history.get("pending_double")
-
-        if not pending:
-            continue
-
-        match_odds = re.fullmatch(
-            r"\s*(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s*",
-            text
-        )
-
-        if not match_odds:
-
-            try:
-
-                send_telegram(
-                    "⚠️ <b>FORMATO INCORRETO</b>\n\n"
-                    "Envia apenas as duas odds separadas por espaço.\n\n"
-                    "Exemplo: <code>1.25 1.30</code>"
-                )
-
-            except Exception as e:
-
-                print(
-                    "Erro ao enviar aviso de formato:",
-                    str(e)
-                )
-
-            continue
-
-        odd_1 = float(
-            match_odds.group(1).replace(",", ".")
-        )
-
-        odd_2 = float(
-            match_odds.group(2).replace(",", ".")
-        )
-
-        if odd_1 <= 1.0 or odd_2 <= 1.0:
-
-            try:
-
-                send_telegram(
-                    "⚠️ As duas odds têm de ser superiores a 1.00."
-                )
-
-            except Exception as e:
-
-                print("Erro Telegram:", str(e))
-
-            continue
-
-        combined_odd = round(
-            odd_1 * odd_2,
-            3
-        )
-
-        if not (
-            MIN_COMBINED_ODD
-            <= combined_odd
-            <= MAX_COMBINED_ODD
-        ):
-
-            try:
-
-                send_telegram(
-                    "🔴 <b>DUPLA FORA DO INTERVALO</b>\n\n"
-                    f"Odd 1: {odd_1:.2f}\n"
-                    f"Odd 2: {odd_2:.2f}\n"
-                    f"Odd combinada: <b>{combined_odd:.3f}</b>\n\n"
-                    "Intervalo pretendido: <b>1.50 a 1.70</b>\n\n"
-                    "Envia outras duas odds."
-                )
-
-            except Exception as e:
-
-                print("Erro Telegram:", str(e))
-
-            continue
-
-        accepted = {
-            "date": now_utc().isoformat(),
-            "match_1": pending["match_1"],
-            "match_2": pending["match_2"],
-            "odd_1": odd_1,
-            "odd_2": odd_2,
-            "combined_odd": combined_odd,
-            "status": "VALIDADA"
-        }
-
-        history["accepted_doubles"].append(accepted)
-
-        history["accepted_doubles"] = (
-            history["accepted_doubles"][-100:]
-        )
-
-        used_ids = {
-            pending["match_1"]["fixture_id"],
-            pending["match_2"]["fixture_id"]
-        }
-
-        history["double_candidates"] = [
-            candidate
-            for candidate in history["double_candidates"]
-            if candidate.get("fixture_id") not in used_ids
-        ]
-
-        history["pending_double"] = None
-
-        try:
-
-            send_telegram(
-                "🟢 <b>DUPLA VALIDADA</b>\n\n"
-                f"{html.escape(pending['match_1']['name'])}\n"
-                f"Odd: {odd_1:.2f}\n\n"
-                f"{html.escape(pending['match_2']['name'])}\n"
-                f"Odd: {odd_2:.2f}\n\n"
-                f"🎯 Odd combinada: <b>{combined_odd:.3f}</b>\n"
-                "✅ Dentro do intervalo 1.50–1.70\n\n"
-                "📁 Dupla guardada no historico."
-            )
-
-        except Exception as e:
-
-            print(
-                "Dupla registada, mas falhou a confirmacao Telegram:",
-                str(e)
-            )
-
-        print("Dupla validada:", combined_odd)
-
-
-# =============================================
-# LIMPEZA DE CANDIDATOS E PROPOSTAS
-# =============================================
-
-def clean_double_state(history):
-
-    now = now_utc()
-
-    valid_candidates = []
-
-    for candidate in history.get(
-        "double_candidates",
-        []
-    ):
-
-        created = parse_datetime(
-            candidate.get("created_at")
-        )
-
-        if created is None:
-            continue
-
-        age = now - created
-
-        if age <= timedelta(
-            minutes=CANDIDATE_VALIDITY_MINUTES
-        ):
-
-            valid_candidates.append(candidate)
-
-    history["double_candidates"] = valid_candidates
-
-    pending = history.get("pending_double")
-
-    if pending:
-
-        created = parse_datetime(
-            pending.get("created_at")
-        )
-
-        expired = (
-            created is None
-            or (
-                now - created
-            ) > timedelta(
-                minutes=PENDING_VALIDITY_MINUTES
-            )
-        )
-
-        if expired:
-
-            history["pending_double"] = None
-
-            try:
-
-                send_telegram(
-                    "⌛ <b>PROPOSTA DE DUPLA EXPIRADA</b>\n\n"
-                    "Os jogos ja nao estao dentro do periodo de validade.\n"
-                    "O bot ira procurar novos candidatos."
-                )
-
-            except Exception as e:
-
-                print(
-                    "Aviso: nao foi possivel enviar "
-                    "notificacao de expiracao:",
-                    str(e)
-                )
-
-
-# =============================================
-# ADICIONAR CANDIDATO A DUPLA
-# =============================================
-
-def add_double_candidate(history, candidate):
-
-    candidates = history.get(
-        "double_candidates",
-        []
-    )
-
-    fixture_id = str(
-        candidate["fixture_id"]
-    )
-
-    for existing in candidates:
-
-        if str(
-            existing.get("fixture_id")
-        ) == fixture_id:
-
-            return
-
-    candidates.append(candidate)
-
-    history["double_candidates"] = candidates
-
-
-# =============================================
-# CRIAR PROPOSTA DE DUPLA
-# =============================================
-
-def create_double_proposal(history):
-
-    if history.get("pending_double"):
-        return
-
-    candidates = history.get(
-        "double_candidates",
-        []
-    )
-
-    if len(candidates) < 2:
-
-        print("A aguardar segundo jogo candidato.")
-
-        return
-
-    first = candidates[0]
-
-    second = None
-
-    for candidate in candidates[1:]:
-
-        if (
-            candidate["fixture_id"]
-            != first["fixture_id"]
-        ):
-
-            second = candidate
-            break
-
-    if second is None:
-        return
-
-    pending = {
-        "created_at": now_utc().isoformat(),
-        "match_1": first,
-        "match_2": second
-    }
-
-    message = (
-        "🟡 <b>ALL IN GREEN - DUPLA CANDIDATA</b>\n\n"
-        "Foram encontrados dois jogos com os criterios estatisticos V2.\n\n"
-        "⚽ <b>JOGO 1</b>\n"
-        f"{html.escape(first['name'])}\n"
-        f"Resultado: {first['score']}\n"
-        f"Minuto: {first['minute']}\n"
-        f"Indicadores: {first['points']}/3\n\n"
-        "⚽ <b>JOGO 2</b>\n"
-        f"{html.escape(second['name'])}\n"
-        f"Resultado: {second['score']}\n"
-        f"Minuto: {second['minute']}\n"
-        f"Indicadores: {second['points']}/3\n\n"
-        "📩 <b>ENVIA AS DUAS ODDS</b>\n"
-        "Exemplo: <code>1.25 1.30</code>\n\n"
-        "O bot calcula a odd combinada e verifica "
-        "se fica entre 1.50 e 1.70.\n"
-        "⏳ Proposta valida durante 30 minutos."
-    )
-
-    send_telegram(message)
-
-    history["pending_double"] = pending
-
-    print("Proposta de dupla enviada.")
-
-
-# =============================================
-# API - JOGOS EM DIRETO
-# =============================================
-
-def get_live_matches():
-
-    url = f"{BASE_URL}/fixtures/live"
-
-    response = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=25
-    )
-
-    if response.status_code == 401:
-
-        raise Exception(
-            "GOAL API: chave invalida ou autenticacao recusada."
-        )
-
-    response.raise_for_status()
-
-    result = response.json()
-
-    data = result.get("data", [])
-
-    if isinstance(data, dict):
-
-        matches = (
-            data.get("fixtures")
-            or data.get("matches")
-            or data.get("live")
-            or []
-        )
-
-    else:
-
-        matches = data
-
-    return matches
-
-
-# =============================================
-# MINUTO DO JOGO
-# =============================================
-
-def get_minute(match):
-
-    for field in [
-        "matchMinute",
-        "matchElapsed"
-    ]:
-
-        value = match.get(field)
-
-        if value is not None:
-
-            found = re.search(
-                r"\d+",
-                str(value)
-            )
-
-            if found:
-                return int(found.group())
-
-    return None
-
-
-# =============================================
-# CONVERSAO DE ESTATISTICAS
-# =============================================
+# ==================================================
+# CONVERSAO DE NUMEROS
+# ==================================================
 
 def number(value):
 
     if isinstance(value, dict):
-
         value = value.get("value", 0)
 
-    if isinstance(value, str):
-
-        value = value.replace("%", "").strip()
+    if value is None:
+        return 0
 
     try:
-
-        return int(float(value))
+        return float(
+            str(value).replace("%", "").strip()
+        )
 
     except (ValueError, TypeError):
-
         return 0
 
 
-def get_stat_pair(item):
+def get_score(match):
 
-    home = item.get(
-        "home",
-        item.get("homeValue", 0)
+    home = number(
+        match.get(
+            "homeTeamScore",
+            match.get("home_score", 0)
+        )
     )
 
-    away = item.get(
-        "away",
-        item.get("awayValue", 0)
+    away = number(
+        match.get(
+            "awayTeamScore",
+            match.get("away_score", 0)
+        )
     )
 
-    return number(home), number(away)
+    return int(home), int(away)
 
 
-# =============================================
-# ESTATISTICAS DO JOGO
-# =============================================
+# ==================================================
+# DADOS DO JOGO
+# ==================================================
+
+def get_match_minute(match):
+
+    for field in [
+        "matchMinute",
+        "matchElapsed",
+        "minute"
+    ]:
+
+        value = match.get(field)
+
+        if value is None:
+            continue
+
+        found = re.search(r"\d+", str(value))
+
+        if found:
+            return int(found.group())
+
+    clock = match.get("clock", {})
+
+    if isinstance(clock, dict):
+        return int(number(clock.get("elapsed")))
+
+    return None
+
+
+def get_match_period(match):
+
+    return str(
+        match.get("matchPeriod", "")
+    ).upper()
+
+
+def get_team_names(match):
+
+    home = match.get("homeTeam", {})
+    away = match.get("awayTeam", {})
+
+    if isinstance(home, dict):
+        home = home.get("name", "Casa")
+
+    if isinstance(away, dict):
+        away = away.get("name", "Fora")
+
+    home = home or match.get("homeTeamName", "Casa")
+    away = away or match.get("awayTeamName", "Fora")
+
+    return str(home), str(away)
+
+
+# ==================================================
+# JOGOS AO VIVO
+# ==================================================
+
+def get_live_matches():
+
+    data = goal_get("/fixtures/live")
+
+    if isinstance(data, dict):
+
+        for key in ["fixtures", "matches", "live"]:
+            if isinstance(data.get(key), list):
+                return data[key]
+
+        return []
+
+    return data if isinstance(data, list) else []
+
+
+# ==================================================
+# ESTATISTICAS
+# ==================================================
+
+def normalize_stat_name(value):
+
+    return re.sub(
+        r"[^a-z]",
+        "",
+        str(value).lower()
+    )
+
+
+def extract_statistics(data):
+
+    # Formato utilizado nas respostas antigas da API
+    if isinstance(data, dict):
+
+        match_data = data.get("match", {})
+
+        if isinstance(match_data, dict):
+
+            stats = match_data.get("fullTime")
+
+            if isinstance(stats, list):
+                return stats
+
+        stats = data.get("fullTime")
+
+        if isinstance(stats, list):
+            return stats
+
+    # Fallback para estruturas alternativas
+    found = []
+
+    def walk(node):
+
+        if isinstance(node, dict):
+
+            stat_name = (
+                node.get("type")
+                or node.get("name")
+                or node.get("statistic")
+            )
+
+            if stat_name is not None:
+
+                if (
+                    "home" in node
+                    or "away" in node
+                    or "homeValue" in node
+                    or "awayValue" in node
+                ):
+                    found.append(node)
+
+            for value in node.values():
+                walk(value)
+
+        elif isinstance(node, list):
+
+            for item in node:
+                walk(item)
+
+    walk(data)
+
+    return found
+
 
 def get_statistics(fixture_id):
 
-    url = (
-        f"{BASE_URL}/fixtures/"
-        f"{fixture_id}/statistics"
+    data = goal_get(
+        f"/fixtures/{fixture_id}/statistics"
     )
 
-    response = requests.get(
-        url,
-        headers=HEADERS,
-        timeout=25
-    )
+    stats_list = extract_statistics(data)
 
-    response.raise_for_status()
-
-    result = response.json()
-
-    if not result.get("success", False):
-        return None
-
-    data = result.get("data", {})
-
-    match_data = data.get("match", {})
-
-    if not match_data:
-        return None
-
-    stats = match_data.get("fullTime", [])
-
-    if not isinstance(stats, list):
+    if not stats_list:
         return None
 
     dangerous = 0
-    on_target = 0
+    target = 0
     off_target = 0
+    total_shots = 0
 
-    for item in stats:
+    for item in stats_list:
 
-        stat_type = str(
+        name = normalize_stat_name(
             item.get(
                 "type",
                 item.get("name", "")
             )
-        ).lower()
+        )
 
-        home, away = get_stat_pair(item)
+        home = number(
+            item.get(
+                "home",
+                item.get("homeValue", 0)
+            )
+        )
+
+        away = number(
+            item.get(
+                "away",
+                item.get("awayValue", 0)
+            )
+        )
 
         total = home + away
 
-        if "dangerous attack" in stat_type:
-
+        if "dangerousattack" in name:
             dangerous = total
 
-        elif "on target" in stat_type:
+        elif (
+            "shotsontarget" in name
+            or "shotsongoal" in name
+        ):
+            target = total
 
-            on_target = total
-
-        elif "off target" in stat_type:
-
+        elif "shotsofftarget" in name:
             off_target = total
+
+        elif name in ["totalshots", "shots"]:
+            total_shots = total
+
+    if total_shots == 0:
+        total_shots = target + off_target
 
     return {
         "dangerous": dangerous,
-        "target": on_target,
-        "shots": on_target + off_target
+        "target": target,
+        "shots": total_shots
     }
 
 
-# =============================================
-# ANALISE DO JOGO
-# =============================================
+# ==================================================
+# QUALIDADE DO JOGO
+# ==================================================
 
-def analyze_match(match):
+def analyze_quality(match, stats):
 
-    minute = get_minute(match)
+    minute = get_match_minute(match)
 
     if minute is None:
         return None
 
-    if minute < 20 or minute > 80:
+    if not MIN_MINUTE <= minute <= MAX_MINUTE:
         return None
 
-    home_score = number(
-        match.get("homeTeamScore", 0)
-    )
+    period = get_match_period(match)
 
-    away_score = number(
-        match.get("awayTeamScore", 0)
-    )
+    if any(
+        word in period
+        for word in [
+            "EXTRA",
+            "PENALTY",
+            "FINISHED",
+            "HALF_TIME"
+        ]
+    ):
+        return None
 
-    period = str(
-        match.get("matchPeriod", "")
-    ).upper()
+    home_score, away_score = get_score(match)
 
-    if "FIRST" in period:
+    if abs(home_score - away_score) > MAX_SCORE_DIFFERENCE:
+        return None
 
-        if not (
-            FIRST_HALF["min"]
-            <= minute
-            <= FIRST_HALF["max"]
-        ):
+    if stats["target"] < MIN_SHOTS_TARGET:
+        return None
 
-            return None
+    score = 0
+    reasons = []
 
-        criteria = FIRST_HALF
-        phase = "PRIMEIRA PARTE"
+    if stats["dangerous"] >= MIN_DANGEROUS_ATTACKS:
+        score += 1
+        reasons.append("Ataques perigosos")
 
-    elif "SECOND" in period:
+    if stats["target"] >= 3:
+        score += 2
+        reasons.append("Remates enquadrados")
 
-        if not (
-            SECOND_HALF["min"]
-            <= minute
-            <= SECOND_HALF["max"]
-        ):
+    if stats["shots"] >= MIN_TOTAL_SHOTS:
+        score += 1
+        reasons.append("Volume de remates")
 
-            return None
+    if 20 <= minute <= 75:
+        score += 1
+        reasons.append("Janela temporal")
 
-        criteria = SECOND_HALF
-        phase = "SEGUNDA PARTE"
+    if abs(home_score - away_score) <= 1:
+        score += 1
+        reasons.append("Resultado equilibrado")
 
-    else:
-
-        if minute <= 45:
-
-            criteria = FIRST_HALF
-            phase = "PRIMEIRA PARTE"
-
-        elif minute >= 60:
-
-            criteria = SECOND_HALF
-            phase = "SEGUNDA PARTE"
-
-        else:
-
-            return None
+    if score < MIN_QUALITY_SCORE:
+        return None
 
     return {
+        "score": score,
         "minute": minute,
-        "criteria": criteria,
-        "phase": phase,
         "home_score": home_score,
-        "away_score": away_score
+        "away_score": away_score,
+        "reasons": reasons
     }
 
 
-# =============================================
-# ANALISE POWER GREEN
-# =============================================
+# ==================================================
+# ODDS AO VIVO
+# ==================================================
 
-def is_power_green(stats, analysis, points):
+def extract_bookmakers(data):
 
-    # Obrigatorio cumprir os 3 indicadores originais
-    if points != 3:
-        return False
+    if isinstance(data, list):
+        return data
 
-    power_criteria = POWER_GREEN.get(
-        "FIRST_HALF"
-        if analysis["phase"] == "PRIMEIRA PARTE"
-        else "SECOND_HALF"
+    if isinstance(data, dict):
+
+        for key in [
+            "bookmakers",
+            "odds",
+            "liveOdds",
+            "data"
+        ]:
+
+            if isinstance(data.get(key), list):
+                return data[key]
+
+        if "bookmaker" in data:
+            return [data]
+
+    return []
+
+
+def valid_odd(value):
+
+    odd = number(value)
+
+    if not 1.01 <= odd <= MAX_COMBINED_ODD:
+        return None
+
+    return round(odd, 3)
+
+
+def extract_market_candidates(
+    fixture_id,
+    match,
+    quality,
+    bookmakers
+):
+
+    candidates = []
+
+    home_score = quality["home_score"]
+    away_score = quality["away_score"]
+
+    total_goals = home_score + away_score
+
+    home_name, away_name = get_team_names(match)
+
+    for book in bookmakers:
+
+        bookmaker = str(
+            book.get("bookmaker", "Desconhecido")
+        )
+
+        # ------------------------------------------
+        # OVER / UNDER
+        # ------------------------------------------
+
+        over_under = book.get("overUnder", {})
+
+        if isinstance(over_under, dict):
+
+            for market, value in over_under.items():
+
+                key = str(market).lower()
+
+                if not key.startswith("o+"):
+                    continue
+
+                line_match = re.search(
+                    r"(\d+(?:\.\d+)?)",
+                    key
+                )
+
+                if not line_match:
+                    continue
+
+                line = float(line_match.group(1))
+
+                # O mercado tem de precisar de exatamente
+                # mais um golo para ser vencedor.
+                if total_goals != floor(line):
+                    continue
+
+                odd = valid_odd(value)
+
+                if odd is None:
+                    continue
+
+                candidates.append({
+                    "fixture_id": str(fixture_id),
+                    "name": f"{home_name} - {away_name}",
+                    "market": f"Mais de {line} golos",
+                    "odd": odd,
+                    "bookmaker": bookmaker,
+                    "quality": quality["score"],
+                    "minute": quality["minute"],
+                    "score": f"{home_score}-{away_score}",
+                    "type": "OVER"
+                })
+
+        # ------------------------------------------
+        # AMBAS MARCAM - SIM
+        # ------------------------------------------
+
+        if (
+            (home_score > 0 and away_score == 0)
+            or
+            (away_score > 0 and home_score == 0)
+        ):
+
+            odd = valid_odd(
+                book.get("btsYes")
+            )
+
+            if odd is not None:
+
+                candidates.append({
+                    "fixture_id": str(fixture_id),
+                    "name": f"{home_name} - {away_name}",
+                    "market": "Ambas marcam - SIM",
+                    "odd": odd,
+                    "bookmaker": bookmaker,
+                    "quality": quality["score"],
+                    "minute": quality["minute"],
+                    "score": f"{home_score}-{away_score}",
+                    "type": "BTTS"
+                })
+
+    return candidates
+
+
+# ==================================================
+# ESCOLHER MELHOR CANDIDATO POR JOGO
+# ==================================================
+
+def best_candidates_per_match(candidates):
+
+    grouped = {}
+
+    for candidate in candidates:
+
+        fixture_id = candidate["fixture_id"]
+
+        if fixture_id not in grouped:
+            grouped[fixture_id] = []
+
+        grouped[fixture_id].append(candidate)
+
+    best = []
+
+    for fixture_id, options in grouped.items():
+
+        # Uma única seleção por jogo
+        selected = max(
+            options,
+            key=lambda item: (
+                item["quality"],
+                -item["odd"]
+            )
+        )
+
+        best.append(selected)
+
+    return best
+
+
+# ==================================================
+# CONSTRUIR BOLETIM
+# ==================================================
+
+def create_ticket(candidates):
+
+    possible_tickets = []
+
+    for size in range(1, MAX_GAMES + 1):
+
+        for combination in itertools.combinations(
+            candidates,
+            size
+        ):
+
+            combined_odd = 1.0
+
+            for selection in combination:
+                combined_odd *= selection["odd"]
+
+            combined_odd = round(combined_odd, 3)
+
+            if not (
+                MIN_COMBINED_ODD
+                <= combined_odd
+                <= MAX_COMBINED_ODD
+            ):
+                continue
+
+            quality_total = sum(
+                selection["quality"]
+                for selection in combination
+            )
+
+            possible_tickets.append({
+                "selections": list(combination),
+                "odd": combined_odd,
+                "quality": quality_total,
+                "games": size
+            })
+
+    if not possible_tickets:
+        return None
+
+    # Primeiro qualidade, depois menor numero de jogos.
+    # Em igualdade, privilegia a odd mais próxima de 1.50.
+    possible_tickets.sort(
+        key=lambda ticket: (
+            ticket["quality"],
+            -ticket["games"],
+            -abs(ticket["odd"] - MIN_COMBINED_ODD)
+        ),
+        reverse=True
     )
 
-    if not power_criteria:
-        return False
+    return possible_tickets[0]
 
-    return (
-        stats["dangerous"] >= power_criteria["dangerous"]
-        and stats["target"] >= power_criteria["target"]
-        and stats["shots"] >= power_criteria["shots"]
+
+# ==================================================
+# PREVENIR REPETICOES
+# ==================================================
+
+def is_ticket_new(ticket, history):
+
+    used = set(
+        history.get("used_fixtures", [])
     )
 
+    for selection in ticket["selections"]:
 
-# =============================================
+        if selection["fixture_id"] in used:
+            return False
+
+    return True
+
+
+# ==================================================
+# MENSAGEM TELEGRAM
+# ==================================================
+
+def build_message(ticket):
+
+    lines = [
+        "🟢 <b>ALL GREEN POWER</b>",
+        "",
+        "🔥 <b>RASPADINHA LIVE</b>",
+        "",
+        "📊 Seleções aprovadas pelo motor estatístico:",
+        ""
+    ]
+
+    for index, selection in enumerate(
+        ticket["selections"],
+        start=1
+    ):
+
+        lines.extend([
+            f"⚽ <b>JOGO {index}</b>",
+            html.escape(selection["name"]),
+            f"Resultado: {selection['score']}",
+            f"Minuto: {selection['minute']}'",
+            f"Mercado: {html.escape(selection['market'])}",
+            f"Odd: <b>{selection['odd']:.2f}</b>",
+            f"Casa de apostas: {html.escape(selection['bookmaker'])}",
+            f"Indicadores: {selection['quality']}/6",
+            ""
+        ])
+
+    lines.extend([
+        "━━━━━━━━━━━━━━━━━━",
+        f"🎯 <b>ODD TOTAL: {ticket['odd']:.3f}</b>",
+        f"🎮 Jogos: {ticket['games']}/3",
+        "━━━━━━━━━━━━━━━━━━",
+        "",
+        "🧠 ALL GREEN POWER",
+        "Seleção automática por critérios estatísticos.",
+        "",
+        "⚠️ A odd e a probabilidade real podem divergir.",
+        "Não existe garantia de acerto. Confirma sempre as odds antes de apostar."
+    ])
+
+    return "\n".join(lines)
+
+
+# ==================================================
 # MOTOR PRINCIPAL
-# =============================================
+# ==================================================
 
 def main():
 
-    print("=============================================")
-    print("ALL IN GREEN V2 - INDIVIDUAIS + DUPLAS")
-    print("POWER GREEN ATIVO")
-    print("=============================================")
+    print("==============================================")
+    print("             ALL GREEN POWER")
+    print("==============================================")
+    print("Mercado: Futebol ao vivo")
+    print("Odd total: 1.50 - 2.20")
+    print("Maximo de jogos: 3")
+    print("==============================================")
 
-    # VALIDAR CONFIGURACOES
     if not API_KEY:
-
-        raise Exception(
-            "FOOTBALL_API_KEY nao configurada."
-        )
+        raise Exception("FOOTBALL_API_KEY/GOAL_API_KEY em falta.")
 
     if not BOT_TOKEN:
-
-        raise Exception(
-            "TELEGRAM_BOT_TOKEN nao configurado."
-        )
+        raise Exception("TELEGRAM_BOT_TOKEN em falta.")
 
     if not CHAT_ID:
-
-        raise Exception(
-            "TELEGRAM_CHAT_ID nao configurado."
-        )
+        raise Exception("TELEGRAM_CHAT_ID em falta.")
 
     history = load_history()
 
-    # Processar respostas Telegram
-    process_telegram_replies(history)
-
-    # Limpar candidatos e propostas expiradas
-    clean_double_state(history)
-
-    alerts = set(
-        history.get("alerts", [])
-    )
+    # ----------------------------------------------
+    # OBTER JOGOS
+    # ----------------------------------------------
 
     matches = get_live_matches()
 
-    print("Jogos em direto:", len(matches))
+    print("Jogos ao vivo:", len(matches))
+
+    if not matches:
+        print("Sem jogos ao vivo.")
+        save_history(history)
+        return
+
+    used = set(
+        history.get("used_fixtures", [])
+    )
 
     eligible = []
 
     for match in matches:
 
-        analysis = analyze_match(match)
+        fixture_id = str(match.get("id", ""))
 
-        if analysis is None:
+        if not fixture_id or fixture_id == "None":
             continue
 
-        fixture_id = str(
-            match.get("id")
-        )
-
-        if fixture_id == "None":
+        if fixture_id in used:
             continue
 
-        phase_key = (
-            fixture_id
-            + "_"
-            + analysis["phase"]
-        )
+        minute = get_match_minute(match)
 
-        if phase_key in alerts:
+        if minute is None:
             continue
 
-        eligible.append(
-            (match, analysis, phase_key)
-        )
+        if not MIN_MINUTE <= minute <= MAX_MINUTE:
+            continue
+
+        period = get_match_period(match)
+
+        if any(
+            word in period
+            for word in [
+                "EXTRA",
+                "PENALTY",
+                "FINISHED",
+                "HALF_TIME"
+            ]
+        ):
+            continue
+
+        eligible.append(match)
 
     print("Jogos elegiveis:", len(eligible))
 
-    requests_made = 0
+    if not eligible:
+        print("Nenhum jogo elegivel.")
+        save_history(history)
+        return
 
-    for match, analysis, phase_key in eligible:
+    # ----------------------------------------------
+    # ANALISAR ESTATISTICAS E ODDS
+    # ----------------------------------------------
 
-        if requests_made >= MAX_STATS_REQUESTS:
+    all_candidates = []
 
-            print("Limite de consultas atingido.")
+    analyzed = 0
 
+    for match in eligible:
+
+        if analyzed >= MAX_MATCHES_TO_ANALYZE:
             break
 
-        fixture_id = str(
-            match.get("id")
+        fixture_id = str(match["id"])
+
+        home, away = get_team_names(match)
+
+        print(
+            "\nA analisar:",
+            home,
+            "-",
+            away
         )
 
         try:
 
             stats = get_statistics(fixture_id)
 
-            requests_made += 1
-
             if stats is None:
 
-                print(
-                    "Estatisticas indisponiveis:",
-                    fixture_id
-                )
+                print("Sem estatisticas validas.")
+                continue
+
+            quality = analyze_quality(
+                match,
+                stats
+            )
+
+            if quality is None:
+
+                print("Qualidade insuficiente.")
+
+                print("Estatisticas:", stats)
 
                 continue
 
-            criteria = analysis["criteria"]
-
-            dangerous_ok = (
-                stats["dangerous"]
-                >= criteria["dangerous"]
+            print(
+                "Qualidade:",
+                quality["score"],
+                "/6"
             )
 
-            target_ok = (
-                stats["target"]
-                >= criteria["target"]
+            # Consultar odds reais em direto
+            odds_data = goal_get(
+                f"/fixtures/{fixture_id}/live-odds"
             )
 
-            shots_ok = (
-                stats["shots"]
-                >= criteria["shots"]
+            bookmakers = extract_bookmakers(
+                odds_data
             )
 
-            points = sum([
-                dangerous_ok,
-                target_ok,
-                shots_ok
-            ])
+            if not bookmakers:
 
-            # REMATES A BALIZA OBRIGATORIOS
-            if not target_ok or points < 2:
+                print("Sem odds ao vivo disponiveis.")
                 continue
 
-            # VERIFICAR POWER GREEN
-            power_green = is_power_green(
-                stats,
-                analysis,
-                points
-            )
-
-            home_name = str(
-                match.get(
-                    "homeTeamName",
-                    "Casa"
-                )
-            )
-
-            away_name = str(
-                match.get(
-                    "awayTeamName",
-                    "Fora"
-                )
-            )
-
-            home = html.escape(home_name)
-            away = html.escape(away_name)
-
-            score = (
-                f"{analysis['home_score']}"
-                f" - "
-                f"{analysis['away_score']}"
-            )
-
-            # =================================
-            # ALERTA INDIVIDUAL ORIGINAL
-            # =================================
-
-            message = (
-                "🟢 <b>ALL IN GREEN V2</b>\n\n"
-                f"⚽ <b>RESULTADO: {score}</b>\n"
-                f"{home} - {away}\n\n"
-                f"⏱ Minuto: {analysis['minute']}\n"
-                f"📊 {analysis['phase']}\n\n"
-                "📈 <b>ESTATISTICAS</b>\n"
-                f"🔥 Ataques perigosos: {stats['dangerous']}\n"
-                f"🎯 Remates a baliza: {stats['target']}\n"
-                f"⚽ Remates totais: {stats['shots']}\n\n"
-                f"✅ Indicadores cumpridos: {points}/3\n\n"
-                "🟢 <b>OBJETIVO: MAIS UM GOLO</b>"
-            )
-
-            send_telegram(message)
-
-            # =================================
-            # ALERTA ADICIONAL POWER GREEN
-            # =================================
-
-            if power_green:
-
-                power_message = (
-                    "🔥 <b>ALL IN GREEN - POWER GREEN</b>\n\n"
-                    "💎 <b>SINAL DE FORCA SUPERIOR</b>\n\n"
-                    f"⚽ <b>RESULTADO: {score}</b>\n"
-                    f"{home} - {away}\n\n"
-                    f"⏱ Minuto: {analysis['minute']}\n"
-                    f"📊 {analysis['phase']}\n\n"
-                    "📈 <b>ESTATISTICAS</b>\n"
-                    f"🔥 Ataques perigosos: {stats['dangerous']}\n"
-                    f"🎯 Remates à baliza: {stats['target']}\n"
-                    f"⚽ Remates totais: {stats['shots']}\n\n"
-                    "💎 Indicadores cumpridos: 3/3\n"
-                    "🟢 <b>CLASSIFICAÇÃO: POWER GREEN</b>\n\n"
-                    "🎯 Objetivo: Mais um golo"
-                )
-
-                send_telegram(power_message)
-
-                print(
-                    "🔥 POWER GREEN DETETADO:",
-                    home_name,
-                    "-",
-                    away_name
-                )
-
-            # REGISTAR ALERTA
-            alerts.add(phase_key)
-
-            # =================================
-            # GUARDAR CANDIDATO A DUPLA
-            # =================================
-
-            candidate = {
-                "fixture_id": fixture_id,
-                "name": (
-                    f"{home_name} - {away_name}"
-                ),
-                "score": score,
-                "minute": analysis["minute"],
-                "phase": analysis["phase"],
-                "points": points,
-                "created_at": now_utc().isoformat()
-            }
-
-            add_double_candidate(
-                history,
-                candidate
-            )
-
-            print(
-                "Candidato a dupla guardado:",
-                candidate["name"]
-            )
-
-        except Exception as e:
-
-            print(
-                "ERRO NO JOGO:",
+            candidates = extract_market_candidates(
                 fixture_id,
-                str(e)
+                match,
+                quality,
+                bookmakers
             )
 
-    history["alerts"] = list(alerts)
+            if candidates:
 
-    # =============================================
-    # PROCURAR DOIS CANDIDATOS
-    # =============================================
+                all_candidates.extend(candidates)
 
-    try:
+                print(
+                    "Mercados elegiveis:",
+                    len(candidates)
+                )
 
-        create_double_proposal(history)
+            else:
 
-    except Exception as e:
+                print(
+                    "Nenhum mercado compativel "
+                    "com os criterios."
+                )
+
+            analyzed += 1
+
+        except Exception as error:
+
+            print(
+                "Erro no jogo:",
+                fixture_id,
+                str(error)
+            )
+
+            # Erros de autenticacao ou acesso às odds
+            # devem impedir a emissão de boletins.
+            if (
+                "403" in str(error)
+                or "401" in str(error)
+                or "limite de pedidos" in str(error).lower()
+            ):
+                raise
+
+            continue
+
+    # ----------------------------------------------
+    # ESCOLHER MELHORES CANDIDATOS
+    # ----------------------------------------------
+
+    candidates = best_candidates_per_match(
+        all_candidates
+    )
+
+    print("\nCandidatos finais:", len(candidates))
+
+    if not candidates:
+
+        print("Sem selecoes com qualidade suficiente.")
+        save_history(history)
+        return
+
+    # ----------------------------------------------
+    # CONSTRUIR RASPADINHA
+    # ----------------------------------------------
+
+    ticket = create_ticket(candidates)
+
+    if ticket is None:
 
         print(
-            "Erro ao criar proposta de dupla:",
-            str(e)
+            "Nenhuma combinacao atinge "
+            "a odd total pretendida."
         )
 
-    history["updated"] = now_utc().isoformat()
+        save_history(history)
+        return
 
-    # GUARDAR TODO O ESTADO
+    if not is_ticket_new(ticket, history):
+
+        print("Boletim com jogos ja utilizados.")
+
+        save_history(history)
+        return
+
+    print("\n==============================================")
+    print("BOLETIM ENCONTRADO")
+    print("Jogos:", ticket["games"])
+    print("Odd total:", ticket["odd"])
+    print("Qualidade:", ticket["quality"])
+    print("==============================================")
+
+    # ----------------------------------------------
+    # ENVIAR PARA TELEGRAM
+    # ----------------------------------------------
+
+    message = build_message(ticket)
+
+    send_telegram(message)
+
+    # Só guardar como enviado depois de confirmar
+    # que o Telegram aceitou a mensagem.
+
+    for selection in ticket["selections"]:
+
+        history["used_fixtures"].append(
+            selection["fixture_id"]
+        )
+
+    history["sent_tickets"].append({
+        "date": now_iso(),
+        "odd": ticket["odd"],
+        "games": ticket["games"],
+        "quality": ticket["quality"],
+        "selections": ticket["selections"],
+        "status": "ENVIADO"
+    })
+
     save_history(history)
 
-    print("\nANALISE CONCLUIDA.")
+    print("\nBOLETIM ENVIADO COM SUCESSO.")
 
 
-# =============================================
+# ==================================================
 # EXECUCAO
-# =============================================
+# ==================================================
 
 if __name__ == "__main__":
 
@@ -1244,11 +1166,9 @@ if __name__ == "__main__":
 
         main()
 
-    except Exception as e:
+    except Exception as error:
 
-        print(
-            "ERRO GERAL:",
-            str(e)
-        )
+        print("\nERRO GERAL ALL GREEN POWER:")
+        print(str(error))
 
         raise
