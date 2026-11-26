@@ -1,5 +1,76 @@
 {
-  "sent_tickets": [],
-  "used_fixtures": [],
-  "updated": "2026-11-26T18:46:48.814497+00:00"
+  "sent_tickets": [
+    {
+      "date": "2026-11-26T18:57:23.328096+00:00",
+      "games": 3,
+      "selections": [
+        {
+          "fixture_id": "cmu74iujoov6tqu07wop2uhm4",
+          "name": "Egnatia Rrogozhinë - Lincoln Red Imps",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 5,
+          "minute": 54,
+          "score": "1-0",
+          "dangerous": 52.0,
+          "target": 7.0,
+          "shots": 7.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iul5ov73qu07yqzbop10",
+          "name": "Pafos - Midtjylland",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 5,
+          "minute": 55,
+          "score": "0-1",
+          "dangerous": 47.0,
+          "target": 5.0,
+          "shots": 5.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iuahov4fqu07ka3zm8su",
+          "name": "Brann - AGF",
+          "markets": [
+            "Mais de 3.5 golos"
+          ],
+          "quality": 5,
+          "minute": 54,
+          "score": "1-2",
+          "dangerous": 54.0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
+    }
+  ],
+  "used_fixtures": [
+    "cmu74iujoov6tqu07wop2uhm4",
+    "cmu74iul5ov73qu07yqzbop10",
+    "cmu74iuahov4fqu07ka3zm8su"
+  ],
+  "updated": "2026-11-26T18:57:23.328116+00:00"
 }
