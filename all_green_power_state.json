@@ -144,6 +144,126 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-26T19:13:07.245083+00:00",
+      "games": 3,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74iuljov7hqu07fxhvxbnw",
+          "name": "Union Saint-Gilloise - Lech Poznań",
+          "market": "Mais de 4.5 golos",
+          "quality": 6,
+          "minute": 68,
+          "score": "2-2",
+          "reasons": [
+            "Qualidade estatistica de 6/6",
+            "9 remates enquadrados",
+            "72 ataques perigosos",
+            "9 remates totais"
+          ],
+          "target": 9.0,
+          "dangerous": 72.0,
+          "shots": 9.0
+        },
+        {
+          "fixture_id": "cmu74iujsov6xqu072n7l12pq",
+          "name": "Iberia 1999 - Getafe",
+          "market": "Mais de 1.5 golos",
+          "quality": 6,
+          "minute": 69,
+          "score": "1-0",
+          "reasons": [
+            "Qualidade estatistica de 6/6",
+            "9 remates enquadrados",
+            "52 ataques perigosos",
+            "9 remates totais"
+          ],
+          "target": 9.0,
+          "dangerous": 52.0,
+          "shots": 9.0
+        },
+        {
+          "fixture_id": "cmu74iul9ov77qu07jwzkyoiy",
+          "name": "Celta de Vigo - AFC Bournemouth",
+          "market": "Mais de 2.5 golos",
+          "quality": 5,
+          "minute": 68,
+          "score": "1-1",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "7 remates enquadrados",
+            "69 ataques perigosos",
+            "7 remates totais"
+          ],
+          "target": 7.0,
+          "dangerous": 69.0,
+          "shots": 7.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74iuljov7hqu07fxhvxbnw",
+          "name": "Union Saint-Gilloise - Lech Poznań",
+          "markets": [
+            "Mais de 4.5 golos"
+          ],
+          "quality": 6,
+          "minute": 68,
+          "score": "2-2",
+          "dangerous": 72.0,
+          "target": 9.0,
+          "shots": 9.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Volume de remates",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iujsov6xqu072n7l12pq",
+          "name": "Iberia 1999 - Getafe",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 6,
+          "minute": 69,
+          "score": "1-0",
+          "dangerous": 52.0,
+          "target": 9.0,
+          "shots": 9.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Volume de remates",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iul9ov77qu07jwzkyoiy",
+          "name": "Celta de Vigo - AFC Bournemouth",
+          "markets": [
+            "Mais de 2.5 golos"
+          ],
+          "quality": 5,
+          "minute": 68,
+          "score": "1-1",
+          "dangerous": 69.0,
+          "target": 7.0,
+          "shots": 7.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -152,7 +272,10 @@
     "cmu74iuahov4fqu07ka3zm8su",
     "cmu74iulgov7dqu076921bx4z",
     "cmu74iuldov7bqu07q68rdbir",
-    "cmu74iul3ov71qu07k4w2chce"
+    "cmu74iul3ov71qu07k4w2chce",
+    "cmu74iuljov7hqu07fxhvxbnw",
+    "cmu74iujsov6xqu072n7l12pq",
+    "cmu74iul9ov77qu07jwzkyoiy"
   ],
-  "updated": "2026-11-26T19:08:19.660390+00:00"
+  "updated": "2026-11-26T19:13:07.245107+00:00"
 }
