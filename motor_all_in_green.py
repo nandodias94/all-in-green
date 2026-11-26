@@ -9,7 +9,8 @@ import requests
 from datetime import datetime, timezone, timedelta
 
 # =============================================
-# ALL IN GREEN V2 - MOTOR PRINCIPAL + DUPLAS
+# ALL IN GREEN V2 - MOTOR PRINCIPAL
+# INDIVIDUAIS + DUPLAS + POWER GREEN
 # =============================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -41,7 +42,7 @@ CANDIDATE_VALIDITY_MINUTES = 30
 PENDING_VALIDITY_MINUTES = 30
 
 # =============================================
-# CRITERIOS DE ANALISE
+# CRITERIOS DE ANALISE ORIGINAIS
 # =============================================
 
 FIRST_HALF = {
@@ -60,13 +61,29 @@ SECOND_HALF = {
     "shots": 9
 }
 
+# =============================================
+# POWER GREEN - CRITERIOS PREMIUM
+# =============================================
+
+POWER_GREEN = {
+    "FIRST_HALF": {
+        "dangerous": 28,
+        "target": 3,
+        "shots": 8
+    },
+    "SECOND_HALF": {
+        "dangerous": 48,
+        "target": 5,
+        "shots": 11
+    }
+}
+
 
 # =============================================
 # TEMPO
 # =============================================
 
 def now_utc():
-
     return datetime.now(timezone.utc)
 
 
@@ -84,7 +101,6 @@ def parse_datetime(value):
         return result
 
     except (ValueError, TypeError):
-
         return None
 
 
@@ -102,7 +118,6 @@ def load_history():
                 history = json.load(f)
 
         else:
-
             history = {}
 
     else:
@@ -236,7 +251,6 @@ def send_telegram(message):
 
     last_error = None
 
-    # Tres tentativas em caso de falha de ligacao
     for attempt in range(1, 4):
 
         try:
@@ -354,7 +368,6 @@ def process_telegram_replies(history):
             chat.get("id", "")
         )
 
-        # Ignorar mensagens de outras conversas
         if received_chat_id != str(CHAT_ID):
             continue
 
@@ -370,7 +383,6 @@ def process_telegram_replies(history):
         if not pending:
             continue
 
-        # Formato: 1.25 1.30
         match_odds = re.fullmatch(
             r"\s*(\d+(?:[.,]\d+)?)\s+(\d+(?:[.,]\d+)?)\s*",
             text
@@ -422,7 +434,6 @@ def process_telegram_replies(history):
             3
         )
 
-        # Verificar intervalo pretendido
         if not (
             MIN_COMBINED_ODD
             <= combined_odd
@@ -446,7 +457,6 @@ def process_telegram_replies(history):
 
             continue
 
-        # Registar dupla validada
         accepted = {
             "date": now_utc().isoformat(),
             "match_1": pending["match_1"],
@@ -474,7 +484,6 @@ def process_telegram_replies(history):
             if candidate.get("fixture_id") not in used_ids
         ]
 
-        # Limpar proposta pendente
         history["pending_double"] = None
 
         try:
@@ -551,7 +560,6 @@ def clean_double_state(history):
 
         if expired:
 
-            # Limpar primeiro para nao restaurar a proposta
             history["pending_double"] = None
 
             try:
@@ -662,7 +670,6 @@ def create_double_proposal(history):
         "⏳ Proposta valida durante 30 minutos."
     )
 
-    # So guardar a proposta se a mensagem for enviada
     send_telegram(message)
 
     history["pending_double"] = pending
@@ -859,11 +866,9 @@ def analyze_match(match):
     if minute is None:
         return None
 
-    # MINUTOS PERMITIDOS: 20 A 80
     if minute < 20 or minute > 80:
         return None
 
-    # QUALQUER RESULTADO E PERMITIDO
     home_score = number(
         match.get("homeTeamScore", 0)
     )
@@ -904,7 +909,6 @@ def analyze_match(match):
 
     else:
 
-        # Fallback caso a API nao forneca o periodo
         if minute <= 45:
 
             criteria = FIRST_HALF
@@ -929,13 +933,40 @@ def analyze_match(match):
 
 
 # =============================================
+# ANALISE POWER GREEN
+# =============================================
+
+def is_power_green(stats, analysis, points):
+
+    # Obrigatorio cumprir os 3 indicadores originais
+    if points != 3:
+        return False
+
+    power_criteria = POWER_GREEN.get(
+        "FIRST_HALF"
+        if analysis["phase"] == "PRIMEIRA PARTE"
+        else "SECOND_HALF"
+    )
+
+    if not power_criteria:
+        return False
+
+    return (
+        stats["dangerous"] >= power_criteria["dangerous"]
+        and stats["target"] >= power_criteria["target"]
+        and stats["shots"] >= power_criteria["shots"]
+    )
+
+
+# =============================================
 # MOTOR PRINCIPAL
 # =============================================
 
 def main():
 
     print("=============================================")
-    print("ALL IN GREEN V2 - MOTOR + DUPLAS")
+    print("ALL IN GREEN V2 - INDIVIDUAIS + DUPLAS")
+    print("POWER GREEN ATIVO")
     print("=============================================")
 
     # VALIDAR CONFIGURACOES
@@ -1060,6 +1091,13 @@ def main():
             if not target_ok or points < 2:
                 continue
 
+            # VERIFICAR POWER GREEN
+            power_green = is_power_green(
+                stats,
+                analysis,
+                points
+            )
+
             home_name = str(
                 match.get(
                     "homeTeamName",
@@ -1083,7 +1121,10 @@ def main():
                 f"{analysis['away_score']}"
             )
 
-            # ALERTA INDIVIDUAL
+            # =================================
+            # ALERTA INDIVIDUAL ORIGINAL
+            # =================================
+
             message = (
                 "🟢 <b>ALL IN GREEN V2</b>\n\n"
                 f"⚽ <b>RESULTADO: {score}</b>\n"
@@ -1100,9 +1141,44 @@ def main():
 
             send_telegram(message)
 
+            # =================================
+            # ALERTA ADICIONAL POWER GREEN
+            # =================================
+
+            if power_green:
+
+                power_message = (
+                    "🔥 <b>ALL IN GREEN - POWER GREEN</b>\n\n"
+                    "💎 <b>SINAL DE FORCA SUPERIOR</b>\n\n"
+                    f"⚽ <b>RESULTADO: {score}</b>\n"
+                    f"{home} - {away}\n\n"
+                    f"⏱ Minuto: {analysis['minute']}\n"
+                    f"📊 {analysis['phase']}\n\n"
+                    "📈 <b>ESTATISTICAS</b>\n"
+                    f"🔥 Ataques perigosos: {stats['dangerous']}\n"
+                    f"🎯 Remates à baliza: {stats['target']}\n"
+                    f"⚽ Remates totais: {stats['shots']}\n\n"
+                    "💎 Indicadores cumpridos: 3/3\n"
+                    "🟢 <b>CLASSIFICAÇÃO: POWER GREEN</b>\n\n"
+                    "🎯 Objetivo: Mais um golo"
+                )
+
+                send_telegram(power_message)
+
+                print(
+                    "🔥 POWER GREEN DETETADO:",
+                    home_name,
+                    "-",
+                    away_name
+                )
+
+            # REGISTAR ALERTA
             alerts.add(phase_key)
 
+            # =================================
             # GUARDAR CANDIDATO A DUPLA
+            # =================================
+
             candidate = {
                 "fixture_id": fixture_id,
                 "name": (
@@ -1135,7 +1211,10 @@ def main():
 
     history["alerts"] = list(alerts)
 
-    # Procurar dois candidatos
+    # =============================================
+    # PROCURAR DOIS CANDIDATOS
+    # =============================================
+
     try:
 
         create_double_proposal(history)
