@@ -10,9 +10,10 @@ from datetime import datetime, timezone
 
 # ==================================================
 # ALL GREEN POWER
-# MOTOR UNICO - FUTEBOL AO VIVO
+# FUTEBOL AO VIVO
 # MAXIMO 3 JOGOS
 # SEM CONSULTA DE ODDS
+# COM MELHOR ESCOLHA AUTOMATICA
 # ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -593,14 +594,12 @@ def suggest_markets(quality):
 
     total_goals = home_score + away_score
 
-    # Sugestao de mais um golo
     over_line = total_goals + 0.5
 
     markets.append(
         f"Mais de {over_line:.1f} golos"
     )
 
-    # Ambas marcam - SIM
     if (
         (home_score > 0 and away_score == 0)
         or
@@ -645,23 +644,96 @@ def create_candidate(fixture_id, match, quality, stats):
 # ESCOLHER OS MELHORES JOGOS
 # ==================================================
 
+def candidate_ranking(item):
+
+    return (
+        item["quality"],
+        item["target"],
+        item["dangerous"],
+        item["shots"]
+    )
+
+
 def select_best_candidates(candidates):
 
-    # Uma unica selecao por jogo.
-    # Prioridade: qualidade, remates enquadrados,
-    # ataques perigosos e volume de remates.
-
     candidates.sort(
-        key=lambda item: (
-            item["quality"],
-            item["target"],
-            item["dangerous"],
-            item["shots"]
-        ),
+        key=candidate_ranking,
         reverse=True
     )
 
     return candidates[:MAX_GAMES]
+
+
+# ==================================================
+# MELHOR ESCOLHA DO BOLETIM
+# ==================================================
+
+def select_best_market(candidate):
+
+    markets = candidate.get("markets", [])
+
+    if not markets:
+        return None
+
+    # Preferir Mais de X.5:
+    # e um mercado que pode vencer com golo
+    # de qualquer uma das duas equipas.
+
+    for market in markets:
+
+        if market.startswith("Mais de"):
+            return market
+
+    return markets[0]
+
+
+def explain_best_choice(candidate):
+
+    reasons = []
+
+    reasons.append(
+        f"Qualidade estatistica de {candidate['quality']}/6"
+    )
+
+    reasons.append(
+        f"{candidate['target']:.0f} remates enquadrados"
+    )
+
+    reasons.append(
+        f"{candidate['dangerous']:.0f} ataques perigosos"
+    )
+
+    reasons.append(
+        f"{candidate['shots']:.0f} remates totais"
+    )
+
+    return reasons
+
+
+def get_best_selection(candidates):
+
+    if not candidates:
+        return None
+
+    # Os candidatos ja estao ordenados pela pontuacao.
+    best = max(
+        candidates,
+        key=candidate_ranking
+    )
+
+    market = select_best_market(best)
+
+    if not market:
+        return None
+
+    return {
+        "name": best["name"],
+        "market": market,
+        "quality": best["quality"],
+        "minute": best["minute"],
+        "score": best["score"],
+        "reasons": explain_best_choice(best)
+    }
 
 
 # ==================================================
@@ -688,6 +760,8 @@ def is_ticket_new(candidates, history):
 
 def build_message(candidates):
 
+    best = get_best_selection(candidates)
+
     lines = [
         "🟢 <b>ALL GREEN POWER</b>",
         "",
@@ -696,6 +770,10 @@ def build_message(candidates):
         "📊 Jogos aprovados pelo motor estatistico:",
         ""
     ]
+
+    # ----------------------------------------------
+    # BOLETIM COMPLETO
+    # ----------------------------------------------
 
     for index, selection in enumerate(
         candidates,
@@ -711,6 +789,7 @@ def build_message(candidates):
         ])
 
         for market in selection["markets"]:
+
             lines.append(
                 f"• {html.escape(market)}"
             )
@@ -723,7 +802,42 @@ def build_message(candidates):
             ""
         ])
 
+    # ----------------------------------------------
+    # MELHOR ESCOLHA
+    # ----------------------------------------------
+
+    if best:
+
+        lines.extend([
+            "━━━━━━━━━━━━━━━━━━",
+            "🏆 <b>BOLETIM COM MELHOR ESCOLHA</b>",
+            "━━━━━━━━━━━━━━━━━━",
+            "",
+            "🎯 <b>SELECAO PRINCIPAL</b>",
+            html.escape(best["name"]),
+            f"Resultado: {best['score']}",
+            f"Minuto: {best['minute']}'",
+            f"Mercado escolhido: <b>{html.escape(best['market'])}</b>",
+            f"Qualidade: <b>{best['quality']}/6</b>",
+            "",
+            "🧠 <b>Porque foi escolhida:</b>"
+        ])
+
+        for reason in best["reasons"]:
+
+            lines.append(
+                f"• {html.escape(reason)}"
+            )
+
+        lines.extend([
+            "",
+            "Esta e a selecao principal do motor.",
+            "A classificacao baseia-se nos indicadores disponiveis,",
+            "nao numa probabilidade de acerto comprovada."
+        ])
+
     lines.extend([
+        "",
         "━━━━━━━━━━━━━━━━━━",
         f"🎮 <b>Jogos no boletim: {len(candidates)}/3</b>",
         "━━━━━━━━━━━━━━━━━━",
@@ -752,6 +866,7 @@ def main():
     print("Consulta de odds: DESATIVADA")
     print("Maximo de jogos:", MAX_GAMES)
     print("Qualidade minima:", MIN_QUALITY_SCORE, "/6")
+    print("Melhor escolha: ATIVA")
     print("==============================================")
 
     if not API_KEY:
@@ -930,6 +1045,19 @@ def main():
         return
 
     # ----------------------------------------------
+    # IDENTIFICAR MELHOR ESCOLHA
+    # ----------------------------------------------
+
+    best = get_best_selection(candidates)
+
+    if best:
+
+        print("\nMELHOR ESCOLHA:")
+        print("Jogo:", best["name"])
+        print("Mercado:", best["market"])
+        print("Qualidade:", best["quality"], "/6")
+
+    # ----------------------------------------------
     # PREVENIR REPETICOES
     # ----------------------------------------------
 
@@ -942,15 +1070,6 @@ def main():
     print("\n==============================================")
     print("BOLETIM ENCONTRADO")
     print("Jogos:", len(candidates))
-
-    for candidate in candidates:
-        print(
-            candidate["name"],
-            "| Qualidade:",
-            candidate["quality"],
-            "/6"
-        )
-
     print("==============================================")
 
     # ----------------------------------------------
@@ -972,6 +1091,7 @@ def main():
     history["sent_tickets"].append({
         "date": now_iso(),
         "games": len(candidates),
+        "best_selection": best,
         "selections": candidates,
         "status": "ENVIADO"
     })
