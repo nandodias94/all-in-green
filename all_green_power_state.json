@@ -65,12 +65,94 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-26T19:08:19.660364+00:00",
+      "games": 3,
+      "best_selection": {
+        "name": "Olympiakos Piraeus - Milan",
+        "market": "Mais de 4.5 golos",
+        "quality": 6,
+        "minute": 65,
+        "score": "2-2",
+        "reasons": [
+          "Qualidade estatistica de 6/6",
+          "8 remates enquadrados",
+          "48 ataques perigosos",
+          "8 remates totais"
+        ]
+      },
+      "selections": [
+        {
+          "fixture_id": "cmu74iulgov7dqu076921bx4z",
+          "name": "Olympiakos Piraeus - Milan",
+          "markets": [
+            "Mais de 4.5 golos"
+          ],
+          "quality": 6,
+          "minute": 65,
+          "score": "2-2",
+          "dangerous": 48.0,
+          "target": 8.0,
+          "shots": 8.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Volume de remates",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iuldov7bqu07q68rdbir",
+          "name": "Olympique Marseille - Levski Sofia",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 5,
+          "minute": 63,
+          "score": "1-0",
+          "dangerous": 57.0,
+          "target": 5.0,
+          "shots": 5.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iul3ov71qu07k4w2chce",
+          "name": "Kauno Žalgiris - Riga",
+          "markets": [
+            "Mais de 0.5 golos"
+          ],
+          "quality": 5,
+          "minute": 54,
+          "score": "0-0",
+          "dangerous": 41.0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
     "cmu74iujoov6tqu07wop2uhm4",
     "cmu74iul5ov73qu07yqzbop10",
-    "cmu74iuahov4fqu07ka3zm8su"
+    "cmu74iuahov4fqu07ka3zm8su",
+    "cmu74iulgov7dqu076921bx4z",
+    "cmu74iuldov7bqu07q68rdbir",
+    "cmu74iul3ov71qu07k4w2chce"
   ],
-  "updated": "2026-11-26T18:57:23.328116+00:00"
+  "updated": "2026-11-26T19:08:19.660390+00:00"
 }
