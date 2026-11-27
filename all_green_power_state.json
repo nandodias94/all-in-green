@@ -877,6 +877,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T23:31:15.141805+00:00",
+      "games": 1,
+      "eligible_games": 6,
+      "analyzed_games": 6,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74iu56ov1vqu074r3ykjsi",
+          "name": "Sportivo Luqueño - Olimpia",
+          "market": "Mais de 0.5 golos",
+          "quality": 5,
+          "minute": 30,
+          "score": "0-0",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "3 remates enquadrados",
+            "26 ataques perigosos",
+            "3 remates totais"
+          ],
+          "target": 3.0,
+          "dangerous": 26.0,
+          "shots": 3.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74iu56ov1vqu074r3ykjsi",
+          "name": "Sportivo Luqueño - Olimpia",
+          "markets": [
+            "Mais de 0.5 golos"
+          ],
+          "quality": 5,
+          "minute": 30,
+          "score": "0-0",
+          "dangerous": 26.0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -902,8 +949,11 @@
     "cmu74iu50ov1rqu07p89yzrlk",
     "cmu74ja4aozqpqu071u9djyzl",
     "cmu74jcwpp0ntqu07z122jq5i",
-    "cmu74jckvp0j6qu0794ix8yfl"
+    "cmu74jckvp0j6qu0794ix8yfl",
+    "cmu74iu56ov1vqu074r3ykjsi"
   ],
-  "updated": "2026-11-27T23:25:02.116894+00:00",
-  "sent_corner_alerts": []
+  "updated": "2026-11-27T23:31:15.141829+00:00",
+  "sent_corner_alerts": [
+    "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF"
+  ]
 }
