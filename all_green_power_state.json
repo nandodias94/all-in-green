@@ -448,6 +448,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T15:02:44.697855+00:00",
+      "games": 1,
+      "eligible_games": 5,
+      "analyzed_games": 5,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74h11goa5rqu076dhv28dt",
+          "name": "Al-Qadsiah - Al Fayha",
+          "market": "Mais de 0.5 golos",
+          "quality": 5,
+          "minute": 42,
+          "score": "0-0",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "3 remates enquadrados",
+            "32 ataques perigosos",
+            "3 remates totais"
+          ],
+          "target": 3.0,
+          "dangerous": 32.0,
+          "shots": 3.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74h11goa5rqu076dhv28dt",
+          "name": "Al-Qadsiah - Al Fayha",
+          "markets": [
+            "Mais de 0.5 golos"
+          ],
+          "quality": 5,
+          "minute": 42,
+          "score": "0-0",
+          "dangerous": 32.0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -463,7 +510,8 @@
     "cmu74iul7ov75qu07l2uosoqh",
     "cmu74iumaov7xqu07vlcf8uli",
     "cmu74h11eoa5pqu0759bs9xqy",
-    "cmv0xaisifn9ro607agkdixiy"
+    "cmv0xaisifn9ro607agkdixiy",
+    "cmu74h11goa5rqu076dhv28dt"
   ],
-  "updated": "2026-11-27T14:57:55.587345+00:00"
+  "updated": "2026-11-27T15:02:44.697878+00:00"
 }
