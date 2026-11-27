@@ -783,6 +783,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T21:59:29.706577+00:00",
+      "games": 1,
+      "eligible_games": 3,
+      "analyzed_games": 3,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74jcwpp0ntqu07z122jq5i",
+          "name": "Deportivo Cuenca - Manta",
+          "market": "Mais de 1.5 golos",
+          "quality": 4,
+          "minute": 28,
+          "score": "1-0",
+          "reasons": [
+            "Qualidade estatistica de 4/6",
+            "4 remates enquadrados",
+            "0 ataques perigosos",
+            "4 remates totais"
+          ],
+          "target": 4.0,
+          "dangerous": 0,
+          "shots": 4.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74jcwpp0ntqu07z122jq5i",
+          "name": "Deportivo Cuenca - Manta",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 4,
+          "minute": 28,
+          "score": "1-0",
+          "dangerous": 0,
+          "target": 4.0,
+          "shots": 4.0,
+          "reasons": [
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -806,7 +853,8 @@
     "cmu74iwg4ovr1qu07fbdmye7y",
     "cmu74jcimp0i4qu077q73u2jt",
     "cmu74iu50ov1rqu07p89yzrlk",
-    "cmu74ja4aozqpqu071u9djyzl"
+    "cmu74ja4aozqpqu071u9djyzl",
+    "cmu74jcwpp0ntqu07z122jq5i"
   ],
-  "updated": "2026-11-27T21:40:45.299611+00:00"
+  "updated": "2026-11-27T21:59:29.706602+00:00"
 }
