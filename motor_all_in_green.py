@@ -11,9 +11,9 @@ from datetime import datetime, timezone
 # ==================================================
 # ALL GREEN POWER
 # FUTEBOL AO VIVO
-# MAXIMO 3 JOGOS
+# ANALISA TODOS OS JOGOS ELEGIVEIS
+# SELECIONA OS 3 MELHORES
 # SEM CONSULTA DE ODDS
-# TOP 3 MELHORES ESCOLHAS
 # ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -42,7 +42,6 @@ HEADERS = {
 # ==================================================
 
 MAX_GAMES = 3
-MAX_MATCHES_TO_ANALYZE = 8
 
 MIN_MINUTE = 20
 MAX_MINUTE = 80
@@ -778,9 +777,7 @@ def build_message(candidates):
         ""
     ]
 
-    # ----------------------------------------------
     # BOLETIM COMPLETO
-    # ----------------------------------------------
 
     for index, selection in enumerate(
         candidates,
@@ -809,9 +806,7 @@ def build_message(candidates):
             ""
         ])
 
-    # ----------------------------------------------
     # TOP 3 MELHORES ESCOLHAS
-    # ----------------------------------------------
 
     lines.extend([
         "━━━━━━━━━━━━━━━━━━",
@@ -875,7 +870,8 @@ def main():
     print("==============================================")
     print("Mercado: Futebol ao vivo")
     print("Consulta de odds: DESATIVADA")
-    print("Maximo de jogos:", MAX_GAMES)
+    print("Analise: TODOS OS JOGOS ELEGIVEIS")
+    print("Maximo de jogos no boletim:", MAX_GAMES)
     print("Qualidade minima:", MIN_QUALITY_SCORE, "/6")
     print("Melhores escolhas: TOP 3")
     print("==============================================")
@@ -897,7 +893,7 @@ def main():
 
     matches = get_live_matches()
 
-    print("Jogos ao vivo:", len(matches))
+    print("Jogos ao vivo recebidos pela API:", len(matches))
 
     if not matches:
 
@@ -953,23 +949,21 @@ def main():
         return
 
     # ----------------------------------------------
-    # ANALISAR ESTATISTICAS
+    # ANALISAR TODOS OS JOGOS ELEGIVEIS
     # ----------------------------------------------
 
     all_candidates = []
     analyzed = 0
+    failed = 0
 
     for match in eligible:
-
-        if analyzed >= MAX_MATCHES_TO_ANALYZE:
-            break
 
         fixture_id = str(match["id"])
 
         home, away = get_team_names(match)
 
         print(
-            "\nA analisar:",
+            f"\nA analisar jogo {analyzed + 1}/{len(eligible)}:",
             home,
             "-",
             away
@@ -983,6 +977,7 @@ def main():
 
                 print("Sem estatisticas validas.")
                 analyzed += 1
+                failed += 1
                 continue
 
             quality = analyze_quality(
@@ -1029,23 +1024,32 @@ def main():
             )
 
             analyzed += 1
+            failed += 1
             continue
 
     # ----------------------------------------------
-    # ESCOLHER MELHORES CANDIDATOS
+    # RESUMO DA ANALISE
     # ----------------------------------------------
 
-    print(
-        "\nCandidatos com qualidade:",
-        len(all_candidates)
-    )
+    print("\n==============================================")
+    print("RESUMO DA ANALISE")
+    print("==============================================")
+    print("Jogos elegiveis:", len(eligible))
+    print("Jogos analisados:", analyzed)
+    print("Falhas/sem estatisticas:", failed)
+    print("Jogos aprovados:", len(all_candidates))
+    print("==============================================")
+
+    # ----------------------------------------------
+    # ESCOLHER OS 3 MELHORES
+    # ----------------------------------------------
 
     candidates = select_best_candidates(
         all_candidates
     )
 
     print(
-        "Candidatos selecionados:",
+        "\nJogos selecionados para o boletim:",
         len(candidates)
     )
 
@@ -1113,6 +1117,8 @@ def main():
     history["sent_tickets"].append({
         "date": now_iso(),
         "games": len(candidates),
+        "eligible_games": len(eligible),
+        "analyzed_games": analyzed,
         "top_selections": top,
         "selections": candidates,
         "status": "ENVIADO"
