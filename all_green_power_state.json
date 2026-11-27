@@ -495,6 +495,91 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T20:16:24.570582+00:00",
+      "games": 2,
+      "eligible_games": 51,
+      "analyzed_games": 51,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74iw22ovn0qu07v2g5cjv9",
+          "name": "Groningen - Willem II",
+          "market": "Mais de 1.5 golos",
+          "quality": 6,
+          "minute": 52,
+          "score": "0-1",
+          "reasons": [
+            "Qualidade estatistica de 6/6",
+            "9 remates enquadrados",
+            "44 ataques perigosos",
+            "9 remates totais"
+          ],
+          "target": 9.0,
+          "dangerous": 44.0,
+          "shots": 9.0
+        },
+        {
+          "fixture_id": "cmu74iwddovpzqu078fhoksmz",
+          "name": "Werder Bremen - Borussia M'gladbach",
+          "market": "Mais de 2.5 golos",
+          "quality": 5,
+          "minute": 45,
+          "score": "1-1",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "4 remates enquadrados",
+            "43 ataques perigosos",
+            "4 remates totais"
+          ],
+          "target": 4.0,
+          "dangerous": 43.0,
+          "shots": 4.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74iw22ovn0qu07v2g5cjv9",
+          "name": "Groningen - Willem II",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 6,
+          "minute": 52,
+          "score": "0-1",
+          "dangerous": 44.0,
+          "target": 9.0,
+          "shots": 9.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Volume de remates",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iwddovpzqu078fhoksmz",
+          "name": "Werder Bremen - Borussia M'gladbach",
+          "markets": [
+            "Mais de 2.5 golos"
+          ],
+          "quality": 5,
+          "minute": 45,
+          "score": "1-1",
+          "dangerous": 43.0,
+          "target": 4.0,
+          "shots": 4.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -511,7 +596,9 @@
     "cmu74iumaov7xqu07vlcf8uli",
     "cmu74h11eoa5pqu0759bs9xqy",
     "cmv0xaisifn9ro607agkdixiy",
-    "cmu74h11goa5rqu076dhv28dt"
+    "cmu74h11goa5rqu076dhv28dt",
+    "cmu74iw22ovn0qu07v2g5cjv9",
+    "cmu74iwddovpzqu078fhoksmz"
   ],
-  "updated": "2026-11-27T15:59:16.965978+00:00"
+  "updated": "2026-11-27T20:16:24.570606+00:00"
 }
