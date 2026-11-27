@@ -355,6 +355,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T13:25:51.179165+00:00",
+      "games": 1,
+      "eligible_games": 38,
+      "analyzed_games": 38,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74h11eoa5pqu0759bs9xqy",
+          "name": "Al Kholood - Al Khaleej",
+          "market": "Mais de 2.5 golos",
+          "quality": 5,
+          "minute": 50,
+          "score": "1-1",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "5 remates enquadrados",
+            "37 ataques perigosos",
+            "5 remates totais"
+          ],
+          "target": 5.0,
+          "dangerous": 37.0,
+          "shots": 5.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74h11eoa5pqu0759bs9xqy",
+          "name": "Al Kholood - Al Khaleej",
+          "markets": [
+            "Mais de 2.5 golos"
+          ],
+          "quality": 5,
+          "minute": 50,
+          "score": "1-1",
+          "dangerous": 37.0,
+          "target": 5.0,
+          "shots": 5.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -368,7 +415,8 @@
     "cmu74iujsov6xqu072n7l12pq",
     "cmu74iul9ov77qu07jwzkyoiy",
     "cmu74iul7ov75qu07l2uosoqh",
-    "cmu74iumaov7xqu07vlcf8uli"
+    "cmu74iumaov7xqu07vlcf8uli",
+    "cmu74h11eoa5pqu0759bs9xqy"
   ],
-  "updated": "2026-11-27T11:37:06.176330+00:00"
+  "updated": "2026-11-27T13:25:51.179190+00:00"
 }
