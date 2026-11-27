@@ -1,4 +1,3 @@
-
 import os
 import json
 import re
@@ -9,10 +8,10 @@ import requests
 from datetime import datetime, timezone
 
 # ==================================================
-# ALL GREEN POWER
+# ALL GREEN POWER + CORNER GREEN
 # FUTEBOL AO VIVO
 # ANALISA TODOS OS JOGOS ELEGIVEIS
-# SELECIONA OS 3 MELHORES
+# TOP 3 GOLOS + ALERTAS DE CANTOS
 # SEM CONSULTA DE ODDS
 # ==================================================
 
@@ -38,7 +37,7 @@ HEADERS = {
 }
 
 # ==================================================
-# CONFIGURACAO PRINCIPAL
+# CONFIGURACAO GOLOS
 # ==================================================
 
 MAX_GAMES = 3
@@ -53,6 +52,30 @@ MAX_SCORE_DIFFERENCE = 1
 MIN_DANGEROUS_ATTACKS = 25
 MIN_SHOTS_TARGET = 2
 MIN_TOTAL_SHOTS = 8
+
+# ==================================================
+# CONFIGURACAO CORNER GREEN
+# ==================================================
+
+CORNER_FIRST_MINUTE = 20
+CORNER_FIRST_MAX_MINUTE = 40
+
+CORNER_SECOND_MINUTE = 60
+CORNER_SECOND_MAX_MINUTE = 85
+
+# Primeira parte
+FIRST_HALF_MIN_CORNERS = 3
+FIRST_HALF_MIN_DANGEROUS = 25
+FIRST_HALF_MIN_SHOTS = 5
+FIRST_HALF_MIN_TARGET = 1
+
+# Segunda parte
+SECOND_HALF_MIN_CORNERS = 5
+SECOND_HALF_MIN_DANGEROUS = 40
+SECOND_HALF_MIN_SHOTS = 8
+SECOND_HALF_MIN_TARGET = 2
+
+CORNER_MIN_SCORE = 3
 
 REQUEST_TIMEOUT = 20
 
@@ -156,6 +179,7 @@ def load_history():
 
     history.setdefault("sent_tickets", [])
     history.setdefault("used_fixtures", [])
+    history.setdefault("sent_corner_alerts", [])
     history.setdefault("updated", None)
 
     return history
@@ -167,6 +191,7 @@ def save_history(history):
 
     history["sent_tickets"] = history["sent_tickets"][-200:]
     history["used_fixtures"] = history["used_fixtures"][-500:]
+    history["sent_corner_alerts"] = history["sent_corner_alerts"][-1000:]
 
     if not GITHUB_TOKEN or not REPOSITORY:
 
@@ -459,12 +484,15 @@ def get_statistics(fixture_id):
     off_target = 0
     total_shots = 0
 
+    home_corners = None
+    away_corners = None
+
     for item in stats_list:
 
         name = normalize_stat_name(
             item.get(
                 "type",
-                item.get("name", "")
+                item.get("name", item.get("statistic", ""))
             )
         )
 
@@ -499,18 +527,35 @@ def get_statistics(fixture_id):
         elif name in ["totalshots", "shots"]:
             total_shots = total
 
+        elif (
+            "corner" in name
+            and "firsthalf" not in name
+            and "1sthalf" not in name
+        ):
+
+            home_corners = home
+            away_corners = away
+
     if total_shots == 0:
         total_shots = target + off_target
+
+    corners = None
+
+    if home_corners is not None and away_corners is not None:
+        corners = home_corners + away_corners
 
     return {
         "dangerous": dangerous,
         "target": target,
-        "shots": total_shots
+        "shots": total_shots,
+        "corners": corners,
+        "home_corners": home_corners,
+        "away_corners": away_corners
     }
 
 
 # ==================================================
-# QUALIDADE DO JOGO
+# QUALIDADE DO JOGO - GOLOS
 # ==================================================
 
 def analyze_quality(match, stats):
@@ -580,8 +625,311 @@ def analyze_quality(match, stats):
 
 
 # ==================================================
-# MERCADOS SUGERIDOS
-# SEM CONSULTAR ODDS
+# CORNER GREEN - ANALISE
+# ==================================================
+
+def analyze_corner_quality(match, stats):
+
+    minute = get_match_minute(match)
+    period = get_match_period(match)
+
+    if minute is None:
+        return None
+
+    corners = stats.get("corners")
+
+    # Sem cantos validos, nao existe sinal.
+
+    if corners is None:
+        return None
+
+    if "FIRST_HALF" in period:
+
+        if not (
+            CORNER_FIRST_MINUTE
+            <= minute
+            <= CORNER_FIRST_MAX_MINUTE
+        ):
+            return None
+
+        phase = "PRIMEIRA PARTE"
+
+        min_corners = FIRST_HALF_MIN_CORNERS
+        min_dangerous = FIRST_HALF_MIN_DANGEROUS
+        min_shots = FIRST_HALF_MIN_SHOTS
+        min_target = FIRST_HALF_MIN_TARGET
+
+        end_text = "ate ao intervalo"
+
+    elif "SECOND_HALF" in period:
+
+        if not (
+            CORNER_SECOND_MINUTE
+            <= minute
+            <= CORNER_SECOND_MAX_MINUTE
+        ):
+            return None
+
+        phase = "SEGUNDA PARTE"
+
+        min_corners = SECOND_HALF_MIN_CORNERS
+        min_dangerous = SECOND_HALF_MIN_DANGEROUS
+        min_shots = SECOND_HALF_MIN_SHOTS
+        min_target = SECOND_HALF_MIN_TARGET
+
+        end_text = "ate ao final do jogo"
+
+    else:
+        return None
+
+    # Indicadores estatisticos
+
+    score = 0
+    reasons = []
+
+    if corners >= min_corners:
+
+        score += 1
+
+        reasons.append(
+            f"{corners:.0f} cantos no jogo"
+        )
+
+    else:
+        return None
+
+    if stats["dangerous"] >= min_dangerous:
+
+        score += 1
+
+        reasons.append(
+            f"{stats['dangerous']:.0f} ataques perigosos"
+        )
+
+    if stats["shots"] >= min_shots:
+
+        score += 1
+
+        reasons.append(
+            f"{stats['shots']:.0f} remates totais"
+        )
+
+    if stats["target"] >= min_target:
+
+        score += 1
+
+        reasons.append(
+            f"{stats['target']:.0f} remates enquadrados"
+        )
+
+    if score < CORNER_MIN_SCORE:
+        return None
+
+    return {
+        "phase": phase,
+        "minute": minute,
+        "score": score,
+        "corners": corners,
+        "home_corners": stats["home_corners"],
+        "away_corners": stats["away_corners"],
+        "dangerous": stats["dangerous"],
+        "shots": stats["shots"],
+        "target": stats["target"],
+        "end_text": end_text,
+        "reasons": reasons
+    }
+
+
+# ==================================================
+# CORNER GREEN - MENSAGEM
+# ==================================================
+
+def build_corner_message(match, quality):
+
+    home, away = get_team_names(match)
+
+    home_score, away_score = get_score(match)
+
+    home_corners = quality["home_corners"]
+    away_corners = quality["away_corners"]
+
+    lines = [
+        "🟢 <b>CORNER GREEN</b>",
+        "",
+        f"⚽ <b>{html.escape(home)} - {html.escape(away)}</b>",
+        f"Resultado: {home_score}-{away_score}",
+        f"Minuto: {quality['minute']}'",
+        "",
+        f"🎯 <b>Mercado: Mais de 0.5 cantos adicionais</b>",
+        f"Objetivo: pelo menos mais um canto {quality['end_text']}.",
+        "",
+        f"📊 <b>Indicadores: {quality['score']}/4</b>",
+        f"Cantos totais: {quality['corners']:.0f}",
+        f"Cantos casa: {home_corners:.0f}",
+        f"Cantos fora: {away_corners:.0f}",
+        f"Ataques perigosos: {quality['dangerous']:.0f}",
+        f"Remates totais: {quality['shots']:.0f}",
+        f"Remates enquadrados: {quality['target']:.0f}",
+        "",
+        "🧠 <b>Motivos da selecao:</b>"
+    ]
+
+    for reason in quality["reasons"]:
+        lines.append(f"• {html.escape(reason)}")
+
+    lines.extend([
+        "",
+        "ℹ️ Alerta estatistico experimental.",
+        "Nao representa uma probabilidade comprovada.",
+        "Confirma os dados e avalia o risco antes de qualquer entrada."
+    ])
+
+    return "\n".join(lines)
+
+
+# ==================================================
+# CORNER GREEN - MOTOR INDEPENDENTE
+# ==================================================
+
+def run_corner_engine(matches, history, stats_cache):
+
+    print("\n==============================================")
+    print("CORNER GREEN")
+    print("==============================================")
+
+    sent = set(
+        history.get("sent_corner_alerts", [])
+    )
+
+    alerts_sent = 0
+    analyzed = 0
+    failed = 0
+
+    for match in matches:
+
+        fixture_id = str(match.get("id", ""))
+
+        if not fixture_id or fixture_id == "None":
+            continue
+
+        minute = get_match_minute(match)
+        period = get_match_period(match)
+
+        if minute is None:
+            continue
+
+        # Determinar fase do jogo.
+
+        if (
+            "FIRST_HALF" in period
+            and CORNER_FIRST_MINUTE
+            <= minute
+            <= CORNER_FIRST_MAX_MINUTE
+        ):
+
+            phase_key = "FIRST_HALF"
+
+        elif (
+            "SECOND_HALF" in period
+            and CORNER_SECOND_MINUTE
+            <= minute
+            <= CORNER_SECOND_MAX_MINUTE
+        ):
+
+            phase_key = "SECOND_HALF"
+
+        else:
+            continue
+
+        alert_key = f"{fixture_id}:{phase_key}"
+
+        if alert_key in sent:
+            continue
+
+        home, away = get_team_names(match)
+
+        print(
+            "\nCORNER GREEN:",
+            home,
+            "-",
+            away,
+            "|",
+            minute,
+            "'"
+        )
+
+        try:
+
+            if fixture_id not in stats_cache:
+
+                stats_cache[fixture_id] = get_statistics(
+                    fixture_id
+                )
+
+            stats = stats_cache[fixture_id]
+
+            if stats is None:
+
+                print("Sem estatisticas para cantos.")
+                failed += 1
+                continue
+
+            quality = analyze_corner_quality(
+                match,
+                stats
+            )
+
+            analyzed += 1
+
+            if quality is None:
+
+                print("Sem criterios suficientes para cantos.")
+                continue
+
+            print(
+                "CORNER GREEN APROVADO:",
+                quality["score"],
+                "/4"
+            )
+
+            message = build_corner_message(
+                match,
+                quality
+            )
+
+            send_telegram(message)
+
+            # Registar apenas depois do envio confirmado.
+
+            history.setdefault(
+                "sent_corner_alerts",
+                []
+            ).append(alert_key)
+
+            sent.add(alert_key)
+
+            alerts_sent += 1
+
+        except Exception as error:
+
+            print(
+                "Erro CORNER GREEN:",
+                fixture_id,
+                str(error)
+            )
+
+            failed += 1
+
+    print("\nRESUMO CORNER GREEN")
+    print("Jogos analisados:", analyzed)
+    print("Alertas enviados:", alerts_sent)
+    print("Falhas:", failed)
+
+    return alerts_sent
+
+
+# ==================================================
+# MERCADOS SUGERIDOS - GOLOS
 # ==================================================
 
 def suggest_markets(quality):
@@ -613,7 +961,7 @@ def suggest_markets(quality):
 
 
 # ==================================================
-# CRIAR CANDIDATOS
+# CRIAR CANDIDATOS - GOLOS
 # ==================================================
 
 def create_candidate(fixture_id, match, quality, stats):
@@ -664,7 +1012,7 @@ def select_best_candidates(candidates):
 
 
 # ==================================================
-# ESCOLHER O MELHOR MERCADO DE CADA JOGO
+# ESCOLHER O MELHOR MERCADO
 # ==================================================
 
 def select_best_market(candidate):
@@ -743,7 +1091,7 @@ def get_top_selections(candidates):
 
 
 # ==================================================
-# PREVENIR REPETICOES
+# PREVENIR REPETICOES - GOLOS
 # ==================================================
 
 def is_ticket_new(candidates, history):
@@ -761,7 +1109,7 @@ def is_ticket_new(candidates, history):
 
 
 # ==================================================
-# MENSAGEM TELEGRAM
+# MENSAGEM TELEGRAM - GOLOS
 # ==================================================
 
 def build_message(candidates):
@@ -776,8 +1124,6 @@ def build_message(candidates):
         "📊 Jogos aprovados pelo motor estatistico:",
         ""
     ]
-
-    # BOLETIM COMPLETO
 
     for index, selection in enumerate(
         candidates,
@@ -805,8 +1151,6 @@ def build_message(candidates):
             f"Total de remates: {selection['shots']:.0f}",
             ""
         ])
-
-    # TOP 3 MELHORES ESCOLHAS
 
     lines.extend([
         "━━━━━━━━━━━━━━━━━━",
@@ -866,14 +1210,15 @@ def build_message(candidates):
 def main():
 
     print("==============================================")
-    print("             ALL GREEN POWER")
+    print("          ALL GREEN POWER + CORNER GREEN")
     print("==============================================")
     print("Mercado: Futebol ao vivo")
     print("Consulta de odds: DESATIVADA")
-    print("Analise: TODOS OS JOGOS ELEGIVEIS")
+    print("Analise de golos: TODOS OS JOGOS ELEGIVEIS")
     print("Maximo de jogos no boletim:", MAX_GAMES)
     print("Qualidade minima:", MIN_QUALITY_SCORE, "/6")
-    print("Melhores escolhas: TOP 3")
+    print("TOP 3: ATIVO")
+    print("CORNER GREEN: ATIVO")
     print("==============================================")
 
     if not API_KEY:
@@ -900,6 +1245,25 @@ def main():
         print("Sem jogos ao vivo.")
         save_history(history)
         return
+
+    # Cache partilhada para evitar pedidos duplicados
+    # quando o mesmo jogo e analisado pelos dois motores.
+
+    stats_cache = {}
+
+    # ----------------------------------------------
+    # EXECUTAR CORNER GREEN
+    # ----------------------------------------------
+
+    run_corner_engine(
+        matches,
+        history,
+        stats_cache
+    )
+
+    # ----------------------------------------------
+    # PREPARAR JOGOS PARA MOTOR DE GOLOS
+    # ----------------------------------------------
 
     used = set(
         history.get("used_fixtures", [])
@@ -940,11 +1304,11 @@ def main():
 
         eligible.append(match)
 
-    print("Jogos elegiveis:", len(eligible))
+    print("\nJogos elegiveis para GOLOS:", len(eligible))
 
     if not eligible:
 
-        print("Nenhum jogo elegivel.")
+        print("Nenhum jogo elegivel para golos.")
         save_history(history)
         return
 
@@ -971,7 +1335,13 @@ def main():
 
         try:
 
-            stats = get_statistics(fixture_id)
+            if fixture_id not in stats_cache:
+
+                stats_cache[fixture_id] = get_statistics(
+                    fixture_id
+                )
+
+            stats = stats_cache[fixture_id]
 
             if stats is None:
 
@@ -1032,7 +1402,7 @@ def main():
     # ----------------------------------------------
 
     print("\n==============================================")
-    print("RESUMO DA ANALISE")
+    print("RESUMO DA ANALISE GOLOS")
     print("==============================================")
     print("Jogos elegiveis:", len(eligible))
     print("Jogos analisados:", analyzed)
