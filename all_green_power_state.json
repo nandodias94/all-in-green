@@ -402,6 +402,52 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T14:36:06.017094+00:00",
+      "games": 1,
+      "eligible_games": 22,
+      "analyzed_games": 22,
+      "top_selections": [
+        {
+          "fixture_id": "cmv0xaisifn9ro607agkdixiy",
+          "name": "Azam - Al Ahli Tripoli",
+          "market": "Mais de 3.5 golos",
+          "quality": 4,
+          "minute": 75,
+          "score": "1-2",
+          "reasons": [
+            "Qualidade estatistica de 4/6",
+            "7 remates enquadrados",
+            "0 ataques perigosos",
+            "7 remates totais"
+          ],
+          "target": 7.0,
+          "dangerous": 0,
+          "shots": 7.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmv0xaisifn9ro607agkdixiy",
+          "name": "Azam - Al Ahli Tripoli",
+          "markets": [
+            "Mais de 3.5 golos"
+          ],
+          "quality": 4,
+          "minute": 75,
+          "score": "1-2",
+          "dangerous": 0,
+          "target": 7.0,
+          "shots": 7.0,
+          "reasons": [
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -416,7 +462,8 @@
     "cmu74iul9ov77qu07jwzkyoiy",
     "cmu74iul7ov75qu07l2uosoqh",
     "cmu74iumaov7xqu07vlcf8uli",
-    "cmu74h11eoa5pqu0759bs9xqy"
+    "cmu74h11eoa5pqu0759bs9xqy",
+    "cmv0xaisifn9ro607agkdixiy"
   ],
-  "updated": "2026-11-27T13:49:02.935924+00:00"
+  "updated": "2026-11-27T14:36:06.017117+00:00"
 }
