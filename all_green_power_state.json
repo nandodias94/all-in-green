@@ -701,6 +701,88 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T21:39:32.663959+00:00",
+      "games": 2,
+      "eligible_games": 9,
+      "analyzed_games": 9,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74iu50ov1rqu07p89yzrlk",
+          "name": "Nacional Asunción - Rubio Ñú",
+          "market": "Mais de 2.5 golos",
+          "quality": 5,
+          "minute": 50,
+          "score": "1-1",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "6 remates enquadrados",
+            "41 ataques perigosos",
+            "6 remates totais"
+          ],
+          "target": 6.0,
+          "dangerous": 41.0,
+          "shots": 6.0
+        },
+        {
+          "fixture_id": "cmu74ja4aozqpqu071u9djyzl",
+          "name": "Levante - Racing de Santander",
+          "market": "Mais de 2.5 golos",
+          "quality": 4,
+          "minute": 80,
+          "score": "1-1",
+          "reasons": [
+            "Qualidade estatistica de 4/6",
+            "5 remates enquadrados",
+            "87 ataques perigosos",
+            "5 remates totais"
+          ],
+          "target": 5.0,
+          "dangerous": 87.0,
+          "shots": 5.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74iu50ov1rqu07p89yzrlk",
+          "name": "Nacional Asunción - Rubio Ñú",
+          "markets": [
+            "Mais de 2.5 golos"
+          ],
+          "quality": 5,
+          "minute": 50,
+          "score": "1-1",
+          "dangerous": 41.0,
+          "target": 6.0,
+          "shots": 6.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74ja4aozqpqu071u9djyzl",
+          "name": "Levante - Racing de Santander",
+          "markets": [
+            "Mais de 2.5 golos"
+          ],
+          "quality": 4,
+          "minute": 80,
+          "score": "1-1",
+          "dangerous": 87.0,
+          "target": 5.0,
+          "shots": 5.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -722,7 +804,9 @@
     "cmu74iwddovpzqu078fhoksmz",
     "cmu74iwfuovqvqu07wvq7px3g",
     "cmu74iwg4ovr1qu07fbdmye7y",
-    "cmu74jcimp0i4qu077q73u2jt"
+    "cmu74jcimp0i4qu077q73u2jt",
+    "cmu74iu50ov1rqu07p89yzrlk",
+    "cmu74ja4aozqpqu071u9djyzl"
   ],
-  "updated": "2026-11-27T21:12:38.491864+00:00"
+  "updated": "2026-11-27T21:39:32.663985+00:00"
 }
