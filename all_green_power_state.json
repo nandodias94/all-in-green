@@ -580,6 +580,127 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-27T21:12:38.491841+00:00",
+      "games": 3,
+      "eligible_games": 22,
+      "analyzed_games": 22,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74iwfuovqvqu07wvq7px3g",
+          "name": "Brest - Paris FC",
+          "market": "Mais de 1.5 golos",
+          "quality": 6,
+          "minute": 69,
+          "score": "1-0",
+          "reasons": [
+            "Qualidade estatistica de 6/6",
+            "10 remates enquadrados",
+            "69 ataques perigosos",
+            "10 remates totais"
+          ],
+          "target": 10.0,
+          "dangerous": 69.0,
+          "shots": 10.0
+        },
+        {
+          "fixture_id": "cmu74iwg4ovr1qu07fbdmye7y",
+          "name": "OH Leuven - Kortrijk",
+          "market": "Mais de 2.5 golos",
+          "quality": 5,
+          "minute": 66,
+          "score": "1-1",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "7 remates enquadrados",
+            "52 ataques perigosos",
+            "7 remates totais"
+          ],
+          "target": 7.0,
+          "dangerous": 52.0,
+          "shots": 7.0
+        },
+        {
+          "fixture_id": "cmu74jcimp0i4qu077q73u2jt",
+          "name": "Venezia - Bologna",
+          "market": "Mais de 0.5 golos",
+          "quality": 5,
+          "minute": 67,
+          "score": "0-0",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "6 remates enquadrados",
+            "62 ataques perigosos",
+            "6 remates totais"
+          ],
+          "target": 6.0,
+          "dangerous": 62.0,
+          "shots": 6.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74iwfuovqvqu07wvq7px3g",
+          "name": "Brest - Paris FC",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 6,
+          "minute": 69,
+          "score": "1-0",
+          "dangerous": 69.0,
+          "target": 10.0,
+          "shots": 10.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Volume de remates",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74iwg4ovr1qu07fbdmye7y",
+          "name": "OH Leuven - Kortrijk",
+          "markets": [
+            "Mais de 2.5 golos"
+          ],
+          "quality": 5,
+          "minute": 66,
+          "score": "1-1",
+          "dangerous": 52.0,
+          "target": 7.0,
+          "shots": 7.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74jcimp0i4qu077q73u2jt",
+          "name": "Venezia - Bologna",
+          "markets": [
+            "Mais de 0.5 golos"
+          ],
+          "quality": 5,
+          "minute": 67,
+          "score": "0-0",
+          "dangerous": 62.0,
+          "target": 6.0,
+          "shots": 6.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -598,7 +719,10 @@
     "cmv0xaisifn9ro607agkdixiy",
     "cmu74h11goa5rqu076dhv28dt",
     "cmu74iw22ovn0qu07v2g5cjv9",
-    "cmu74iwddovpzqu078fhoksmz"
+    "cmu74iwddovpzqu078fhoksmz",
+    "cmu74iwfuovqvqu07wvq7px3g",
+    "cmu74iwg4ovr1qu07fbdmye7y",
+    "cmu74jcimp0i4qu077q73u2jt"
   ],
-  "updated": "2026-11-27T20:16:24.570606+00:00"
+  "updated": "2026-11-27T21:12:38.491864+00:00"
 }
