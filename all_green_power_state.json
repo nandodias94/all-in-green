@@ -924,6 +924,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-28T00:03:25.312555+00:00",
+      "games": 1,
+      "eligible_games": 1,
+      "analyzed_games": 1,
+      "top_selections": [
+        {
+          "fixture_id": "cmv6d40kwmcino2075my5m12r",
+          "name": "Deportivo Cali - Atlético Bucaramanga",
+          "market": "Mais de 1.5 golos",
+          "quality": 4,
+          "minute": 26,
+          "score": "1-0",
+          "reasons": [
+            "Qualidade estatistica de 4/6",
+            "3 remates enquadrados",
+            "19 ataques perigosos",
+            "3 remates totais"
+          ],
+          "target": 3.0,
+          "dangerous": 19.0,
+          "shots": 3.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmv6d40kwmcino2075my5m12r",
+          "name": "Deportivo Cali - Atlético Bucaramanga",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 4,
+          "minute": 26,
+          "score": "1-0",
+          "dangerous": 19.0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -950,9 +997,10 @@
     "cmu74ja4aozqpqu071u9djyzl",
     "cmu74jcwpp0ntqu07z122jq5i",
     "cmu74jckvp0j6qu0794ix8yfl",
-    "cmu74iu56ov1vqu074r3ykjsi"
+    "cmu74iu56ov1vqu074r3ykjsi",
+    "cmv6d40kwmcino2075my5m12r"
   ],
-  "updated": "2026-11-27T23:51:38.864695+00:00",
+  "updated": "2026-11-28T00:03:25.312584+00:00",
   "sent_corner_alerts": [
     "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF"
   ]
