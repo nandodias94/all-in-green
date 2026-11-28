@@ -1065,6 +1065,89 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-28T10:38:04.927903+00:00",
+      "games": 2,
+      "eligible_games": 30,
+      "analyzed_games": 30,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74j2yjoxriqu07zcd2djwm",
+          "name": "Minsk - Dnepr Mogilev",
+          "market": "Mais de 1.5 golos",
+          "quality": 4,
+          "minute": 37,
+          "score": "0-1",
+          "reasons": [
+            "Qualidade estatistica de 4/6",
+            "4 remates enquadrados",
+            "0 ataques perigosos",
+            "4 remates totais"
+          ],
+          "target": 4.0,
+          "dangerous": 0,
+          "shots": 4.0
+        },
+        {
+          "fixture_id": "cmu74j305oxrmqu07b19uxrnp",
+          "name": "Naftan - Dinamo Minsk",
+          "market": "Mais de 1.5 golos",
+          "quality": 4,
+          "minute": 38,
+          "score": "0-1",
+          "reasons": [
+            "Qualidade estatistica de 4/6",
+            "3 remates enquadrados",
+            "0 ataques perigosos",
+            "3 remates totais"
+          ],
+          "target": 3.0,
+          "dangerous": 0,
+          "shots": 3.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74j2yjoxriqu07zcd2djwm",
+          "name": "Minsk - Dnepr Mogilev",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 4,
+          "minute": 37,
+          "score": "0-1",
+          "dangerous": 0,
+          "target": 4.0,
+          "shots": 4.0,
+          "reasons": [
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        },
+        {
+          "fixture_id": "cmu74j305oxrmqu07b19uxrnp",
+          "name": "Naftan - Dinamo Minsk",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 4,
+          "minute": 38,
+          "score": "0-1",
+          "dangerous": 0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -1094,9 +1177,11 @@
     "cmu74iu56ov1vqu074r3ykjsi",
     "cmv6d40kwmcino2075my5m12r",
     "cmwjzwva44yf7od08qd4ql3hc",
-    "cmu74iwjrovsfqu07ow8xt0yt"
+    "cmu74iwjrovsfqu07ow8xt0yt",
+    "cmu74j2yjoxriqu07zcd2djwm",
+    "cmu74j305oxrmqu07b19uxrnp"
   ],
-  "updated": "2026-11-28T09:54:10.026894+00:00",
+  "updated": "2026-11-28T10:38:04.927928+00:00",
   "sent_corner_alerts": [
     "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF",
     "cmu74iu56ov1vqu074r3ykjsi:SECOND_HALF",
