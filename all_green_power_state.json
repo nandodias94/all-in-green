@@ -1242,6 +1242,54 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-28T13:25:26.063246+00:00",
+      "games": 1,
+      "eligible_games": 57,
+      "analyzed_games": 57,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74h11aoa5lqu07o6nbz92n",
+          "name": "Al Hazem - Al Nassr",
+          "market": "Mais de 1.5 golos",
+          "quality": 5,
+          "minute": 50,
+          "score": "0-1",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "3 remates enquadrados",
+            "51 ataques perigosos",
+            "3 remates totais"
+          ],
+          "target": 3.0,
+          "dangerous": 51.0,
+          "shots": 3.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74h11aoa5lqu07o6nbz92n",
+          "name": "Al Hazem - Al Nassr",
+          "markets": [
+            "Mais de 1.5 golos",
+            "Ambas marcam - SIM"
+          ],
+          "quality": 5,
+          "minute": 50,
+          "score": "0-1",
+          "dangerous": 51.0,
+          "target": 3.0,
+          "shots": 3.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -1275,9 +1323,10 @@
     "cmu74j2yjoxriqu07zcd2djwm",
     "cmu74j305oxrmqu07b19uxrnp",
     "cmu74jb3vp012qu07tpkazipo",
-    "cmu74ixpzow3iqu0763vsca4g"
+    "cmu74ixpzow3iqu0763vsca4g",
+    "cmu74h11aoa5lqu07o6nbz92n"
   ],
-  "updated": "2026-11-28T13:00:23.093920+00:00",
+  "updated": "2026-11-28T13:25:26.063274+00:00",
   "sent_corner_alerts": [
     "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF",
     "cmu74iu56ov1vqu074r3ykjsi:SECOND_HALF",
