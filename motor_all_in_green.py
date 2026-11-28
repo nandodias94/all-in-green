@@ -1,18 +1,15 @@
 import os
-import json
 import re
 import html
-import base64
 import requests
 
 from datetime import datetime, timezone
 
 # ==================================================
-# ALL GREEN POWER + CORNER GREEN
+# ALL GREEN - RANKING LIVE
 # FUTEBOL AO VIVO
-# ANALISA TODOS OS JOGOS ELEGIVEIS
-# TOP 3 GOLOS + ALERTAS DE CANTOS
-# SEM CONSULTA DE ODDS
+# ORDENA OS JOGOS COM MAIOR POTENCIAL DE MAIS UM GOLO
+# SEM BOLETINS, SEM MULTIPLAS E SEM CONSULTA DE ODDS
 # ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -25,70 +22,34 @@ API_KEY = (
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
-BRANCH = os.getenv("GITHUB_REF_NAME", "main").strip()
+REQUEST_TIMEOUT = 20
 
-STATE_FILE = "all_green_power_state.json"
+# ==================================================
+# CONFIGURACAO DO RANKING
+# ==================================================
+
+MIN_MINUTE = 15
+MAX_MINUTE = 85
+
+MAX_RANKED_GAMES = 10
+
+# ==================================================
+# CABECALHOS
+# ==================================================
 
 HEADERS = {
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json"
 }
 
-# ==================================================
-# CONFIGURACAO GOLOS
-# ==================================================
-
-MAX_GAMES = 3
-
-MIN_MINUTE = 20
-MAX_MINUTE = 80
-
-MIN_QUALITY_SCORE = 4
-
-MAX_SCORE_DIFFERENCE = 1
-
-MIN_DANGEROUS_ATTACKS = 25
-MIN_SHOTS_TARGET = 2
-MIN_TOTAL_SHOTS = 8
-
-# ==================================================
-# CONFIGURACAO CORNER GREEN
-# ==================================================
-
-CORNER_FIRST_MINUTE = 20
-CORNER_FIRST_MAX_MINUTE = 40
-
-CORNER_SECOND_MINUTE = 60
-CORNER_SECOND_MAX_MINUTE = 85
-
-# Primeira parte
-FIRST_HALF_MIN_CORNERS = 3
-FIRST_HALF_MIN_DANGEROUS = 25
-FIRST_HALF_MIN_SHOTS = 5
-FIRST_HALF_MIN_TARGET = 1
-
-# Segunda parte
-SECOND_HALF_MIN_CORNERS = 5
-SECOND_HALF_MIN_DANGEROUS = 40
-SECOND_HALF_MIN_SHOTS = 8
-SECOND_HALF_MIN_TARGET = 2
-
-CORNER_MIN_SCORE = 3
-
-REQUEST_TIMEOUT = 20
 
 # ==================================================
 # TEMPO
 # ==================================================
 
 def now_utc():
+
     return datetime.now(timezone.utc)
-
-
-def now_iso():
-    return now_utc().isoformat()
 
 
 # ==================================================
@@ -123,137 +84,9 @@ def goal_get(endpoint):
         if result.get("success") is False:
             raise Exception(str(result))
 
-        return result.get("data", [])
+        return result.get("data", result)
 
     return result
-
-
-# ==================================================
-# HISTORICO LOCAL / GITHUB
-# ==================================================
-
-def load_history():
-
-    history = {}
-
-    if GITHUB_TOKEN and REPOSITORY:
-
-        url = (
-            f"https://api.github.com/repos/{REPOSITORY}"
-            f"/contents/{STATE_FILE}"
-        )
-
-        headers = {
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Accept": "application/vnd.github+json"
-        }
-
-        response = requests.get(
-            url,
-            headers=headers,
-            params={"ref": BRANCH},
-            timeout=REQUEST_TIMEOUT
-        )
-
-        if response.status_code == 200:
-
-            data = response.json()
-
-            content = base64.b64decode(
-                data["content"]
-            ).decode("utf-8")
-
-            history = json.loads(content)
-
-        elif response.status_code == 404:
-
-            print("Historico novo inicializado.")
-
-        else:
-            response.raise_for_status()
-
-    elif os.path.exists(STATE_FILE):
-
-        with open(STATE_FILE, "r", encoding="utf-8") as file:
-            history = json.load(file)
-
-    history.setdefault("sent_tickets", [])
-    history.setdefault("used_fixtures", [])
-    history.setdefault("sent_corner_alerts", [])
-    history.setdefault("updated", None)
-
-    return history
-
-
-def save_history(history):
-
-    history["updated"] = now_iso()
-
-    history["sent_tickets"] = history["sent_tickets"][-200:]
-    history["used_fixtures"] = history["used_fixtures"][-500:]
-    history["sent_corner_alerts"] = history["sent_corner_alerts"][-1000:]
-
-    if not GITHUB_TOKEN or not REPOSITORY:
-
-        with open(STATE_FILE, "w", encoding="utf-8") as file:
-
-            json.dump(
-                history,
-                file,
-                indent=2,
-                ensure_ascii=False
-            )
-
-        print("Historico local guardado.")
-        return
-
-    url = (
-        f"https://api.github.com/repos/{REPOSITORY}"
-        f"/contents/{STATE_FILE}"
-    )
-
-    headers = {
-        "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "Accept": "application/vnd.github+json"
-    }
-
-    encoded = base64.b64encode(
-        json.dumps(
-            history,
-            indent=2,
-            ensure_ascii=False
-        ).encode("utf-8")
-    ).decode("utf-8")
-
-    payload = {
-        "message": "Atualizar historico ALL GREEN POWER",
-        "content": encoded,
-        "branch": BRANCH
-    }
-
-    check = requests.get(
-        url,
-        headers=headers,
-        params={"ref": BRANCH},
-        timeout=REQUEST_TIMEOUT
-    )
-
-    if check.status_code == 200:
-        payload["sha"] = check.json()["sha"]
-
-    elif check.status_code != 404:
-        check.raise_for_status()
-
-    response = requests.put(
-        url,
-        headers=headers,
-        json=payload,
-        timeout=REQUEST_TIMEOUT
-    )
-
-    response.raise_for_status()
-
-    print("Historico guardado no GitHub.")
 
 
 # ==================================================
@@ -288,6 +121,39 @@ def send_telegram(message):
     print("Telegram: mensagem enviada.")
 
 
+def send_long_message(message):
+
+    # O Telegram aceita mensagens ate 4096 caracteres.
+    # Dividimos antes do limite para evitar erros.
+
+    max_length = 3900
+
+    if len(message) <= max_length:
+        send_telegram(message)
+        return
+
+    chunks = []
+    current = ""
+
+    for line in message.split("\n"):
+
+        candidate = current + line + "\n"
+
+        if len(candidate) > max_length and current:
+
+            chunks.append(current)
+            current = line + "\n"
+
+        else:
+            current = candidate
+
+    if current:
+        chunks.append(current)
+
+    for chunk in chunks:
+        send_telegram(chunk)
+
+
 # ==================================================
 # CONVERSAO DE NUMEROS
 # ==================================================
@@ -301,13 +167,21 @@ def number(value):
         return 0
 
     try:
+
         return float(
-            str(value).replace("%", "").strip()
+            str(value)
+            .replace("%", "")
+            .replace(",", ".")
+            .strip()
         )
 
     except (ValueError, TypeError):
         return 0
 
+
+# ==================================================
+# RESULTADO
+# ==================================================
 
 def get_score(match):
 
@@ -329,7 +203,7 @@ def get_score(match):
 
 
 # ==================================================
-# DADOS DO JOGO
+# MINUTO
 # ==================================================
 
 def get_match_minute(match):
@@ -358,12 +232,41 @@ def get_match_minute(match):
     return None
 
 
+# ==================================================
+# PERIODO
+# ==================================================
+
 def get_match_period(match):
 
     return str(
         match.get("matchPeriod", "")
     ).upper()
 
+
+def is_valid_live_period(match):
+
+    period = get_match_period(match)
+
+    excluded = [
+        "EXTRA",
+        "PENALTY",
+        "FINISHED",
+        "HALF_TIME",
+        "HALFTIME",
+        "AFTER",
+        "POSTPONED",
+        "CANCELLED"
+    ]
+
+    return not any(
+        word in period
+        for word in excluded
+    )
+
+
+# ==================================================
+# EQUIPAS
+# ==================================================
 
 def get_team_names(match):
 
@@ -403,7 +306,7 @@ def get_live_matches():
 
 
 # ==================================================
-# ESTATISTICAS
+# NORMALIZAR NOMES DAS ESTATISTICAS
 # ==================================================
 
 def normalize_stat_name(value):
@@ -414,6 +317,10 @@ def normalize_stat_name(value):
         str(value).lower()
     )
 
+
+# ==================================================
+# EXTRAIR ESTATISTICAS DA API
+# ==================================================
 
 def extract_statistics(data):
 
@@ -468,6 +375,10 @@ def extract_statistics(data):
     return found
 
 
+# ==================================================
+# OBTER ESTATISTICAS DE UM JOGO
+# ==================================================
+
 def get_statistics(fixture_id):
 
     data = goal_get(
@@ -483,16 +394,22 @@ def get_statistics(fixture_id):
     target = 0
     off_target = 0
     total_shots = 0
+    corners = 0
 
-    home_corners = None
-    away_corners = None
+    found_dangerous = False
+    found_target = False
+    found_shots = False
+    found_corners = False
 
     for item in stats_list:
 
         name = normalize_stat_name(
             item.get(
                 "type",
-                item.get("name", item.get("statistic", ""))
+                item.get(
+                    "name",
+                    item.get("statistic", "")
+                )
             )
         )
 
@@ -513,19 +430,26 @@ def get_statistics(fixture_id):
         total = home + away
 
         if "dangerousattack" in name:
+
             dangerous = total
+            found_dangerous = True
 
         elif (
             "shotsontarget" in name
             or "shotsongoal" in name
         ):
+
             target = total
+            found_target = True
 
         elif "shotsofftarget" in name:
+
             off_target = total
 
         elif name in ["totalshots", "shots"]:
+
             total_shots = total
+            found_shots = True
 
         elif (
             "corner" in name
@@ -533,671 +457,264 @@ def get_statistics(fixture_id):
             and "1sthalf" not in name
         ):
 
-            home_corners = home
-            away_corners = away
+            corners = total
+            found_corners = True
 
-    if total_shots == 0:
+    # Se a API nao fornecer remates totais,
+    # tentamos obter o valor atraves dos remates
+    # enquadrados e desenquadrados.
+
+    if not found_shots:
+
         total_shots = target + off_target
 
-    corners = None
-
-    if home_corners is not None and away_corners is not None:
-        corners = home_corners + away_corners
+    has_data = any([
+        found_dangerous,
+        found_target,
+        found_shots,
+        found_corners
+    ])
 
     return {
         "dangerous": dangerous,
         "target": target,
+        "off_target": off_target,
         "shots": total_shots,
         "corners": corners,
-        "home_corners": home_corners,
-        "away_corners": away_corners
+        "has_data": has_data
     }
 
 
 # ==================================================
-# QUALIDADE DO JOGO - GOLOS
+# CALCULAR INDICE DE POTENCIAL
 # ==================================================
 
-def analyze_quality(match, stats):
+def calculate_potential(match, stats):
 
     minute = get_match_minute(match)
 
-    if minute is None:
-        return None
-
-    if not MIN_MINUTE <= minute <= MAX_MINUTE:
-        return None
-
-    period = get_match_period(match)
-
-    if any(
-        word in period
-        for word in [
-            "EXTRA",
-            "PENALTY",
-            "FINISHED",
-            "HALF_TIME"
-        ]
-    ):
-        return None
-
     home_score, away_score = get_score(match)
 
-    if abs(home_score - away_score) > MAX_SCORE_DIFFERENCE:
-        return None
+    difference = abs(home_score - away_score)
 
-    if stats["target"] < MIN_SHOTS_TARGET:
-        return None
+    # ------------------------------------------------
+    # 1. REMATES ENQUADRADOS - MAXIMO 3 PONTOS
+    # ------------------------------------------------
 
-    score = 0
-    reasons = []
+    target_points = min(
+        stats["target"] / 6,
+        1
+    ) * 3
 
-    if stats["dangerous"] >= MIN_DANGEROUS_ATTACKS:
-        score += 1
-        reasons.append("Ataques perigosos")
+    # ------------------------------------------------
+    # 2. REMATES TOTAIS - MAXIMO 2 PONTOS
+    # ------------------------------------------------
 
-    if stats["target"] >= 3:
-        score += 2
-        reasons.append("Remates enquadrados")
+    shots_points = min(
+        stats["shots"] / 15,
+        1
+    ) * 2
 
-    if stats["shots"] >= MIN_TOTAL_SHOTS:
-        score += 1
-        reasons.append("Volume de remates")
+    # ------------------------------------------------
+    # 3. ATAQUES PERIGOSOS - MAXIMO 1.5 PONTOS
+    # ------------------------------------------------
 
-    if 20 <= minute <= 75:
-        score += 1
-        reasons.append("Janela temporal")
+    dangerous_points = min(
+        stats["dangerous"] / 60,
+        1
+    ) * 1.5
 
-    if abs(home_score - away_score) <= 1:
-        score += 1
-        reasons.append("Resultado equilibrado")
+    # ------------------------------------------------
+    # 4. CANTOS - MAXIMO 1 PONTO
+    # ------------------------------------------------
 
-    if score < MIN_QUALITY_SCORE:
-        return None
+    corners_points = min(
+        stats["corners"] / 10,
+        1
+    ) * 1
+
+    # ------------------------------------------------
+    # 5. MINUTO DO JOGO - MAXIMO 1.5 PONTOS
+    # ------------------------------------------------
+
+    if 50 <= minute <= 78:
+        minute_points = 1.5
+
+    elif 40 <= minute < 50 or 79 <= minute <= 82:
+        minute_points = 1.0
+
+    elif 30 <= minute < 40 or 83 <= minute <= 85:
+        minute_points = 0.5
+
+    else:
+        minute_points = 0.25
+
+    # ------------------------------------------------
+    # 6. CONTEXTO DO RESULTADO - MAXIMO 1 PONTO
+    # ------------------------------------------------
+
+    if difference == 0:
+        result_points = 1.0
+
+    elif difference == 1:
+        result_points = 0.8
+
+    elif difference == 2:
+        result_points = 0.5
+
+    elif difference == 3:
+        result_points = 0.25
+
+    else:
+        result_points = 0.0
+
+    # ------------------------------------------------
+    # SOMA FINAL
+    # ------------------------------------------------
+
+    total = (
+        target_points
+        + shots_points
+        + dangerous_points
+        + corners_points
+        + minute_points
+        + result_points
+    )
+
+    total = min(round(total, 2), 10)
 
     return {
-        "score": score,
+        "potential": total,
         "minute": minute,
         "home_score": home_score,
         "away_score": away_score,
-        "reasons": reasons
+        "target_points": round(target_points, 2),
+        "shots_points": round(shots_points, 2),
+        "dangerous_points": round(dangerous_points, 2),
+        "corners_points": round(corners_points, 2),
+        "minute_points": round(minute_points, 2),
+        "result_points": round(result_points, 2)
     }
 
 
 # ==================================================
-# CORNER GREEN - ANALISE
+# CRIAR CANDIDATO
 # ==================================================
 
-def analyze_corner_quality(match, stats):
+def create_candidate(match, stats):
 
-    minute = get_match_minute(match)
-    period = get_match_period(match)
-
-    if minute is None:
-        return None
-
-    corners = stats.get("corners")
-
-    # Sem cantos validos, nao existe sinal.
-
-    if corners is None:
-        return None
-
-    if "FIRST_HALF" in period:
-
-        if not (
-            CORNER_FIRST_MINUTE
-            <= minute
-            <= CORNER_FIRST_MAX_MINUTE
-        ):
-            return None
-
-        phase = "PRIMEIRA PARTE"
-
-        min_corners = FIRST_HALF_MIN_CORNERS
-        min_dangerous = FIRST_HALF_MIN_DANGEROUS
-        min_shots = FIRST_HALF_MIN_SHOTS
-        min_target = FIRST_HALF_MIN_TARGET
-
-        end_text = "ate ao intervalo"
-
-    elif "SECOND_HALF" in period:
-
-        if not (
-            CORNER_SECOND_MINUTE
-            <= minute
-            <= CORNER_SECOND_MAX_MINUTE
-        ):
-            return None
-
-        phase = "SEGUNDA PARTE"
-
-        min_corners = SECOND_HALF_MIN_CORNERS
-        min_dangerous = SECOND_HALF_MIN_DANGEROUS
-        min_shots = SECOND_HALF_MIN_SHOTS
-        min_target = SECOND_HALF_MIN_TARGET
-
-        end_text = "ate ao final do jogo"
-
-    else:
-        return None
-
-    # Indicadores estatisticos
-
-    score = 0
-    reasons = []
-
-    if corners >= min_corners:
-
-        score += 1
-
-        reasons.append(
-            f"{corners:.0f} cantos no jogo"
-        )
-
-    else:
-        return None
-
-    if stats["dangerous"] >= min_dangerous:
-
-        score += 1
-
-        reasons.append(
-            f"{stats['dangerous']:.0f} ataques perigosos"
-        )
-
-    if stats["shots"] >= min_shots:
-
-        score += 1
-
-        reasons.append(
-            f"{stats['shots']:.0f} remates totais"
-        )
-
-    if stats["target"] >= min_target:
-
-        score += 1
-
-        reasons.append(
-            f"{stats['target']:.0f} remates enquadrados"
-        )
-
-    if score < CORNER_MIN_SCORE:
-        return None
-
-    return {
-        "phase": phase,
-        "minute": minute,
-        "score": score,
-        "corners": corners,
-        "home_corners": stats["home_corners"],
-        "away_corners": stats["away_corners"],
-        "dangerous": stats["dangerous"],
-        "shots": stats["shots"],
-        "target": stats["target"],
-        "end_text": end_text,
-        "reasons": reasons
-    }
-
-
-# ==================================================
-# CORNER GREEN - MENSAGEM
-# ==================================================
-
-def build_corner_message(match, quality):
+    fixture_id = str(match.get("id", ""))
 
     home, away = get_team_names(match)
 
-    home_score, away_score = get_score(match)
-
-    home_corners = quality["home_corners"]
-    away_corners = quality["away_corners"]
-
-    lines = [
-        "🟢 <b>CORNER GREEN</b>",
-        "",
-        f"⚽ <b>{html.escape(home)} - {html.escape(away)}</b>",
-        f"Resultado: {home_score}-{away_score}",
-        f"Minuto: {quality['minute']}'",
-        "",
-        f"🎯 <b>Mercado: Mais de 0.5 cantos adicionais</b>",
-        f"Objetivo: pelo menos mais um canto {quality['end_text']}.",
-        "",
-        f"📊 <b>Indicadores: {quality['score']}/4</b>",
-        f"Cantos totais: {quality['corners']:.0f}",
-        f"Cantos casa: {home_corners:.0f}",
-        f"Cantos fora: {away_corners:.0f}",
-        f"Ataques perigosos: {quality['dangerous']:.0f}",
-        f"Remates totais: {quality['shots']:.0f}",
-        f"Remates enquadrados: {quality['target']:.0f}",
-        "",
-        "🧠 <b>Motivos da selecao:</b>"
-    ]
-
-    for reason in quality["reasons"]:
-        lines.append(f"• {html.escape(reason)}")
-
-    lines.extend([
-        "",
-        "ℹ️ Alerta estatistico experimental.",
-        "Nao representa uma probabilidade comprovada.",
-        "Confirma os dados e avalia o risco antes de qualquer entrada."
-    ])
-
-    return "\n".join(lines)
-
-
-# ==================================================
-# CORNER GREEN - MOTOR INDEPENDENTE
-# ==================================================
-
-def run_corner_engine(matches, history, stats_cache):
-
-    print("\n==============================================")
-    print("CORNER GREEN")
-    print("==============================================")
-
-    sent = set(
-        history.get("sent_corner_alerts", [])
+    quality = calculate_potential(
+        match,
+        stats
     )
-
-    alerts_sent = 0
-    analyzed = 0
-    failed = 0
-
-    for match in matches:
-
-        fixture_id = str(match.get("id", ""))
-
-        if not fixture_id or fixture_id == "None":
-            continue
-
-        minute = get_match_minute(match)
-        period = get_match_period(match)
-
-        if minute is None:
-            continue
-
-        # Determinar fase do jogo.
-
-        if (
-            "FIRST_HALF" in period
-            and CORNER_FIRST_MINUTE
-            <= minute
-            <= CORNER_FIRST_MAX_MINUTE
-        ):
-
-            phase_key = "FIRST_HALF"
-
-        elif (
-            "SECOND_HALF" in period
-            and CORNER_SECOND_MINUTE
-            <= minute
-            <= CORNER_SECOND_MAX_MINUTE
-        ):
-
-            phase_key = "SECOND_HALF"
-
-        else:
-            continue
-
-        alert_key = f"{fixture_id}:{phase_key}"
-
-        if alert_key in sent:
-            continue
-
-        home, away = get_team_names(match)
-
-        print(
-            "\nCORNER GREEN:",
-            home,
-            "-",
-            away,
-            "|",
-            minute,
-            "'"
-        )
-
-        try:
-
-            if fixture_id not in stats_cache:
-
-                stats_cache[fixture_id] = get_statistics(
-                    fixture_id
-                )
-
-            stats = stats_cache[fixture_id]
-
-            if stats is None:
-
-                print("Sem estatisticas para cantos.")
-                failed += 1
-                continue
-
-            quality = analyze_corner_quality(
-                match,
-                stats
-            )
-
-            analyzed += 1
-
-            if quality is None:
-
-                print("Sem criterios suficientes para cantos.")
-                continue
-
-            print(
-                "CORNER GREEN APROVADO:",
-                quality["score"],
-                "/4"
-            )
-
-            message = build_corner_message(
-                match,
-                quality
-            )
-
-            send_telegram(message)
-
-            # Registar apenas depois do envio confirmado.
-
-            history.setdefault(
-                "sent_corner_alerts",
-                []
-            ).append(alert_key)
-
-            sent.add(alert_key)
-
-            alerts_sent += 1
-
-        except Exception as error:
-
-            print(
-                "Erro CORNER GREEN:",
-                fixture_id,
-                str(error)
-            )
-
-            failed += 1
-
-    print("\nRESUMO CORNER GREEN")
-    print("Jogos analisados:", analyzed)
-    print("Alertas enviados:", alerts_sent)
-    print("Falhas:", failed)
-
-    return alerts_sent
-
-
-# ==================================================
-# MERCADOS SUGERIDOS - GOLOS
-# ==================================================
-
-def suggest_markets(quality):
-
-    markets = []
-
-    home_score = quality["home_score"]
-    away_score = quality["away_score"]
-
-    total_goals = home_score + away_score
-
-    over_line = total_goals + 0.5
-
-    markets.append(
-        f"Mais de {over_line:.1f} golos"
-    )
-
-    if (
-        (home_score > 0 and away_score == 0)
-        or
-        (away_score > 0 and home_score == 0)
-    ):
-
-        markets.append(
-            "Ambas marcam - SIM"
-        )
-
-    return markets
-
-
-# ==================================================
-# CRIAR CANDIDATOS - GOLOS
-# ==================================================
-
-def create_candidate(fixture_id, match, quality, stats):
-
-    home_name, away_name = get_team_names(match)
-
-    markets = suggest_markets(quality)
 
     return {
-        "fixture_id": str(fixture_id),
-        "name": f"{home_name} - {away_name}",
-        "markets": markets,
-        "quality": quality["score"],
+        "fixture_id": fixture_id,
+        "name": f"{home} - {away}",
         "minute": quality["minute"],
         "score": (
             f"{quality['home_score']}-"
             f"{quality['away_score']}"
         ),
+        "potential": quality["potential"],
         "dangerous": stats["dangerous"],
         "target": stats["target"],
         "shots": stats["shots"],
-        "reasons": quality["reasons"]
+        "corners": stats["corners"],
+        "details": quality
     }
 
 
 # ==================================================
-# ESCOLHER OS MELHORES JOGOS
+# ORDENAR RANKING
 # ==================================================
 
-def candidate_ranking(item):
+def ranking_key(item):
 
     return (
-        item["quality"],
+        item["potential"],
         item["target"],
+        item["shots"],
         item["dangerous"],
-        item["shots"]
+        item["corners"]
     )
 
 
-def select_best_candidates(candidates):
-
-    candidates.sort(
-        key=candidate_ranking,
-        reverse=True
-    )
-
-    return candidates[:MAX_GAMES]
-
-
-# ==================================================
-# ESCOLHER O MELHOR MERCADO
-# ==================================================
-
-def select_best_market(candidate):
-
-    markets = candidate.get("markets", [])
-
-    if not markets:
-        return None
-
-    for market in markets:
-
-        if market.startswith("Mais de"):
-            return market
-
-    return markets[0]
-
-
-def explain_best_choice(candidate):
-
-    reasons = []
-
-    reasons.append(
-        f"Qualidade estatistica de {candidate['quality']}/6"
-    )
-
-    reasons.append(
-        f"{candidate['target']:.0f} remates enquadrados"
-    )
-
-    reasons.append(
-        f"{candidate['dangerous']:.0f} ataques perigosos"
-    )
-
-    reasons.append(
-        f"{candidate['shots']:.0f} remates totais"
-    )
-
-    return reasons
-
-
-# ==================================================
-# TOP 3 MELHORES ESCOLHAS
-# ==================================================
-
-def get_top_selections(candidates):
+def rank_candidates(candidates):
 
     ranked = sorted(
         candidates,
-        key=candidate_ranking,
+        key=ranking_key,
         reverse=True
     )
 
-    top_selections = []
-
-    for candidate in ranked[:MAX_GAMES]:
-
-        market = select_best_market(candidate)
-
-        if not market:
-            continue
-
-        top_selections.append({
-            "fixture_id": candidate["fixture_id"],
-            "name": candidate["name"],
-            "market": market,
-            "quality": candidate["quality"],
-            "minute": candidate["minute"],
-            "score": candidate["score"],
-            "reasons": explain_best_choice(candidate),
-            "target": candidate["target"],
-            "dangerous": candidate["dangerous"],
-            "shots": candidate["shots"]
-        })
-
-    return top_selections
+    return ranked[:MAX_RANKED_GAMES]
 
 
 # ==================================================
-# PREVENIR REPETICOES - GOLOS
+# CONSTRUIR MENSAGEM TELEGRAM
 # ==================================================
 
-def is_ticket_new(candidates, history):
+def build_ranking_message(ranked, total_live, total_analyzed):
 
-    used = set(
-        history.get("used_fixtures", [])
-    )
-
-    for candidate in candidates:
-
-        if candidate["fixture_id"] in used:
-            return False
-
-    return True
-
-
-# ==================================================
-# MENSAGEM TELEGRAM - GOLOS
-# ==================================================
-
-def build_message(candidates):
-
-    top = get_top_selections(candidates)
+    now = now_utc().strftime("%H:%M UTC")
 
     lines = [
-        "🟢 <b>ALL GREEN POWER</b>",
+        "🟢 <b>ALL GREEN — RANKING LIVE</b>",
         "",
-        "🔥 <b>BOLETIM LIVE</b>",
+        f"🕒 Atualizado: {now}",
+        f"⚽ Jogos ao vivo recebidos: {total_live}",
+        f"📊 Jogos analisados: {total_analyzed}",
         "",
-        "📊 Jogos aprovados pelo motor estatistico:",
-        ""
+        "🏆 <b>JOGOS COM MAIOR POTENCIAL DE MAIS UM GOLO</b>",
+        "",
+        "━━━━━━━━━━━━━━━━━━"
     ]
 
-    for index, selection in enumerate(
-        candidates,
-        start=1
-    ):
+    for index, item in enumerate(ranked, start=1):
+
+        if index == 1:
+            position = "🥇 1.º"
+        elif index == 2:
+            position = "🥈 2.º"
+        elif index == 3:
+            position = "🥉 3.º"
+        else:
+            position = f"🔹 {index}.º"
 
         lines.extend([
-            f"⚽ <b>JOGO {index}</b>",
-            html.escape(selection["name"]),
-            f"Resultado: {selection['score']}",
-            f"Minuto: {selection['minute']}'",
-            "Mercados sugeridos:"
-        ])
-
-        for market in selection["markets"]:
-
-            lines.append(
-                f"• {html.escape(market)}"
-            )
-
-        lines.extend([
-            f"Indicadores: <b>{selection['quality']}/6</b>",
-            f"Ataques perigosos: {selection['dangerous']:.0f}",
-            f"Remates enquadrados: {selection['target']:.0f}",
-            f"Total de remates: {selection['shots']:.0f}",
-            ""
-        ])
-
-    lines.extend([
-        "━━━━━━━━━━━━━━━━━━",
-        "🏆 <b>TOP 3 MELHORES ESCOLHAS</b>",
-        "━━━━━━━━━━━━━━━━━━",
-        ""
-    ])
-
-    for index, selection in enumerate(
-        top,
-        start=1
-    ):
-
-        lines.extend([
-            f"🎯 <b>{index}.ª ESCOLHA</b>",
-            html.escape(selection["name"]),
-            f"Resultado: {selection['score']}",
-            f"Minuto: {selection['minute']}'",
-            f"Mercado escolhido: <b>{html.escape(selection['market'])}</b>",
-            f"Qualidade: <b>{selection['quality']}/6</b>",
             "",
-            "🧠 <b>Porque foi selecionada:</b>"
+            f"<b>{position} LUGAR</b>",
+            f"⚽ <b>{html.escape(item['name'])}</b>",
+            f"Resultado: <b>{item['score']}</b>",
+            f"Minuto: {item['minute']}'",
+            "",
+            f"🟢 Índice de potencial: <b>{item['potential']:.2f}/10</b>",
+            "",
+            f"🎯 Remates enquadrados: {item['target']:.0f}",
+            f"⚽ Remates totais: {item['shots']:.0f}",
+            f"🔥 Ataques perigosos: {item['dangerous']:.0f}",
+            f"🚩 Cantos: {item['corners']:.0f}",
+            "",
+            "━━━━━━━━━━━━━━━━━━"
         ])
 
-        for reason in selection["reasons"]:
-
-            lines.append(
-                f"• {html.escape(reason)}"
-            )
-
-        lines.append("")
-
     lines.extend([
-        "━━━━━━━━━━━━━━━━━━",
-        f"🎮 <b>Jogos no boletim: {len(candidates)}/3</b>",
-        f"🏆 <b>Melhores escolhas: {len(top)}/3</b>",
-        "━━━━━━━━━━━━━━━━━━",
         "",
-        "🧠 ALL GREEN POWER",
-        "Selecao automatica por criterios estatisticos.",
+        "🧠 <b>Como funciona o ranking</b>",
+        "A classificação considera remates enquadrados,",
+        "remates totais, ataques perigosos, cantos,",
+        "minuto e diferença no resultado.",
         "",
-        "ℹ️ As odds nao sao consultadas pelo bot.",
-        "Confirma as odds e avalia o risco antes de apostar.",
-        "⚠️ Nao existe garantia de acerto.",
+        "⚠️ O índice é uma pontuação estatística,",
+        "não uma percentagem de probabilidade real.",
+        "Não existe garantia de que saia mais um golo.",
         "",
-        "Nota: a classificacao reflete os indicadores observados,",
-        "nao uma probabilidade de acerto comprovada."
+        "🟢 <b>ALL GREEN</b>"
     ])
 
     return "\n".join(lines)
@@ -1210,27 +727,32 @@ def build_message(candidates):
 def main():
 
     print("==============================================")
-    print("          ALL GREEN POWER + CORNER GREEN")
+    print("          ALL GREEN - RANKING LIVE")
     print("==============================================")
     print("Mercado: Futebol ao vivo")
+    print("Objetivo: Mais um golo")
     print("Consulta de odds: DESATIVADA")
-    print("Analise de golos: TODOS OS JOGOS ELEGIVEIS")
-    print("Maximo de jogos no boletim:", MAX_GAMES)
-    print("Qualidade minima:", MIN_QUALITY_SCORE, "/6")
-    print("TOP 3: ATIVO")
-    print("CORNER GREEN: ATIVO")
+    print("Minuto minimo:", MIN_MINUTE)
+    print("Minuto maximo:", MAX_MINUTE)
+    print("Maximo de jogos no ranking:", MAX_RANKED_GAMES)
+    print("Boletins e multiplas: DESATIVADOS")
+    print("CORNER GREEN: DESATIVADO")
     print("==============================================")
 
     if not API_KEY:
-        raise Exception("FOOTBALL_API_KEY/GOAL_API_KEY em falta.")
+        raise Exception(
+            "FOOTBALL_API_KEY/GOAL_API_KEY em falta."
+        )
 
     if not BOT_TOKEN:
-        raise Exception("TELEGRAM_BOT_TOKEN em falta.")
+        raise Exception(
+            "TELEGRAM_BOT_TOKEN em falta."
+        )
 
     if not CHAT_ID:
-        raise Exception("TELEGRAM_CHAT_ID em falta.")
-
-    history = load_history()
+        raise Exception(
+            "TELEGRAM_CHAT_ID em falta."
+        )
 
     # ----------------------------------------------
     # OBTER JOGOS
@@ -1238,36 +760,19 @@ def main():
 
     matches = get_live_matches()
 
-    print("Jogos ao vivo recebidos pela API:", len(matches))
+    print(
+        "\nJogos ao vivo recebidos pela API:",
+        len(matches)
+    )
 
     if not matches:
 
         print("Sem jogos ao vivo.")
-        save_history(history)
         return
 
-    # Cache partilhada para evitar pedidos duplicados
-    # quando o mesmo jogo e analisado pelos dois motores.
-
-    stats_cache = {}
-
     # ----------------------------------------------
-    # EXECUTAR CORNER GREEN
+    # PREPARAR JOGOS ELEGIVEIS
     # ----------------------------------------------
-
-    run_corner_engine(
-        matches,
-        history,
-        stats_cache
-    )
-
-    # ----------------------------------------------
-    # PREPARAR JOGOS PARA MOTOR DE GOLOS
-    # ----------------------------------------------
-
-    used = set(
-        history.get("used_fixtures", [])
-    )
 
     eligible = []
 
@@ -1278,9 +783,6 @@ def main():
         if not fixture_id or fixture_id == "None":
             continue
 
-        if fixture_id in used:
-            continue
-
         minute = get_match_minute(match)
 
         if minute is None:
@@ -1289,101 +791,91 @@ def main():
         if not MIN_MINUTE <= minute <= MAX_MINUTE:
             continue
 
-        period = get_match_period(match)
-
-        if any(
-            word in period
-            for word in [
-                "EXTRA",
-                "PENALTY",
-                "FINISHED",
-                "HALF_TIME"
-            ]
-        ):
+        if not is_valid_live_period(match):
             continue
 
         eligible.append(match)
 
-    print("\nJogos elegiveis para GOLOS:", len(eligible))
+    print(
+        "Jogos elegiveis para analise:",
+        len(eligible)
+    )
 
     if not eligible:
 
-        print("Nenhum jogo elegivel para golos.")
-        save_history(history)
+        print("Nenhum jogo dentro da janela de analise.")
+
+        send_telegram(
+            "🟢 <b>ALL GREEN — RANKING LIVE</b>\n\n"
+            "Neste momento nao existem jogos elegiveis "
+            "para analise."
+        )
+
         return
 
     # ----------------------------------------------
-    # ANALISAR TODOS OS JOGOS ELEGIVEIS
+    # ANALISAR TODOS OS JOGOS
     # ----------------------------------------------
 
-    all_candidates = []
+    candidates = []
     analyzed = 0
     failed = 0
 
-    for match in eligible:
+    stats_cache = {}
+
+    for index, match in enumerate(eligible, start=1):
 
         fixture_id = str(match["id"])
 
         home, away = get_team_names(match)
 
+        minute = get_match_minute(match)
+
         print(
-            f"\nA analisar jogo {analyzed + 1}/{len(eligible)}:",
+            f"\nA analisar jogo {index}/{len(eligible)}:",
             home,
             "-",
-            away
+            away,
+            "|",
+            minute,
+            "'"
         )
 
         try:
 
-            if fixture_id not in stats_cache:
+            stats = get_statistics(fixture_id)
 
-                stats_cache[fixture_id] = get_statistics(
-                    fixture_id
-                )
-
-            stats = stats_cache[fixture_id]
-
-            if stats is None:
+            if stats is None or not stats["has_data"]:
 
                 print("Sem estatisticas validas.")
-                analyzed += 1
                 failed += 1
-                continue
-
-            quality = analyze_quality(
-                match,
-                stats
-            )
-
-            if quality is None:
-
-                print("Qualidade insuficiente.")
-                print("Estatisticas:", stats)
-
                 analyzed += 1
                 continue
-
-            print(
-                "Qualidade:",
-                quality["score"],
-                "/6"
-            )
 
             candidate = create_candidate(
-                fixture_id,
                 match,
-                quality,
                 stats
             )
 
-            all_candidates.append(candidate)
-
-            print(
-                "Mercados sugeridos:",
-                candidate["markets"]
-            )
+            candidates.append(candidate)
 
             analyzed += 1
+
+            print(
+                "Indice de potencial:",
+                candidate["potential"],
+                "/10"
+            )
+
+            print(
+                "Estatisticas:",
+                {
+                    "dangerous": stats["dangerous"],
+                    "target": stats["target"],
+                    "shots": stats["shots"],
+                    "corners": stats["corners"]
+                }
+            )
 
         except Exception as error:
 
@@ -1393,110 +885,72 @@ def main():
                 str(error)
             )
 
-            analyzed += 1
             failed += 1
-            continue
+            analyzed += 1
 
     # ----------------------------------------------
-    # RESUMO DA ANALISE
+    # RESUMO
     # ----------------------------------------------
 
     print("\n==============================================")
-    print("RESUMO DA ANALISE GOLOS")
+    print("RESUMO DA ANALISE")
     print("==============================================")
+    print("Jogos recebidos:", len(matches))
     print("Jogos elegiveis:", len(eligible))
     print("Jogos analisados:", analyzed)
     print("Falhas/sem estatisticas:", failed)
-    print("Jogos aprovados:", len(all_candidates))
+    print("Jogos com dados:", len(candidates))
     print("==============================================")
 
     # ----------------------------------------------
-    # ESCOLHER OS 3 MELHORES
+    # ORDENAR JOGOS
     # ----------------------------------------------
 
-    candidates = select_best_candidates(
-        all_candidates
-    )
+    ranked = rank_candidates(candidates)
 
-    print(
-        "\nJogos selecionados para o boletim:",
-        len(candidates)
-    )
+    if not ranked:
 
-    if not candidates:
+        print("Nao existem jogos com estatisticas suficientes.")
 
-        print("Sem selecoes com qualidade suficiente.")
-        save_history(history)
-        return
-
-    # ----------------------------------------------
-    # IDENTIFICAR TOP 3
-    # ----------------------------------------------
-
-    top = get_top_selections(candidates)
-
-    print("\nTOP 3 MELHORES ESCOLHAS:")
-
-    for index, selection in enumerate(
-        top,
-        start=1
-    ):
-
-        print(
-            f"{index}.",
-            selection["name"],
-            "|",
-            selection["market"],
-            "|",
-            selection["quality"],
-            "/6"
+        send_telegram(
+            "🟢 <b>ALL GREEN — RANKING LIVE</b>\n\n"
+            "Foram encontrados jogos ao vivo, mas nao "
+            "existem estatisticas suficientes para criar "
+            "um ranking fiavel neste momento."
         )
 
-    # ----------------------------------------------
-    # PREVENIR REPETICOES
-    # ----------------------------------------------
-
-    if not is_ticket_new(candidates, history):
-
-        print("Boletim com jogos ja utilizados.")
-        save_history(history)
         return
+
+    # ----------------------------------------------
+    # MOSTRAR RANKING NO LOG
+    # ----------------------------------------------
 
     print("\n==============================================")
-    print("BOLETIM ENCONTRADO")
-    print("Jogos:", len(candidates))
-    print("TOP escolhas:", len(top))
+    print("RANKING DE POTENCIAL DE MAIS UM GOLO")
     print("==============================================")
 
-    # ----------------------------------------------
-    # ENVIAR PARA TELEGRAM
-    # ----------------------------------------------
+    for index, item in enumerate(ranked, start=1):
 
-    message = build_message(candidates)
-
-    send_telegram(message)
-
-    # Guardar apenas depois do envio confirmado.
-
-    for selection in candidates:
-
-        history["used_fixtures"].append(
-            selection["fixture_id"]
+        print(
+            f"{index}. {item['name']} | "
+            f"{item['score']} | "
+            f"{item['minute']}' | "
+            f"{item['potential']}/10"
         )
 
-    history["sent_tickets"].append({
-        "date": now_iso(),
-        "games": len(candidates),
-        "eligible_games": len(eligible),
-        "analyzed_games": analyzed,
-        "top_selections": top,
-        "selections": candidates,
-        "status": "ENVIADO"
-    })
+    # ----------------------------------------------
+    # ENVIAR RANKING PARA TELEGRAM
+    # ----------------------------------------------
 
-    save_history(history)
+    message = build_ranking_message(
+        ranked,
+        len(matches),
+        analyzed
+    )
 
-    print("\nBOLETIM ENVIADO COM SUCESSO.")
+    send_long_message(message)
+
+    print("\nRANKING ENVIADO COM SUCESSO.")
 
 
 # ==================================================
@@ -1511,7 +965,7 @@ if __name__ == "__main__":
 
     except Exception as error:
 
-        print("\nERRO GERAL ALL GREEN POWER:")
+        print("\nERRO GERAL ALL GREEN:")
         print(str(error))
 
         raise
