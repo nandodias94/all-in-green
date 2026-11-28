@@ -971,6 +971,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-28T00:08:38.548323+00:00",
+      "games": 1,
+      "eligible_games": 3,
+      "analyzed_games": 3,
+      "top_selections": [
+        {
+          "fixture_id": "cmwjzwva44yf7od08qd4ql3hc",
+          "name": "Vila Nova - Atlético Goianiense",
+          "market": "Mais de 0.5 golos",
+          "quality": 5,
+          "minute": 47,
+          "score": "0-0",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "5 remates enquadrados",
+            "31 ataques perigosos",
+            "5 remates totais"
+          ],
+          "target": 5.0,
+          "dangerous": 31.0,
+          "shots": 5.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmwjzwva44yf7od08qd4ql3hc",
+          "name": "Vila Nova - Atlético Goianiense",
+          "markets": [
+            "Mais de 0.5 golos"
+          ],
+          "quality": 5,
+          "minute": 47,
+          "score": "0-0",
+          "dangerous": 31.0,
+          "target": 5.0,
+          "shots": 5.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -998,9 +1045,10 @@
     "cmu74jcwpp0ntqu07z122jq5i",
     "cmu74jckvp0j6qu0794ix8yfl",
     "cmu74iu56ov1vqu074r3ykjsi",
-    "cmv6d40kwmcino2075my5m12r"
+    "cmv6d40kwmcino2075my5m12r",
+    "cmwjzwva44yf7od08qd4ql3hc"
   ],
-  "updated": "2026-11-28T00:05:18.672486+00:00",
+  "updated": "2026-11-28T00:08:38.548350+00:00",
   "sent_corner_alerts": [
     "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF"
   ]
