@@ -1412,7 +1412,7 @@
     "cmu74iyb1ow9oqu07fis0ubk6",
     "cmu74j4jyoy6yqu073b6bsdpo"
   ],
-  "updated": "2026-11-28T13:43:05.642432+00:00",
+  "updated": "2026-11-28T13:47:33.629746+00:00",
   "sent_corner_alerts": [
     "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF",
     "cmu74iu56ov1vqu074r3ykjsi:SECOND_HALF",
@@ -1421,6 +1421,7 @@
     "cmv6d40kwmcino2075my5m12r:SECOND_HALF",
     "cmu74jb3vp012qu07tpkazipo:SECOND_HALF",
     "cmu74jb4yp01equ07mffl6r4a:SECOND_HALF",
-    "cmu74ixpzow3iqu0763vsca4g:FIRST_HALF"
+    "cmu74ixpzow3iqu0763vsca4g:FIRST_HALF",
+    "cmu74iyb1ow9oqu07fis0ubk6:SECOND_HALF"
   ]
 }
