@@ -1,3 +1,4 @@
+
 import os
 import re
 import html
@@ -8,8 +9,8 @@ from datetime import datetime, timezone
 # ==================================================
 # ALL GREEN - RANKING LIVE
 # FUTEBOL AO VIVO
-# ORDENA OS JOGOS COM MAIOR POTENCIAL DE MAIS UM GOLO
-# SEM BOLETINS, SEM MULTIPLAS E SEM CONSULTA DE ODDS
+# POTENCIAL DE MAIS UM GOLO
+# SEM BOLETINS, MULTIPLAS OU ODDS
 # ==================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -31,6 +32,7 @@ REQUEST_TIMEOUT = 20
 MIN_MINUTE = 15
 MAX_MINUTE = 85
 
+MIN_POTENTIAL = 7.0
 MAX_RANKED_GAMES = 10
 
 # ==================================================
@@ -48,7 +50,6 @@ HEADERS = {
 # ==================================================
 
 def now_utc():
-
     return datetime.now(timezone.utc)
 
 
@@ -122,9 +123,6 @@ def send_telegram(message):
 
 
 def send_long_message(message):
-
-    # O Telegram aceita mensagens ate 4096 caracteres.
-    # Dividimos antes do limite para evitar erros.
 
     max_length = 3900
 
@@ -460,10 +458,6 @@ def get_statistics(fixture_id):
             corners = total
             found_corners = True
 
-    # Se a API nao fornecer remates totais,
-    # tentamos obter o valor atraves dos remates
-    # enquadrados e desenquadrados.
-
     if not found_shots:
 
         total_shots = target + off_target
@@ -497,45 +491,35 @@ def calculate_potential(match, stats):
 
     difference = abs(home_score - away_score)
 
-    # ------------------------------------------------
     # 1. REMATES ENQUADRADOS - MAXIMO 3 PONTOS
-    # ------------------------------------------------
 
     target_points = min(
         stats["target"] / 6,
         1
     ) * 3
 
-    # ------------------------------------------------
     # 2. REMATES TOTAIS - MAXIMO 2 PONTOS
-    # ------------------------------------------------
 
     shots_points = min(
         stats["shots"] / 15,
         1
     ) * 2
 
-    # ------------------------------------------------
     # 3. ATAQUES PERIGOSOS - MAXIMO 1.5 PONTOS
-    # ------------------------------------------------
 
     dangerous_points = min(
         stats["dangerous"] / 60,
         1
     ) * 1.5
 
-    # ------------------------------------------------
     # 4. CANTOS - MAXIMO 1 PONTO
-    # ------------------------------------------------
 
     corners_points = min(
         stats["corners"] / 10,
         1
     ) * 1
 
-    # ------------------------------------------------
     # 5. MINUTO DO JOGO - MAXIMO 1.5 PONTOS
-    # ------------------------------------------------
 
     if 50 <= minute <= 78:
         minute_points = 1.5
@@ -549,9 +533,7 @@ def calculate_potential(match, stats):
     else:
         minute_points = 0.25
 
-    # ------------------------------------------------
     # 6. CONTEXTO DO RESULTADO - MAXIMO 1 PONTO
-    # ------------------------------------------------
 
     if difference == 0:
         result_points = 1.0
@@ -568,9 +550,7 @@ def calculate_potential(match, stats):
     else:
         result_points = 0.0
 
-    # ------------------------------------------------
     # SOMA FINAL
-    # ------------------------------------------------
 
     total = (
         target_points
@@ -598,6 +578,24 @@ def calculate_potential(match, stats):
 
 
 # ==================================================
+# CLASSIFICACAO DO POTENCIAL
+# ==================================================
+
+def get_potential_label(potential):
+
+    if potential >= 9.0:
+        return "MUITO ALTO 🔥"
+
+    elif potential >= 8.0:
+        return "ALTO 🟢"
+
+    elif potential >= 7.0:
+        return "INTERESSANTE 🟡"
+
+    return "ABAIXO DO LIMITE"
+
+
+# ==================================================
 # CRIAR CANDIDATO
 # ==================================================
 
@@ -621,6 +619,9 @@ def create_candidate(match, stats):
             f"{quality['away_score']}"
         ),
         "potential": quality["potential"],
+        "label": get_potential_label(
+            quality["potential"]
+        ),
         "dangerous": stats["dangerous"],
         "target": stats["target"],
         "shots": stats["shots"],
@@ -646,13 +647,44 @@ def ranking_key(item):
 
 def rank_candidates(candidates):
 
+    # FILTRO MINIMO DE 7.0/10
+
+    approved = [
+        item for item in candidates
+        if item["potential"] >= MIN_POTENTIAL
+    ]
+
     ranked = sorted(
-        candidates,
+        approved,
         key=ranking_key,
         reverse=True
     )
 
     return ranked[:MAX_RANKED_GAMES]
+
+
+# ==================================================
+# MENSAGEM QUANDO NAO HA JOGOS APROVADOS
+# ==================================================
+
+def build_no_signals_message(total_live, total_analyzed):
+
+    now = now_utc().strftime("%H:%M UTC")
+
+    return (
+        "🟢 <b>ALL GREEN — RANKING LIVE</b>\n\n"
+        f"🕒 Atualizado: {now}\n"
+        f"⚽ Jogos ao vivo recebidos: {total_live}\n"
+        f"📊 Jogos analisados: {total_analyzed}\n\n"
+        "🔍 <b>Nenhum jogo aprovado neste momento.</b>\n\n"
+        f"O índice mínimo exigido é "
+        f"<b>{MIN_POTENTIAL:.1f}/10</b>.\n\n"
+        "Não foram encontrados jogos com indicadores "
+        "suficientes para entrar no ranking.\n\n"
+        "🧠 O ALL GREEN mantém-se seletivo e "
+        "não apresenta jogos abaixo do limite.\n\n"
+        "🟢 <b>ALL GREEN</b>"
+    )
 
 
 # ==================================================
@@ -669,6 +701,7 @@ def build_ranking_message(ranked, total_live, total_analyzed):
         f"🕒 Atualizado: {now}",
         f"⚽ Jogos ao vivo recebidos: {total_live}",
         f"📊 Jogos analisados: {total_analyzed}",
+        f"🎯 Índice mínimo: {MIN_POTENTIAL:.1f}/10",
         "",
         "🏆 <b>JOGOS COM MAIOR POTENCIAL DE MAIS UM GOLO</b>",
         "",
@@ -694,6 +727,7 @@ def build_ranking_message(ranked, total_live, total_analyzed):
             f"Minuto: {item['minute']}'",
             "",
             f"🟢 Índice de potencial: <b>{item['potential']:.2f}/10</b>",
+            f"📊 Classificação: <b>{item['label']}</b>",
             "",
             f"🎯 Remates enquadrados: {item['target']:.0f}",
             f"⚽ Remates totais: {item['shots']:.0f}",
@@ -705,10 +739,13 @@ def build_ranking_message(ranked, total_live, total_analyzed):
 
     lines.extend([
         "",
-        "🧠 <b>Como funciona o ranking</b>",
-        "A classificação considera remates enquadrados,",
-        "remates totais, ataques perigosos, cantos,",
-        "minuto e diferença no resultado.",
+        "🧠 <b>CLASSIFICACAO</b>",
+        "🔥 9,0 a 10,0 — Potencial muito alto",
+        "🟢 8,0 a 8,9 — Potencial alto",
+        "🟡 7,0 a 7,9 — Potencial interessante",
+        "",
+        "São apresentados apenas jogos com índice",
+        "igual ou superior a 7,0/10.",
         "",
         "⚠️ O índice é uma pontuação estatística,",
         "não uma percentagem de probabilidade real.",
@@ -734,7 +771,8 @@ def main():
     print("Consulta de odds: DESATIVADA")
     print("Minuto minimo:", MIN_MINUTE)
     print("Minuto maximo:", MAX_MINUTE)
-    print("Maximo de jogos no ranking:", MAX_RANKED_GAMES)
+    print("Potencial minimo:", MIN_POTENTIAL)
+    print("Maximo de jogos:", MAX_RANKED_GAMES)
     print("Boletins e multiplas: DESATIVADOS")
     print("CORNER GREEN: DESATIVADO")
     print("==============================================")
@@ -754,9 +792,7 @@ def main():
             "TELEGRAM_CHAT_ID em falta."
         )
 
-    # ----------------------------------------------
     # OBTER JOGOS
-    # ----------------------------------------------
 
     matches = get_live_matches()
 
@@ -768,11 +804,15 @@ def main():
     if not matches:
 
         print("Sem jogos ao vivo.")
+
+        send_telegram(
+            "🟢 <b>ALL GREEN — RANKING LIVE</b>\n\n"
+            "Neste momento nao existem jogos ao vivo."
+        )
+
         return
 
-    # ----------------------------------------------
     # PREPARAR JOGOS ELEGIVEIS
-    # ----------------------------------------------
 
     eligible = []
 
@@ -808,20 +848,17 @@ def main():
         send_telegram(
             "🟢 <b>ALL GREEN — RANKING LIVE</b>\n\n"
             "Neste momento nao existem jogos elegiveis "
-            "para analise."
+            "entre os minutos "
+            f"{MIN_MINUTE} e {MAX_MINUTE}."
         )
 
         return
 
-    # ----------------------------------------------
     # ANALISAR TODOS OS JOGOS
-    # ----------------------------------------------
 
     candidates = []
     analyzed = 0
     failed = 0
-
-    stats_cache = {}
 
     for index, match in enumerate(eligible, start=1):
 
@@ -877,6 +914,11 @@ def main():
                 }
             )
 
+            if candidate["potential"] >= MIN_POTENTIAL:
+                print("APROVADO PARA O RANKING.")
+            else:
+                print("REJEITADO: abaixo de 7.0.")
+
         except Exception as error:
 
             print(
@@ -888,9 +930,7 @@ def main():
             failed += 1
             analyzed += 1
 
-    # ----------------------------------------------
     # RESUMO
-    # ----------------------------------------------
 
     print("\n==============================================")
     print("RESUMO DA ANALISE")
@@ -902,28 +942,34 @@ def main():
     print("Jogos com dados:", len(candidates))
     print("==============================================")
 
-    # ----------------------------------------------
-    # ORDENAR JOGOS
-    # ----------------------------------------------
+    # ORDENAR E FILTRAR
 
     ranked = rank_candidates(candidates)
 
+    print(
+        "Jogos aprovados com potencial >= 7.0:",
+        len(ranked)
+    )
+
+    # SEM JOGOS APROVADOS
+
     if not ranked:
 
-        print("Nao existem jogos com estatisticas suficientes.")
-
-        send_telegram(
-            "🟢 <b>ALL GREEN — RANKING LIVE</b>\n\n"
-            "Foram encontrados jogos ao vivo, mas nao "
-            "existem estatisticas suficientes para criar "
-            "um ranking fiavel neste momento."
+        print(
+            "Nenhum jogo atingiu o potencial minimo de",
+            MIN_POTENTIAL
         )
+
+        message = build_no_signals_message(
+            len(matches),
+            analyzed
+        )
+
+        send_telegram(message)
 
         return
 
-    # ----------------------------------------------
     # MOSTRAR RANKING NO LOG
-    # ----------------------------------------------
 
     print("\n==============================================")
     print("RANKING DE POTENCIAL DE MAIS UM GOLO")
@@ -935,12 +981,11 @@ def main():
             f"{index}. {item['name']} | "
             f"{item['score']} | "
             f"{item['minute']}' | "
-            f"{item['potential']}/10"
+            f"{item['potential']}/10 | "
+            f"{item['label']}"
         )
 
-    # ----------------------------------------------
     # ENVIAR RANKING PARA TELEGRAM
-    # ----------------------------------------------
 
     message = build_ranking_message(
         ranked,
