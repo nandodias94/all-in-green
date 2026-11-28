@@ -1148,6 +1148,53 @@
         }
       ],
       "status": "ENVIADO"
+    },
+    {
+      "date": "2026-11-28T11:59:35.605674+00:00",
+      "games": 1,
+      "eligible_games": 21,
+      "analyzed_games": 21,
+      "top_selections": [
+        {
+          "fixture_id": "cmu74jb3vp012qu07tpkazipo",
+          "name": "Bandırmaspor - Batman Petrolspor",
+          "market": "Mais de 3.5 golos",
+          "quality": 5,
+          "minute": 70,
+          "score": "1-2",
+          "reasons": [
+            "Qualidade estatistica de 5/6",
+            "5 remates enquadrados",
+            "126 ataques perigosos",
+            "5 remates totais"
+          ],
+          "target": 5.0,
+          "dangerous": 126.0,
+          "shots": 5.0
+        }
+      ],
+      "selections": [
+        {
+          "fixture_id": "cmu74jb3vp012qu07tpkazipo",
+          "name": "Bandırmaspor - Batman Petrolspor",
+          "markets": [
+            "Mais de 3.5 golos"
+          ],
+          "quality": 5,
+          "minute": 70,
+          "score": "1-2",
+          "dangerous": 126.0,
+          "target": 5.0,
+          "shots": 5.0,
+          "reasons": [
+            "Ataques perigosos",
+            "Remates enquadrados",
+            "Janela temporal",
+            "Resultado equilibrado"
+          ]
+        }
+      ],
+      "status": "ENVIADO"
     }
   ],
   "used_fixtures": [
@@ -1179,14 +1226,17 @@
     "cmwjzwva44yf7od08qd4ql3hc",
     "cmu74iwjrovsfqu07ow8xt0yt",
     "cmu74j2yjoxriqu07zcd2djwm",
-    "cmu74j305oxrmqu07b19uxrnp"
+    "cmu74j305oxrmqu07b19uxrnp",
+    "cmu74jb3vp012qu07tpkazipo"
   ],
-  "updated": "2026-11-28T10:38:04.927928+00:00",
+  "updated": "2026-11-28T11:59:35.605688+00:00",
   "sent_corner_alerts": [
     "cmu74iu56ov1vqu074r3ykjsi:FIRST_HALF",
     "cmu74iu56ov1vqu074r3ykjsi:SECOND_HALF",
     "cmwjzwva44yf7od08qd4ql3hc:SECOND_HALF",
     "cmu74jckvp0j6qu0794ix8yfl:SECOND_HALF",
-    "cmv6d40kwmcino2075my5m12r:SECOND_HALF"
+    "cmv6d40kwmcino2075my5m12r:SECOND_HALF",
+    "cmu74jb3vp012qu07tpkazipo:SECOND_HALF",
+    "cmu74jb4yp01equ07mffl6r4a:SECOND_HALF"
   ]
 }
