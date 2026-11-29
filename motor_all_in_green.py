@@ -1,4 +1,3 @@
-
 import os
 import json
 import html
@@ -10,13 +9,10 @@ from datetime import datetime, timezone, timedelta
 
 # ==========================================================
 # ALL GREEN - MOTOR TRIPLO
-#
 # MOTOR 1: ALL GREEN 45-65
 # MOTOR 2: ALL GREEN OVER 0.5 HT
 # MOTOR 3: GOLO LIMITE
-#
-# GOAL API + TELEGRAM
-# SEM ODDS | SEM MULTIPLAS
+# GOAL API + TELEGRAM | SEM ODDS | SEM MULTIPLAS
 # ==========================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -25,71 +21,41 @@ API_KEY = (
     os.getenv("FOOTBALL_API_KEY", "").strip()
     or os.getenv("GOAL_API_KEY", "").strip()
 )
-
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
-
 REQUEST_TIMEOUT = 20
 
-# ==========================================================
-# MOTOR 1 - ALL GREEN 45-65
-# ==========================================================
-
+# MOTOR 1
 MIN_MINUTE = 45
 MAX_MINUTE = 65
-
 MIN_COMBINED_AVERAGE = 1.0
-
 RECENT_MATCHES = 3
-
 MAX_HISTORY_REQUESTS = 20
 
-# ==========================================================
-# MOTOR 2 - OVER 0.5 HT
-# ==========================================================
-
+# MOTOR 2
 HT_MIN_MINUTE = 14
 HT_MAX_MINUTE = 25
-
 HT_RECENT_MATCHES = 10
-
 HT_MIN_GOALS_AVERAGE = 0.70
 HT_MIN_OVER_PROBABILITY = 70.0
-
 MAX_OVER05_API_REQUESTS = 12
 
-# ==========================================================
-# MOTOR 3 - GOLO LIMITE
-# ==========================================================
-
+# MOTOR 3
 GL_MIN_MINUTE = 60
 GL_MAX_MINUTE = 65
-
 GL_MIN_POSSESSION = 65.0
 GL_MIN_SHOTS = 5
 GL_MIN_SHOTS_ON_TARGET = 1
 GL_MIN_CORNERS = 2
-
-# Limite próprio de pedidos de estatísticas por execução.
 MAX_GOLO_LIMITE_API_REQUESTS = 15
-
-# Cache curto para não repetir pedidos de estatísticas.
 GOLO_LIMITE_CACHE_MINUTES = 3
 
-# ==========================================================
-# CACHE E ESTADO
-# ==========================================================
-
+# ESTADO
 CACHE_HOURS = 12
-
 STATE_FILE = "all_green_45_state.json"
 
-# ==========================================================
-# SESSÃO API
-# ==========================================================
-
+# SESSAO API
 session = requests.Session()
-
 session.headers.update({
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",
@@ -107,7 +73,6 @@ goal_limit_api_requests = 0
 # ==========================================================
 
 def load_state():
-
     default_state = {
         "sent_fixtures": [],
         "team_cache": {},
@@ -122,7 +87,6 @@ def load_state():
         return default_state
 
     try:
-
         with open(STATE_FILE, "r", encoding="utf-8") as file:
             state = json.load(file)
 
@@ -130,25 +94,14 @@ def load_state():
             state.setdefault(key, value)
 
         return state
-
     except (OSError, ValueError):
-
         return default_state
 
 
 def save_state(state):
-
     temporary = STATE_FILE + ".tmp"
-
     with open(temporary, "w", encoding="utf-8") as file:
-
-        json.dump(
-            state,
-            file,
-            ensure_ascii=False,
-            indent=2
-        )
-
+        json.dump(state, file, ensure_ascii=False, indent=2)
     os.replace(temporary, STATE_FILE)
 
 
@@ -157,97 +110,63 @@ def save_state(state):
 # ==========================================================
 
 def goal_get(endpoint, params=None, budget="general"):
-
     global api_requests
     global legacy_history_requests
     global over05_api_requests
     global goal_limit_api_requests
 
-    if budget == "legacy":
+    if budget == "legacy" and legacy_history_requests >= MAX_HISTORY_REQUESTS:
+        raise Exception("Limite interno de pedidos ALL GREEN 45-65.")
 
-        if legacy_history_requests >= MAX_HISTORY_REQUESTS:
-            raise Exception(
-                "Limite interno de pedidos ALL GREEN 45-65."
-            )
+    if budget == "over05" and over05_api_requests >= MAX_OVER05_API_REQUESTS:
+        raise Exception("Limite interno de pedidos OVER 0.5 HT.")
 
-    if budget == "over05":
-
-        if over05_api_requests >= MAX_OVER05_API_REQUESTS:
-            raise Exception(
-                "Limite interno de pedidos OVER 0.5 HT."
-            )
-
-    if budget == "goal_limit":
-
-        if goal_limit_api_requests >= MAX_GOLO_LIMITE_API_REQUESTS:
-            raise Exception(
-                "Limite interno de pedidos GOLO LIMITE."
-            )
-
-    url = BASE_URL + endpoint
+    if budget == "goal_limit" and goal_limit_api_requests >= MAX_GOLO_LIMITE_API_REQUESTS:
+        raise Exception("Limite interno de pedidos GOLO LIMITE.")
 
     response = session.get(
-        url,
+        BASE_URL + endpoint,
         params=params,
         timeout=REQUEST_TIMEOUT
     )
 
     api_requests += 1
-
     if budget == "legacy":
         legacy_history_requests += 1
-
     elif budget == "over05":
         over05_api_requests += 1
-
     elif budget == "goal_limit":
         goal_limit_api_requests += 1
 
     if response.status_code == 401:
         raise Exception("GOAL API: chave invalida.")
-
     if response.status_code == 403:
         raise Exception("GOAL API: acesso recusado.")
-
     if response.status_code == 429:
         raise Exception("GOAL API: limite de pedidos atingido.")
 
     response.raise_for_status()
-
     result = response.json()
 
     if isinstance(result, dict):
-
         if result.get("success") is False:
             raise Exception(str(result))
-
         return result.get("data", result)
 
     return result
 
 
 # ==========================================================
-# NORMALIZAÇÃO DE RESPOSTAS
+# NORMALIZACAO DE RESPOSTAS
 # ==========================================================
 
 def get_list(data):
-
     if isinstance(data, list):
         return data
 
     if isinstance(data, dict):
-
-        for key in (
-            "results",
-            "fixtures",
-            "matches",
-            "live",
-            "items",
-            "events"
-        ):
-
+        for key in ("results", "fixtures", "matches", "live", "items", "events"):
             value = data.get(key)
-
             if isinstance(value, list):
                 return value
 
@@ -255,27 +174,21 @@ def get_list(data):
 
 
 def number(value):
-
     if isinstance(value, dict):
         value = value.get("value", 0)
 
     try:
-        text = str(value).replace("%", "").replace(",", ".")
-        return float(text)
-
+        return float(str(value).replace("%", "").replace(",", "."))
     except (ValueError, TypeError):
         return 0.0
 
 
 def get_value(data, *keys):
-
     if not isinstance(data, dict):
         return None
 
     for key in keys:
-
         value = data.get(key)
-
         if value is not None:
             return value
 
@@ -283,74 +196,46 @@ def get_value(data, *keys):
 
 
 # ==========================================================
-# EQUIPAS
+# EQUIPAS E RESULTADOS
 # ==========================================================
 
 def get_team(match, side):
-
     return match.get(side + "Team", {})
 
 
 def get_team_id(match, side):
-
     team = get_team(match, side)
-
     if not isinstance(team, dict):
         team = {}
 
     return (
         team.get("id")
         or team.get("teamId")
-        or get_value(
-            match,
-            side + "TeamId",
-            side + "_team_id"
-        )
+        or get_value(match, side + "TeamId", side + "_team_id")
     )
 
 
 def get_team_name(match, side):
-
     team = get_team(match, side)
-
     if not isinstance(team, dict):
         team = {}
 
-    return (
-        team.get("name")
-        or match.get(side + "TeamName")
-        or "Desconhecida"
-    )
+    return team.get("name") or match.get(side + "TeamName") or "Desconhecida"
 
-
-# ==========================================================
-# RESULTADOS
-# ==========================================================
 
 def get_score(match):
-
     home = get_value(
-        match,
-        "homeTeamScore",
-        "homeScore",
-        "home_score",
+        match, "homeTeamScore", "homeScore", "home_score",
         "match_hometeam_score"
     )
-
     away = get_value(
-        match,
-        "awayTeamScore",
-        "awayScore",
-        "away_score",
+        match, "awayTeamScore", "awayScore", "away_score",
         "match_awayteam_score"
     )
 
     if home is None or away is None:
-
         score = match.get("score", {})
-
         if isinstance(score, dict):
-
             home = home if home is not None else score.get("home")
             away = away if away is not None else score.get("away")
 
@@ -359,39 +244,21 @@ def get_score(match):
 
     try:
         return int(float(home)), int(float(away))
-
     except (ValueError, TypeError):
         return None, None
 
 
 # ==========================================================
-# RELÓGIO E PERÍODO DO JOGO
+# RELOGIO E PERIODO
 # ==========================================================
 
 def get_match_minute(match):
-
-    minute = get_value(
-        match,
-        "matchMinute",
-        "matchElapsed",
-        "elapsed",
-        "minute"
-    )
+    minute = get_value(match, "matchMinute", "matchElapsed", "elapsed", "minute")
 
     if minute is None:
-
         clock = match.get("clock")
-
         if isinstance(clock, dict):
-
-            minute = get_value(
-                clock,
-                "matchMinute",
-                "matchElapsed",
-                "elapsed",
-                "minute"
-            )
-
+            minute = get_value(clock, "matchMinute", "matchElapsed", "elapsed", "minute")
         elif clock is not None:
             minute = clock
 
@@ -402,219 +269,116 @@ def get_match_minute(match):
         return None
 
     try:
-
         if isinstance(minute, str):
-
             minute = minute.replace("'", "").strip()
-
             if "+" in minute:
                 minute = minute.split("+")[0]
-
             if ":" in minute:
                 minute = minute.split(":")[0]
-
         return int(float(minute))
-
     except (ValueError, TypeError):
         return None
 
 
 def get_period(match):
-
     period = match.get("matchPeriod", "")
-
     if not period and isinstance(match.get("clock"), dict):
         period = match["clock"].get("period", "")
-
     return str(period).upper().replace(" ", "_")
 
 
 def is_first_half(match):
-
     return get_period(match) == "FIRST_HALF"
 
 
 def is_second_half(match):
-
     period = get_period(match)
-
-    status = str(
-        match.get("matchStatus", "")
-    ).upper().replace(" ", "_")
-
+    status = str(match.get("matchStatus", "")).upper().replace(" ", "_")
     return (
-        period in {
-            "SECOND_HALF",
-            "2ND_HALF",
-            "2H",
-            "SECONDHALF"
-        }
-        or status in {
-            "2H",
-            "SECOND_HALF",
-            "SECONDHALF"
-        }
+        period in {"SECOND_HALF", "2ND_HALF", "2H", "SECONDHALF"}
+        or status in {"2H", "SECOND_HALF", "SECONDHALF"}
     )
 
 
 def is_eligible_minute(match):
-
     minute = get_match_minute(match)
-
-    if minute is None:
-        return False
-
-    return (
-        MIN_MINUTE <= minute <= MAX_MINUTE
-        and is_second_half(match)
-    )
+    return minute is not None and MIN_MINUTE <= minute <= MAX_MINUTE and is_second_half(match)
 
 
 def is_eligible_ht_minute(match):
-
     minute = get_match_minute(match)
-
-    if minute is None:
-        return False
-
-    return (
-        HT_MIN_MINUTE <= minute <= HT_MAX_MINUTE
-        and is_first_half(match)
-    )
+    return minute is not None and HT_MIN_MINUTE <= minute <= HT_MAX_MINUTE and is_first_half(match)
 
 
 def is_eligible_goal_limit_minute(match):
-
     minute = get_match_minute(match)
+    return minute is not None and GL_MIN_MINUTE <= minute <= GL_MAX_MINUTE and is_second_half(match)
 
-    if minute is None:
-        return False
-
-    return (
-        GL_MIN_MINUTE <= minute <= GL_MAX_MINUTE
-        and is_second_half(match)
-    )
-
-
-# ==========================================================
-# JOGOS AO VIVO
-# ==========================================================
 
 def get_live_matches():
-
-    data = goal_get("/fixtures/live")
-
-    return get_list(data)
+    return get_list(goal_get("/fixtures/live"))
 
 
 # ==========================================================
-# HISTÓRICO - FUNÇÕES COMUNS
+# HISTORICO COMUM
 # ==========================================================
 
 def get_match_date(match):
-
-    return (
-        match.get("kickoffUtc")
-        or match.get("matchDate")
-        or match.get("date")
-        or ""
-    )
+    return match.get("kickoffUtc") or match.get("matchDate") or match.get("date") or ""
 
 
 def get_fixture_id(match):
-
-    value = (
-        match.get("id")
-        or match.get("fixtureId")
-        or match.get("matchId")
-    )
-
+    value = match.get("id") or match.get("fixtureId") or match.get("matchId")
     return str(value) if value else None
 
 
 def is_completed(match):
-
-    status = str(
-        match.get("matchStatus", "")
-    ).upper().replace(" ", "_")
-
+    status = str(match.get("matchStatus", "")).upper().replace(" ", "_")
     if not status:
         return True
-
-    completed_statuses = {
-        "FT",
-        "FINISHED",
-        "FULL_TIME",
-        "FINISHED_AET",
-        "FINISHED_PEN",
-        "AET",
-        "PEN"
+    return status in {
+        "FT", "FINISHED", "FULL_TIME", "FINISHED_AET",
+        "FINISHED_PEN", "AET", "PEN"
     }
-
-    return status in completed_statuses
 
 
 # ==========================================================
-# MOTOR 1 - HISTÓRICO DOS ÚLTIMOS 3 JOGOS
+# MOTOR 1 - HISTORICO ULTIMOS 3 JOGOS
 # ==========================================================
 
 def get_team_history(team_id, state):
-
     global legacy_history_requests
 
     team_id = str(team_id)
-
     now = datetime.now(timezone.utc)
-
     cached = state["team_cache"].get(team_id)
 
     if cached:
-
         try:
-
-            cached_at = datetime.fromisoformat(
-                cached["timestamp"]
-            )
-
+            cached_at = datetime.fromisoformat(cached["timestamp"])
             if now - cached_at < timedelta(hours=CACHE_HOURS):
-
                 print("Historico 45-65 em cache:", team_id)
-
                 return cached["matches"]
-
         except (ValueError, KeyError, TypeError):
             pass
 
     if legacy_history_requests >= MAX_HISTORY_REQUESTS:
-
         print("Limite de pedidos 45-65 atingido.")
         return None
 
     print("A consultar historico 45-65:", team_id)
-
     data = goal_get(
         f"/teams/{team_id}/results",
         params={"limit": 10},
         budget="legacy"
     )
 
-    matches = get_list(data)
-
-    if not matches:
-        return None
-
     completed = []
-
-    for match in matches:
-
-        if not isinstance(match, dict):
-            continue
-
-        if not is_completed(match):
+    for match in get_list(data):
+        if not isinstance(match, dict) or not is_completed(match):
             continue
 
         home, away = get_score(match)
-
         if home is None or away is None:
             continue
 
@@ -625,11 +389,7 @@ def get_team_history(team_id, state):
             "total": home + away
         })
 
-    completed.sort(
-        key=lambda item: item["date"],
-        reverse=True
-    )
-
+    completed.sort(key=lambda item: item["date"], reverse=True)
     recent = completed[:RECENT_MATCHES]
 
     if len(recent) < RECENT_MATCHES:
@@ -639,77 +399,44 @@ def get_team_history(team_id, state):
         "timestamp": now.isoformat(),
         "matches": recent
     }
-
     return recent
 
 
-# ==========================================================
-# MOTOR 1 - ANÁLISE DE CADA EQUIPA
-# ==========================================================
-
 def analyse_team(team_id, state):
-
     history = get_team_history(team_id, state)
-
     if not history:
         return None
 
     for match in history:
-
         if match["total"] < 1:
-
-            print(
-                "REJEITADA 45-65: jogo anterior terminou 0-0."
-            )
-
+            print("REJEITADA 45-65: jogo anterior terminou 0-0.")
             return None
 
-    total_goals = sum(
-        match["total"] for match in history
-    )
-
-    average = total_goals / RECENT_MATCHES
-
+    total_goals = sum(match["total"] for match in history)
     return {
         "matches": history,
         "goals": total_goals,
-        "average": average
+        "average": total_goals / RECENT_MATCHES
     }
 
 
-# ==========================================================
-# MOTOR 1 - ANÁLISE COMPLETA
-# ==========================================================
-
 def analyse_fixture(match, state):
-
     home_id = get_team_id(match, "home")
     away_id = get_team_id(match, "away")
-
     if not home_id or not away_id:
         return None
 
     home_data = analyse_team(home_id, state)
-
     if not home_data:
         return None
 
     away_data = analyse_team(away_id, state)
-
     if not away_data:
         return None
 
-    total_goals = (
-        home_data["goals"]
-        + away_data["goals"]
-    )
-
+    total_goals = home_data["goals"] + away_data["goals"]
     combined_average = total_goals / 6
-
-    print(
-        "Media combinada 45-65:",
-        round(combined_average, 2)
-    )
+    print("Media combinada 45-65:", round(combined_average, 2))
 
     if combined_average < MIN_COMBINED_AVERAGE:
         return None
@@ -722,38 +449,32 @@ def analyse_fixture(match, state):
 
 
 # ==========================================================
-# MOTOR 2 - IDENTIFICAR EQUIPA EM CADA RESULTADO
+# MOTOR 2 - IDENTIFICACAO DE EQUIPA
 # ==========================================================
 
 def result_team_id(match, side):
-
     return get_team_id(match, side)
 
 
 def result_team_name(match, side):
-
     return get_team_name(match, side)
 
 
 def identify_team_side(match, team_id, team_name):
-
     home_id = result_team_id(match, "home")
     away_id = result_team_id(match, "away")
 
     if home_id and str(home_id) == str(team_id):
         return "home"
-
     if away_id and str(away_id) == str(team_id):
         return "away"
 
     home_name = result_team_name(match, "home").strip().lower()
     away_name = result_team_name(match, "away").strip().lower()
-
     target = str(team_name).strip().lower()
 
     if target and home_name == target:
         return "home"
-
     if target and away_name == target:
         return "away"
 
@@ -761,99 +482,46 @@ def identify_team_side(match, team_id, team_name):
 
 
 # ==========================================================
-# MOTOR 2 - ÚLTIMOS 10 JOGOS CASA/FORA
+# MOTOR 2 - ULTIMOS 10 JOGOS CASA/FORA
 # ==========================================================
 
 def get_context_history(team_id, team_name, venue, state):
-
     team_id = str(team_id)
-
     cache_key = f"{team_id}_{venue}"
-
     now = datetime.now(timezone.utc)
-
     cached = state["over05_team_cache"].get(cache_key)
 
     if cached:
-
         try:
-
-            cached_at = datetime.fromisoformat(
-                cached["timestamp"]
-            )
-
+            cached_at = datetime.fromisoformat(cached["timestamp"])
             if now - cached_at < timedelta(hours=CACHE_HOURS):
-
-                print(
-                    "Historico OVER HT em cache:",
-                    team_name,
-                    venue
-                )
-
+                print("Historico OVER HT em cache:", team_name, venue)
                 return cached["matches"]
-
         except (ValueError, KeyError, TypeError):
             pass
 
-    print(
-        "A consultar últimos 10 jogos:",
-        team_name,
-        venue
-    )
-
+    print("A consultar últimos 10 jogos:", team_name, venue)
     data = goal_get(
         f"/teams/{team_id}/results",
         params={"limit": 50},
         budget="over05"
     )
 
-    matches = get_list(data)
-
-    if not matches:
-        return None
-
     contextual = []
-
-    for match in matches:
-
-        if not isinstance(match, dict):
+    for match in get_list(data):
+        if not isinstance(match, dict) or not is_completed(match):
             continue
 
-        if not is_completed(match):
-            continue
-
-        side = identify_team_side(
-            match,
-            team_id,
-            team_name
-        )
-
+        side = identify_team_side(match, team_id, team_name)
         if side != venue:
             continue
 
         home, away = get_score(match)
-
         if home is None or away is None:
             continue
 
-        if side == "home":
-
-            goals_for = home
-            goals_against = away
-
-        else:
-
-            goals_for = away
-            goals_against = home
-
-        if goals_for > goals_against:
-            points = 3
-
-        elif goals_for == goals_against:
-            points = 1
-
-        else:
-            points = 0
+        goals_for, goals_against = (home, away) if side == "home" else (away, home)
+        points = 3 if goals_for > goals_against else 1 if goals_for == goals_against else 0
 
         contextual.append({
             "fixture_id": get_fixture_id(match),
@@ -866,28 +534,17 @@ def get_context_history(team_id, team_name, venue, state):
             "total": home + away
         })
 
-    contextual.sort(
-        key=lambda item: item["date"],
-        reverse=True
-    )
-
+    contextual.sort(key=lambda item: item["date"], reverse=True)
     recent = contextual[:HT_RECENT_MATCHES]
 
     if len(recent) < HT_RECENT_MATCHES:
-
-        print(
-            "Historico insuficiente para:",
-            team_name,
-            venue
-        )
-
+        print("Historico insuficiente para:", team_name, venue)
         return None
 
     state["over05_team_cache"][cache_key] = {
         "timestamp": now.isoformat(),
         "matches": recent
     }
-
     return recent
 
 
@@ -896,51 +553,29 @@ def get_context_history(team_id, team_name, venue, state):
 # ==========================================================
 
 def get_half_time_score(match):
-
     home = get_value(
-        match,
-        "homeTeamHalfTimeScore",
-        "homeHalfTimeScore",
-        "halfTimeHomeScore",
-        "halftimeHomeScore",
-        "home_halftime_score",
-        "match_hometeam_halftime_score"
+        match, "homeTeamHalfTimeScore", "homeHalfTimeScore",
+        "halfTimeHomeScore", "halftimeHomeScore",
+        "home_halftime_score", "match_hometeam_halftime_score"
     )
-
     away = get_value(
-        match,
-        "awayTeamHalfTimeScore",
-        "awayHalfTimeScore",
-        "halfTimeAwayScore",
-        "halftimeAwayScore",
-        "away_halftime_score",
-        "match_awayteam_halftime_score"
+        match, "awayTeamHalfTimeScore", "awayHalfTimeScore",
+        "halfTimeAwayScore", "halftimeAwayScore",
+        "away_halftime_score", "match_awayteam_halftime_score"
     )
 
     if home is not None and away is not None:
-
         try:
             return int(float(home)), int(float(away))
         except (ValueError, TypeError):
             pass
 
-    for key in (
-        "halfTimeScore",
-        "halftimeScore",
-        "half_time_score",
-        "halftime",
-        "halfTime"
-    ):
-
+    for key in ("halfTimeScore", "halftimeScore", "half_time_score", "halftime", "halfTime"):
         score = match.get(key)
-
         if isinstance(score, dict):
-
             home = get_value(score, "home", "homeScore")
             away = get_value(score, "away", "awayScore")
-
             if home is not None and away is not None:
-
                 try:
                     return int(float(home)), int(float(away))
                 except (ValueError, TypeError):
@@ -954,209 +589,126 @@ def get_half_time_score(match):
 # ==========================================================
 
 def parse_event_minute(event):
-
-    value = get_value(
-        event,
-        "time",
-        "minute",
-        "matchMinute",
-        "elapsed"
-    )
-
+    value = get_value(event, "time", "minute", "matchMinute", "elapsed")
     if value is None:
         return None
-
     if isinstance(value, dict):
         value = value.get("value")
 
     text = str(value).strip().replace("'", "")
-
     try:
-
         if "+" in text:
             text = text.split("+")[0]
-
         if ":" in text:
             text = text.split(":")[0]
-
         return int(float(text))
-
     except (ValueError, TypeError):
         return None
 
 
 def is_goal_event(event):
-
     if not isinstance(event, dict):
         return False
 
-    scorer_fields = (
-        "homeScorer",
-        "awayScorer",
-        "homeScorerId",
-        "awayScorerId",
-        "scorer",
-        "scorerName"
-    )
-
-    for field in scorer_fields:
-
+    for field in (
+        "homeScorer", "awayScorer", "homeScorerId",
+        "awayScorerId", "scorer", "scorerName"
+    ):
         value = event.get(field)
-
         if value not in (None, "", 0):
             return True
 
     event_type = " ".join(
         str(event.get(key, ""))
-        for key in (
-            "type",
-            "eventType",
-            "detail",
-            "event",
-            "description"
-        )
+        for key in ("type", "eventType", "detail", "event", "description")
     ).lower()
 
     return "goal" in event_type or "golo" in event_type
 
 
 def get_over05_ht_from_events(fixture_id, final_total, state):
-
     fixture_id = str(fixture_id)
-
     now = datetime.now(timezone.utc)
-
     cached = state["over05_events_cache"].get(fixture_id)
 
     if cached:
-
         try:
-
-            cached_at = datetime.fromisoformat(
-                cached["timestamp"]
-            )
-
+            cached_at = datetime.fromisoformat(cached["timestamp"])
             if now - cached_at < timedelta(hours=CACHE_HOURS):
-
                 return cached["over05_ht"]
-
         except (ValueError, KeyError, TypeError):
             pass
 
     print("A consultar eventos HT:", fixture_id)
-
-    data = goal_get(
-        f"/fixtures/{fixture_id}/events",
-        budget="over05"
-    )
-
+    data = goal_get(f"/fixtures/{fixture_id}/events", budget="over05")
     events = get_list(data)
 
     if not events:
+        return False if final_total == 0 else None
 
-        if final_total == 0:
-            return False
-
-        return None
-
-    goal_events = [
-        event for event in events
-        if is_goal_event(event)
-    ]
+    goal_events = [event for event in events if is_goal_event(event)]
 
     for event in goal_events:
-
         minute = parse_event_minute(event)
-
         if minute is None:
             return None
-
         if minute <= 45:
-
             state["over05_events_cache"][fixture_id] = {
                 "timestamp": now.isoformat(),
                 "over05_ht": True
             }
-
             return True
 
     if goal_events:
-
         state["over05_events_cache"][fixture_id] = {
             "timestamp": now.isoformat(),
             "over05_ht": False
         }
-
         return False
 
     if final_total == 0:
-
         state["over05_events_cache"][fixture_id] = {
             "timestamp": now.isoformat(),
             "over05_ht": False
         }
-
         return False
 
     return None
 
 
 # ==========================================================
-# MOTOR 2 - ESTATÍSTICAS DOS ÚLTIMOS 10 JOGOS
+# MOTOR 2 - ANALISE ESTATISTICA
 # ==========================================================
 
 def analyse_over05_team(history, state):
-
     if not history:
         return None
 
-    goals_scored = sum(
-        game["goals_for"] for game in history
-    )
-
+    goals_scored = sum(game["goals_for"] for game in history)
     goals_average = goals_scored / HT_RECENT_MATCHES
-
-    points = sum(
-        game["points"] for game in history
-    )
-
+    points = sum(game["points"] for game in history)
     points_average = points / HT_RECENT_MATCHES
 
     over05_count = 0
     unknown_count = 0
 
     for game in history:
-
         fixture_id = game["fixture_id"]
-
         if not fixture_id:
             unknown_count += 1
             continue
 
-        result = get_over05_ht_from_events(
-            fixture_id,
-            game["total"],
-            state
-        )
-
+        result = get_over05_ht_from_events(fixture_id, game["total"], state)
         if result is None:
             unknown_count += 1
-            continue
-
-        if result:
+        elif result:
             over05_count += 1
 
     if unknown_count > 0:
-
-        print(
-            "OVER HT: existem jogos sem dados suficientes."
-        )
-
+        print("OVER HT: existem jogos sem dados suficientes.")
         return None
 
-    probability = (
-        over05_count / HT_RECENT_MATCHES
-    ) * 100
+    probability = (over05_count / HT_RECENT_MATCHES) * 100
 
     return {
         "goals": goals_scored,
@@ -1169,97 +721,51 @@ def analyse_over05_team(history, state):
     }
 
 
-# ==========================================================
-# MOTOR 2 - IDENTIFICAR FAVORITO E ANALISAR
-# ==========================================================
-
 def analyse_over05_fixture(match, state):
-
     home_id = get_team_id(match, "home")
     away_id = get_team_id(match, "away")
-
     home_name = get_team_name(match, "home")
     away_name = get_team_name(match, "away")
 
     if not home_id or not away_id:
         return None
 
-    home_history = get_context_history(
-        home_id,
-        home_name,
-        "home",
-        state
-    )
-
+    home_history = get_context_history(home_id, home_name, "home", state)
     if not home_history:
         return None
 
-    away_history = get_context_history(
-        away_id,
-        away_name,
-        "away",
-        state
-    )
-
+    away_history = get_context_history(away_id, away_name, "away", state)
     if not away_history:
         return None
 
-    home_points = sum(
-        game["points"] for game in home_history
-    ) / HT_RECENT_MATCHES
-
-    away_points = sum(
-        game["points"] for game in away_history
-    ) / HT_RECENT_MATCHES
+    home_points = sum(game["points"] for game in home_history) / HT_RECENT_MATCHES
+    away_points = sum(game["points"] for game in away_history) / HT_RECENT_MATCHES
 
     print("Pontos por jogo - casa:", round(home_points, 2))
     print("Pontos por jogo - fora:", round(away_points, 2))
 
     if home_points == away_points:
-
         print("OVER HT: sem favorito estatistico.")
         return None
 
     if home_points > away_points:
-
-        favorite_name = home_name
-        favorite_history = home_history
-        favorite_side = "CASA"
-
+        favorite_name, favorite_history, favorite_side = home_name, home_history, "CASA"
     else:
-
-        favorite_name = away_name
-        favorite_history = away_history
-        favorite_side = "FORA"
+        favorite_name, favorite_history, favorite_side = away_name, away_history, "FORA"
 
     print("Favorito estatistico:", favorite_name)
-
-    favorite_data = analyse_over05_team(
-        favorite_history,
-        state
-    )
-
+    favorite_data = analyse_over05_team(favorite_history, state)
     if not favorite_data:
         return None
 
-    print(
-        "Media de golos do favorito:",
-        round(favorite_data["goals_average"], 2)
-    )
-
-    print(
-        "Probabilidade Over 0.5 HT:",
-        round(favorite_data["probability"], 1),
-        "%"
-    )
+    print("Media de golos do favorito:", round(favorite_data["goals_average"], 2))
+    print("Probabilidade Over 0.5 HT:", round(favorite_data["probability"], 1), "%")
 
     if favorite_data["goals_average"] < HT_MIN_GOALS_AVERAGE:
-
         print("OVER HT REJEITADO: media de golos inferior a 0.70.")
         return None
 
     if favorite_data["probability"] < HT_MIN_OVER_PROBABILITY:
-
         print("OVER HT REJEITADO: probabilidade inferior a 70%.")
         return None
 
@@ -1273,36 +779,21 @@ def analyse_over05_fixture(match, state):
 
 
 # ==========================================================
-# MOTOR 3 - NORMALIZAÇÃO DE NOMES DAS ESTATÍSTICAS
+# MOTOR 3 - NORMALIZACAO E EXTRACAO DE ESTATISTICAS
 # ==========================================================
 
 def normalize_stat_name(value):
-
     text = str(value).strip().lower()
-
-    text = unicodedata.normalize(
-        "NFKD",
-        text
-    ).encode("ascii", "ignore").decode("ascii")
-
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     text = re.sub(r"[^a-z0-9]+", " ", text)
-
     return " ".join(text.split())
 
 
-# ==========================================================
-# MOTOR 3 - EXTRAIR ESTATÍSTICAS
-# ==========================================================
-
 def extract_statistics_list(data):
-
     """
-    A estrutura documentada pela GOAL API inclui:
-    data.match.fullTime = [
-        {"type": "...", "home": "...", "away": "..."}
-    ]
-
-    Esta função também aceita estruturas alternativas.
+    Extrai a lista de estatisticas da GOAL API.
+    Estrutura documentada: data.match.fullTime.
+    Aceita tambem estruturas alternativas para efeitos de compatibilidade.
     """
 
     if isinstance(data, list):
@@ -1311,50 +802,24 @@ def extract_statistics_list(data):
     if not isinstance(data, dict):
         return []
 
-    # Estrutura principal documentada.
     match_data = data.get("match")
-
     if isinstance(match_data, dict):
-
-        for key in (
-            "fullTime",
-            "statistics",
-            "stats"
-        ):
-
+        for key in ("fullTime", "statistics", "stats"):
             value = match_data.get(key)
-
             if isinstance(value, list):
                 return value
-
             if isinstance(value, dict):
                 for nested in value.values():
                     if isinstance(nested, list):
                         return nested
 
-    # Estruturas alternativas.
-    for key in (
-        "statistics",
-        "stats",
-        "fullTime",
-        "items"
-    ):
-
+    for key in ("statistics", "stats", "fullTime", "items", "results"):
         value = data.get(key)
-
         if isinstance(value, list):
             return value
-
         if isinstance(value, dict):
-
-            for nested_key in (
-                "fullTime",
-                "statistics",
-                "stats"
-            ):
-
+            for nested_key in ("fullTime", "statistics", "stats", "items"):
                 nested = value.get(nested_key)
-
                 if isinstance(nested, list):
                     return nested
 
@@ -1362,23 +827,11 @@ def extract_statistics_list(data):
 
 
 def get_stat_pair(stat):
-
     if not isinstance(stat, dict):
         return None, None
 
-    home = get_value(
-        stat,
-        "home",
-        "homeValue",
-        "home_value"
-    )
-
-    away = get_value(
-        stat,
-        "away",
-        "awayValue",
-        "away_value"
-    )
+    home = get_value(stat, "home", "homeValue", "home_value")
+    away = get_value(stat, "away", "awayValue", "away_value")
 
     if home is None or away is None:
         return None, None
@@ -1387,40 +840,24 @@ def get_stat_pair(stat):
 
 
 def identify_stat_type(stat):
-
     if not isinstance(stat, dict):
         return ""
 
     return normalize_stat_name(
-        get_value(
-            stat,
-            "type",
-            "name",
-            "statType",
-            "label",
-            "title"
-        ) or ""
+        get_value(stat, "type", "name", "statType", "label", "title") or ""
     )
 
 
 def find_stat_pair(statistics, possible_names):
-
-    accepted = {
-        normalize_stat_name(name)
-        for name in possible_names
-    }
+    accepted = {normalize_stat_name(name) for name in possible_names}
 
     for stat in statistics:
-
         if not isinstance(stat, dict):
             continue
 
         stat_name = identify_stat_type(stat)
-
         if stat_name in accepted:
-
             home, away = get_stat_pair(stat)
-
             if home is not None and away is not None:
                 return home, away
 
@@ -1428,114 +865,124 @@ def find_stat_pair(statistics, possible_names):
 
 
 # ==========================================================
-# MOTOR 3 - CONSULTAR ESTATÍSTICAS AO VIVO
+# MOTOR 3 - CONSULTAR ESTATISTICAS AO VIVO + DEBUG
 # ==========================================================
 
 def get_goal_limit_statistics(fixture_id, state):
-
     fixture_id = str(fixture_id)
-
     now = datetime.now(timezone.utc)
-
     cached = state["goal_limit_stats_cache"].get(fixture_id)
 
     if cached:
-
         try:
-
-            cached_at = datetime.fromisoformat(
-                cached["timestamp"]
-            )
-
-            if now - cached_at < timedelta(
-                minutes=GOLO_LIMITE_CACHE_MINUTES
-            ):
-
-                print(
-                    "Estatisticas GOLO LIMITE em cache:",
-                    fixture_id
-                )
-
+            cached_at = datetime.fromisoformat(cached["timestamp"])
+            if now - cached_at < timedelta(minutes=GOLO_LIMITE_CACHE_MINUTES):
+                print("Estatisticas GOLO LIMITE em cache:", fixture_id)
                 return cached["statistics"]
-
         except (ValueError, KeyError, TypeError):
             pass
 
-    print(
-        "A consultar estatisticas GOLO LIMITE:",
-        fixture_id
-    )
+    print("A consultar estatisticas GOLO LIMITE:", fixture_id)
 
     data = goal_get(
         f"/fixtures/{fixture_id}/statistics",
         budget="goal_limit"
     )
 
+    # DEBUG: imprimir a resposta real da API para diagnosticar o formato.
+    print("\n========== DEBUG GOLO LIMITE ==========")
+    print("Fixture:", fixture_id)
+    print("Tipo da resposta:", type(data).__name__)
+
+    try:
+        print(
+            "Resposta completa:",
+            json.dumps(
+                data,
+                ensure_ascii=False,
+                indent=2,
+                default=str
+            )[:8000]
+        )
+    except Exception as error:
+        print("Erro ao apresentar resposta:", str(error))
+
+    if isinstance(data, dict):
+        print("Chaves principais:", list(data.keys()))
+        match_data = data.get("match")
+        if isinstance(match_data, dict):
+            print("Chaves de match:", list(match_data.keys()))
+            print(
+                "Conteudo fullTime:",
+                json.dumps(
+                    match_data.get("fullTime"),
+                    ensure_ascii=False,
+                    default=str
+                )[:5000]
+            )
+
+    print("=======================================\n")
+
     statistics = extract_statistics_list(data)
 
     if not statistics:
-
-        print(
-            "GOLO LIMITE: API sem estatisticas disponiveis."
-        )
-
+        print("GOLO LIMITE: API sem estatisticas disponiveis.")
+        print("Diagnostico: a resposta nao contem uma lista de estatisticas reconhecida.")
         return None
 
-    # Nomes utilizados pela API e possíveis variantes.
+    print("Estatisticas encontradas:", len(statistics))
+    for stat in statistics:
+        if isinstance(stat, dict):
+            print(
+                "STAT:",
+                identify_stat_type(stat),
+                "| HOME:",
+                stat.get("home"),
+                "| AWAY:",
+                stat.get("away")
+            )
+
     possession = find_stat_pair(
         statistics,
-        [
-            "Ball Possession",
-            "Possession",
-            "Possession %",
-            "Ball Possession %"
-        ]
+        ["Ball Possession", "Possession", "Possession %", "Ball Possession %"]
     )
-
     shots = find_stat_pair(
         statistics,
-        [
-            "Total Shots",
-            "Shots",
-            "Total shots"
-        ]
+        ["Total Shots", "Shots", "Total shots", "Total Attempts"]
     )
-
     shots_on_target = find_stat_pair(
         statistics,
         [
-            "Shots on Target",
-            "Shots on Goal",
-            "Shots on target",
-            "Shots on goal"
+            "Shots on Target", "Shots on Goal",
+            "Shots on target", "Shots on goal", "On Target"
         ]
     )
-
     corners = find_stat_pair(
         statistics,
-        [
-            "Corner Kicks",
-            "Corners",
-            "Corner"
-        ]
+        ["Corner Kicks", "Corners", "Corner", "Corner kicks"]
     )
 
-    # Não inventar ou substituir estatísticas em falta.
-    if any(
-        value is None
-        for pair in (
-            possession,
-            shots,
-            shots_on_target,
-            corners
-        )
-        for value in pair
-    ):
+    print("\nINDICADORES EXTRAIDOS:")
+    print("Posse:", possession)
+    print("Remates:", shots)
+    print("Remates a baliza:", shots_on_target)
+    print("Cantos:", corners)
 
-        print(
-            "GOLO LIMITE: faltam estatisticas obrigatorias."
-        )
+    required_pairs = {
+        "possession": possession,
+        "shots": shots,
+        "shots_on_target": shots_on_target,
+        "corners": corners
+    }
 
+    missing = [
+        name for name, pair in required_pairs.items()
+        if pair[0] is None or pair[1] is None
+    ]
+
+    if missing:
+        print("GOLO LIMITE: faltam estatisticas:", ", ".join(missing))
+        print("Nao sera enviado qualquer sinal sem todos os indicadores obrigatorios.")
         return None
 
     result = {
@@ -1558,95 +1005,60 @@ def get_goal_limit_statistics(fixture_id, state):
         "statistics": result
     }
 
+    print("\nESTATISTICAS GOLO LIMITE PROCESSADAS:")
+    print(json.dumps(result, ensure_ascii=False, indent=2))
     return result
 
 
 # ==========================================================
-# MOTOR 3 - ANÁLISE GOLO LIMITE
+# MOTOR 3 - ANALISE GOLO LIMITE
 # ==========================================================
 
 def analyse_goal_limit_fixture(match, state):
-
     fixture_id = get_fixture_id(match)
-
     if not fixture_id:
         return None
 
     home_score, away_score = get_score(match)
-
     if home_score is None or away_score is None:
         return None
 
-    # Empate ou diferença máxima de um golo.
     if abs(home_score - away_score) > 1:
-
-        print(
-            "GOLO LIMITE rejeitado: diferenca de golos superior a 1."
-        )
-
+        print("GOLO LIMITE rejeitado: diferenca de golos superior a 1.")
         return None
 
-    statistics = get_goal_limit_statistics(
-        fixture_id,
-        state
-    )
-
+    statistics = get_goal_limit_statistics(fixture_id, state)
     if not statistics:
         return None
 
     home = statistics["home"]
     away = statistics["away"]
 
-    # Determinar equipa mais pressionante pela posse.
     if home["possession"] >= GL_MIN_POSSESSION:
-
         pressing_side = "home"
         pressing_name = get_team_name(match, "home")
         pressing_stats = home
-
     elif away["possession"] >= GL_MIN_POSSESSION:
-
         pressing_side = "away"
         pressing_name = get_team_name(match, "away")
         pressing_stats = away
-
     else:
-
-        print(
-            "GOLO LIMITE rejeitado: nenhuma equipa tem 65% de posse."
-        )
-
+        print("GOLO LIMITE rejeitado: nenhuma equipa tem 65% de posse.")
         return None
 
-    # Todos os indicadores têm de pertencer à mesma equipa.
     if pressing_stats["shots"] < GL_MIN_SHOTS:
-
-        print(
-            "GOLO LIMITE rejeitado: menos de 5 remates."
-        )
-
+        print("GOLO LIMITE rejeitado: menos de 5 remates.")
         return None
 
     if pressing_stats["shots_on_target"] < GL_MIN_SHOTS_ON_TARGET:
-
-        print(
-            "GOLO LIMITE rejeitado: menos de 1 remate a baliza."
-        )
-
+        print("GOLO LIMITE rejeitado: menos de 1 remate a baliza.")
         return None
 
     if pressing_stats["corners"] < GL_MIN_CORNERS:
-
-        print(
-            "GOLO LIMITE rejeitado: menos de 2 cantos."
-        )
-
+        print("GOLO LIMITE rejeitado: menos de 2 cantos.")
         return None
 
-    print(
-        "GOLO LIMITE APROVADO:",
-        pressing_name
-    )
+    print("GOLO LIMITE APROVADO:", pressing_name)
 
     return {
         "pressing_side": pressing_side,
@@ -1664,11 +1076,7 @@ def analyse_goal_limit_fixture(match, state):
 # ==========================================================
 
 def send_telegram(message):
-
-    url = (
-        f"https://api.telegram.org/bot{BOT_TOKEN}"
-        "/sendMessage"
-    )
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
 
     response = requests.post(
         url,
@@ -1680,11 +1088,9 @@ def send_telegram(message):
         },
         timeout=REQUEST_TIMEOUT
     )
-
     response.raise_for_status()
 
     result = response.json()
-
     if not result.get("ok"):
         raise Exception(str(result))
 
@@ -1692,11 +1098,10 @@ def send_telegram(message):
 
 
 # ==========================================================
-# MENSAGEM - MOTOR 1
+# MENSAGEM MOTOR 1
 # ==========================================================
 
 def build_message_45(match, analysis):
-
     home = html.escape(get_team_name(match, "home"))
     away = html.escape(get_team_name(match, "away"))
 
@@ -1733,19 +1138,11 @@ def build_message_45(match, analysis):
     ]
 
     for game in analysis["home"]["matches"]:
-        lines.append(
-            f"• {game['home']}-{game['away']}"
-        )
+        lines.append(f"• {game['home']}-{game['away']}")
 
-    lines.extend([
-        "",
-        "✈️ <b>ULTIMOS 3 JOGOS - VISITANTE</b>"
-    ])
-
+    lines.extend(["", "✈️ <b>ULTIMOS 3 JOGOS - VISITANTE</b>"])
     for game in analysis["away"]["matches"]:
-        lines.append(
-            f"• {game['home']}-{game['away']}"
-        )
+        lines.append(f"• {game['home']}-{game['away']}")
 
     lines.extend([
         "",
@@ -1761,16 +1158,14 @@ def build_message_45(match, analysis):
         "",
         "🟢 <b>ALL GREEN 45-65</b>"
     ])
-
     return "\n".join(lines)
 
 
 # ==========================================================
-# MENSAGEM - MOTOR 2
+# MENSAGEM MOTOR 2
 # ==========================================================
 
 def build_message_over05(match, analysis):
-
     home = html.escape(get_team_name(match, "home"))
     away = html.escape(get_team_name(match, "away"))
 
@@ -1787,9 +1182,7 @@ def build_message_over05(match, analysis):
     )
 
     minute = get_match_minute(match)
-
     favorite = html.escape(analysis["favorite"])
-
     data = analysis["favorite_data"]
 
     lines = [
@@ -1831,16 +1224,14 @@ def build_message_over05(match, analysis):
         "",
         "🟢 <b>ALL GREEN OVER 0.5 HT</b>"
     ]
-
     return "\n".join(lines)
 
 
 # ==========================================================
-# MENSAGEM - MOTOR 3 GOLO LIMITE
+# MENSAGEM MOTOR 3
 # ==========================================================
 
 def build_message_goal_limit(match, analysis):
-
     home = html.escape(get_team_name(match, "home"))
     away = html.escape(get_team_name(match, "away"))
 
@@ -1857,15 +1248,8 @@ def build_message_goal_limit(match, analysis):
     )
 
     minute = get_match_minute(match)
-
     stats = analysis["statistics"]
-
-    pressing_name = html.escape(
-        analysis["pressing_name"]
-    )
-
-    home_score = analysis["home_score"]
-    away_score = analysis["away_score"]
+    pressing_name = html.escape(analysis["pressing_name"])
 
     lines = [
         "🟢 <b>GOLO LIMITE</b>",
@@ -1878,7 +1262,7 @@ def build_message_goal_limit(match, analysis):
         "━━━━━━━━━━━━━━━━━━",
         "📊 <b>ANÁLISE AO VIVO</b>",
         "",
-        f"Resultado: <b>{home_score}-{away_score}</b>",
+        f"Resultado: <b>{analysis['home_score']}-{analysis['away_score']}</b>",
         f"Minuto: <b>{minute}'</b>",
         "",
         f"🔥 Equipa mais pressionante: <b>{pressing_name}</b>",
@@ -1903,98 +1287,67 @@ def build_message_goal_limit(match, analysis):
         "",
         "🟢 <b>GOLO LIMITE</b>"
     ]
-
     return "\n".join(lines)
 
 
 # ==========================================================
-# EXECUÇÃO MOTOR 1 - ALL GREEN 45-65
+# EXECUCAO MOTOR 1
 # ==========================================================
 
 def run_45_65_engine(matches, state):
-
     print("\n" + "=" * 55)
     print("             MOTOR ALL GREEN 45-65")
     print("=" * 55)
 
     eligible = []
-
     for match in matches:
-
-        if not isinstance(match, dict):
-            continue
-
-        fixture_id = get_fixture_id(match)
-
-        if not fixture_id:
+        if not isinstance(match, dict) or not get_fixture_id(match):
             continue
 
         home_score, away_score = get_score(match)
-
         if home_score != 0 or away_score != 0:
             continue
-
         if not is_eligible_minute(match):
             continue
 
         eligible.append(match)
 
     print("Jogos elegiveis 45-65:", len(eligible))
-
-    sent = 0
-    rejected = 0
-    failed = 0
+    sent = rejected = failed = 0
 
     for index, match in enumerate(eligible, start=1):
-
         fixture_id = get_fixture_id(match)
-
         print(
             f"\nJogo 45-65 {index}/{len(eligible)}:",
-            get_team_name(match, "home"),
-            "-",
+            get_team_name(match, "home"), "-",
             get_team_name(match, "away")
         )
 
         if fixture_id in state["sent_fixtures"]:
-
             print("Sinal 45-65 ja enviado.")
             continue
 
         try:
-
             analysis = analyse_fixture(match, state)
-
             save_state(state)
 
             if not analysis:
-
                 rejected += 1
                 continue
 
-            message = build_message_45(match, analysis)
-
-            send_telegram(message)
-
+            send_telegram(build_message_45(match, analysis))
             state["sent_fixtures"].append(fixture_id)
-
             sent += 1
-
             save_state(state)
-
             print("SINAL 45-65 ENVIADO!")
 
         except Exception as error:
-
             failed += 1
-
             print("ERRO MOTOR 45-65:", str(error))
-
             if "429" in str(error) or "limite de pedidos" in str(error).lower():
                 raise
 
     state["sent_fixtures"] = state["sent_fixtures"][-500:]
-
     save_state(state)
 
     print("\nRESUMO MOTOR 45-65")
@@ -2005,95 +1358,63 @@ def run_45_65_engine(matches, state):
 
 
 # ==========================================================
-# EXECUÇÃO MOTOR 2 - OVER 0.5 HT
+# EXECUCAO MOTOR 2
 # ==========================================================
 
 def run_over05_engine(matches, state):
-
     print("\n" + "=" * 55)
     print("          MOTOR ALL GREEN OVER 0.5 HT")
     print("=" * 55)
 
     eligible = []
-
     for match in matches:
-
-        if not isinstance(match, dict):
-            continue
-
-        fixture_id = get_fixture_id(match)
-
-        if not fixture_id:
+        if not isinstance(match, dict) or not get_fixture_id(match):
             continue
 
         home_score, away_score = get_score(match)
-
         if home_score != 0 or away_score != 0:
             continue
-
         if not is_eligible_ht_minute(match):
             continue
 
         eligible.append(match)
 
     print("Jogos elegiveis OVER 0.5 HT:", len(eligible))
-
-    sent = 0
-    rejected = 0
-    failed = 0
+    sent = rejected = failed = 0
 
     for index, match in enumerate(eligible, start=1):
-
         fixture_id = get_fixture_id(match)
-
         print(
             f"\nJogo OVER HT {index}/{len(eligible)}:",
-            get_team_name(match, "home"),
-            "-",
+            get_team_name(match, "home"), "-",
             get_team_name(match, "away")
         )
 
         if fixture_id in state["over05_sent_fixtures"]:
-
             print("Sinal OVER HT ja enviado.")
             continue
 
         try:
-
             analysis = analyse_over05_fixture(match, state)
-
             save_state(state)
 
             if not analysis:
-
                 rejected += 1
                 continue
 
-            message = build_message_over05(match, analysis)
-
-            send_telegram(message)
-
+            send_telegram(build_message_over05(match, analysis))
             state["over05_sent_fixtures"].append(fixture_id)
-
             sent += 1
-
             save_state(state)
-
             print("SINAL OVER 0.5 HT ENVIADO!")
 
         except Exception as error:
-
             failed += 1
-
             print("ERRO MOTOR OVER 0.5 HT:", str(error))
-
             if "429" in str(error) or "limite de pedidos" in str(error).lower():
                 raise
 
-    state["over05_sent_fixtures"] = (
-        state["over05_sent_fixtures"][-500:]
-    )
-
+    state["over05_sent_fixtures"] = state["over05_sent_fixtures"][-500:]
     save_state(state)
 
     print("\nRESUMO MOTOR OVER 0.5 HT")
@@ -2104,110 +1425,65 @@ def run_over05_engine(matches, state):
 
 
 # ==========================================================
-# EXECUÇÃO MOTOR 3 - GOLO LIMITE
+# EXECUCAO MOTOR 3
 # ==========================================================
 
 def run_goal_limit_engine(matches, state):
-
     print("\n" + "=" * 55)
     print("                MOTOR GOLO LIMITE")
     print("=" * 55)
 
     eligible = []
-
     for match in matches:
-
-        if not isinstance(match, dict):
-            continue
-
-        fixture_id = get_fixture_id(match)
-
-        if not fixture_id:
+        if not isinstance(match, dict) or not get_fixture_id(match):
             continue
 
         home_score, away_score = get_score(match)
-
         if home_score is None or away_score is None:
             continue
-
-        # Empate ou diferença máxima de um golo.
         if abs(home_score - away_score) > 1:
             continue
-
         if not is_eligible_goal_limit_minute(match):
             continue
 
         eligible.append(match)
 
     print("Jogos elegiveis GOLO LIMITE:", len(eligible))
-
-    sent = 0
-    rejected = 0
-    failed = 0
+    sent = rejected = failed = 0
 
     for index, match in enumerate(eligible, start=1):
-
         fixture_id = get_fixture_id(match)
-
         print(
             f"\nJogo GOLO LIMITE {index}/{len(eligible)}:",
-            get_team_name(match, "home"),
-            "-",
+            get_team_name(match, "home"), "-",
             get_team_name(match, "away")
         )
 
         if fixture_id in state["goal_limit_sent_fixtures"]:
-
             print("Sinal GOLO LIMITE ja enviado.")
             continue
 
         try:
-
-            analysis = analyse_goal_limit_fixture(
-                match,
-                state
-            )
-
+            analysis = analyse_goal_limit_fixture(match, state)
             save_state(state)
 
             if not analysis:
-
                 rejected += 1
                 continue
 
-            message = build_message_goal_limit(
-                match,
-                analysis
-            )
-
-            send_telegram(message)
-
-            state["goal_limit_sent_fixtures"].append(
-                fixture_id
-            )
-
+            send_telegram(build_message_goal_limit(match, analysis))
+            state["goal_limit_sent_fixtures"].append(fixture_id)
             sent += 1
-
             save_state(state)
-
             print("SINAL GOLO LIMITE ENVIADO!")
 
         except Exception as error:
-
             failed += 1
-
             print("ERRO MOTOR GOLO LIMITE:", str(error))
-
-            if (
-                "429" in str(error)
-                or "limite de pedidos" in str(error).lower()
-            ):
+            if "429" in str(error) or "limite de pedidos" in str(error).lower():
                 raise
 
-    state["goal_limit_sent_fixtures"] = (
-        state["goal_limit_sent_fixtures"][-500:]
-    )
-
+    state["goal_limit_sent_fixtures"] = state["goal_limit_sent_fixtures"][-500:]
     save_state(state)
 
     print("\nRESUMO MOTOR GOLO LIMITE")
@@ -2222,13 +1498,11 @@ def run_goal_limit_engine(matches, state):
 # ==========================================================
 
 def main():
-
     global api_requests
 
     print("=" * 55)
     print("             ALL GREEN - MOTOR TRIPLO")
     print("=" * 55)
-
     print("MOTOR 1: ALL GREEN 45-65")
     print("MOTOR 2: ALL GREEN OVER 0.5 HT")
     print("MOTOR 3: GOLO LIMITE")
@@ -2238,46 +1512,29 @@ def main():
 
     if not API_KEY:
         raise Exception("GOAL API KEY em falta.")
-
     if not BOT_TOKEN:
         raise Exception("TELEGRAM BOT TOKEN em falta.")
-
     if not CHAT_ID:
         raise Exception("TELEGRAM CHAT ID em falta.")
 
     state = load_state()
-
     print("\nA consultar jogos ao vivo...")
-
     matches = get_live_matches()
-
     print("Jogos recebidos:", len(matches))
 
-    # MOTOR 1
     try:
-
         run_45_65_engine(matches, state)
-
     except Exception as error:
-
         print("ERRO NO MOTOR 45-65:", str(error))
 
-    # MOTOR 2
     try:
-
         run_over05_engine(matches, state)
-
     except Exception as error:
-
         print("ERRO NO MOTOR OVER 0.5 HT:", str(error))
 
-    # MOTOR 3
     try:
-
         run_goal_limit_engine(matches, state)
-
     except Exception as error:
-
         print("ERRO NO MOTOR GOLO LIMITE:", str(error))
 
     save_state(state)
@@ -2285,34 +1542,26 @@ def main():
     print("\n" + "=" * 55)
     print("             RESUMO GERAL")
     print("=" * 55)
-
     print("Jogos recebidos:", len(matches))
     print("Pedidos API totais:", api_requests)
     print("Pedidos historico 45-65:", legacy_history_requests)
     print("Pedidos OVER 0.5 HT:", over05_api_requests)
     print("Pedidos GOLO LIMITE:", goal_limit_api_requests)
-
     print("Sinais 45-65 guardados:", len(state["sent_fixtures"]))
     print("Sinais OVER HT guardados:", len(state["over05_sent_fixtures"]))
     print("Sinais GOLO LIMITE guardados:", len(state["goal_limit_sent_fixtures"]))
-
     print("=" * 55)
     print("FIM DA EXECUCAO ALL GREEN")
 
 
 # ==========================================================
-# EXECUÇÃO
+# EXECUCAO
 # ==========================================================
 
 if __name__ == "__main__":
-
     try:
-
         main()
-
     except Exception as error:
-
         print("\nERRO GERAL ALL GREEN:")
         print(str(error))
-
         raise
