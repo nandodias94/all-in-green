@@ -7,10 +7,13 @@ import requests
 from datetime import datetime, timezone, timedelta
 
 # ==========================================================
-# ALL GREEN 45-65
-# DETECAO DE GOLOS NA SEGUNDA PARTE
+# ALL GREEN - MOTOR DUPLO
+#
+# MOTOR 1: ALL GREEN 45-65
+# MOTOR 2: ALL GREEN OVER 0.5 HT
+#
 # GOAL API + TELEGRAM
-# SEM ODDS | SEM RANKING | SEM MULTIPLAS
+# SEM ODDS | SEM MULTIPLAS
 # ==========================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
@@ -26,7 +29,7 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 REQUEST_TIMEOUT = 20
 
 # ==========================================================
-# CRITERIOS
+# MOTOR 1 - ALL GREEN 45-65
 # ==========================================================
 
 MIN_MINUTE = 45
@@ -36,8 +39,28 @@ MIN_COMBINED_AVERAGE = 1.0
 
 RECENT_MATCHES = 3
 
-CACHE_HOURS = 12
 MAX_HISTORY_REQUESTS = 20
+
+# ==========================================================
+# MOTOR 2 - OVER 0.5 HT
+# ==========================================================
+
+HT_MIN_MINUTE = 14
+HT_MAX_MINUTE = 25
+
+HT_RECENT_MATCHES = 10
+
+HT_MIN_GOALS_AVERAGE = 0.70
+HT_MIN_OVER_PROBABILITY = 70.0
+
+# Máximo de pedidos adicionais deste motor
+MAX_OVER05_API_REQUESTS = 12
+
+# ==========================================================
+# CACHE
+# ==========================================================
+
+CACHE_HOURS = 12
 
 STATE_FILE = "all_green_45_state.json"
 
@@ -54,6 +77,8 @@ session.headers.update({
 })
 
 api_requests = 0
+legacy_history_requests = 0
+over05_api_requests = 0
 
 
 # ==========================================================
@@ -62,27 +87,30 @@ api_requests = 0
 
 def load_state():
 
+    default_state = {
+        "sent_fixtures": [],
+        "team_cache": {},
+        "over05_sent_fixtures": [],
+        "over05_team_cache": {},
+        "over05_events_cache": {}
+    }
+
     if not os.path.exists(STATE_FILE):
-        return {
-            "sent_fixtures": [],
-            "team_cache": {}
-        }
+        return default_state
 
     try:
 
         with open(STATE_FILE, "r", encoding="utf-8") as file:
             state = json.load(file)
 
-        state.setdefault("sent_fixtures", [])
-        state.setdefault("team_cache", {})
+        for key, value in default_state.items():
+            state.setdefault(key, value)
 
         return state
 
     except (OSError, ValueError):
-        return {
-            "sent_fixtures": [],
-            "team_cache": {}
-        }
+
+        return default_state
 
 
 def save_state(state):
@@ -90,6 +118,7 @@ def save_state(state):
     temporary = STATE_FILE + ".tmp"
 
     with open(temporary, "w", encoding="utf-8") as file:
+
         json.dump(
             state,
             file,
@@ -104,9 +133,25 @@ def save_state(state):
 # PEDIDOS API
 # ==========================================================
 
-def goal_get(endpoint, params=None):
+def goal_get(endpoint, params=None, budget="general"):
 
     global api_requests
+    global legacy_history_requests
+    global over05_api_requests
+
+    if budget == "legacy":
+
+        if legacy_history_requests >= MAX_HISTORY_REQUESTS:
+            raise Exception(
+                "Limite interno de pedidos ALL GREEN 45-65."
+            )
+
+    if budget == "over05":
+
+        if over05_api_requests >= MAX_OVER05_API_REQUESTS:
+            raise Exception(
+                "Limite interno de pedidos OVER 0.5 HT."
+            )
 
     url = BASE_URL + endpoint
 
@@ -117,6 +162,12 @@ def goal_get(endpoint, params=None):
     )
 
     api_requests += 1
+
+    if budget == "legacy":
+        legacy_history_requests += 1
+
+    elif budget == "over05":
+        over05_api_requests += 1
 
     if response.status_code == 401:
         raise Exception("GOAL API: chave invalida.")
@@ -157,7 +208,8 @@ def get_list(data):
             "fixtures",
             "matches",
             "live",
-            "items"
+            "items",
+            "events"
         ):
 
             value = data.get(key)
@@ -276,12 +328,10 @@ def get_score(match):
 
 
 # ==========================================================
-# MINUTO DO JOGO
+# RELÓGIO E PERÍODO DO JOGO
 # ==========================================================
 
 def get_match_minute(match):
-
-    # Primeiro procurar o minuto direto.
 
     minute = get_value(
         match,
@@ -296,6 +346,7 @@ def get_match_minute(match):
         clock = match.get("clock")
 
         if isinstance(clock, dict):
+
             minute = get_value(
                 clock,
                 "matchMinute",
@@ -314,9 +365,16 @@ def get_match_minute(match):
         return None
 
     try:
-        # Aceita formatos como 45, 45.0 ou 45:30.
-        if isinstance(minute, str) and ":" in minute:
-            minute = minute.split(":")[0]
+
+        if isinstance(minute, str):
+
+            minute = minute.replace("'", "").strip()
+
+            if "+" in minute:
+                minute = minute.split("+")[0]
+
+            if ":" in minute:
+                minute = minute.split(":")[0]
 
         return int(float(minute))
 
@@ -324,33 +382,41 @@ def get_match_minute(match):
         return None
 
 
+def get_period(match):
+
+    period = match.get("matchPeriod", "")
+
+    if not period and isinstance(match.get("clock"), dict):
+        period = match["clock"].get("period", "")
+
+    return str(period).upper().replace(" ", "_")
+
+
+def is_first_half(match):
+
+    return get_period(match) == "FIRST_HALF"
+
+
 def is_second_half(match):
 
-    period = str(
-        match.get("matchPeriod", "")
-    ).upper().replace(" ", "_")
+    period = get_period(match)
 
     status = str(
         match.get("matchStatus", "")
     ).upper().replace(" ", "_")
 
-    # Exigir confirmação da segunda parte.
-    second_half_periods = {
-        "SECOND_HALF",
-        "2ND_HALF",
-        "2H",
-        "SECONDHALF"
-    }
-
-    second_half_statuses = {
-        "2H",
-        "SECOND_HALF",
-        "SECONDHALF"
-    }
-
     return (
-        period in second_half_periods
-        or status in second_half_statuses
+        period in {
+            "SECOND_HALF",
+            "2ND_HALF",
+            "2H",
+            "SECONDHALF"
+        }
+        or status in {
+            "2H",
+            "SECOND_HALF",
+            "SECONDHALF"
+        }
     )
 
 
@@ -361,13 +427,23 @@ def is_eligible_minute(match):
     if minute is None:
         return False
 
-    if not MIN_MINUTE <= minute <= MAX_MINUTE:
+    return (
+        MIN_MINUTE <= minute <= MAX_MINUTE
+        and is_second_half(match)
+    )
+
+
+def is_eligible_ht_minute(match):
+
+    minute = get_match_minute(match)
+
+    if minute is None:
         return False
 
-    if not is_second_half(match):
-        return False
-
-    return True
+    return (
+        HT_MIN_MINUTE <= minute <= HT_MAX_MINUTE
+        and is_first_half(match)
+    )
 
 
 # ==========================================================
@@ -382,7 +458,7 @@ def get_live_matches():
 
 
 # ==========================================================
-# HISTORICO DAS EQUIPAS
+# HISTÓRICO - FUNÇÕES COMUNS
 # ==========================================================
 
 def get_match_date(match):
@@ -395,11 +471,22 @@ def get_match_date(match):
     )
 
 
+def get_fixture_id(match):
+
+    value = (
+        match.get("id")
+        or match.get("fixtureId")
+        or match.get("matchId")
+    )
+
+    return str(value) if value else None
+
+
 def is_completed(match):
 
     status = str(
         match.get("matchStatus", "")
-    ).upper()
+    ).upper().replace(" ", "_")
 
     if not status:
         return True
@@ -417,9 +504,13 @@ def is_completed(match):
     return status in completed_statuses
 
 
+# ==========================================================
+# MOTOR 1 - HISTÓRICO DOS ÚLTIMOS 3 JOGOS
+# ==========================================================
+
 def get_team_history(team_id, state):
 
-    global api_requests
+    global legacy_history_requests
 
     team_id = str(team_id)
 
@@ -437,29 +528,29 @@ def get_team_history(team_id, state):
 
             if now - cached_at < timedelta(hours=CACHE_HOURS):
 
-                print("Historico em cache:", team_id)
+                print("Historico 45-65 em cache:", team_id)
 
                 return cached["matches"]
 
         except (ValueError, KeyError, TypeError):
             pass
 
-    if api_requests >= 1 + MAX_HISTORY_REQUESTS:
+    if legacy_history_requests >= MAX_HISTORY_REQUESTS:
 
-        print("Limite interno de pedidos de historico.")
+        print("Limite de pedidos 45-65 atingido.")
         return None
 
-    print("A consultar historico:", team_id)
+    print("A consultar historico 45-65:", team_id)
 
     data = goal_get(
         f"/teams/{team_id}/results",
-        params={"limit": 10}
+        params={"limit": 10},
+        budget="legacy"
     )
 
     matches = get_list(data)
 
     if not matches:
-        print("Sem resultados para a equipa:", team_id)
         return None
 
     completed = []
@@ -492,8 +583,6 @@ def get_team_history(team_id, state):
     recent = completed[:RECENT_MATCHES]
 
     if len(recent) < RECENT_MATCHES:
-
-        print("Historico insuficiente:", team_id)
         return None
 
     state["team_cache"][team_id] = {
@@ -505,7 +594,7 @@ def get_team_history(team_id, state):
 
 
 # ==========================================================
-# ANALISE DE CADA EQUIPA
+# MOTOR 1 - ANÁLISE DE CADA EQUIPA
 # ==========================================================
 
 def analyse_team(team_id, state):
@@ -520,8 +609,7 @@ def analyse_team(team_id, state):
         if match["total"] < 1:
 
             print(
-                "REJEITADA: equipa teve um 0-0 "
-                "nos ultimos 3 jogos."
+                "REJEITADA 45-65: jogo anterior terminou 0-0."
             )
 
             return None
@@ -540,7 +628,7 @@ def analyse_team(team_id, state):
 
 
 # ==========================================================
-# ANALISE COMPLETA DO JOGO
+# MOTOR 1 - ANÁLISE COMPLETA
 # ==========================================================
 
 def analyse_fixture(match, state):
@@ -549,8 +637,6 @@ def analyse_fixture(match, state):
     away_id = get_team_id(match, "away")
 
     if not home_id or not away_id:
-
-        print("IDs das equipas em falta.")
         return None
 
     home_data = analyse_team(home_id, state)
@@ -571,19 +657,593 @@ def analyse_fixture(match, state):
     combined_average = total_goals / 6
 
     print(
-        "Media combinada:",
+        "Media combinada 45-65:",
         round(combined_average, 2)
     )
 
     if combined_average < MIN_COMBINED_AVERAGE:
-
-        print("REJEITADO: media inferior a 1.")
         return None
 
     return {
         "home": home_data,
         "away": away_data,
         "combined_average": combined_average
+    }
+
+
+# ==========================================================
+# MOTOR 2 - IDENTIFICAR EQUIPA EM CADA RESULTADO
+# ==========================================================
+
+def result_team_id(match, side):
+
+    return get_team_id(match, side)
+
+
+def result_team_name(match, side):
+
+    return get_team_name(match, side)
+
+
+def identify_team_side(match, team_id, team_name):
+
+    home_id = result_team_id(match, "home")
+    away_id = result_team_id(match, "away")
+
+    if home_id and str(home_id) == str(team_id):
+        return "home"
+
+    if away_id and str(away_id) == str(team_id):
+        return "away"
+
+    # Alternativa por nome, caso a API não forneça IDs.
+    home_name = result_team_name(match, "home").strip().lower()
+    away_name = result_team_name(match, "away").strip().lower()
+
+    target = str(team_name).strip().lower()
+
+    if target and home_name == target:
+        return "home"
+
+    if target and away_name == target:
+        return "away"
+
+    return None
+
+
+# ==========================================================
+# MOTOR 2 - ÚLTIMOS 10 JOGOS CASA/FORA
+# ==========================================================
+
+def get_context_history(team_id, team_name, venue, state):
+
+    team_id = str(team_id)
+
+    cache_key = f"{team_id}_{venue}"
+
+    now = datetime.now(timezone.utc)
+
+    cached = state["over05_team_cache"].get(cache_key)
+
+    if cached:
+
+        try:
+
+            cached_at = datetime.fromisoformat(
+                cached["timestamp"]
+            )
+
+            if now - cached_at < timedelta(hours=CACHE_HOURS):
+
+                print(
+                    "Historico OVER HT em cache:",
+                    team_name,
+                    venue
+                )
+
+                return cached["matches"]
+
+        except (ValueError, KeyError, TypeError):
+            pass
+
+    print(
+        "A consultar últimos 10 jogos:",
+        team_name,
+        venue
+    )
+
+    # Procurar até 50 resultados para conseguir
+    # reunir 10 jogos no contexto casa/fora.
+    data = goal_get(
+        f"/teams/{team_id}/results",
+        params={"limit": 50},
+        budget="over05"
+    )
+
+    matches = get_list(data)
+
+    if not matches:
+        return None
+
+    contextual = []
+
+    for match in matches:
+
+        if not isinstance(match, dict):
+            continue
+
+        if not is_completed(match):
+            continue
+
+        side = identify_team_side(
+            match,
+            team_id,
+            team_name
+        )
+
+        if side != venue:
+            continue
+
+        home, away = get_score(match)
+
+        if home is None or away is None:
+            continue
+
+        if side == "home":
+
+            goals_for = home
+            goals_against = away
+
+        else:
+
+            goals_for = away
+            goals_against = home
+
+        if goals_for > goals_against:
+            points = 3
+
+        elif goals_for == goals_against:
+            points = 1
+
+        else:
+            points = 0
+
+        contextual.append({
+            "fixture_id": get_fixture_id(match),
+            "date": get_match_date(match),
+            "home": home,
+            "away": away,
+            "goals_for": goals_for,
+            "goals_against": goals_against,
+            "points": points,
+            "total": home + away
+        })
+
+    contextual.sort(
+        key=lambda item: item["date"],
+        reverse=True
+    )
+
+    recent = contextual[:HT_RECENT_MATCHES]
+
+    if len(recent) < HT_RECENT_MATCHES:
+
+        print(
+            "Historico insuficiente para:",
+            team_name,
+            venue
+        )
+
+        return None
+
+    state["over05_team_cache"][cache_key] = {
+        "timestamp": now.isoformat(),
+        "matches": recent
+    }
+
+    return recent
+
+
+# ==========================================================
+# MOTOR 2 - RESULTADO AO INTERVALO
+# ==========================================================
+
+def get_half_time_score(match):
+
+    # Primeiro procurar campos diretos.
+
+    home = get_value(
+        match,
+        "homeTeamHalfTimeScore",
+        "homeHalfTimeScore",
+        "halfTimeHomeScore",
+        "halftimeHomeScore",
+        "home_halftime_score",
+        "match_hometeam_halftime_score"
+    )
+
+    away = get_value(
+        match,
+        "awayTeamHalfTimeScore",
+        "awayHalfTimeScore",
+        "halfTimeAwayScore",
+        "halftimeAwayScore",
+        "away_halftime_score",
+        "match_awayteam_halftime_score"
+    )
+
+    if home is not None and away is not None:
+
+        try:
+            return int(float(home)), int(float(away))
+        except (ValueError, TypeError):
+            pass
+
+    # Procurar estruturas alternativas.
+
+    for key in (
+        "halfTimeScore",
+        "halftimeScore",
+        "half_time_score",
+        "halftime",
+        "halfTime"
+    ):
+
+        score = match.get(key)
+
+        if isinstance(score, dict):
+
+            home = get_value(score, "home", "homeScore")
+            away = get_value(score, "away", "awayScore")
+
+            if home is not None and away is not None:
+
+                try:
+                    return int(float(home)), int(float(away))
+                except (ValueError, TypeError):
+                    pass
+
+    return None, None
+
+
+# ==========================================================
+# MOTOR 2 - EVENTOS DE GOLO
+# ==========================================================
+
+def parse_event_minute(event):
+
+    value = get_value(
+        event,
+        "time",
+        "minute",
+        "matchMinute",
+        "elapsed"
+    )
+
+    if value is None:
+        return None
+
+    if isinstance(value, dict):
+        value = value.get("value")
+
+    text = str(value).strip().replace("'", "")
+
+    try:
+
+        # 45+2 representa golo na primeira parte.
+        if "+" in text:
+            text = text.split("+")[0]
+
+        if ":" in text:
+            text = text.split(":")[0]
+
+        return int(float(text))
+
+    except (ValueError, TypeError):
+        return None
+
+
+def is_goal_event(event):
+
+    if not isinstance(event, dict):
+        return False
+
+    # Campos habituais de marcador.
+    scorer_fields = (
+        "homeScorer",
+        "awayScorer",
+        "homeScorerId",
+        "awayScorerId",
+        "scorer",
+        "scorerName"
+    )
+
+    for field in scorer_fields:
+
+        value = event.get(field)
+
+        if value not in (None, "", 0):
+            return True
+
+    # Campos alternativos de tipo de evento.
+    event_type = " ".join(
+        str(event.get(key, ""))
+        for key in (
+            "type",
+            "eventType",
+            "detail",
+            "event",
+            "description"
+        )
+    ).lower()
+
+    return "goal" in event_type or "golo" in event_type
+
+
+def get_over05_ht_from_events(fixture_id, final_total, state):
+
+    fixture_id = str(fixture_id)
+
+    now = datetime.now(timezone.utc)
+
+    cached = state["over05_events_cache"].get(fixture_id)
+
+    if cached:
+
+        try:
+
+            cached_at = datetime.fromisoformat(
+                cached["timestamp"]
+            )
+
+            if now - cached_at < timedelta(hours=CACHE_HOURS):
+
+                return cached["over05_ht"]
+
+        except (ValueError, KeyError, TypeError):
+            pass
+
+    print("A consultar eventos HT:", fixture_id)
+
+    data = goal_get(
+        f"/fixtures/{fixture_id}/events",
+        budget="over05"
+    )
+
+    events = get_list(data)
+
+    if not events:
+
+        # Se o resultado final foi 0-0,
+        # não houve golo na primeira parte.
+        if final_total == 0:
+            return False
+
+        # Sem eventos e com golos no resultado final,
+        # não podemos confirmar o resultado ao intervalo.
+        return None
+
+    goal_events = [
+        event for event in events
+        if is_goal_event(event)
+    ]
+
+    # Se existiu golo na primeira parte.
+    for event in goal_events:
+
+        minute = parse_event_minute(event)
+
+        if minute is None:
+            return None
+
+        if minute <= 45:
+
+            state["over05_events_cache"][fixture_id] = {
+                "timestamp": now.isoformat(),
+                "over05_ht": True
+            }
+
+            return True
+
+    # Se existem eventos de golo, mas nenhum antes
+    # ou aos 45 minutos, não houve Over 0.5 HT.
+    if goal_events:
+
+        state["over05_events_cache"][fixture_id] = {
+            "timestamp": now.isoformat(),
+            "over05_ht": False
+        }
+
+        return False
+
+    # Sem qualquer evento de golo e resultado final 0-0.
+    if final_total == 0:
+
+        state["over05_events_cache"][fixture_id] = {
+            "timestamp": now.isoformat(),
+            "over05_ht": False
+        }
+
+        return False
+
+    # Sem informação suficiente para confirmar.
+    return None
+
+
+# ==========================================================
+# MOTOR 2 - ESTATÍSTICAS DOS ÚLTIMOS 10 JOGOS
+# ==========================================================
+
+def analyse_over05_team(history, state):
+
+    if not history:
+        return None
+
+    goals_scored = sum(
+        game["goals_for"] for game in history
+    )
+
+    goals_average = goals_scored / HT_RECENT_MATCHES
+
+    points = sum(
+        game["points"] for game in history
+    )
+
+    points_average = points / HT_RECENT_MATCHES
+
+    over05_count = 0
+    unknown_count = 0
+
+    for game in history:
+
+        fixture_id = game["fixture_id"]
+
+        if not fixture_id:
+            unknown_count += 1
+            continue
+
+        result = get_over05_ht_from_events(
+            fixture_id,
+            game["total"],
+            state
+        )
+
+        if result is None:
+            unknown_count += 1
+            continue
+
+        if result:
+            over05_count += 1
+
+    # Não aceitar uma amostra incompleta.
+    if unknown_count > 0:
+
+        print(
+            "OVER HT: existem jogos sem dados suficientes."
+        )
+
+        return None
+
+    probability = (
+        over05_count / HT_RECENT_MATCHES
+    ) * 100
+
+    return {
+        "goals": goals_scored,
+        "goals_average": goals_average,
+        "points": points,
+        "points_average": points_average,
+        "over05_count": over05_count,
+        "probability": probability,
+        "matches": history
+    }
+
+
+# ==========================================================
+# MOTOR 2 - IDENTIFICAR FAVORITO E ANALISAR
+# ==========================================================
+
+def analyse_over05_fixture(match, state):
+
+    home_id = get_team_id(match, "home")
+    away_id = get_team_id(match, "away")
+
+    home_name = get_team_name(match, "home")
+    away_name = get_team_name(match, "away")
+
+    if not home_id or not away_id:
+        return None
+
+    # Últimos 10 jogos em casa.
+    home_history = get_context_history(
+        home_id,
+        home_name,
+        "home",
+        state
+    )
+
+    if not home_history:
+        return None
+
+    # Últimos 10 jogos fora.
+    away_history = get_context_history(
+        away_id,
+        away_name,
+        "away",
+        state
+    )
+
+    if not away_history:
+        return None
+
+    home_points = sum(
+        game["points"] for game in home_history
+    ) / HT_RECENT_MATCHES
+
+    away_points = sum(
+        game["points"] for game in away_history
+    ) / HT_RECENT_MATCHES
+
+    print("Pontos por jogo - casa:", round(home_points, 2))
+    print("Pontos por jogo - fora:", round(away_points, 2))
+
+    # Empate estatístico: não existe favorito.
+    if home_points == away_points:
+
+        print("OVER HT: sem favorito estatistico.")
+        return None
+
+    if home_points > away_points:
+
+        favorite_name = home_name
+        favorite_history = home_history
+        favorite_side = "CASA"
+
+    else:
+
+        favorite_name = away_name
+        favorite_history = away_history
+        favorite_side = "FORA"
+
+    print("Favorito estatistico:", favorite_name)
+
+    favorite_data = analyse_over05_team(
+        favorite_history,
+        state
+    )
+
+    if not favorite_data:
+        return None
+
+    print(
+        "Media de golos do favorito:",
+        round(favorite_data["goals_average"], 2)
+    )
+
+    print(
+        "Probabilidade Over 0.5 HT:",
+        round(favorite_data["probability"], 1),
+        "%"
+    )
+
+    # Critério 1: média de golos.
+    if favorite_data["goals_average"] < HT_MIN_GOALS_AVERAGE:
+
+        print("OVER HT REJEITADO: media de golos inferior a 0.70.")
+        return None
+
+    # Critério 2: pelo menos 70%.
+    if favorite_data["probability"] < HT_MIN_OVER_PROBABILITY:
+
+        print("OVER HT REJEITADO: probabilidade inferior a 70%.")
+        return None
+
+    return {
+        "favorite": favorite_name,
+        "favorite_side": favorite_side,
+        "home_points": home_points,
+        "away_points": away_points,
+        "favorite_data": favorite_data
     }
 
 
@@ -620,18 +1280,13 @@ def send_telegram(message):
 
 
 # ==========================================================
-# MENSAGEM TELEGRAM
+# MENSAGEM - MOTOR 1
 # ==========================================================
 
-def build_message(match, analysis):
+def build_message_45(match, analysis):
 
-    home = html.escape(
-        get_team_name(match, "home")
-    )
-
-    away = html.escape(
-        get_team_name(match, "away")
-    )
+    home = html.escape(get_team_name(match, "home"))
+    away = html.escape(get_team_name(match, "away"))
 
     league = html.escape(
         str(
@@ -647,11 +1302,6 @@ def build_message(match, analysis):
 
     minute = get_match_minute(match)
 
-    home_history = analysis["home"]["matches"]
-    away_history = analysis["away"]["matches"]
-
-    average = analysis["combined_average"]
-
     lines = [
         "🟢 <b>ALL GREEN 45-65</b>",
         "",
@@ -665,13 +1315,12 @@ def build_message(match, analysis):
         "",
         "Resultado atual: <b>0-0</b>",
         f"Momento: <b>{minute}'</b>",
-        f"Media combinada: <b>{average:.2f}</b>",
+        f"Media combinada: <b>{analysis['combined_average']:.2f}</b>",
         "",
         "🏠 <b>ULTIMOS 3 JOGOS - CASA</b>"
     ]
 
-    for game in home_history:
-
+    for game in analysis["home"]["matches"]:
         lines.append(
             f"• {game['home']}-{game['away']}"
         )
@@ -681,8 +1330,7 @@ def build_message(match, analysis):
         "✈️ <b>ULTIMOS 3 JOGOS - VISITANTE</b>"
     ])
 
-    for game in away_history:
-
+    for game in analysis["away"]["matches"]:
         lines.append(
             f"• {game['home']}-{game['away']}"
         )
@@ -706,25 +1354,288 @@ def build_message(match, analysis):
 
 
 # ==========================================================
+# MENSAGEM - MOTOR 2
+# ==========================================================
+
+def build_message_over05(match, analysis):
+
+    home = html.escape(get_team_name(match, "home"))
+    away = html.escape(get_team_name(match, "away"))
+
+    league = html.escape(
+        str(
+            match.get("leagueName")
+            or (
+                match.get("league", {}).get("name")
+                if isinstance(match.get("league"), dict)
+                else None
+            )
+            or "Competicao desconhecida"
+        )
+    )
+
+    minute = get_match_minute(match)
+
+    favorite = html.escape(analysis["favorite"])
+
+    data = analysis["favorite_data"]
+
+    lines = [
+        "🟢 <b>ALL GREEN OVER 0.5 HT</b>",
+        "",
+        "🔥 <b>OPORTUNIDADE DETETADA</b>",
+        "",
+        f"⚽ <b>{home} - {away}</b>",
+        f"🏆 {league}",
+        "",
+        "━━━━━━━━━━━━━━━━━━",
+        "📊 <b>ANALISE ESTATISTICA</b>",
+        "",
+        "Resultado atual: <b>0-0</b>",
+        f"Momento: <b>{minute}'</b>",
+        "",
+        f"⭐ Favorito: <b>{favorite}</b>",
+        f"Contexto: <b>{analysis['favorite_side']}</b>",
+        "",
+        "📈 <b>DESEMPENHO DO FAVORITO</b>",
+        f"Media de pontos - casa: {analysis['home_points']:.2f}",
+        f"Media de pontos - fora: {analysis['away_points']:.2f}",
+        f"Media de golos marcados: <b>{data['goals_average']:.2f}</b>",
+        "",
+        "⚽ <b>OVER 0.5 HT - ULTIMOS 10 JOGOS</b>",
+        f"Jogos com golo na primeira parte: <b>{data['over05_count']}/10</b>",
+        f"Probabilidade historica: <b>{data['probability']:.0f}%</b>",
+        "",
+        "━━━━━━━━━━━━━━━━━━",
+        "🟢 <b>TODOS OS CRITERIOS APROVADOS</b>",
+        "",
+        "• Jogo 0-0",
+        "• Minuto entre 14 e 25",
+        "• Favorito identificado estatisticamente",
+        "• Media de golos igual ou superior a 0.70",
+        "• Over 0.5 HT em pelo menos 7 dos ultimos 10 jogos",
+        "",
+        "⚠️ Sinal estatistico. Sem garantia de golo.",
+        "",
+        "🟢 <b>ALL GREEN OVER 0.5 HT</b>"
+    ]
+
+    return "\n".join(lines)
+
+
+# ==========================================================
+# EXECUÇÃO MOTOR 1 - ALL GREEN 45-65
+# ==========================================================
+
+def run_45_65_engine(matches, state):
+
+    print("\n" + "=" * 55)
+    print("             MOTOR ALL GREEN 45-65")
+    print("=" * 55)
+
+    eligible = []
+
+    for match in matches:
+
+        if not isinstance(match, dict):
+            continue
+
+        fixture_id = get_fixture_id(match)
+
+        if not fixture_id:
+            continue
+
+        home_score, away_score = get_score(match)
+
+        if home_score != 0 or away_score != 0:
+            continue
+
+        if not is_eligible_minute(match):
+            continue
+
+        eligible.append(match)
+
+    print("Jogos elegiveis 45-65:", len(eligible))
+
+    sent = 0
+    rejected = 0
+    failed = 0
+
+    for index, match in enumerate(eligible, start=1):
+
+        fixture_id = get_fixture_id(match)
+
+        print(
+            f"\nJogo 45-65 {index}/{len(eligible)}:",
+            get_team_name(match, "home"),
+            "-",
+            get_team_name(match, "away")
+        )
+
+        if fixture_id in state["sent_fixtures"]:
+
+            print("Sinal 45-65 ja enviado.")
+            continue
+
+        try:
+
+            analysis = analyse_fixture(match, state)
+
+            save_state(state)
+
+            if not analysis:
+
+                rejected += 1
+                continue
+
+            message = build_message_45(match, analysis)
+
+            send_telegram(message)
+
+            state["sent_fixtures"].append(fixture_id)
+
+            sent += 1
+
+            save_state(state)
+
+            print("SINAL 45-65 ENVIADO!")
+
+        except Exception as error:
+
+            failed += 1
+
+            print("ERRO MOTOR 45-65:", str(error))
+
+            if "429" in str(error) or "limite de pedidos" in str(error).lower():
+                raise
+
+    state["sent_fixtures"] = state["sent_fixtures"][-500:]
+
+    save_state(state)
+
+    print("\nRESUMO MOTOR 45-65")
+    print("Elegiveis:", len(eligible))
+    print("Rejeitados:", rejected)
+    print("Falhas:", failed)
+    print("Enviados:", sent)
+
+
+# ==========================================================
+# EXECUÇÃO MOTOR 2 - OVER 0.5 HT
+# ==========================================================
+
+def run_over05_engine(matches, state):
+
+    print("\n" + "=" * 55)
+    print("          MOTOR ALL GREEN OVER 0.5 HT")
+    print("=" * 55)
+
+    eligible = []
+
+    for match in matches:
+
+        if not isinstance(match, dict):
+            continue
+
+        fixture_id = get_fixture_id(match)
+
+        if not fixture_id:
+            continue
+
+        home_score, away_score = get_score(match)
+
+        if home_score != 0 or away_score != 0:
+            continue
+
+        if not is_eligible_ht_minute(match):
+            continue
+
+        eligible.append(match)
+
+    print("Jogos elegiveis OVER 0.5 HT:", len(eligible))
+
+    sent = 0
+    rejected = 0
+    failed = 0
+
+    for index, match in enumerate(eligible, start=1):
+
+        fixture_id = get_fixture_id(match)
+
+        print(
+            f"\nJogo OVER HT {index}/{len(eligible)}:",
+            get_team_name(match, "home"),
+            "-",
+            get_team_name(match, "away")
+        )
+
+        if fixture_id in state["over05_sent_fixtures"]:
+
+            print("Sinal OVER HT ja enviado.")
+            continue
+
+        try:
+
+            analysis = analyse_over05_fixture(match, state)
+
+            save_state(state)
+
+            if not analysis:
+
+                rejected += 1
+                continue
+
+            message = build_message_over05(match, analysis)
+
+            send_telegram(message)
+
+            state["over05_sent_fixtures"].append(fixture_id)
+
+            sent += 1
+
+            save_state(state)
+
+            print("SINAL OVER 0.5 HT ENVIADO!")
+
+        except Exception as error:
+
+            failed += 1
+
+            print("ERRO MOTOR OVER 0.5 HT:", str(error))
+
+            if "429" in str(error) or "limite de pedidos" in str(error).lower():
+                raise
+
+    state["over05_sent_fixtures"] = (
+        state["over05_sent_fixtures"][-500:]
+    )
+
+    save_state(state)
+
+    print("\nRESUMO MOTOR OVER 0.5 HT")
+    print("Elegiveis:", len(eligible))
+    print("Rejeitados:", rejected)
+    print("Falhas:", failed)
+    print("Enviados:", sent)
+
+
+# ==========================================================
 # MOTOR PRINCIPAL
 # ==========================================================
 
 def main():
 
-    print("=" * 50)
-    print("             ALL GREEN 45-65")
-    print("=" * 50)
+    global api_requests
 
-    print("Mercado: Futebol ao vivo")
-    print("Resultado obrigatorio: 0-0")
-    print("Periodo: Segunda parte")
-    print(f"Minutos: {MIN_MINUTE}-{MAX_MINUTE}")
-    print("Media combinada minima:", MIN_COMBINED_AVERAGE)
-    print("Historico por equipa:", RECENT_MATCHES)
-    print("Competicoes: TODAS")
+    print("=" * 55)
+    print("             ALL GREEN - MOTOR DUPLO")
+    print("=" * 55)
+
+    print("MOTOR 1: ALL GREEN 45-65")
+    print("MOTOR 2: ALL GREEN OVER 0.5 HT")
     print("Odds: DESATIVADAS")
-    print("Ranking: DESATIVADO")
-    print("=" * 50)
+    print("Multipla: DESATIVADA")
+    print("=" * 55)
 
     if not API_KEY:
         raise Exception("GOAL API KEY em falta.")
@@ -743,118 +1654,40 @@ def main():
 
     print("Jogos recebidos:", len(matches))
 
-    eligible = []
+    # Primeiro motor.
+    try:
 
-    for match in matches:
+        run_45_65_engine(matches, state)
 
-        if not isinstance(match, dict):
-            continue
+    except Exception as error:
 
-        fixture_id = str(match.get("id") or "")
+        print("ERRO NO MOTOR 45-65:", str(error))
 
-        if not fixture_id:
-            continue
+    # Segundo motor.
+    try:
 
-        home_score, away_score = get_score(match)
+        run_over05_engine(matches, state)
 
-        if home_score != 0 or away_score != 0:
-            continue
+    except Exception as error:
 
-        if not is_eligible_minute(match):
-            continue
-
-        eligible.append(match)
-
-    print(
-        "Jogos 0-0 entre 45 e 65 minutos:",
-        len(eligible)
-    )
-
-    sent = 0
-    rejected = 0
-    failed = 0
-
-    for index, match in enumerate(eligible, start=1):
-
-        fixture_id = str(match["id"])
-
-        home = get_team_name(match, "home")
-        away = get_team_name(match, "away")
-
-        print("\n" + "-" * 45)
-
-        print(
-            f"Jogo {index}/{len(eligible)}:",
-            home,
-            "-",
-            away
-        )
-
-        if fixture_id in state["sent_fixtures"]:
-
-            print("Sinal ja enviado anteriormente.")
-            continue
-
-        try:
-
-            analysis = analyse_fixture(
-                match,
-                state
-            )
-
-            save_state(state)
-
-            if not analysis:
-
-                rejected += 1
-                continue
-
-            message = build_message(
-                match,
-                analysis
-            )
-
-            send_telegram(message)
-
-            state["sent_fixtures"].append(fixture_id)
-
-            sent += 1
-
-            save_state(state)
-
-            print("JOGO APROVADO E ENVIADO!")
-
-        except Exception as error:
-
-            failed += 1
-
-            print(
-                "ERRO NO JOGO:",
-                fixture_id,
-                str(error)
-            )
-
-            if "429" in str(error) or "limite de pedidos" in str(error).lower():
-                raise
-
-    state["sent_fixtures"] = (
-        state["sent_fixtures"][-500:]
-    )
+        print("ERRO NO MOTOR OVER 0.5 HT:", str(error))
 
     save_state(state)
 
-    print("\n" + "=" * 50)
-    print("RESUMO ALL GREEN 45-65")
-    print("=" * 50)
+    print("\n" + "=" * 55)
+    print("             RESUMO GERAL")
+    print("=" * 55)
 
     print("Jogos recebidos:", len(matches))
-    print("Jogos elegiveis:", len(eligible))
-    print("Jogos rejeitados:", rejected)
-    print("Falhas:", failed)
-    print("Sinais enviados:", sent)
-    print("Pedidos API:", api_requests)
+    print("Pedidos API totais:", api_requests)
+    print("Pedidos historico 45-65:", legacy_history_requests)
+    print("Pedidos OVER 0.5 HT:", over05_api_requests)
 
-    print("=" * 50)
+    print("Sinais 45-65 guardados:", len(state["sent_fixtures"]))
+    print("Sinais OVER HT guardados:", len(state["over05_sent_fixtures"]))
+
+    print("=" * 55)
+    print("FIM DA EXECUCAO ALL GREEN")
 
 
 # ==========================================================
@@ -864,11 +1697,12 @@ def main():
 if __name__ == "__main__":
 
     try:
+
         main()
 
     except Exception as error:
 
-        print("\nERRO GERAL ALL GREEN 45-65:")
+        print("\nERRO GERAL ALL GREEN:")
         print(str(error))
 
         raise
