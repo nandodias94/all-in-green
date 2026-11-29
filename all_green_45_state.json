@@ -393,7 +393,8 @@
     "cmu74j9mxozmiqu0702brkfwj",
     "cmu74jakxozvgqu07igs38u3i",
     "cmu74j0utox36qu07fh8z4qc6",
-    "cmu74jb2fp00kqu07nop4e2lo"
+    "cmu74jb2fp00kqu07nop4e2lo",
+    "cmwjzx20f50hood08y34i0bx1"
   ],
   "team_cache": {
     "cmri4qkywdmvllb075dxrnjat": {
@@ -3130,6 +3131,52 @@
           "home": 1,
           "away": 1,
           "total": 2
+        }
+      ]
+    },
+    "cmr7wuayz9p24rx06eyf3hx3x": {
+      "timestamp": "2026-11-29T19:09:57.462772+00:00",
+      "matches": [
+        {
+          "date": "2026-11-22T20:00:00.000Z",
+          "home": 1,
+          "away": 2,
+          "total": 3
+        },
+        {
+          "date": "2026-11-15T18:00:00.000Z",
+          "home": 1,
+          "away": 3,
+          "total": 4
+        },
+        {
+          "date": "2026-11-07T18:00:00.000Z",
+          "home": 0,
+          "away": 1,
+          "total": 1
+        }
+      ]
+    },
+    "cmr7wvs5g9zsvrx064yzjy5sk": {
+      "timestamp": "2026-11-29T19:09:57.665139+00:00",
+      "matches": [
+        {
+          "date": "2026-11-22T20:00:00.000Z",
+          "home": 1,
+          "away": 2,
+          "total": 3
+        },
+        {
+          "date": "2026-11-08T20:00:00.000Z",
+          "home": 1,
+          "away": 0,
+          "total": 1
+        },
+        {
+          "date": "2026-11-01T18:00:00.000Z",
+          "home": 2,
+          "away": 2,
+          "total": 4
         }
       ]
     }
