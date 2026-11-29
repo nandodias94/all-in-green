@@ -7,8 +7,8 @@ import requests
 from datetime import datetime, timezone, timedelta
 
 # ==========================================================
-# ALL GREEN 45
-# MOTOR DE DETECAO DE GOLOS NA SEGUNDA PARTE
+# ALL GREEN 45-65
+# DETECAO DE GOLOS NA SEGUNDA PARTE
 # GOAL API + TELEGRAM
 # SEM ODDS | SEM RANKING | SEM MULTIPLAS
 # ==========================================================
@@ -29,14 +29,14 @@ REQUEST_TIMEOUT = 20
 # CRITERIOS
 # ==========================================================
 
+MIN_MINUTE = 45
+MAX_MINUTE = 65
+
 MIN_COMBINED_AVERAGE = 1.0
 
 RECENT_MATCHES = 3
 
-# Cache de historicos
 CACHE_HOURS = 12
-
-# Limite de pedidos de historico por execucao
 MAX_HISTORY_REQUESTS = 20
 
 STATE_FILE = "all_green_45_state.json"
@@ -257,7 +257,6 @@ def get_score(match):
         "match_awayteam_score"
     )
 
-    # Formato alternativo
     if home is None or away is None:
 
         score = match.get("score", {})
@@ -277,10 +276,55 @@ def get_score(match):
 
 
 # ==========================================================
-# IDENTIFICACAO DO INTERVALO
+# MINUTO DO JOGO
 # ==========================================================
 
-def is_half_time(match):
+def get_match_minute(match):
+
+    # Primeiro procurar o minuto direto.
+
+    minute = get_value(
+        match,
+        "matchMinute",
+        "matchElapsed",
+        "elapsed",
+        "minute"
+    )
+
+    if minute is None:
+
+        clock = match.get("clock")
+
+        if isinstance(clock, dict):
+            minute = get_value(
+                clock,
+                "matchMinute",
+                "matchElapsed",
+                "elapsed",
+                "minute"
+            )
+
+        elif clock is not None:
+            minute = clock
+
+    if isinstance(minute, dict):
+        minute = minute.get("value")
+
+    if minute is None:
+        return None
+
+    try:
+        # Aceita formatos como 45, 45.0 ou 45:30.
+        if isinstance(minute, str) and ":" in minute:
+            minute = minute.split(":")[0]
+
+        return int(float(minute))
+
+    except (ValueError, TypeError):
+        return None
+
+
+def is_second_half(match):
 
     period = str(
         match.get("matchPeriod", "")
@@ -290,17 +334,40 @@ def is_half_time(match):
         match.get("matchStatus", "")
     ).upper().replace(" ", "_")
 
-    # O periodo oficial de intervalo e o indicador principal.
-    if period in ("HALF_TIME", "HALFTIME"):
-        return True
+    # Exigir confirmação da segunda parte.
+    second_half_periods = {
+        "SECOND_HALF",
+        "2ND_HALF",
+        "2H",
+        "SECONDHALF"
+    }
 
-    # Estados alternativos de intervalo.
-    if status in ("HT", "HALF_TIME", "HALFTIME"):
-        return True
+    second_half_statuses = {
+        "2H",
+        "SECOND_HALF",
+        "SECONDHALF"
+    }
 
-    # Nao aceitar simplesmente o minuto 45:
-    # 45' pode ainda ser primeira parte ou compensacao.
-    return False
+    return (
+        period in second_half_periods
+        or status in second_half_statuses
+    )
+
+
+def is_eligible_minute(match):
+
+    minute = get_match_minute(match)
+
+    if minute is None:
+        return False
+
+    if not MIN_MINUTE <= minute <= MAX_MINUTE:
+        return False
+
+    if not is_second_half(match):
+        return False
+
+    return True
 
 
 # ==========================================================
@@ -335,8 +402,6 @@ def is_completed(match):
     ).upper()
 
     if not status:
-        # O endpoint /teams/{id}/results
-        # devolve resultados, nao jogos em direto.
         return True
 
     completed_statuses = {
@@ -360,10 +425,6 @@ def get_team_history(team_id, state):
 
     now = datetime.now(timezone.utc)
 
-    # ------------------------------------------------------
-    # CONSULTAR CACHE
-    # ------------------------------------------------------
-
     cached = state["team_cache"].get(team_id)
 
     if cached:
@@ -383,18 +444,10 @@ def get_team_history(team_id, state):
         except (ValueError, KeyError, TypeError):
             pass
 
-    # ------------------------------------------------------
-    # LIMITAR PEDIDOS
-    # ------------------------------------------------------
-
     if api_requests >= 1 + MAX_HISTORY_REQUESTS:
 
         print("Limite interno de pedidos de historico.")
         return None
-
-    # ------------------------------------------------------
-    # CONSULTAR API
-    # ------------------------------------------------------
 
     print("A consultar historico:", team_id)
 
@@ -431,7 +484,6 @@ def get_team_history(team_id, state):
             "total": home + away
         })
 
-    # Mais recentes primeiro
     completed.sort(
         key=lambda item: item["date"],
         reverse=True
@@ -444,7 +496,6 @@ def get_team_history(team_id, state):
         print("Historico insuficiente:", team_id)
         return None
 
-    # Guardar cache
     state["team_cache"][team_id] = {
         "timestamp": now.isoformat(),
         "matches": recent
@@ -464,7 +515,6 @@ def analyse_team(team_id, state):
     if not history:
         return None
 
-    # TODOS os ultimos 3 jogos precisam de ter golos.
     for match in history:
 
         if match["total"] < 1:
@@ -513,7 +563,6 @@ def analyse_fixture(match, state):
     if not away_data:
         return None
 
-    # MEDIA COMBINADA DOS 6 JOGOS
     total_goals = (
         home_data["goals"]
         + away_data["goals"]
@@ -596,13 +645,15 @@ def build_message(match, analysis):
         )
     )
 
+    minute = get_match_minute(match)
+
     home_history = analysis["home"]["matches"]
     away_history = analysis["away"]["matches"]
 
     average = analysis["combined_average"]
 
     lines = [
-        "🟢 <b>ALL GREEN 45</b>",
+        "🟢 <b>ALL GREEN 45-65</b>",
         "",
         "🔥 <b>OPORTUNIDADE DETETADA</b>",
         "",
@@ -613,7 +664,7 @@ def build_message(match, analysis):
         "📊 <b>ANALISE ESTATISTICA</b>",
         "",
         "Resultado atual: <b>0-0</b>",
-        "Momento: <b>Intervalo (45')</b>",
+        f"Momento: <b>{minute}'</b>",
         f"Media combinada: <b>{average:.2f}</b>",
         "",
         "🏠 <b>ULTIMOS 3 JOGOS - CASA</b>"
@@ -641,13 +692,14 @@ def build_message(match, analysis):
         "━━━━━━━━━━━━━━━━━━",
         "🟢 <b>TODOS OS CRITERIOS APROVADOS</b>",
         "",
-        "• Jogo 0-0 ao intervalo",
+        "• Resultado 0-0",
+        "• Segunda parte entre 45 e 65 minutos",
         "• Media combinada igual ou superior a 1",
         "• Ultimos 3 jogos de cada equipa com golos",
         "",
         "⚠️ Sinal estatistico. Sem garantia de golo.",
         "",
-        "🟢 <b>ALL GREEN 45</b>"
+        "🟢 <b>ALL GREEN 45-65</b>"
     ])
 
     return "\n".join(lines)
@@ -660,12 +712,13 @@ def build_message(match, analysis):
 def main():
 
     print("=" * 50)
-    print("             ALL GREEN 45")
+    print("             ALL GREEN 45-65")
     print("=" * 50)
 
     print("Mercado: Futebol ao vivo")
     print("Resultado obrigatorio: 0-0")
-    print("Momento: Intervalo")
+    print("Periodo: Segunda parte")
+    print(f"Minutos: {MIN_MINUTE}-{MAX_MINUTE}")
     print("Media combinada minima:", MIN_COMBINED_AVERAGE)
     print("Historico por equipa:", RECENT_MATCHES)
     print("Competicoes: TODAS")
@@ -684,19 +737,11 @@ def main():
 
     state = load_state()
 
-    # ------------------------------------------------------
-    # JOGOS AO VIVO
-    # ------------------------------------------------------
-
     print("\nA consultar jogos ao vivo...")
 
     matches = get_live_matches()
 
     print("Jogos recebidos:", len(matches))
-
-    # ------------------------------------------------------
-    # FILTRO 0-0 AO INTERVALO
-    # ------------------------------------------------------
 
     eligible = []
 
@@ -715,19 +760,15 @@ def main():
         if home_score != 0 or away_score != 0:
             continue
 
-        if not is_half_time(match):
+        if not is_eligible_minute(match):
             continue
 
         eligible.append(match)
 
     print(
-        "Jogos 0-0 ao intervalo:",
+        "Jogos 0-0 entre 45 e 65 minutos:",
         len(eligible)
     )
-
-    # ------------------------------------------------------
-    # ANALISE DOS JOGOS
-    # ------------------------------------------------------
 
     sent = 0
     rejected = 0
@@ -749,7 +790,6 @@ def main():
             away
         )
 
-        # Evitar notificacoes repetidas
         if fixture_id in state["sent_fixtures"]:
 
             print("Sinal ja enviado anteriormente.")
@@ -762,8 +802,6 @@ def main():
                 state
             )
 
-            # Guardar cache mesmo que o jogo
-            # nao tenha sido aprovado.
             save_state(state)
 
             if not analysis:
@@ -796,14 +834,8 @@ def main():
                 str(error)
             )
 
-            # Se o limite da API for atingido,
-            # nao continuar a fazer pedidos.
             if "429" in str(error) or "limite de pedidos" in str(error).lower():
                 raise
-
-    # ------------------------------------------------------
-    # GUARDAR ESTADO
-    # ------------------------------------------------------
 
     state["sent_fixtures"] = (
         state["sent_fixtures"][-500:]
@@ -811,16 +843,12 @@ def main():
 
     save_state(state)
 
-    # ------------------------------------------------------
-    # RESUMO
-    # ------------------------------------------------------
-
     print("\n" + "=" * 50)
-    print("RESUMO ALL GREEN 45")
+    print("RESUMO ALL GREEN 45-65")
     print("=" * 50)
 
     print("Jogos recebidos:", len(matches))
-    print("Jogos 0-0 ao intervalo:", len(eligible))
+    print("Jogos elegiveis:", len(eligible))
     print("Jogos rejeitados:", rejected)
     print("Falhas:", failed)
     print("Sinais enviados:", sent)
@@ -840,7 +868,7 @@ if __name__ == "__main__":
 
     except Exception as error:
 
-        print("\nERRO GERAL ALL GREEN 45:")
+        print("\nERRO GERAL ALL GREEN 45-65:")
         print(str(error))
 
         raise
