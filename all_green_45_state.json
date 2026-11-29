@@ -354,6 +354,55 @@
   },
   "accepted_doubles": [],
   "telegram_update_offset": 152226910,
-  "sent_fixtures": [],
-  "team_cache": {}
+  "sent_fixtures": [
+    "cmu74j6cnoyqequ076kw7m94u"
+  ],
+  "team_cache": {
+    "cmri4qkywdmvllb075dxrnjat": {
+      "timestamp": "2026-11-29T10:08:46.859093+00:00",
+      "matches": [
+        {
+          "date": "2026-11-20T16:00:00.000Z",
+          "home": 3,
+          "away": 1,
+          "total": 4
+        },
+        {
+          "date": "2026-11-08T09:15:00.000Z",
+          "home": 1,
+          "away": 3,
+          "total": 4
+        },
+        {
+          "date": "2026-10-30T17:00:00.000Z",
+          "home": 2,
+          "away": 2,
+          "total": 4
+        }
+      ]
+    },
+    "cmri4q3aydfzflb07w845p3un": {
+      "timestamp": "2026-11-29T10:08:47.046111+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T12:30:00.000Z",
+          "home": 2,
+          "away": 1,
+          "total": 3
+        },
+        {
+          "date": "2026-11-07T13:00:00.000Z",
+          "home": 1,
+          "away": 1,
+          "total": 2
+        },
+        {
+          "date": "2026-10-31T17:00:00.000Z",
+          "home": 1,
+          "away": 3,
+          "total": 4
+        }
+      ]
+    }
+  }
 }
