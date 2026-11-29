@@ -353,5 +353,7 @@
     }
   },
   "accepted_doubles": [],
-  "telegram_update_offset": 152226910
+  "telegram_update_offset": 152226910,
+  "sent_fixtures": [],
+  "team_cache": {}
 }
