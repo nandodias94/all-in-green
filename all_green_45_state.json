@@ -5373,18 +5373,18 @@
       }
     },
     "cmu74jciyp0iaqu07ph7juist": {
-      "timestamp": "2026-11-29T19:38:07.404876+00:00",
+      "timestamp": "2026-11-29T19:43:50.305073+00:00",
       "statistics": {
         "home": {
-          "shots": 4.0,
+          "shots": 5.0,
           "shots_on_target": 2.0,
-          "dangerous_attacks": 33.0,
+          "dangerous_attacks": 35.0,
           "corners": 3.0
         },
         "away": {
-          "shots": 4.0,
+          "shots": 5.0,
           "shots_on_target": 1.0,
-          "dangerous_attacks": 30.0,
+          "dangerous_attacks": 32.0,
           "corners": 2.0
         }
       }
@@ -5407,19 +5407,19 @@
       }
     },
     "cmwjzx20f50hood08y34i0bx1": {
-      "timestamp": "2026-11-29T19:38:07.633494+00:00",
+      "timestamp": "2026-11-29T19:43:50.108009+00:00",
       "statistics": {
         "home": {
           "shots": 4.0,
           "shots_on_target": 0.0,
-          "dangerous_attacks": 55.0,
+          "dangerous_attacks": 58.0,
           "corners": 2.0
         },
         "away": {
           "shots": 4.0,
           "shots_on_target": 1.0,
-          "dangerous_attacks": 57.0,
-          "corners": 5.0
+          "dangerous_attacks": 62.0,
+          "corners": 6.0
         }
       }
     },
