@@ -3186,7 +3186,8 @@
     "cmu74ja4xozr3qu078sfn3ix0",
     "cmu74jcirp0i6qu074pxo7wkw",
     "cmv3eo5np23nil907ctl6vzlm",
-    "cmu74jckdp0ioqu07zapgy0oq"
+    "cmu74jckdp0ioqu07zapgy0oq",
+    "cmu74jckbp0imqu0736oi8hmj"
   ],
   "over05_team_cache": {
     "cmr7m6klq5wafrx06ys7ll3vw_home": {
@@ -4788,6 +4789,176 @@
           "total": 4
         }
       ]
+    },
+    "cmr7qeupe7477rx06mbrqqde9_home": {
+      "timestamp": "2026-11-29T19:27:26.959405+00:00",
+      "matches": [
+        {
+          "fixture_id": "cmu74iuoeov8hqu077xuvz09k",
+          "date": "2026-11-26T20:00:00.000Z",
+          "goals_for": 3,
+          "goals_against": 1,
+          "points": 3,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmu74ihhxoqnfqu07ui4hkjj2",
+          "date": "2026-11-21T15:30:00.000Z",
+          "goals_for": 1,
+          "goals_against": 4,
+          "points": 0,
+          "total": 5
+        },
+        {
+          "fixture_id": "cmu74h13noa6nqu07uebrokoo",
+          "date": "2026-11-05T17:45:00.000Z",
+          "goals_for": 3,
+          "goals_against": 1,
+          "points": 3,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmu74fvpxnx4kqu07yjbohbn0",
+          "date": "2026-10-25T13:30:00.000Z",
+          "goals_for": 2,
+          "goals_against": 2,
+          "points": 1,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmu74f7linpl5qu07ss2l7qw2",
+          "date": "2026-10-18T18:00:00.000Z",
+          "goals_for": 2,
+          "goals_against": 2,
+          "points": 1,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmtyckkjc2gpflc070n7jxl7e",
+          "date": "2026-10-15T19:00:00.000Z",
+          "goals_for": 1,
+          "goals_against": 1,
+          "points": 1,
+          "total": 2
+        },
+        {
+          "fixture_id": "cmt71rfbbsvz1t107gs2h5soc",
+          "date": "2026-09-20T14:45:00.000Z",
+          "goals_for": 1,
+          "goals_against": 1,
+          "points": 1,
+          "total": 2
+        },
+        {
+          "fixture_id": "cmsp4meazu30opn06q07lfskz",
+          "date": "2026-09-08T16:45:00.000Z",
+          "goals_for": 2,
+          "goals_against": 2,
+          "points": 1,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmt63imiyf7eft107r73esia0",
+          "date": "2026-09-05T14:30:00.000Z",
+          "goals_for": 1,
+          "goals_against": 3,
+          "points": 0,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmspomv8z2w1fpn06h2isqlax",
+          "date": "2026-08-19T19:00:00.000Z",
+          "goals_for": 1,
+          "goals_against": 3,
+          "points": 0,
+          "total": 4
+        }
+      ]
+    },
+    "cmr7qeuov746yrx06wkm57hhw_away": {
+      "timestamp": "2026-11-29T19:27:27.169819+00:00",
+      "matches": [
+        {
+          "fixture_id": "cmu74iumaov7xqu07vlcf8uli",
+          "date": "2026-11-26T20:00:00.000Z",
+          "goals_for": 1,
+          "goals_against": 2,
+          "points": 0,
+          "total": 3
+        },
+        {
+          "fixture_id": "cmu74grito780qu07ufbmc0zf",
+          "date": "2026-11-01T13:30:00.000Z",
+          "goals_for": 9,
+          "goals_against": 0,
+          "points": 3,
+          "total": 9
+        },
+        {
+          "fixture_id": "cmu74g0ztnz1mqu07ulpmo3qx",
+          "date": "2026-10-25T19:00:00.000Z",
+          "goals_for": 2,
+          "goals_against": 0,
+          "points": 3,
+          "total": 2
+        },
+        {
+          "fixture_id": "cmu74fdb4nrewqu072cz9h4nw",
+          "date": "2026-10-22T19:00:00.000Z",
+          "goals_for": 4,
+          "goals_against": 1,
+          "points": 3,
+          "total": 5
+        },
+        {
+          "fixture_id": "cmtybzruyp1f8lc07c96h0ug7",
+          "date": "2026-10-10T18:00:00.000Z",
+          "goals_for": 1,
+          "goals_against": 1,
+          "points": 1,
+          "total": 2
+        },
+        {
+          "fixture_id": "cmt63i25of3amt107u211sh1k",
+          "date": "2026-09-06T10:15:00.000Z",
+          "goals_for": 2,
+          "goals_against": 2,
+          "points": 1,
+          "total": 4
+        },
+        {
+          "fixture_id": "cmsvp4jd59cudpg07ag7wlpdo",
+          "date": "2026-08-30T18:00:00.000Z",
+          "goals_for": 4,
+          "goals_against": 1,
+          "points": 3,
+          "total": 5
+        },
+        {
+          "fixture_id": "cmsgr3wfmkbliqd07hbdrhc51",
+          "date": "2026-08-13T17:00:00.000Z",
+          "goals_for": 3,
+          "goals_against": 3,
+          "points": 1,
+          "total": 6
+        },
+        {
+          "fixture_id": "cmsb1db658rf3kw060r8of1c2",
+          "date": "2026-08-09T14:45:00.000Z",
+          "goals_for": 0,
+          "goals_against": 1,
+          "points": 0,
+          "total": 1
+        },
+        {
+          "fixture_id": "cms119qepwmbwkw06m5j0ri1e",
+          "date": "2026-08-02T16:30:00.000Z",
+          "goals_for": 1,
+          "goals_against": 2,
+          "points": 0,
+          "total": 3
+        }
+      ]
     }
   },
   "over05_events_cache": {
@@ -5074,6 +5245,46 @@
     "cmrjh0928zmhdo807saoujank": {
       "timestamp": "2026-11-29T19:20:48.373986+00:00",
       "over05_ht": true
+    },
+    "cmu74iumaov7xqu07vlcf8uli": {
+      "timestamp": "2026-11-29T19:27:27.386243+00:00",
+      "over05_ht": true
+    },
+    "cmu74grito780qu07ufbmc0zf": {
+      "timestamp": "2026-11-29T19:27:27.683943+00:00",
+      "over05_ht": true
+    },
+    "cmu74g0ztnz1mqu07ulpmo3qx": {
+      "timestamp": "2026-11-29T19:27:27.909483+00:00",
+      "over05_ht": false
+    },
+    "cmu74fdb4nrewqu072cz9h4nw": {
+      "timestamp": "2026-11-29T19:27:28.166332+00:00",
+      "over05_ht": true
+    },
+    "cmtybzruyp1f8lc07c96h0ug7": {
+      "timestamp": "2026-11-29T19:27:28.404011+00:00",
+      "over05_ht": true
+    },
+    "cmt63i25of3amt107u211sh1k": {
+      "timestamp": "2026-11-29T19:27:28.614243+00:00",
+      "over05_ht": true
+    },
+    "cmsvp4jd59cudpg07ag7wlpdo": {
+      "timestamp": "2026-11-29T19:27:28.837913+00:00",
+      "over05_ht": true
+    },
+    "cmsgr3wfmkbliqd07hbdrhc51": {
+      "timestamp": "2026-11-29T19:27:29.058948+00:00",
+      "over05_ht": true
+    },
+    "cmsb1db658rf3kw060r8of1c2": {
+      "timestamp": "2026-11-29T19:27:29.268481+00:00",
+      "over05_ht": false
+    },
+    "cms119qepwmbwkw06m5j0ri1e": {
+      "timestamp": "2026-11-29T19:27:29.514133+00:00",
+      "over05_ht": true
     }
   },
   "goal_limit_sent_fixtures": [
@@ -5111,6 +5322,40 @@
           "shots_on_target": 2.0,
           "dangerous_attacks": 12.0,
           "corners": 2.0
+        }
+      }
+    },
+    "cmu74jciyp0iaqu07ph7juist": {
+      "timestamp": "2026-11-29T19:27:30.320359+00:00",
+      "statistics": {
+        "home": {
+          "shots": 4.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 27.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 4.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 29.0,
+          "corners": 2.0
+        }
+      }
+    },
+    "cmu74jcitp0i8qu07ivq4budg": {
+      "timestamp": "2026-11-29T19:27:30.532692+00:00",
+      "statistics": {
+        "home": {
+          "shots": 7.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 35.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 3.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 33.0,
+          "corners": 6.0
         }
       }
     }
