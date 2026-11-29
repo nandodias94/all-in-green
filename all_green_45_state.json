@@ -6171,7 +6171,12 @@
     "cmudfe0csgy5qpo075xvooc6j",
     "cmu74jcj8p0igqu07366xe7r9",
     "cmu74jcjcp0iiqu077eoj8gmp",
-    "cmu74iz4yowhgqu07jv9zi8zz"
+    "cmu74iz4yowhgqu07jv9zi8zz",
+    "cmu74jcktp0j4qu07qqqy1ed2",
+    "cmu74jcl4p0jequ07272supvg",
+    "cmv3eo5np23nil907ctl6vzlm",
+    "cmwj3fzg1y6xxod08vwoiv68v",
+    "cmu74jckdp0ioqu07zapgy0oq"
   ],
   "goal_limit_stats_cache": {
     "cmu74j43foy24qu07vt2y71qh": {
@@ -6341,6 +6346,176 @@
           "shots_on_target": 3.0,
           "dangerous_attacks": 28.0,
           "corners": 4.0
+        }
+      }
+    },
+    "cmv1150m147h5o607obfb53er": {
+      "timestamp": "2026-11-29T20:38:08.574535+00:00",
+      "statistics": {
+        "home": {
+          "shots": 13.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 59.0,
+          "corners": 6.0
+        },
+        "away": {
+          "shots": 7.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 42.0,
+          "corners": 5.0
+        }
+      }
+    },
+    "cmwlfcvi9l6b8od08a1t6spdr": {
+      "timestamp": "2026-11-29T20:38:08.763827+00:00",
+      "statistics": {
+        "home": {
+          "shots": 5.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 62.0,
+          "corners": 3.0
+        },
+        "away": {
+          "shots": 13.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 65.0,
+          "corners": 1.0
+        }
+      }
+    },
+    "cmu74jckbp0imqu0736oi8hmj": {
+      "timestamp": "2026-11-29T20:38:08.941561+00:00",
+      "statistics": {
+        "home": {
+          "shots": 10.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 38.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 7.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 32.0,
+          "corners": 4.0
+        }
+      }
+    },
+    "cmu74jcktp0j4qu07qqqy1ed2": {
+      "timestamp": "2026-11-29T20:38:09.143894+00:00",
+      "statistics": {
+        "home": {
+          "shots": 9.0,
+          "shots_on_target": 5.0,
+          "dangerous_attacks": 22.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 14.0,
+          "shots_on_target": 5.0,
+          "dangerous_attacks": 47.0,
+          "corners": 2.0
+        }
+      }
+    },
+    "cmu74jcl4p0jequ07272supvg": {
+      "timestamp": "2026-11-29T20:38:09.840548+00:00",
+      "statistics": {
+        "home": {
+          "shots": 10.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 24.0,
+          "corners": 4.0
+        },
+        "away": {
+          "shots": 11.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 31.0,
+          "corners": 6.0
+        }
+      }
+    },
+    "cmv3eo5np23nil907ctl6vzlm": {
+      "timestamp": "2026-11-29T20:38:10.546281+00:00",
+      "statistics": {
+        "home": {
+          "shots": 22.0,
+          "shots_on_target": 8.0,
+          "dangerous_attacks": 53.0,
+          "corners": 5.0
+        },
+        "away": {
+          "shots": 5.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 20.0,
+          "corners": 0.0
+        }
+      }
+    },
+    "cmu74jckep0iqqu07auk1430x": {
+      "timestamp": "2026-11-29T20:38:11.155330+00:00",
+      "statistics": {
+        "home": {
+          "shots": 4.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 47.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 5.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 31.0,
+          "corners": 1.0
+        }
+      }
+    },
+    "cmwj3fzg1y6xxod08vwoiv68v": {
+      "timestamp": "2026-11-29T20:38:11.322626+00:00",
+      "statistics": {
+        "home": {
+          "shots": 14.0,
+          "shots_on_target": 5.0,
+          "dangerous_attacks": 58.0,
+          "corners": 7.0
+        },
+        "away": {
+          "shots": 11.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 49.0,
+          "corners": 4.0
+        }
+      }
+    },
+    "cmvua1fw21d5bp707fxchtq24": {
+      "timestamp": "2026-11-29T20:38:12.278811+00:00",
+      "statistics": {
+        "home": {
+          "shots": 16.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 114.0,
+          "corners": 6.0
+        },
+        "away": {
+          "shots": 6.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 69.0,
+          "corners": 1.0
+        }
+      }
+    },
+    "cmu74jckdp0ioqu07zapgy0oq": {
+      "timestamp": "2026-11-29T20:38:12.440984+00:00",
+      "statistics": {
+        "home": {
+          "shots": 10.0,
+          "shots_on_target": 6.0,
+          "dangerous_attacks": 42.0,
+          "corners": 3.0
+        },
+        "away": {
+          "shots": 14.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 35.0,
+          "corners": 3.0
         }
       }
     }
