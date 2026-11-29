@@ -385,7 +385,8 @@
     "cmu74j96xozhnqu07kqkm6g1s",
     "cmu74jak8ozuwqu074f9y5p8j",
     "cmu74jakoozv8qu07sdoyklyu",
-    "cmu74jb2lp00oqu07pb89tqej"
+    "cmu74jb2lp00oqu07pb89tqej",
+    "cmu74jblop064qu07x04fqgz3"
   ],
   "team_cache": {
     "cmri4qkywdmvllb075dxrnjat": {
@@ -2386,6 +2387,98 @@
           "home": 1,
           "away": 6,
           "total": 7
+        }
+      ]
+    },
+    "cmr7m55uk5eg6rx06aq19ddzp": {
+      "timestamp": "2026-11-29T16:26:53.869765+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T20:00:00.000Z",
+          "home": 0,
+          "away": 0,
+          "total": 0
+        },
+        {
+          "date": "2026-10-17T14:15:00.000Z",
+          "home": 1,
+          "away": 1,
+          "total": 2
+        },
+        {
+          "date": "2026-10-11T16:30:00.000Z",
+          "home": 3,
+          "away": 1,
+          "total": 4
+        }
+      ]
+    },
+    "cmr7m6klo5wacrx06qius6drn": {
+      "timestamp": "2026-11-29T16:26:54.019671+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T15:00:00.000Z",
+          "home": 0,
+          "away": 2,
+          "total": 2
+        },
+        {
+          "date": "2026-11-07T17:45:00.000Z",
+          "home": 4,
+          "away": 0,
+          "total": 4
+        },
+        {
+          "date": "2026-10-30T18:30:00.000Z",
+          "home": 0,
+          "away": 3,
+          "total": 3
+        }
+      ]
+    },
+    "cmr7m6km15waorx06lsvvp3r4": {
+      "timestamp": "2026-11-29T16:26:54.202909+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T16:00:00.000Z",
+          "home": 1,
+          "away": 3,
+          "total": 4
+        },
+        {
+          "date": "2026-11-14T15:30:00.000Z",
+          "home": 2,
+          "away": 1,
+          "total": 3
+        },
+        {
+          "date": "2026-11-08T15:00:00.000Z",
+          "home": 2,
+          "away": 2,
+          "total": 4
+        }
+      ]
+    },
+    "cmr7m6knh5wc0rx061iolt5zc": {
+      "timestamp": "2026-11-29T16:26:54.969312+00:00",
+      "matches": [
+        {
+          "date": "2026-11-22T15:30:00.000Z",
+          "home": 2,
+          "away": 2,
+          "total": 4
+        },
+        {
+          "date": "2026-11-15T15:00:00.000Z",
+          "home": 2,
+          "away": 0,
+          "total": 2
+        },
+        {
+          "date": "2026-11-08T11:15:00.000Z",
+          "home": 0,
+          "away": 0,
+          "total": 0
         }
       ]
     }
