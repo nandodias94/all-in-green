@@ -360,7 +360,10 @@
     "cmu74j6hnoysequ07llpozw3l",
     "cmu74j6g1oyrequ07kfsepcw4",
     "cmu74jbkpp05kqu07h03avi67",
-    "cmu74jb6qp02aqu0773xt9dbn"
+    "cmu74jb6qp02aqu0773xt9dbn",
+    "cmu74jal5ozvmqu0768mtj6m8",
+    "cmu74j6v5oyw2qu076klfulae",
+    "cmu74j6v3oyw0qu079ixc97pj"
   ],
   "team_cache": {
     "cmri4qkywdmvllb075dxrnjat": {
@@ -889,6 +892,144 @@
           "home": 0,
           "away": 0,
           "total": 0
+        }
+      ]
+    },
+    "cmr7m6kti5wherx0693gqwzz5": {
+      "timestamp": "2026-11-29T12:23:34.795221+00:00",
+      "matches": [
+        {
+          "date": "2026-11-22T11:00:00.000Z",
+          "home": 1,
+          "away": 1,
+          "total": 2
+        },
+        {
+          "date": "2026-11-15T11:30:00.000Z",
+          "home": 0,
+          "away": 1,
+          "total": 1
+        },
+        {
+          "date": "2026-11-08T11:30:00.000Z",
+          "home": 2,
+          "away": 0,
+          "total": 2
+        }
+      ]
+    },
+    "cmr7m6kz35wkmrx068e6scttb": {
+      "timestamp": "2026-11-29T12:23:34.953291+00:00",
+      "matches": [
+        {
+          "date": "2026-11-22T16:00:00.000Z",
+          "home": 1,
+          "away": 0,
+          "total": 1
+        },
+        {
+          "date": "2026-11-15T11:00:00.000Z",
+          "home": 1,
+          "away": 0,
+          "total": 1
+        },
+        {
+          "date": "2026-11-08T16:30:00.000Z",
+          "home": 0,
+          "away": 1,
+          "total": 1
+        }
+      ]
+    },
+    "cmrjf0d858zbut507z80th77c": {
+      "timestamp": "2026-11-29T12:23:35.606642+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T11:30:00.000Z",
+          "home": 2,
+          "away": 4,
+          "total": 6
+        },
+        {
+          "date": "2026-10-24T11:30:00.000Z",
+          "home": 1,
+          "away": 2,
+          "total": 3
+        },
+        {
+          "date": "2026-10-18T11:30:00.000Z",
+          "home": 4,
+          "away": 1,
+          "total": 5
+        }
+      ]
+    },
+    "cmr7bfbmm16f4rx06taibdqqq": {
+      "timestamp": "2026-11-29T12:23:35.833879+00:00",
+      "matches": [
+        {
+          "date": "2026-11-26T12:15:00.000Z",
+          "home": 0,
+          "away": 3,
+          "total": 3
+        },
+        {
+          "date": "2026-11-22T11:30:00.000Z",
+          "home": 5,
+          "away": 0,
+          "total": 5
+        },
+        {
+          "date": "2026-10-29T07:45:00.000Z",
+          "home": 0,
+          "away": 2,
+          "total": 2
+        }
+      ]
+    },
+    "cmr7bfbla16egrx06xk1bxo3p": {
+      "timestamp": "2026-11-29T12:23:36.361350+00:00",
+      "matches": [
+        {
+          "date": "2026-11-26T10:00:00.000Z",
+          "home": 1,
+          "away": 7,
+          "total": 8
+        },
+        {
+          "date": "2026-11-22T11:30:00.000Z",
+          "home": 0,
+          "away": 5,
+          "total": 5
+        },
+        {
+          "date": "2026-11-18T11:30:00.000Z",
+          "home": 3,
+          "away": 2,
+          "total": 5
+        }
+      ]
+    },
+    "cmrjf0c5e8yxyt50743axyuim": {
+      "timestamp": "2026-11-29T12:23:36.574618+00:00",
+      "matches": [
+        {
+          "date": "2026-11-20T11:30:00.000Z",
+          "home": 3,
+          "away": 2,
+          "total": 5
+        },
+        {
+          "date": "2026-10-25T11:30:00.000Z",
+          "home": 2,
+          "away": 3,
+          "total": 5
+        },
+        {
+          "date": "2026-10-10T11:30:00.000Z",
+          "home": 3,
+          "away": 1,
+          "total": 4
         }
       ]
     }
