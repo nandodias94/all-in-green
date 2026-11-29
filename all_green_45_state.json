@@ -4607,6 +4607,43 @@
       "over05_ht": true
     }
   },
-  "goal_limit_sent_fixtures": [],
-  "goal_limit_stats_cache": {}
+  "goal_limit_sent_fixtures": [
+    "cmu74j43foy24qu07vt2y71qh"
+  ],
+  "goal_limit_stats_cache": {
+    "cmu74j43foy24qu07vt2y71qh": {
+      "timestamp": "2026-11-29T19:00:09.095828+00:00",
+      "statistics": {
+        "home": {
+          "shots": 9.0,
+          "shots_on_target": 6.0,
+          "dangerous_attacks": 30.0,
+          "corners": 5.0
+        },
+        "away": {
+          "shots": 7.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 54.0,
+          "corners": 6.0
+        }
+      }
+    },
+    "cmu74ja3rozqhqu07y8ja883x": {
+      "timestamp": "2026-11-29T19:00:09.809729+00:00",
+      "statistics": {
+        "home": {
+          "shots": 5.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 46.0,
+          "corners": 3.0
+        },
+        "away": {
+          "shots": 3.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 9.0,
+          "corners": 1.0
+        }
+      }
+    }
+  }
 }
