@@ -783,18 +783,66 @@ def analyse_over05_fixture(match, state):
 # ==========================================================
 
 def normalize_stat_name(value):
-    text = str(value).strip().lower()
+    text = str(value or "").strip().lower()
     text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode("ascii")
     text = re.sub(r"[^a-z0-9]+", " ", text)
     return " ".join(text.split())
 
 
+def parse_stat_number(value):
+    """
+    Converte valores da GOAL API em numeros.
+    Valores vazios, apenas '%' ou marcadores sem dados devolvem None,
+    nunca zero (para nao aprovar/rejeitar sinais com dados inventados).
+    """
+    if isinstance(value, dict):
+        value = value.get("value")
+
+    if value is None:
+        return None
+
+    text = str(value).strip().replace("%", "").replace(",", ".")
+    if not text or text in {"-", "--", "—", "N/A", "n/a"}:
+        return None
+
+    match = re.search(r"-?\d+(?:\.\d+)?", text)
+    if not match:
+        return None
+
+    try:
+        return float(match.group(0))
+    except (TypeError, ValueError):
+        return None
+
+
+def extract_period_statistics(data, period="fullTime"):
+    """Devolve a lista de estatisticas de um periodo da resposta GOAL API."""
+    if isinstance(data, list):
+        return data
+
+    if not isinstance(data, dict):
+        return []
+
+    match_data = data.get("match")
+    if isinstance(match_data, dict):
+        value = match_data.get(period)
+        if isinstance(value, list):
+            return value
+
+    value = data.get(period)
+    if isinstance(value, list):
+        return value
+
+    return []
+
+
 def extract_statistics_list(data):
     """
-    Extrai a lista de estatisticas da GOAL API.
-    Estrutura documentada: data.match.fullTime.
-    Aceita tambem estruturas alternativas para efeitos de compatibilidade.
+    Extrai fullTime, mantendo compatibilidade com formatos alternativos.
     """
+    statistics = extract_period_statistics(data, "fullTime")
+    if statistics:
+        return statistics
 
     if isinstance(data, list):
         return data
@@ -804,7 +852,7 @@ def extract_statistics_list(data):
 
     match_data = data.get("match")
     if isinstance(match_data, dict):
-        for key in ("fullTime", "statistics", "stats"):
+        for key in ("statistics", "stats"):
             value = match_data.get(key)
             if isinstance(value, list):
                 return value
@@ -813,7 +861,7 @@ def extract_statistics_list(data):
                     if isinstance(nested, list):
                         return nested
 
-    for key in ("statistics", "stats", "fullTime", "items", "results"):
+    for key in ("statistics", "stats", "items", "results"):
         value = data.get(key)
         if isinstance(value, list):
             return value
@@ -833,10 +881,13 @@ def get_stat_pair(stat):
     home = get_value(stat, "home", "homeValue", "home_value")
     away = get_value(stat, "away", "awayValue", "away_value")
 
-    if home is None or away is None:
+    home_number = parse_stat_number(home)
+    away_number = parse_stat_number(away)
+
+    if home_number is None or away_number is None:
         return None, None
 
-    return number(home), number(away)
+    return home_number, away_number
 
 
 def identify_stat_type(stat):
@@ -848,24 +899,74 @@ def identify_stat_type(stat):
     )
 
 
-def find_stat_pair(statistics, possible_names):
+def collect_stat_pairs(statistics, possible_names):
     accepted = {normalize_stat_name(name) for name in possible_names}
+    found = []
 
     for stat in statistics:
         if not isinstance(stat, dict):
             continue
 
-        stat_name = identify_stat_type(stat)
-        if stat_name in accepted:
-            home, away = get_stat_pair(stat)
-            if home is not None and away is not None:
-                return home, away
+        if identify_stat_type(stat) not in accepted:
+            continue
+
+        pair = get_stat_pair(stat)
+        if pair[0] is not None and pair[1] is not None:
+            found.append(pair)
+
+    return found
+
+
+def find_stat_pair(statistics, possible_names, first_half=None, strategy="priority"):
+    """
+    Resolve duplicados da API:
+    - priority: respeita a ordem dos nomes (ex.: Shots On Goal antes de On Target)
+    - cumulative: usa o maior valor por equipa (ex.: cantos acumulados)
+    - possession: escolhe o par mais próximo da posse da primeira parte.
+    """
+    # possible_names pode ser uma lista de aliases ou uma lista de grupos
+    # de aliases por ordem de preferência.
+    if possible_names and isinstance(possible_names[0], (list, tuple, set)):
+        groups = possible_names
+    else:
+        groups = [possible_names]
+
+    for group in groups:
+        pairs = collect_stat_pairs(statistics, group)
+        if not pairs:
+            continue
+
+        if strategy == "cumulative":
+            return (
+                max(pair[0] for pair in pairs),
+                max(pair[1] for pair in pairs)
+            )
+
+        if strategy == "possession":
+            if first_half:
+                first_pairs = collect_stat_pairs(first_half, group)
+                if first_pairs:
+                    # Em caso de duplicados no fullTime, escolhe o par
+                    # coerente com a posse registada na primeira parte.
+                    return min(
+                        pairs,
+                        key=lambda pair: min(
+                            abs(pair[0] - first[0]) + abs(pair[1] - first[1])
+                            for first in first_pairs
+                        )
+                    )
+            # Sem referência da primeira parte, o último registo válido
+            # tende a ser o valor final mais atualizado.
+            return pairs[-1]
+
+        # Prioridade por nome: cada grupo contém aliases equivalentes.
+        return pairs[-1]
 
     return None, None
 
 
 # ==========================================================
-# MOTOR 3 - CONSULTAR ESTATISTICAS AO VIVO + DEBUG
+# MOTOR 3 - CONSULTAR ESTATISTICAS AO VIVO
 # ==========================================================
 
 def get_goal_limit_statistics(fixture_id, state):
@@ -889,83 +990,75 @@ def get_goal_limit_statistics(fixture_id, state):
         budget="goal_limit"
     )
 
-    # DEBUG: imprimir a resposta real da API para diagnosticar o formato.
-    print("\n========== DEBUG GOLO LIMITE ==========")
-    print("Fixture:", fixture_id)
-    print("Tipo da resposta:", type(data).__name__)
-
-    try:
-        print(
-            "Resposta completa:",
-            json.dumps(
-                data,
-                ensure_ascii=False,
-                indent=2,
-                default=str
-            )[:8000]
-        )
-    except Exception as error:
-        print("Erro ao apresentar resposta:", str(error))
-
-    if isinstance(data, dict):
-        print("Chaves principais:", list(data.keys()))
-        match_data = data.get("match")
-        if isinstance(match_data, dict):
-            print("Chaves de match:", list(match_data.keys()))
-            print(
-                "Conteudo fullTime:",
-                json.dumps(
-                    match_data.get("fullTime"),
-                    ensure_ascii=False,
-                    default=str
-                )[:5000]
-            )
-
-    print("=======================================\n")
-
     statistics = extract_statistics_list(data)
+    first_half = extract_period_statistics(data, "firstHalf")
 
     if not statistics:
-        print("GOLO LIMITE: API sem estatisticas disponiveis.")
-        print("Diagnostico: a resposta nao contem uma lista de estatisticas reconhecida.")
+        print("GOLO LIMITE: API sem estatisticas fullTime.")
         return None
 
-    print("Estatisticas encontradas:", len(statistics))
-    for stat in statistics:
-        if isinstance(stat, dict):
-            print(
-                "STAT:",
-                identify_stat_type(stat),
-                "| HOME:",
-                stat.get("home"),
-                "| AWAY:",
-                stat.get("away")
-            )
+    print("Estatisticas fullTime encontradas:", len(statistics))
+    print("Estatisticas firstHalf encontradas:", len(first_half))
 
     possession = find_stat_pair(
         statistics,
-        ["Ball Possession", "Possession", "Possession %", "Ball Possession %"]
+        ["Ball Possession", "Possession", "Possession %", "Ball Possession %"],
+        first_half=first_half,
+        strategy="possession"
     )
+
+    # Shots Total e Total Shots sao nomes explícitos para o total.
     shots = find_stat_pair(
         statistics,
-        ["Total Shots", "Shots", "Total shots", "Total Attempts"]
+        ["Shots Total", "Total Shots", "Shots", "Total Attempts"]
     )
+
+    # Preferir o indicador especifico "Shots On Goal".
+    # Se estiver vazio/indisponivel, usar "On Target".
     shots_on_target = find_stat_pair(
         statistics,
         [
-            "Shots on Target", "Shots on Goal",
-            "Shots on target", "Shots on goal", "On Target"
+            ["Shots On Goal", "Shots on Goal"],
+            ["Shots on Target", "Shots On Target"],
+            ["On Target"]
         ]
     )
+
+    shots_off_target = find_stat_pair(
+        statistics,
+        [
+            "Shots Off Goal", "Shots off Goal",
+            "Shots Off Target", "Off Target"
+        ]
+    )
+
+    # Se o total estiver vazio na API, On Target + Off Target e um
+    # limite inferior conservador do total de remates. So aceitamos o
+    # indicador se esta soma confirmar os 5 remates exigidos.
+    shots_source = "Shots Total"
+    if (shots[0] is None or shots[1] is None) and (
+        shots_on_target[0] is not None and shots_on_target[1] is not None
+        and shots_off_target[0] is not None and shots_off_target[1] is not None
+    ):
+        shots = (
+            shots_on_target[0] + shots_off_target[0],
+            shots_on_target[1] + shots_off_target[1]
+        )
+        shots_source = "On Target + Off Target (limite inferior)"
+
+    # Cantos sao acumulados: em duplicados válidos, conservar o maior
+    # valor por equipa, sem somar registos potencialmente repetidos.
     corners = find_stat_pair(
         statistics,
-        ["Corner Kicks", "Corners", "Corner", "Corner kicks"]
+        ["Corners", "Corner Kicks", "Corner"],
+        strategy="cumulative"
     )
 
     print("\nINDICADORES EXTRAIDOS:")
     print("Posse:", possession)
-    print("Remates:", shots)
+    print("Remates:", shots, "| origem:", shots_source)
     print("Remates a baliza:", shots_on_target)
+    print("Remates fora da baliza:", shots_off_target)
     print("Cantos:", corners)
 
     required_pairs = {
