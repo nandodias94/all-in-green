@@ -401,7 +401,8 @@
     "cmu74jakmozv6qu07p7m26bqc",
     "cmwmusic5rw9rod083z78mafn",
     "cmwncl803e736od08zl49usyg",
-    "cmwmn57po759yod08u5qzzxua"
+    "cmwmn57po759yod08u5qzzxua",
+    "cmu74iwuzovuuqu07extnzo0p"
   ],
   "team_cache": {
     "cmri4qkywdmvllb075dxrnjat": {
@@ -3600,6 +3601,52 @@
           "total": 4
         }
       ]
+    },
+    "cmri6v6pje9oylb07hren2l3s": {
+      "timestamp": "2026-11-30T13:36:16.884324+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T09:00:00.000Z",
+          "home": 2,
+          "away": 1,
+          "total": 3
+        },
+        {
+          "date": "2026-11-07T09:00:00.000Z",
+          "home": 1,
+          "away": 0,
+          "total": 1
+        },
+        {
+          "date": "2026-10-31T11:30:00.000Z",
+          "home": 1,
+          "away": 4,
+          "total": 5
+        }
+      ]
+    },
+    "cmri6vfumectwlb07ytp70psg": {
+      "timestamp": "2026-11-30T13:36:17.109756+00:00",
+      "matches": [
+        {
+          "date": "2026-11-21T10:30:00.000Z",
+          "home": 0,
+          "away": 1,
+          "total": 1
+        },
+        {
+          "date": "2026-11-07T09:00:00.000Z",
+          "home": 3,
+          "away": 1,
+          "total": 4
+        },
+        {
+          "date": "2026-10-31T09:00:00.000Z",
+          "home": 2,
+          "away": 2,
+          "total": 4
+        }
+      ]
     }
   },
   "over05_sent_fixtures": [
@@ -6615,7 +6662,14 @@
     "cmu74jakmozv6qu07p7m26bqc",
     "cmu74j4ktoy7gqu07z7fm40pl",
     "cmv1150m147h5o607obfb53er",
-    "cmu74jckhp0isqu07pzhah7hv"
+    "cmu74jckhp0isqu07pzhah7hv",
+    "cmu74jdzkp13pqu07agrilgsi",
+    "cmu74h6etobt0qu07zau20rsp",
+    "cmu74h6f1obt6qu073n2h3g2c",
+    "cmu74j8p3oze1qu071h7vqooe",
+    "cmwncq0wzf837od08n16tzut0",
+    "cmwncumdsgesuod08ndc59282",
+    "cmwncs2hjflwbod08aqu5jbxb"
   ],
   "goal_limit_stats_cache": {
     "cmu74j43foy24qu07vt2y71qh": {
@@ -7108,6 +7162,176 @@
           "shots_on_target": 5.0,
           "dangerous_attacks": 25.0,
           "corners": 2.0
+        }
+      }
+    },
+    "cmu74je18p13tqu0799tzezzj": {
+      "timestamp": "2026-11-30T13:36:18.325306+00:00",
+      "statistics": {
+        "home": {
+          "shots": 4.0,
+          "shots_on_target": 0.0,
+          "dangerous_attacks": 27.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 7.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 39.0,
+          "corners": 5.0
+        }
+      }
+    },
+    "cmueun7lfk3s6l607ifcuq92a": {
+      "timestamp": "2026-11-30T13:36:18.574466+00:00",
+      "statistics": {
+        "home": {
+          "shots": 7.0,
+          "shots_on_target": 0.0,
+          "dangerous_attacks": 75.0,
+          "corners": 4.0
+        },
+        "away": {
+          "shots": 3.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 68.0,
+          "corners": 5.0
+        }
+      }
+    },
+    "cmu74jdzkp13pqu07agrilgsi": {
+      "timestamp": "2026-11-30T13:36:18.829625+00:00",
+      "statistics": {
+        "home": {
+          "shots": 12.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 52.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 5.0,
+          "shots_on_target": 2.0,
+          "dangerous_attacks": 70.0,
+          "corners": 1.0
+        }
+      }
+    },
+    "cmu74h6etobt0qu07zau20rsp": {
+      "timestamp": "2026-11-30T13:36:19.606840+00:00",
+      "statistics": {
+        "home": {
+          "shots": 6.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 60.0,
+          "corners": 2.0
+        },
+        "away": {
+          "shots": 10.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 92.0,
+          "corners": 5.0
+        }
+      }
+    },
+    "cmu74h6f1obt6qu073n2h3g2c": {
+      "timestamp": "2026-11-30T13:36:20.334535+00:00",
+      "statistics": {
+        "home": {
+          "shots": 4.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 69.0,
+          "corners": 1.0
+        },
+        "away": {
+          "shots": 9.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 86.0,
+          "corners": 5.0
+        }
+      }
+    },
+    "cmu74j8p3oze1qu071h7vqooe": {
+      "timestamp": "2026-11-30T13:36:21.095613+00:00",
+      "statistics": {
+        "home": {
+          "shots": 9.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 62.0,
+          "corners": 5.0
+        },
+        "away": {
+          "shots": 5.0,
+          "shots_on_target": 4.0,
+          "dangerous_attacks": 41.0,
+          "corners": 1.0
+        }
+      }
+    },
+    "cmwncu4mig8frod086wnl1ka8": {
+      "timestamp": "2026-11-30T13:36:21.869460+00:00",
+      "statistics": {
+        "home": {
+          "shots": 5.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 30.0,
+          "corners": 4.0
+        },
+        "away": {
+          "shots": 4.0,
+          "shots_on_target": 1.0,
+          "dangerous_attacks": 18.0,
+          "corners": 0.0
+        }
+      }
+    },
+    "cmwncq0wzf837od08n16tzut0": {
+      "timestamp": "2026-11-30T13:36:22.100877+00:00",
+      "statistics": {
+        "home": {
+          "shots": 9.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 32.0,
+          "corners": 5.0
+        },
+        "away": {
+          "shots": 13.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 35.0,
+          "corners": 4.0
+        }
+      }
+    },
+    "cmwncumdsgesuod08ndc59282": {
+      "timestamp": "2026-11-30T13:36:22.891561+00:00",
+      "statistics": {
+        "home": {
+          "shots": 6.0,
+          "shots_on_target": 5.0,
+          "dangerous_attacks": 43.0,
+          "corners": 5.0
+        },
+        "away": {
+          "shots": 19.0,
+          "shots_on_target": 8.0,
+          "dangerous_attacks": 42.0,
+          "corners": 7.0
+        }
+      }
+    },
+    "cmwncs2hjflwbod08aqu5jbxb": {
+      "timestamp": "2026-11-30T13:36:23.642525+00:00",
+      "statistics": {
+        "home": {
+          "shots": 23.0,
+          "shots_on_target": 12.0,
+          "dangerous_attacks": 56.0,
+          "corners": 4.0
+        },
+        "away": {
+          "shots": 5.0,
+          "shots_on_target": 3.0,
+          "dangerous_attacks": 36.0,
+          "corners": 1.0
         }
       }
     }
