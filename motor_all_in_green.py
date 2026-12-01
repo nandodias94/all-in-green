@@ -2,15 +2,16 @@ import os
 import json
 import html
 import re
+import time
 import unicodedata
 import requests
 from datetime import datetime, timezone, timedelta
 
 # ==========================================================
-# BOT DUPLO - CANTO FINAL + AMBAS MARCAM LIVE
-# A) CANTO FINAL  -> mais 0.5 cantos ate ao fim (70'-85')
-# B) AMBAS MARCAM -> jogo 1-0/0-1, equipa a perder a pressionar (25'-65')
-# + Validacao automatica GREEN/RED e placar por motor
+# BOT PRESSAO - CANTOS + OVER GOLOS (LIVE)
+# 1) CANTOS      -> mais 1 canto ate ao fim (62'-78'), equipa a pressionar
+# 2) OVER GOLOS  -> mais 1 golo ate ao fim (30'-70'), jogo aberto + historico de golos
+# Modo continuo (verifica a cada minuto) + validacao GREEN/RED com tempo ate ao GREEN
 # GOAL API + TELEGRAM | SEM ODDS | SEM MULTIPLAS
 # ==========================================================
 
@@ -19,35 +20,50 @@ API_KEY = (os.getenv("FOOTBALL_API_KEY", "").strip() or os.getenv("GOAL_API_KEY"
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 REQUEST_TIMEOUT = 20
-STATE_FILE = "bot_canto_ambas_state.json"
+STATE_FILE = "bot_pressao_state.json"
 
-# MOTOR A - CANTO FINAL
-CF_MIN_MINUTE, CF_MAX_MINUTE = 70, 85
-CF_MAX_GOAL_DIFF = 1            # empate ou diferenca de 1 golo
-CF_MIN_TOTAL_CORNERS = 6        # jogo com ritmo de cantos
-CF_MIN_TEAM_CORNERS = 4         # equipa pressionante
-CF_MIN_TEAM_SHOTS = 10
-CF_MIN_DA_PER_MINUTE = 0.45     # ataques perigosos por minuto da equipa pressionante
-MAX_CF_REQUESTS = 15
 
-# MOTOR B - AMBAS MARCAM LIVE
-AM_MIN_MINUTE, AM_MAX_MINUTE = 25, 65
-AM_MIN_SHOTS_ON_TARGET = 3      # equipa a perder
-AM_MIN_DANGEROUS_ATTACKS = 20   # equipa a perder
-AM_RECENT_MATCHES = 10
-AM_MIN_GAMES_SCORED = 7         # marcou em pelo menos 7 dos ultimos 10
-MAX_AM_REQUESTS = 15
+def env_num(name, default):
+    try:
+        return type(default)(os.getenv(name, "") or default)
+    except ValueError:
+        return default
 
-# VALIDACAO DE RESULTADOS
-MAX_RESOLVE_REQUESTS = 12
+
+# ---------------- MODO CONTINUO ----------------
+# LOOP_MINUTES=0 -> corre uma vez e sai | LOOP_MINUTES=50 -> fica 50 min a verificar
+LOOP_MINUTES = env_num("LOOP_MINUTES", 0)
+LOOP_INTERVAL_SECONDS = env_num("LOOP_INTERVAL_SECONDS", 60)
+
+# ---------------- MOTOR 1: CANTOS ----------------
+CN_MIN_MINUTE, CN_MAX_MINUTE = 62, 78
+CN_MAX_GOAL_DIFF = 1              # empate ou diferenca de 1 golo
+CN_MIN_TOTAL_CORNERS = 5          # jogo com ritmo de cantos
+CN_MIN_TEAM_CORNERS = 3           # equipa pressionante
+CN_MIN_TEAM_SHOTS = 8
+CN_MIN_DA_PER_MINUTE = 0.45       # ataques perigosos por minuto da equipa pressionante
+CN_LINE_OFFSET = env_num("CN_LINE_OFFSET", 0.5)   # 0.5 = mais 1 canto | 1.5 = mais 2
+
+# ---------------- MOTOR 2: OVER GOLOS ----------------
+OG_MIN_MINUTE, OG_MAX_MINUTE = 30, 70
+OG_MAX_GOAL_DIFF = 1
+OG_MAX_TOTAL_GOALS = 2            # jogo ainda com "espaco" para over
+OG_MIN_COMBINED_ON_TARGET = 5     # remates a baliza das duas equipas
+OG_MIN_TEAM_ON_TARGET = 3         # pelo menos uma equipa a criar muito
+OG_MIN_COMBINED_DA_PER_MINUTE = 1.0
+OG_RECENT_MATCHES = 10
+OG_MIN_HISTORY_AVG_GOALS = 2.6    # media de golos por jogo (as duas equipas, ultimos 10)
+OG_LINE_OFFSET = env_num("OG_LINE_OFFSET", 0.5)
+
+# ---------------- ORCAMENTO DE PEDIDOS (por ciclo) ----------------
+LIMITS = {"cn": 12, "og": 16, "resolve": 10}
+counters = {"total": 0, "general": 0, "cn": 0, "og": 0, "resolve": 0}
+
 SIGNAL_EXPIRY_HOURS = 6
-STATS_CACHE_MINUTES = 3
+FAST_GREEN_MINUTES = 3
 HISTORY_CACHE_HOURS = 12
 
-LIMITS = {"cf": MAX_CF_REQUESTS, "am": MAX_AM_REQUESTS, "resolve": MAX_RESOLVE_REQUESTS}
-counters = {"total": 0, "general": 0, "cf": 0, "am": 0, "resolve": 0}
-
-ENGINE_NAMES = {"CF": "CANTO FINAL", "AM": "AMBAS MARCAM"}
+ENGINES = {"CN": "CANTOS", "OG": "OVER GOLOS"}
 
 session = requests.Session()
 session.headers.update({"Authorization": f"Bearer {API_KEY}", "Accept": "application/json"})
@@ -57,23 +73,31 @@ class BudgetExceeded(Exception):
     pass
 
 
-# ---------------- estado ----------------
+# ==========================================================
+# ESTADO
+# ==========================================================
+def empty_record():
+    return {"green": 0, "red": 0, "void": 0, "fast_green": 0}
+
+
 def load_state():
-    defaults = {
-        "cf_sent": [], "am_sent": [], "pending": [],
-        "stats_cache": {}, "history_cache": {},
-        "record": {"CF": {"green": 0, "red": 0, "void": 0}, "AM": {"green": 0, "red": 0, "void": 0}},
-    }
+    defaults = {"sent": {"CN": [], "OG": []}, "pending": [], "history_cache": {},
+                "record": {k: empty_record() for k in ENGINES}}
     if not os.path.exists(STATE_FILE):
         return defaults
     try:
         with open(STATE_FILE, "r", encoding="utf-8") as f:
             state = json.load(f)
-        for k, v in defaults.items():
-            state.setdefault(k, v)
-        return state
     except (OSError, ValueError):
         return defaults
+    for k, v in defaults.items():
+        state.setdefault(k, v)
+    for k in ENGINES:
+        state["sent"].setdefault(k, [])
+        state["record"].setdefault(k, empty_record())
+        for rk, rv in empty_record().items():
+            state["record"][k].setdefault(rk, rv)
+    return state
 
 
 def save_state(state):
@@ -87,18 +111,20 @@ def now_utc():
     return datetime.now(timezone.utc)
 
 
-def is_fresh(timestamp, delta):
+def minutes_since(timestamp):
     try:
-        return now_utc() - datetime.fromisoformat(timestamp) < delta
+        return (now_utc() - datetime.fromisoformat(timestamp)).total_seconds() / 60
     except (ValueError, TypeError):
-        return False
+        return None
 
 
-# ---------------- API ----------------
+# ==========================================================
+# API
+# ==========================================================
 def goal_get(endpoint, params=None, budget="general"):
     limit = LIMITS.get(budget)
     if limit is not None and counters[budget] >= limit:
-        raise BudgetExceeded(f"Limite interno de pedidos '{budget}' atingido.")
+        raise BudgetExceeded(f"Limite de pedidos '{budget}' neste ciclo.")
     response = session.get(BASE_URL + endpoint, params=params, timeout=REQUEST_TIMEOUT)
     counters["total"] += 1
     counters[budget] = counters.get(budget, 0) + 1
@@ -128,7 +154,9 @@ def get_value(data, *keys):
     return None
 
 
-# ---------------- dados do jogo ----------------
+# ==========================================================
+# DADOS DO JOGO
+# ==========================================================
 def get_team(match, side):
     team = match.get(side + "Team", {})
     return team if isinstance(team, dict) else {}
@@ -139,16 +167,16 @@ def get_team_id(match, side):
     return t.get("id") or t.get("teamId") or get_value(match, side + "TeamId", side + "_team_id")
 
 
-def get_team_name(match, side):
+def team_name(match, side):
     return get_team(match, side).get("name") or match.get(side + "TeamName") or "Desconhecida"
 
 
-def get_fixture_id(match):
+def fixture_id(match):
     value = match.get("id") or match.get("fixtureId") or match.get("matchId")
     return str(value) if value else None
 
 
-def get_match_date(match):
+def match_date(match):
     return match.get("kickoffUtc") or match.get("matchDate") or match.get("date") or ""
 
 
@@ -165,7 +193,7 @@ def get_score(match):
         return None, None
 
 
-def get_match_minute(match):
+def get_minute(match):
     minute = get_value(match, "matchMinute", "matchElapsed", "elapsed", "minute")
     if minute is None:
         clock = match.get("clock")
@@ -191,17 +219,18 @@ def get_status(match):
     return str(match.get("matchStatus", "")).upper().replace(" ", "_")
 
 
-def is_second_half(match):
-    return get_period(match) in {"SECOND_HALF", "2ND_HALF", "2H", "SECONDHALF"} or get_status(match) in {"2H", "SECOND_HALF", "SECONDHALF"}
-
-
 def is_half_time(match):
     return get_period(match) in {"HALF_TIME", "HT", "HALFTIME"} or get_status(match) in {"HT", "HALF_TIME", "HALFTIME"}
 
 
+def is_second_half(match):
+    return get_period(match) in {"SECOND_HALF", "2ND_HALF", "2H", "SECONDHALF"} or get_status(match) in {"2H", "SECOND_HALF", "SECONDHALF"}
+
+
 def is_completed(match, allow_empty=False):
-    if allow_empty and not get_status(match): return True  # /results pode vir sem estado
-    return get_status(match) in {"FT", "FINISHED", "FULL_TIME", "FINISHED_AET", "FINISHED_PEN", "AET", "PEN"}
+    status = get_status(match)
+    if allow_empty and not status: return True  # /results pode vir sem estado
+    return status in {"FT", "FINISHED", "FULL_TIME", "FINISHED_AET", "FINISHED_PEN", "AET", "PEN"}
 
 
 def league_name(match):
@@ -209,7 +238,9 @@ def league_name(match):
     return html.escape(str(match.get("leagueName") or (league.get("name") if isinstance(league, dict) else None) or "Competicao desconhecida"))
 
 
-# ---------------- estatisticas live ----------------
+# ==========================================================
+# ESTATISTICAS LIVE
+# ==========================================================
 SHOTS_ALIASES = ["Shots Total", "Total Shots", "Shots", "Total Attempts"]
 ON_ALIASES = ["Shots On Goal", "Shots on Goal", "Shots on Target", "On Target"]
 OFF_ALIASES = ["Shots Off Goal", "Shots Off Target", "Off Target"]
@@ -217,12 +248,12 @@ DA_ALIASES = ["Dangerous Attacks", "Dangerous Attack"]
 CORNER_ALIASES = ["Corners", "Corner Kicks", "Corner"]
 
 
-def normalize_stat_name(value):
+def norm(value):
     s = unicodedata.normalize("NFKD", str(value or "").strip().lower()).encode("ascii", "ignore").decode("ascii")
     return " ".join(re.sub(r"[^a-z0-9]+", " ", s).split())
 
 
-def parse_stat_number(value):
+def stat_number(value):
     if isinstance(value, dict): value = value.get("value")
     if value is None: return None
     s = str(value).strip().replace("%", "").replace(",", ".")
@@ -231,46 +262,39 @@ def parse_stat_number(value):
     return float(m.group(0)) if m else None
 
 
-def extract_period_statistics(data, period="fullTime"):
+def full_time_stats(data):
     if isinstance(data, list): return data
     if not isinstance(data, dict): return []
-    match_data = data.get("match")
-    if isinstance(match_data, dict) and isinstance(match_data.get(period), list): return match_data[period]
-    return data.get(period, []) if isinstance(data.get(period), list) else []
+    inner = data.get("match")
+    if isinstance(inner, dict) and isinstance(inner.get("fullTime"), list): return inner["fullTime"]
+    return data.get("fullTime", []) if isinstance(data.get("fullTime"), list) else []
 
 
-def choose_pair(stats, aliases, use_max=False):
-    accepted = {normalize_stat_name(x) for x in aliases}
+def pick(stats, aliases, use_max=False):
+    accepted = {norm(x) for x in aliases}
     pairs = []
     for stat in stats:
         if not isinstance(stat, dict): continue
-        if normalize_stat_name(get_value(stat, "type", "name", "statType", "label", "title")) not in accepted: continue
-        h = parse_stat_number(get_value(stat, "home", "homeValue", "home_value"))
-        a = parse_stat_number(get_value(stat, "away", "awayValue", "away_value"))
+        if norm(get_value(stat, "type", "name", "statType", "label", "title")) not in accepted: continue
+        h = stat_number(get_value(stat, "home", "homeValue", "home_value"))
+        a = stat_number(get_value(stat, "away", "awayValue", "away_value"))
         if h is not None and a is not None: pairs.append((h, a))
     if not pairs: return None, None
     if use_max: return max(p[0] for p in pairs), max(p[1] for p in pairs)
     return pairs[-1]
 
 
-def get_live_stats(fixture_id, state, budget, use_cache=True):
-    fid = str(fixture_id)
-    cached = state["stats_cache"].get(fid)
-    if use_cache and cached and is_fresh(cached.get("timestamp"), timedelta(minutes=STATS_CACHE_MINUTES)):
-        return cached["statistics"]
-    stats = extract_period_statistics(goal_get(f"/fixtures/{fid}/statistics", budget=budget), "fullTime")
+def live_stats(fid, budget):
+    """Sempre dados frescos: o atraso e o que estraga as entradas live."""
+    stats = full_time_stats(goal_get(f"/fixtures/{fid}/statistics", budget=budget))
     if not stats: return None
-    shots = choose_pair(stats, SHOTS_ALIASES)
-    on = choose_pair(stats, ON_ALIASES)
-    off = choose_pair(stats, OFF_ALIASES)
+    shots, on, off = pick(stats, SHOTS_ALIASES), pick(stats, ON_ALIASES), pick(stats, OFF_ALIASES)
     if shots[0] is None and on[0] is not None and off[0] is not None:
         shots = (on[0] + off[0], on[1] + off[1])
-    da = choose_pair(stats, DA_ALIASES)
-    corners = choose_pair(stats, CORNER_ALIASES, use_max=True)
-    result = {side: {"shots": shots[i], "shots_on_target": on[i], "dangerous_attacks": da[i], "corners": corners[i]}
-              for i, side in enumerate(("home", "away"))}
-    state["stats_cache"][fid] = {"timestamp": now_utc().isoformat(), "statistics": result}
-    return result
+    da = pick(stats, DA_ALIASES)
+    corners = pick(stats, CORNER_ALIASES, use_max=True)
+    return {side: {"shots": shots[i], "on_target": on[i], "dangerous": da[i], "corners": corners[i]}
+            for i, side in enumerate(("home", "away"))}
 
 
 def total_corners(stats):
@@ -279,277 +303,272 @@ def total_corners(stats):
     return None if h is None or a is None else h + a
 
 
-# ---------------- historico (motor B) ----------------
-def get_team_scoring_history(team_id, state):
+# ==========================================================
+# HISTORICO DE GOLOS (motor 2)
+# ==========================================================
+def team_goal_history(team_id, state):
+    """Total de golos nos ultimos 10 jogos da equipa (cache 12h)."""
     key = str(team_id)
     cached = state["history_cache"].get(key)
-    if cached and is_fresh(cached.get("timestamp"), timedelta(hours=HISTORY_CACHE_HOURS)):
-        return cached["goals_for"]
-    data = goal_get(f"/teams/{key}/results", {"limit": 15}, "am")
+    age = minutes_since(cached.get("timestamp")) if cached else None
+    if age is not None and age < HISTORY_CACHE_HOURS * 60:
+        return cached["totals"]
     games = []
-    for m in get_list(data):
+    for m in get_list(goal_get(f"/teams/{key}/results", {"limit": 15}, "og")):
         if not isinstance(m, dict) or not is_completed(m, allow_empty=True): continue
         h, a = get_score(m)
-        if h is None: continue
-        if str(get_team_id(m, "home")) == key: gf = h
-        elif str(get_team_id(m, "away")) == key: gf = a
-        else: continue
-        games.append((get_match_date(m), gf))
-    games.sort(key=lambda x: x[0], reverse=True)
-    goals_for = [g[1] for g in games[:AM_RECENT_MATCHES]]
-    if len(goals_for) < AM_RECENT_MATCHES: return None
-    state["history_cache"][key] = {"timestamp": now_utc().isoformat(), "goals_for": goals_for}
-    return goals_for
+        if h is not None: games.append((match_date(m), h + a))
+    games.sort(key=lambda g: g[0], reverse=True)
+    totals = [g[1] for g in games[:OG_RECENT_MATCHES]]
+    if len(totals) < OG_RECENT_MATCHES: return None
+    state["history_cache"][key] = {"timestamp": now_utc().isoformat(), "totals": totals}
+    return totals
 
 
-# ---------------- MOTOR A: CANTO FINAL ----------------
-def analyse_corner_final(match, state):
-    fid = get_fixture_id(match)
-    h, a = get_score(match)
-    minute = get_match_minute(match)
-    stats = get_live_stats(fid, state, "cf")
+# ==========================================================
+# MOTOR 1: CANTOS
+# ==========================================================
+def cn_prefilter(m):
+    h, a = get_score(m); minute = get_minute(m)
+    return (h is not None and minute is not None and is_second_half(m)
+            and CN_MIN_MINUTE <= minute <= CN_MAX_MINUTE and abs(h - a) <= CN_MAX_GOAL_DIFF)
+
+
+def cn_analyse(m, state):
+    h, a = get_score(m); minute = get_minute(m)
+    stats = live_stats(fixture_id(m), "cn")
     total = total_corners(stats)
-    if total is None or total < CF_MIN_TOTAL_CORNERS: return None
-    goals = {"home": (h, a), "away": (a, h)}
-    candidates = []
-    for side in ("home", "away"):
-        own, opp = goals[side]
-        if own > opp: continue  # equipa a ganhar tende a recuar, nao e a pressionante
+    if total is None or total < CN_MIN_TOTAL_CORNERS: return None
+    best = None
+    for side, own, opp in (("home", h, a), ("away", a, h)):
+        if own > opp: continue  # quem ganha recua; queremos quem precisa de atacar
         s = stats[side]
-        if None in (s["shots"], s["dangerous_attacks"], s["corners"]): continue
-        da_rate = s["dangerous_attacks"] / max(minute, 1)
-        if s["shots"] >= CF_MIN_TEAM_SHOTS and s["corners"] >= CF_MIN_TEAM_CORNERS and da_rate >= CF_MIN_DA_PER_MINUTE:
-            candidates.append((da_rate, side))
-    if not candidates: return None
-    da_rate, side = max(candidates)
-    return {"side": side, "name": get_team_name(match, side), "stats": stats[side], "da_rate": da_rate,
-            "total_corners": total, "line": total + 0.5, "score": (h, a), "minute": minute}
+        if None in (s["shots"], s["dangerous"], s["corners"]): continue
+        rate = s["dangerous"] / max(minute, 1)
+        if s["shots"] >= CN_MIN_TEAM_SHOTS and s["corners"] >= CN_MIN_TEAM_CORNERS and rate >= CN_MIN_DA_PER_MINUTE:
+            if not best or rate > best[0]: best = (rate, side)
+    if not best: return None
+    rate, side = best
+    s = stats[side]
+    return {"baseline": total, "line": total + CN_LINE_OFFSET, "minute": minute, "score": (h, a),
+            "lines": [f"📊 <b>{html.escape(team_name(m, side))}</b> a pressionar",
+                      f"• Remates: <b>{s['shots']:.0f}</b>", f"• Cantos: <b>{s['corners']:.0f}</b>",
+                      f"• Ataques perigosos: <b>{s['dangerous']:.0f}</b> ({rate:.2f}/min)"],
+            "what": "cantos", "current_label": f"Cantos no jogo: <b>{total:.0f}</b>"}
 
 
-def build_message_cf(match, x):
-    s = x["stats"]
-    return "\n".join([
-        "🚩 <b>CANTO FINAL</b>", "", "🔥 <b>PRESSÃO NO FECHO DO JOGO</b>", "",
-        f"⚽ <b>{html.escape(get_team_name(match, 'home'))} - {html.escape(get_team_name(match, 'away'))}</b>",
-        f"🏆 {league_name(match)}", "",
-        f"Resultado: <b>{x['score'][0]}-{x['score'][1]}</b>", f"Minuto: <b>{x['minute']}'</b>",
-        f"Cantos no jogo: <b>{x['total_corners']:.0f}</b>",
-        f"🎯 Entrada: <b>Mais de {x['line']:.1f} cantos</b> (1 canto até ao fim)", "",
-        f"📊 <b>{html.escape(x['name'])}</b>",
-        f"• Remates: <b>{s['shots']:.0f}</b>", f"• Cantos: <b>{s['corners']:.0f}</b>",
-        f"• Ataques perigosos: <b>{s['dangerous_attacks']:.0f}</b> ({x['da_rate']:.2f}/min)", "",
-        "⚠️ Sinal estatístico. Sem garantia."])
+# ==========================================================
+# MOTOR 2: OVER GOLOS
+# ==========================================================
+def og_prefilter(m):
+    h, a = get_score(m); minute = get_minute(m)
+    return (h is not None and minute is not None and not is_half_time(m)
+            and OG_MIN_MINUTE <= minute <= OG_MAX_MINUTE
+            and abs(h - a) <= OG_MAX_GOAL_DIFF and h + a <= OG_MAX_TOTAL_GOALS)
 
 
-def run_cf_engine(matches, state):
-    print("\n===== MOTOR A: CANTO FINAL =====")
-    eligible = []
-    for m in matches:
-        if not isinstance(m, dict) or not get_fixture_id(m): continue
-        h, a = get_score(m); minute = get_match_minute(m)
-        if h is None or minute is None or not is_second_half(m): continue
-        if CF_MIN_MINUTE <= minute <= CF_MAX_MINUTE and abs(h - a) <= CF_MAX_GOAL_DIFF:
-            eligible.append(m)
-    sent = rejected = failed = 0
-    for m in eligible:
-        fid = get_fixture_id(m)
-        if fid in state["cf_sent"]: continue
-        try:
-            x = analyse_corner_final(m, state); save_state(state)
-            if not x: rejected += 1; continue
-            send_telegram(build_message_cf(m, x))
-            state["cf_sent"].append(fid)
-            add_pending(state, "CF", m, baseline=x["total_corners"])
-            sent += 1; save_state(state)
-        except BudgetExceeded as e:
-            print(e); break
-        except Exception as e:
-            failed += 1; print("ERRO CANTO FINAL:", e)
-            if "429" in str(e): raise
-    state["cf_sent"] = state["cf_sent"][-500:]
-    print("CANTO FINAL | elegiveis:", len(eligible), "rejeitados:", rejected, "falhas:", failed, "enviados:", sent)
-
-
-# ---------------- MOTOR B: AMBAS MARCAM ----------------
-def analyse_btts(match, state):
-    fid = get_fixture_id(match)
-    h, a = get_score(match)
-    losing = "away" if h > a else "home"
-    stats = get_live_stats(fid, state, "am")
+def og_analyse(m, state):
+    h, a = get_score(m); minute = get_minute(m)
+    stats = live_stats(fixture_id(m), "og")
     if not stats: return None
-    s = stats[losing]
-    if s["shots_on_target"] is None or s["dangerous_attacks"] is None: return None
-    if s["shots_on_target"] < AM_MIN_SHOTS_ON_TARGET or s["dangerous_attacks"] < AM_MIN_DANGEROUS_ATTACKS: return None
-    team_id = get_team_id(match, losing)
-    if not team_id: return None
-    history = get_team_scoring_history(team_id, state)
-    if not history: return None
-    scored_games = sum(1 for g in history if g > 0)
-    if scored_games < AM_MIN_GAMES_SCORED: return None
-    return {"side": losing, "name": get_team_name(match, losing), "stats": s, "scored_games": scored_games,
-            "avg_goals": sum(history) / len(history), "score": (h, a), "minute": get_match_minute(match)}
+    hs, as_ = stats["home"], stats["away"]
+    if None in (hs["on_target"], as_["on_target"], hs["dangerous"], as_["dangerous"]): return None
+    on_total = hs["on_target"] + as_["on_target"]
+    da_rate = (hs["dangerous"] + as_["dangerous"]) / max(minute, 1)
+    if on_total < OG_MIN_COMBINED_ON_TARGET: return None
+    if max(hs["on_target"], as_["on_target"]) < OG_MIN_TEAM_ON_TARGET: return None
+    if da_rate < OG_MIN_COMBINED_DA_PER_MINUTE: return None
+    hid, aid = get_team_id(m, "home"), get_team_id(m, "away")
+    if not hid or not aid: return None
+    hh = team_goal_history(hid, state)
+    ah = team_goal_history(aid, state) if hh else None
+    if not hh or not ah: return None
+    avg = (sum(hh) + sum(ah)) / (len(hh) + len(ah))
+    if avg < OG_MIN_HISTORY_AVG_GOALS: return None
+    goals = h + a
+    return {"baseline": goals, "line": goals + OG_LINE_OFFSET, "minute": minute, "score": (h, a),
+            "lines": ["📊 <b>JOGO ABERTO</b>",
+                      f"• Remates à baliza: <b>{hs['on_target']:.0f}</b> x <b>{as_['on_target']:.0f}</b>",
+                      f"• Ataques perigosos: <b>{da_rate:.2f}/min</b> (as duas equipas)",
+                      f"• Média de golos (últimos {OG_RECENT_MATCHES}): <b>{avg:.2f}</b> por jogo"],
+            "what": "golos", "current_label": f"Golos no jogo: <b>{goals}</b>"}
 
 
-def build_message_am(match, x):
-    s = x["stats"]
+# ==========================================================
+# SINAIS
+# ==========================================================
+def build_signal(engine, m, x):
+    icon = "🚩" if engine == "CN" else "⚽"
     return "\n".join([
-        "🟢 <b>AMBAS MARCAM</b>", "", "🔥 <b>EQUIPA A PERDER COM PERIGO</b>", "",
-        f"⚽ <b>{html.escape(get_team_name(match, 'home'))} - {html.escape(get_team_name(match, 'away'))}</b>",
-        f"🏆 {league_name(match)}", "",
-        f"Resultado: <b>{x['score'][0]}-{x['score'][1]}</b>", f"Minuto: <b>{x['minute']}'</b>",
-        "🎯 Entrada: <b>Ambas Marcam - Sim</b>", "",
-        f"📊 <b>{html.escape(x['name'])}</b> (a perder)",
-        f"• Remates à baliza: <b>{s['shots_on_target']:.0f}</b>",
-        f"• Ataques perigosos: <b>{s['dangerous_attacks']:.0f}</b>",
-        f"• Marcou em <b>{x['scored_games']}/{AM_RECENT_MATCHES}</b> dos últimos jogos",
-        f"• Média de golos marcados: <b>{x['avg_goals']:.2f}</b>", "",
+        f"{icon} <b>{ENGINES[engine]}</b>", "",
+        f"<b>{html.escape(team_name(m, 'home'))} - {html.escape(team_name(m, 'away'))}</b>",
+        f"🏆 {league_name(m)}", "",
+        f"Resultado: <b>{x['score'][0]}-{x['score'][1]}</b> | Minuto: <b>{x['minute']}'</b>",
+        x["current_label"],
+        f"🎯 Entrada: <b>Mais de {x['line']:.1f} {x['what']}</b>",
+        f"⏱️ Sinal às <b>{datetime.now().strftime('%H:%M:%S')}</b>",
+        f"⛔ Se já não estiverem {x['baseline']:.0f} {x['what']} no jogo, a entrada passou.", "",
+        *x["lines"], "",
         "⚠️ Sinal estatístico. Sem garantia."])
 
 
-def run_am_engine(matches, state):
-    print("\n===== MOTOR B: AMBAS MARCAM =====")
-    eligible = []
-    for m in matches:
-        if not isinstance(m, dict) or not get_fixture_id(m) or is_half_time(m): continue
-        if get_score(m) not in {(1, 0), (0, 1)}: continue
-        minute = get_match_minute(m)
-        if minute is not None and AM_MIN_MINUTE <= minute <= AM_MAX_MINUTE:
-            eligible.append(m)
+ENGINE_FUNCS = {"CN": (cn_prefilter, cn_analyse), "OG": (og_prefilter, og_analyse)}
+
+
+def run_engine(engine, matches, state):
+    prefilter, analyse = ENGINE_FUNCS[engine]
+    sent_list = state["sent"][engine]
+    eligible = [m for m in matches if isinstance(m, dict) and fixture_id(m)
+                and fixture_id(m) not in sent_list and prefilter(m)]
     sent = rejected = failed = 0
     for m in eligible:
-        fid = get_fixture_id(m)
-        if fid in state["am_sent"]: continue
+        fid = fixture_id(m)
         try:
-            x = analyse_btts(m, state); save_state(state)
+            x = analyse(m, state)
             if not x: rejected += 1; continue
-            send_telegram(build_message_am(m, x))
-            state["am_sent"].append(fid)
-            add_pending(state, "AM", m)
-            sent += 1; save_state(state)
+            send_telegram(build_signal(engine, m, x))
+            sent_list.append(fid)
+            state["pending"].append({"engine": engine, "fid": fid,
+                "home_id": str(get_team_id(m, "home") or ""),
+                "home": team_name(m, "home"), "away": team_name(m, "away"),
+                "sent_at": now_utc().isoformat(), "baseline": x["baseline"]})
+            sent += 1
+            save_state(state)
         except BudgetExceeded as e:
             print(e); break
         except Exception as e:
-            failed += 1; print("ERRO AMBAS MARCAM:", e)
+            failed += 1; print(f"ERRO {ENGINES[engine]}:", e)
             if "429" in str(e): raise
-    state["am_sent"] = state["am_sent"][-500:]
-    print("AMBAS MARCAM | elegiveis:", len(eligible), "rejeitados:", rejected, "falhas:", failed, "enviados:", sent)
+    state["sent"][engine] = sent_list[-500:]
+    print(f"{ENGINES[engine]} | novos elegiveis: {len(eligible)} | rejeitados: {rejected} | falhas: {failed} | enviados: {sent}")
 
 
-# ---------------- VALIDACAO GREEN / RED ----------------
-def add_pending(state, engine, match, baseline=None):
-    state["pending"].append({
-        "engine": engine, "fid": get_fixture_id(match), "home_id": str(get_team_id(match, "home") or ""),
-        "home": get_team_name(match, "home"), "away": get_team_name(match, "away"),
-        "sent_at": now_utc().isoformat(), "baseline": baseline})
-
-
-def find_final_score(sig):
+# ==========================================================
+# VALIDACAO GREEN / RED
+# ==========================================================
+def final_score(sig):
     if not sig["home_id"]: return None
-    data = goal_get(f"/teams/{sig['home_id']}/results", {"limit": 5}, "resolve")
-    for m in get_list(data):
-        if isinstance(m, dict) and get_fixture_id(m) == sig["fid"] and is_completed(m, allow_empty=True):
+    for m in get_list(goal_get(f"/teams/{sig['home_id']}/results", {"limit": 5}, "resolve")):
+        if isinstance(m, dict) and fixture_id(m) == sig["fid"] and is_completed(m, allow_empty=True):
             h, a = get_score(m)
             return (h, a) if h is not None else None
     return None
 
 
-def check_signal(sig, live_match, state):
-    """Devolve 'green', 'red' ou None (ainda pendente)."""
-    if sig["engine"] == "AM":
-        if live_match:
-            h, a = get_score(live_match)
-            return "green" if h and a else None
-        final = find_final_score(sig)
-        if not final: return None
-        return "green" if final[0] > 0 and final[1] > 0 else "red"
-
-    # CF
-    if live_match:
-        total = total_corners(get_live_stats(sig["fid"], state, "resolve"))
+def check_signal(sig, live):
+    """'green', 'red' ou None (ainda pendente)."""
+    if sig["engine"] == "OG":
+        if live:
+            h, a = get_score(live)
+            return "green" if h is not None and h + a > sig["baseline"] else None
+        fs = final_score(sig)
+        if not fs: return None
+        return "green" if sum(fs) > sig["baseline"] else "red"
+    # CN
+    if live:
+        total = total_corners(live_stats(sig["fid"], "resolve"))
         return "green" if total is not None and total > sig["baseline"] else None
-    if not find_final_score(sig): return None  # confirma que acabou mesmo
-    total = total_corners(get_live_stats(sig["fid"], state, "resolve", use_cache=False))
+    if not final_score(sig): return None
+    total = total_corners(live_stats(sig["fid"], "resolve"))
     if total is None: return None
     return "green" if total > sig["baseline"] else "red"
 
 
-def build_result_message(sig, outcome, state):
+def build_result(sig, outcome, state, delay):
     r = state["record"][sig["engine"]]
     decided = r["green"] + r["red"]
     rate = f"{r['green'] / decided * 100:.0f}%" if decided else "-"
     icon = {"green": "✅ GREEN", "red": "❌ RED", "void": "⚪ SEM DADOS"}[outcome]
-    return "\n".join([
-        f"{icon} | <b>{ENGINE_NAMES[sig['engine']]}</b>",
-        f"⚽ {html.escape(sig['home'])} - {html.escape(sig['away'])}", "",
-        f"📈 Placar do motor: <b>{r['green']}G / {r['red']}R</b> ({rate})"])
+    lines = [f"{icon} | <b>{ENGINES[sig['engine']]}</b>",
+             f"{html.escape(sig['home'])} - {html.escape(sig['away'])}"]
+    if outcome == "green" and delay is not None:
+        lines.append(f"⏱️ ~{delay:.0f} min após o sinal" + (" (rápido demais para entrar)" if delay < FAST_GREEN_MINUTES else ""))
+    lines += ["", f"📈 {ENGINES[sig['engine']]}: <b>{r['green']}G / {r['red']}R</b> ({rate})"]
+    if r["fast_green"]:
+        lines.append(f"⚡ GREENs em menos de {FAST_GREEN_MINUTES} min: {r['fast_green']}")
+    return "\n".join(lines)
 
 
 def resolve_signals(matches, state):
-    print("\n===== VALIDACAO DE SINAIS =====")
-    live = {get_fixture_id(m): m for m in matches if isinstance(m, dict) and get_fixture_id(m)}
-    still_pending = []
-    for i, sig in enumerate(state["pending"]):
+    live = {fixture_id(m): m for m in matches if isinstance(m, dict) and fixture_id(m)}
+    still = []
+    pending = state["pending"]
+    for i, sig in enumerate(pending):
         try:
-            outcome = check_signal(sig, live.get(sig["fid"]), state)
-        except BudgetExceeded as e:
-            print(e); still_pending.extend(state["pending"][i:]); break
+            outcome = check_signal(sig, live.get(sig["fid"]))
+        except BudgetExceeded:
+            still.extend(pending[i:]); break
         except Exception as e:
-            print("ERRO VALIDACAO:", e); outcome = None
+            print("ERRO VALIDACAO:", e)
             if "429" in str(e):
-                still_pending.extend(state["pending"][i:]); break
-        if outcome is None and not is_fresh(sig["sent_at"], timedelta(hours=SIGNAL_EXPIRY_HOURS)):
+                still.extend(pending[i:]); break
+            outcome = None
+        delay = minutes_since(sig["sent_at"])
+        if outcome is None and delay is not None and delay > SIGNAL_EXPIRY_HOURS * 60:
             outcome = "void"
         if outcome is None:
-            still_pending.append(sig); continue
-        state["record"][sig["engine"]][outcome] += 1
+            still.append(sig); continue
+        r = state["record"][sig["engine"]]
+        r[outcome] += 1
+        if outcome == "green" and delay is not None and delay < FAST_GREEN_MINUTES:
+            r["fast_green"] += 1
         try:
-            send_telegram(build_result_message(sig, outcome, state))
+            send_telegram(build_result(sig, outcome, state, delay))
         except Exception as e:
             print("ERRO TELEGRAM RESULTADO:", e)
-        print("Resolvido:", sig["engine"], sig["home"], "-", sig["away"], "->", outcome)
-    state["pending"] = still_pending
-    save_state(state)
-    print("Pendentes:", len(still_pending))
+    state["pending"] = still
+    print("Sinais pendentes:", len(still))
 
 
-# ---------------- Telegram ----------------
+# ==========================================================
+# TELEGRAM
+# ==========================================================
 def send_telegram(message):
     response = requests.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
         json={"chat_id": CHAT_ID, "text": message, "parse_mode": "HTML", "disable_web_page_preview": True},
         timeout=REQUEST_TIMEOUT)
     response.raise_for_status()
     if not response.json().get("ok"): raise Exception(response.text)
-    print("Telegram: mensagem enviada.")
 
 
-def prune_caches(state):
-    for name, delta in (("stats_cache", timedelta(hours=2)), ("history_cache", timedelta(hours=HISTORY_CACHE_HOURS))):
-        state[name] = {k: v for k, v in state[name].items() if is_fresh(v.get("timestamp"), delta)}
+# ==========================================================
+# EXECUCAO
+# ==========================================================
+def run_cycle():
+    for k in counters: counters[k] = 0
+    state = load_state()
+    matches = get_list(goal_get("/fixtures/live"))
+    print(f"[{datetime.now().strftime('%H:%M:%S')}] Jogos ao vivo: {len(matches)}")
+    for name, func in (("VALIDACAO", lambda: resolve_signals(matches, state)),
+                       ("CANTOS", lambda: run_engine("CN", matches, state)),
+                       ("OVER GOLOS", lambda: run_engine("OG", matches, state))):
+        try:
+            func()
+        except Exception as e:
+            print("ERRO NO MOTOR", name, ":", e)
+            if "429" in str(e): save_state(state); raise
+    save_state(state)
+    print("Pedidos API neste ciclo:", counters)
 
 
-# ---------------- main ----------------
 def main():
-    print("=" * 55); print("BOT DUPLO: CANTO FINAL + AMBAS MARCAM"); print("=" * 55)
+    print("=" * 55); print("BOT PRESSAO: CANTOS + OVER GOLOS"); print("=" * 55)
     if not API_KEY: raise Exception("GOAL API KEY em falta.")
     if not BOT_TOKEN: raise Exception("TELEGRAM BOT TOKEN em falta.")
     if not CHAT_ID: raise Exception("TELEGRAM CHAT ID em falta.")
-    state = load_state()
-    prune_caches(state)
-    matches = get_list(goal_get("/fixtures/live"))
-    print("Jogos recebidos:", len(matches))
-    for name, func in (("VALIDACAO", resolve_signals), ("CANTO FINAL", run_cf_engine), ("AMBAS MARCAM", run_am_engine)):
-        try: func(matches, state)
-        except Exception as e: print("ERRO NO MOTOR", name, ":", e)
-    save_state(state)
-    print("\n===== RESUMO =====")
-    print("Pedidos API:", counters)
-    for eng, r in state["record"].items():
-        print(f"{ENGINE_NAMES[eng]}: {r['green']}G / {r['red']}R / {r['void']} sem dados")
+    if LOOP_MINUTES <= 0:
+        run_cycle(); return
+    end = time.time() + LOOP_MINUTES * 60
+    print(f"Modo continuo: {LOOP_MINUTES} min, a cada {LOOP_INTERVAL_SECONDS}s")
+    while time.time() < end:
+        start = time.time()
+        try:
+            run_cycle()
+        except Exception as e:
+            print("ERRO NO CICLO:", e)
+            if "429" in str(e): time.sleep(120)
+        time.sleep(max(0, LOOP_INTERVAL_SECONDS - (time.time() - start)))
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except Exception as error:
-        print("ERRO GERAL:", error)
-        raise
+    main()
