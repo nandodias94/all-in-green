@@ -83,26 +83,6 @@
       "sent_at": "2026-12-01T21:07:20.498679+00:00",
       "baseline": 3,
       "market": "goals"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmtlehlw7mi99lh06so58i097",
-      "home_id": "cmr7huvo83t6lrx06a8akma4c",
-      "home": "Oxford United",
-      "away": "Sheffield Wednesday",
-      "sent_at": "2026-12-01T21:29:10.476160+00:00",
-      "baseline": 9.0,
-      "market": "cantos"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmv6bxtg0fhp5o207nfp9tpmd",
-      "home_id": "cmr79jab403zcrx067rkbohyz",
-      "home": "Borussia M'gladbach",
-      "away": "Darmstadt 98",
-      "sent_at": "2026-12-01T21:29:15.465674+00:00",
-      "baseline": 8.0,
-      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -247,7 +227,7 @@
       "fast_green": 0
     },
     "CN": {
-      "green": 0,
+      "green": 2,
       "red": 0,
       "void": 0,
       "fast_green": 0
