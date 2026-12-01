@@ -14,23 +14,15 @@
       "cmvvpheu4ltfdp7079wm1wp3v"
     ],
     "GL": [],
-    "CN": [],
+    "CN": [
+      "cmtlehlw7mi99lh06so58i097"
+    ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
       "cmwvd0e3u2e4bod08y8fcdeo1"
     ]
   },
   "pending": [
-    {
-      "engine": "M45",
-      "fid": "cmu74jg0jp1usqu07thplddep",
-      "home_id": "cmrikzia4fhrms107llpjska0",
-      "home": "Željezničar",
-      "away": "Sloga Doboj",
-      "sent_at": "2026-12-01T20:51:19.785226+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
     {
       "engine": "M45",
       "fid": "cmvvpheu4ltfdp7079wm1wp3v",
@@ -83,26 +75,6 @@
     },
     {
       "engine": "M45",
-      "fid": "cmwmn3rte6oczod08252jod8m",
-      "home_id": "cmr7m6kle5wa5rx06ix1nphbu",
-      "home": "Gimnástica Torrelavega",
-      "away": "Alavés",
-      "sent_at": "2026-12-01T21:07:12.398324+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "M45",
-      "fid": "cmtlehlxgmia7lh06q6h6lyv3",
-      "home_id": "cmr7hvaty3ytgrx06ynq6p9xk",
-      "home": "Cambridge United",
-      "away": "Leicester City",
-      "sent_at": "2026-12-01T21:07:17.617779+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "M45",
       "fid": "cmtlehlw7mi99lh06so58i097",
       "home_id": "cmr7huvo83t6lrx06a8akma4c",
       "home": "Oxford United",
@@ -110,6 +82,16 @@
       "sent_at": "2026-12-01T21:07:20.498679+00:00",
       "baseline": 3,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmtlehlw7mi99lh06so58i097",
+      "home_id": "cmr7huvo83t6lrx06a8akma4c",
+      "home": "Oxford United",
+      "away": "Sheffield Wednesday",
+      "sent_at": "2026-12-01T21:29:10.476160+00:00",
+      "baseline": 9.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -236,8 +218,8 @@
   },
   "record": {
     "M45": {
-      "green": 2,
-      "red": 0,
+      "green": 4,
+      "red": 1,
       "void": 0,
       "fast_green": 0
     },
