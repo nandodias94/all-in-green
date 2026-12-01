@@ -7,7 +7,8 @@
       "cmvvpheu4ltfdp7079wm1wp3v",
       "cmtlehlxqmiaflh06a7aja1si",
       "cmwmn3rte6oczod08252jod8m",
-      "cmtlehlxgmia7lh06q6h6lyv3"
+      "cmtlehlxgmia7lh06q6h6lyv3",
+      "cmtlehlw7mi99lh06so58i097"
     ],
     "HT": [
       "cmvvpheu4ltfdp7079wm1wp3v"
@@ -98,6 +99,16 @@
       "away": "Leicester City",
       "sent_at": "2026-12-01T21:07:17.617779+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "M45",
+      "fid": "cmtlehlw7mi99lh06so58i097",
+      "home_id": "cmr7huvo83t6lrx06a8akma4c",
+      "home": "Oxford United",
+      "away": "Sheffield Wednesday",
+      "sent_at": "2026-12-01T21:07:20.498679+00:00",
+      "baseline": 3,
       "market": "goals"
     }
   ],
