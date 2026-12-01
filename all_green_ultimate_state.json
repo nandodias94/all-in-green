@@ -15,7 +15,8 @@
     ],
     "GL": [],
     "CN": [
-      "cmtlehlw7mi99lh06so58i097"
+      "cmtlehlw7mi99lh06so58i097",
+      "cmv6bxtg0fhp5o207nfp9tpmd"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -91,6 +92,16 @@
       "away": "Sheffield Wednesday",
       "sent_at": "2026-12-01T21:29:10.476160+00:00",
       "baseline": 9.0,
+      "market": "cantos"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmv6bxtg0fhp5o207nfp9tpmd",
+      "home_id": "cmr79jab403zcrx067rkbohyz",
+      "home": "Borussia M'gladbach",
+      "away": "Darmstadt 98",
+      "sent_at": "2026-12-01T21:29:15.465674+00:00",
+      "baseline": 8.0,
       "market": "cantos"
     }
   ],
