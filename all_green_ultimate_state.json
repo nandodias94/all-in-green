@@ -24,38 +24,7 @@
       "cmwvd0e3u2e4bod08y8fcdeo1"
     ]
   },
-  "pending": [
-    {
-      "engine": "M45",
-      "fid": "cmvvpheu4ltfdp7079wm1wp3v",
-      "home_id": "cmril001vfno0s107cv5q392u",
-      "home": "Faetano",
-      "away": "Folgore",
-      "sent_at": "2026-12-01T21:01:17.791553+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "HT",
-      "fid": "cmvvpheu4ltfdp7079wm1wp3v",
-      "home_id": "cmril001vfno0s107cv5q392u",
-      "home": "Faetano",
-      "away": "Folgore",
-      "sent_at": "2026-12-01T21:01:19.099109+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmvvphevdltffp707h1rpd36x",
-      "home_id": "cmril0024fno8s107g1c96ds8",
-      "home": "Murata",
-      "away": "Fiorentino",
-      "sent_at": "2026-12-01T21:51:34.471439+00:00",
-      "baseline": 13.0,
-      "market": "cantos"
-    }
-  ],
+  "pending": [],
   "history_cache": {
     "cmr7hvau73ytorx06zs5mnkid": {
       "timestamp": "2026-12-01T20:51:18.133354+00:00",
@@ -181,13 +150,13 @@
   "record": {
     "M45": {
       "green": 4,
-      "red": 3,
+      "red": 4,
       "void": 0,
       "fast_green": 0
     },
     "HT": {
       "green": 0,
-      "red": 0,
+      "red": 1,
       "void": 0,
       "fast_green": 0
     },
@@ -198,7 +167,7 @@
       "fast_green": 0
     },
     "CN": {
-      "green": 2,
+      "green": 3,
       "red": 0,
       "void": 0,
       "fast_green": 0
