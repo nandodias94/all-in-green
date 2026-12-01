@@ -29,12 +29,19 @@ jobs:
       - name: Instalar dependencias
         run: pip install requests
 
-      - name: Executar ALL GREEN 45
+      - name: Executar ALL GREEN ULTIMATE
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+
+          TELEGRAM_CHAT_ID_CHAT: ${{ secrets.TELEGRAM_CHAT_ID_CHAT }}
+          TELEGRAM_CHAT_ID_NANDO: ${{ secrets.TELEGRAM_CHAT_ID_NANDO }}
+
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+
+          LOOP_MINUTES: "0"
         run: python motor_all_in_green.py
 
       - name: Guardar estado e cache no GitHub
@@ -45,11 +52,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if [ -f all_green_45_state.json ]; then
-            git add all_green_45_state.json
+          if [ -f all_green_ultimate_state.json ]; then
+            git add all_green_ultimate_state.json
 
             if ! git diff --cached --quiet; then
-              git commit -m "Atualizar estado ALL GREEN 45"
+              git commit -m "Atualizar estado ALL GREEN ULTIMATE"
               git push origin HEAD:${GITHUB_REF_NAME}
             else
               echo "Sem alterações no estado."
