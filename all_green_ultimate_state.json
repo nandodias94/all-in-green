@@ -1,0 +1,56 @@
+{
+  "sent": {
+    "M45": [
+      "cmtlehly6miatlh06hd1gqucj"
+    ],
+    "HT": [],
+    "GL": [],
+    "CN": [],
+    "OG": []
+  },
+  "pending": [
+    {
+      "engine": "M45",
+      "fid": "cmtlehly6miatlh06hd1gqucj",
+      "home_id": "cmr7hvava3yulrx06goi8du40",
+      "home": "Barnet",
+      "away": "Rotherham United",
+      "sent_at": "2026-12-01T20:51:12.938200+00:00",
+      "baseline": 1,
+      "market": "goals"
+    }
+  ],
+  "history_cache": {},
+  "record": {
+    "M45": {
+      "green": 0,
+      "red": 0,
+      "void": 0,
+      "fast_green": 0
+    },
+    "HT": {
+      "green": 0,
+      "red": 0,
+      "void": 0,
+      "fast_green": 0
+    },
+    "GL": {
+      "green": 0,
+      "red": 0,
+      "void": 0,
+      "fast_green": 0
+    },
+    "CN": {
+      "green": 0,
+      "red": 0,
+      "void": 0,
+      "fast_green": 0
+    },
+    "OG": {
+      "green": 0,
+      "red": 0,
+      "void": 0,
+      "fast_green": 0
+    }
+  }
+}
