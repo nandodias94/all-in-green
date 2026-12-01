@@ -16,7 +16,8 @@
     "GL": [],
     "CN": [
       "cmtlehlw7mi99lh06so58i097",
-      "cmv6bxtg0fhp5o207nfp9tpmd"
+      "cmv6bxtg0fhp5o207nfp9tpmd",
+      "cmvvphevdltffp707h1rpd36x"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -45,44 +46,14 @@
       "market": "goals"
     },
     {
-      "engine": "M45",
-      "fid": "cmtlehlxqmiaflh06a7aja1si",
-      "home_id": "cmr7hvau73ytorx06zs5mnkid",
-      "home": "Huddersfield Town",
-      "away": "Stevenage",
-      "sent_at": "2026-12-01T21:01:24.176096+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmu74jgg0p1zhqu07wjscm5ey",
-      "home_id": "cmr7huvou3t70rx060qqsehz2",
-      "home": "Coventry City",
-      "away": "Ipswich Town",
-      "sent_at": "2026-12-01T21:07:07.406169+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmwvd0e3u2e4bod08y8fcdeo1",
-      "home_id": "cmr7m5bnd5gnkrx06m7zmp0ce",
-      "home": "Extremadura 1924",
-      "away": "Real Betis",
-      "sent_at": "2026-12-01T21:07:10.493833+00:00",
-      "baseline": 2,
-      "market": "golos"
-    },
-    {
-      "engine": "M45",
-      "fid": "cmtlehlw7mi99lh06so58i097",
-      "home_id": "cmr7huvo83t6lrx06a8akma4c",
-      "home": "Oxford United",
-      "away": "Sheffield Wednesday",
-      "sent_at": "2026-12-01T21:07:20.498679+00:00",
-      "baseline": 3,
-      "market": "goals"
+      "engine": "CN",
+      "fid": "cmvvphevdltffp707h1rpd36x",
+      "home_id": "cmril0024fno8s107g1c96ds8",
+      "home": "Murata",
+      "away": "Fiorentino",
+      "sent_at": "2026-12-01T21:51:34.471439+00:00",
+      "baseline": 13.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -210,7 +181,7 @@
   "record": {
     "M45": {
       "green": 4,
-      "red": 1,
+      "red": 3,
       "void": 0,
       "fast_green": 0
     },
@@ -233,7 +204,7 @@
       "fast_green": 0
     },
     "OG": {
-      "green": 0,
+      "green": 2,
       "red": 0,
       "void": 0,
       "fast_green": 0
