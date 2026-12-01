@@ -5,7 +5,8 @@
       "cmu74jg0jp1usqu07thplddep",
       "cmu74fmk7nub7qu07lm8nhmuj",
       "cmvvpheu4ltfdp7079wm1wp3v",
-      "cmtlehlxqmiaflh06a7aja1si"
+      "cmtlehlxqmiaflh06a7aja1si",
+      "cmwmn3rte6oczod08252jod8m"
     ],
     "HT": [
       "cmvvpheu4ltfdp7079wm1wp3v"
@@ -77,6 +78,16 @@
       "sent_at": "2026-12-01T21:07:10.493833+00:00",
       "baseline": 2,
       "market": "golos"
+    },
+    {
+      "engine": "M45",
+      "fid": "cmwmn3rte6oczod08252jod8m",
+      "home_id": "cmr7m6kle5wa5rx06ix1nphbu",
+      "home": "Gimnástica Torrelavega",
+      "away": "Alavés",
+      "sent_at": "2026-12-01T21:07:12.398324+00:00",
+      "baseline": 1,
+      "market": "goals"
     }
   ],
   "history_cache": {
