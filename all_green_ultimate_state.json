@@ -4,7 +4,8 @@
       "cmtlehly6miatlh06hd1gqucj",
       "cmu74jg0jp1usqu07thplddep",
       "cmu74fmk7nub7qu07lm8nhmuj",
-      "cmvvpheu4ltfdp7079wm1wp3v"
+      "cmvvpheu4ltfdp7079wm1wp3v",
+      "cmtlehlxqmiaflh06a7aja1si"
     ],
     "HT": [
       "cmvvpheu4ltfdp7079wm1wp3v"
@@ -42,6 +43,16 @@
       "away": "Folgore",
       "sent_at": "2026-12-01T21:01:19.099109+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "M45",
+      "fid": "cmtlehlxqmiaflh06a7aja1si",
+      "home_id": "cmr7hvau73ytorx06zs5mnkid",
+      "home": "Huddersfield Town",
+      "away": "Stevenage",
+      "sent_at": "2026-12-01T21:01:24.176096+00:00",
+      "baseline": 1,
       "market": "goals"
     }
   ],
