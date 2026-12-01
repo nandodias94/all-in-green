@@ -2,7 +2,8 @@
   "sent": {
     "M45": [
       "cmtlehly6miatlh06hd1gqucj",
-      "cmu74jg0jp1usqu07thplddep"
+      "cmu74jg0jp1usqu07thplddep",
+      "cmu74fmk7nub7qu07lm8nhmuj"
     ],
     "HT": [],
     "GL": [],
@@ -28,6 +29,16 @@
       "away": "Sloga Doboj",
       "sent_at": "2026-12-01T20:51:19.785226+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "M45",
+      "fid": "cmu74fmk7nub7qu07lm8nhmuj",
+      "home_id": "cmrjf18qc9aa2t507e9nlrvrl",
+      "home": "Bangor 1876",
+      "away": "Ruthin Town",
+      "sent_at": "2026-12-01T20:51:21.364918+00:00",
+      "baseline": 4,
       "market": "goals"
     }
   ],
