@@ -3,7 +3,8 @@
     "M45": [
       "cmtlehly6miatlh06hd1gqucj",
       "cmu74jg0jp1usqu07thplddep",
-      "cmu74fmk7nub7qu07lm8nhmuj"
+      "cmu74fmk7nub7qu07lm8nhmuj",
+      "cmvvpheu4ltfdp7079wm1wp3v"
     ],
     "HT": [],
     "GL": [],
@@ -11,16 +12,6 @@
     "OG": []
   },
   "pending": [
-    {
-      "engine": "M45",
-      "fid": "cmtlehly6miatlh06hd1gqucj",
-      "home_id": "cmr7hvava3yulrx06goi8du40",
-      "home": "Barnet",
-      "away": "Rotherham United",
-      "sent_at": "2026-12-01T20:51:12.938200+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
     {
       "engine": "M45",
       "fid": "cmu74jg0jp1usqu07thplddep",
@@ -33,12 +24,12 @@
     },
     {
       "engine": "M45",
-      "fid": "cmu74fmk7nub7qu07lm8nhmuj",
-      "home_id": "cmrjf18qc9aa2t507e9nlrvrl",
-      "home": "Bangor 1876",
-      "away": "Ruthin Town",
-      "sent_at": "2026-12-01T20:51:21.364918+00:00",
-      "baseline": 4,
+      "fid": "cmvvpheu4ltfdp7079wm1wp3v",
+      "home_id": "cmril001vfno0s107cv5q392u",
+      "home": "Faetano",
+      "away": "Folgore",
+      "sent_at": "2026-12-01T21:01:17.791553+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -76,7 +67,7 @@
   },
   "record": {
     "M45": {
-      "green": 0,
+      "green": 2,
       "red": 0,
       "void": 0,
       "fast_green": 0
