@@ -1,7 +1,8 @@
 {
   "sent": {
     "M45": [
-      "cmtlehly6miatlh06hd1gqucj"
+      "cmtlehly6miatlh06hd1gqucj",
+      "cmu74jg0jp1usqu07thplddep"
     ],
     "HT": [],
     "GL": [],
@@ -18,9 +19,50 @@
       "sent_at": "2026-12-01T20:51:12.938200+00:00",
       "baseline": 1,
       "market": "goals"
+    },
+    {
+      "engine": "M45",
+      "fid": "cmu74jg0jp1usqu07thplddep",
+      "home_id": "cmrikzia4fhrms107llpjska0",
+      "home": "Željezničar",
+      "away": "Sloga Doboj",
+      "sent_at": "2026-12-01T20:51:19.785226+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
-  "history_cache": {},
+  "history_cache": {
+    "cmr7hvau73ytorx06zs5mnkid": {
+      "timestamp": "2026-12-01T20:51:18.133354+00:00",
+      "totals": [
+        5,
+        1,
+        4,
+        2,
+        3,
+        3,
+        5,
+        2,
+        4,
+        5
+      ]
+    },
+    "cmr7hvavb3yumrx066w1t6rw6": {
+      "timestamp": "2026-12-01T20:51:18.390365+00:00",
+      "totals": [
+        0,
+        0,
+        1,
+        1,
+        4,
+        1,
+        3,
+        2,
+        1,
+        3
+      ]
+    }
+  },
   "record": {
     "M45": {
       "green": 0,
