@@ -20,6 +20,7 @@ jobs:
         uses: actions/checkout@v5
         with:
           persist-credentials: true
+          fetch-depth: 0
 
       - name: Configurar Python
         uses: actions/setup-python@v6
@@ -33,6 +34,7 @@ jobs:
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
 
           TELEGRAM_CHAT_ID_CHAT: ${{ secrets.TELEGRAM_CHAT_ID_CHAT }}
@@ -42,6 +44,8 @@ jobs:
           GITHUB_REPOSITORY: ${{ github.repository }}
 
           LOOP_MINUTES: "0"
+          LOOP_INTERVAL_SECONDS: "60"
+
         run: python motor_all_in_green.py
 
       - name: Guardar estado e cache no GitHub
@@ -53,14 +57,27 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ -f all_green_ultimate_state.json ]; then
+
             git add all_green_ultimate_state.json
 
             if ! git diff --cached --quiet; then
+
               git commit -m "Atualizar estado ALL GREEN ULTIMATE"
-              git push origin HEAD:${GITHUB_REF_NAME}
+
+              git fetch origin ${GITHUB_REF_NAME}
+
+              if git rebase origin/${GITHUB_REF_NAME}; then
+                git push origin HEAD:${GITHUB_REF_NAME}
+              else
+                echo "Conflito durante rebase. A cancelar para proteger os dados."
+                git rebase --abort
+                exit 1
+              fi
+
             else
               echo "Sem alterações no estado."
             fi
+
           else
             echo "Ficheiro de estado ainda não existe."
           fi
