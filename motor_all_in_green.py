@@ -36,11 +36,12 @@ LOOP_MINUTES = env_num("LOOP_MINUTES", 0)
 LOOP_INTERVAL_SECONDS = env_num("LOOP_INTERVAL_SECONDS", 60)
 
 # ---------------- MOTOR 1: CANTOS ----------------
-CN_MIN_MINUTE, CN_MAX_MINUTE = 62, 78
+CN_MIN_MINUTE = env_num("CN_MIN_MINUTE", 80)   # mais perto do fim: as casas ja tem a linha aberta
+CN_MAX_MINUTE = env_num("CN_MAX_MINUTE", 88)
 CN_MAX_GOAL_DIFF = 1              # empate ou diferenca de 1 golo
-CN_MIN_TOTAL_CORNERS = 5          # jogo com ritmo de cantos
-CN_MIN_TEAM_CORNERS = 3           # equipa pressionante
-CN_MIN_TEAM_SHOTS = 8
+CN_MIN_TOTAL_CORNERS = 6          # jogo com ritmo de cantos
+CN_MIN_TEAM_CORNERS = 4           # equipa pressionante
+CN_MIN_TEAM_SHOTS = 10
 CN_MIN_DA_PER_MINUTE = 0.45       # ataques perigosos por minuto da equipa pressionante
 CN_LINE_OFFSET = env_num("CN_LINE_OFFSET", 0.5)   # 0.5 = mais 1 canto | 1.5 = mais 2
 
