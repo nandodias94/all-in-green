@@ -43,7 +43,8 @@
       "cmvx4wwoo9dffp70744mxk57w",
       "cmu74jg1op1v2qu075han3x97",
       "cmu74jg1xp1v8qu075ukosvi3",
-      "cmu74i3b5ombdqu0798les7tp"
+      "cmu74i3b5ombdqu0798les7tp",
+      "cmu74jg1tp1v6qu074dcfwngs"
     ]
   },
   "pending": [
@@ -156,6 +157,16 @@
       "sent_at": "2026-12-02T18:40:52.979390+00:00",
       "baseline": 13.0,
       "market": "cantos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jg1tp1v6qu074dcfwngs",
+      "home_id": "cmrib5se0fmvllb07e174fycn",
+      "home": "Niki Volos",
+      "away": "Marko",
+      "sent_at": "2026-12-02T18:40:55.915718+00:00",
+      "baseline": 3,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -520,14 +531,14 @@
       "timestamp": "2026-12-02T18:19:38.774217+00:00"
     },
     "cmu74jg1tp1v6qu074dcfwngs": {
-      "minute": 73,
-      "home_score": 1,
+      "minute": 79,
+      "home_score": 2,
       "away_score": 1,
-      "shots": 10.0,
-      "on_target": 6.0,
-      "dangerous": 73.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-02T18:34:27.848837+00:00"
+      "shots": 11.0,
+      "on_target": 7.0,
+      "dangerous": 81.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T18:40:55.391103+00:00"
     },
     "cmu74jg1xp1v8qu075ukosvi3": {
       "minute": 76,
