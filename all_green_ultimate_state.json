@@ -39,7 +39,8 @@
       "cmvzzsgvzht63lj073zo6z3cm",
       "cmv6c57a9gssso207nel0pajx",
       "cmvx4wwoo9dffp70744mxk57w",
-      "cmu74jg1op1v2qu075han3x97"
+      "cmu74jg1op1v2qu075han3x97",
+      "cmu74jg1xp1v8qu075ukosvi3"
     ]
   },
   "pending": [
@@ -95,16 +96,6 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmv6c57a9gssso207nel0pajx",
-      "home_id": "cmr79j1uh00z4rx066izxye4l",
-      "home": "Kaiserslautern",
-      "away": "Freiburg",
-      "sent_at": "2026-12-02T18:19:44.473455+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmvx4wwoo9dffp70744mxk57w",
       "home_id": "cmri4pccbd2wwlb07fbnfuh66",
       "home": "Odra Opole",
@@ -132,6 +123,16 @@
       "sent_at": "2026-12-02T18:27:50.124819+00:00",
       "baseline": 1,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jg1xp1v8qu075ukosvi3",
+      "home_id": "cmrib5shkfmxdlb072wgsk143",
+      "home": "OFI",
+      "away": "Volos NFC",
+      "sent_at": "2026-12-02T18:34:26.030589+00:00",
+      "baseline": 1,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -284,6 +285,36 @@
         2,
         5
       ]
+    },
+    "cmr7fpx5o2yckrx06fnkdu8oe": {
+      "timestamp": "2026-12-02T18:34:23.660523+00:00",
+      "totals": [
+        0,
+        1,
+        4,
+        1,
+        2,
+        2,
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "cmr7upbv08vojrx06r37jipyq": {
+      "timestamp": "2026-12-02T18:34:23.886188+00:00",
+      "totals": [
+        6,
+        6,
+        1,
+        2,
+        3,
+        2,
+        6,
+        4,
+        2,
+        1
+      ]
     }
   },
   "record": {
@@ -318,7 +349,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 2,
+      "green": 3,
       "red": 1,
       "void": 0,
       "fast_green": 0
@@ -396,14 +427,14 @@
       "timestamp": "2026-12-02T18:19:42.001397+00:00"
     },
     "cmu74jf73p1koqu07f63zbavm": {
-      "minute": 43,
+      "minute": 48,
       "home_score": 1,
       "away_score": 1,
-      "shots": 9.0,
+      "shots": 13.0,
       "on_target": 4.0,
-      "dangerous": 68.0,
+      "dangerous": 76.0,
       "corners": 4.0,
-      "timestamp": "2026-12-02T18:13:00.690584+00:00"
+      "timestamp": "2026-12-02T18:34:24.759434+00:00"
     },
     "cmtlehlwfmi9dlh06yhl5ai4o": {
       "minute": 57,
@@ -446,14 +477,14 @@
       "timestamp": "2026-12-02T18:27:48.236355+00:00"
     },
     "cmu74jg1xp1v8qu075ukosvi3": {
-      "minute": 70,
+      "minute": 76,
       "home_score": 0,
       "away_score": 1,
-      "shots": 16.0,
+      "shots": 18.0,
       "on_target": 5.0,
-      "dangerous": 92.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-02T18:27:48.887781+00:00"
+      "dangerous": 108.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-02T18:34:25.596471+00:00"
     },
     "cmu74jg1zp1vaqu079o1sx5p5": {
       "minute": 64,
@@ -464,6 +495,26 @@
       "dangerous": 102.0,
       "corners": 4.0,
       "timestamp": "2026-12-02T18:27:51.327851+00:00"
+    },
+    "cmu74i3b5ombdqu0798les7tp": {
+      "minute": 34,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 18.0,
+      "on_target": 8.0,
+      "dangerous": 37.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T18:34:23.367767+00:00"
+    },
+    "cmw4a46m80bwalj074dcz4r1i": {
+      "minute": 46,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 5.0,
+      "dangerous": 41.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-02T18:34:24.961927+00:00"
     }
   }
 }
