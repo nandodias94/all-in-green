@@ -54,7 +54,8 @@
       "cmw4a46m80bwalj074dcz4r1i",
       "cmu75lku04xyvkm08gofltde3",
       "cmu74jf6tp1kkqu07detf3lgg",
-      "cmwmn3rt66ocrod08mm65paa0"
+      "cmwmn3rt66ocrod08mm65paa0",
+      "cmu75k9ou4ihrkm08yrpweouw"
     ]
   },
   "pending": [
@@ -166,6 +167,16 @@
       "away": "Eibar",
       "sent_at": "2026-12-02T19:21:21.980703+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu75k9ou4ihrkm08yrpweouw",
+      "home_id": "cmri90pbsewthlb07ymd3owek",
+      "home": "Petrojet",
+      "away": "Abu Qair Semad",
+      "sent_at": "2026-12-02T19:21:24.262242+00:00",
+      "baseline": 0,
       "market": "goals"
     }
   ],
@@ -611,14 +622,14 @@
       "timestamp": "2026-12-02T19:21:18.803229+00:00"
     },
     "cmu75k9ow4ihtkm08ba8jgabj": {
-      "minute": 51,
+      "minute": 54,
       "home_score": 0,
       "away_score": 0,
       "shots": 12.0,
       "on_target": 6.0,
-      "dangerous": 33.0,
+      "dangerous": 36.0,
       "corners": 6.0,
-      "timestamp": "2026-12-02T19:18:14.015920+00:00"
+      "timestamp": "2026-12-02T19:21:23.330290+00:00"
     },
     "cmwmn25pp67fzod08ztlkuphc": {
       "minute": 53,
@@ -631,14 +642,14 @@
       "timestamp": "2026-12-02T19:18:13.217761+00:00"
     },
     "cmu75k9ou4ihrkm08yrpweouw": {
-      "minute": 57,
+      "minute": 60,
       "home_score": 0,
       "away_score": 0,
-      "shots": 13.0,
-      "on_target": 3.0,
-      "dangerous": 69.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-02T19:18:13.820160+00:00"
+      "shots": 16.0,
+      "on_target": 5.0,
+      "dangerous": 73.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-02T19:21:23.768412+00:00"
     },
     "cmvf12c5ratc3nv07tznjo9dt": {
       "minute": 62,
@@ -649,6 +660,16 @@
       "dangerous": 47.0,
       "corners": 1.0,
       "timestamp": "2026-12-02T19:21:21.202610+00:00"
+    },
+    "cmvf12cf8ate8nv07rn86cm94": {
+      "minute": 62,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 11.0,
+      "on_target": 4.0,
+      "dangerous": 51.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-02T19:21:23.558857+00:00"
     }
   }
 }
