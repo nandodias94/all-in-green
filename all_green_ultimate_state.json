@@ -50,7 +50,8 @@
       "cmu74jg1tp1v6qu074dcfwngs",
       "cmu74jf7dp1ksqu07jwb72r7h",
       "cmu74jf73p1koqu07f63zbavm",
-      "cmw4a46m80bwalj074dcz4r1i"
+      "cmw4a46m80bwalj074dcz4r1i",
+      "cmu75lku04xyvkm08gofltde3"
     ]
   },
   "pending": [
@@ -173,6 +174,16 @@
       "sent_at": "2026-12-02T19:08:13.338363+00:00",
       "baseline": 1,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu75lku04xyvkm08gofltde3",
+      "home_id": "cmr7m55u35efzrx06wfbx1eip",
+      "home": "Real Sociedad",
+      "away": "Real Madrid",
+      "sent_at": "2026-12-02T19:08:16.665757+00:00",
+      "baseline": 0,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -507,14 +518,14 @@
       "timestamp": "2026-12-02T19:01:50.559191+00:00"
     },
     "cmu75lku04xyvkm08gofltde3": {
-      "minute": 39,
+      "minute": 49,
       "home_score": 0,
       "away_score": 0,
-      "shots": 9.0,
+      "shots": 11.0,
       "on_target": 5.0,
-      "dangerous": 48.0,
-      "corners": 9.0,
-      "timestamp": "2026-12-02T18:40:48.330042+00:00"
+      "dangerous": 61.0,
+      "corners": 12.0,
+      "timestamp": "2026-12-02T19:08:16.311788+00:00"
     },
     "cmu74jf7dp1ksqu07jwb72r7h": {
       "minute": 73,
@@ -545,6 +556,16 @@
       "dangerous": 72.0,
       "corners": 9.0,
       "timestamp": "2026-12-02T19:01:52.975152+00:00"
+    },
+    "cmwmn3rt66ocrod08mm65paa0": {
+      "minute": 47,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 14.0,
+      "on_target": 3.0,
+      "dangerous": 47.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-02T19:08:15.657973+00:00"
     }
   }
 }
