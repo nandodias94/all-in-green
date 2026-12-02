@@ -850,7 +850,6 @@ def calculate_delta(current, previous):
         if now_value is None or old_value is None:
             result[key] = None
         else:
-            # Protecao contra correcao de estatisticas da API.
             result[key] = max(0, now_value - old_value)
 
     return result
@@ -860,7 +859,6 @@ def update_and_get_momentum(fid, stats, match, state):
     current = current_snapshot(stats, match)
     previous = state["live_snapshots"].get(fid)
 
-    # Primeira observacao: guardar base, ainda sem momentum.
     if not previous:
         state["live_snapshots"][fid] = current
         return None, None
@@ -868,8 +866,6 @@ def update_and_get_momentum(fid, stats, match, state):
     old_minute = previous.get("minute")
     new_minute = current.get("minute")
 
-    # Se o jogo recuou de minuto ou houve reinicio,
-    # atualizar a base sem calcular um delta incorreto.
     if (
         old_minute is None
         or new_minute is None
@@ -880,7 +876,6 @@ def update_and_get_momentum(fid, stats, match, state):
 
     delta = calculate_delta(current, previous)
 
-    # Atualizar sempre a memoria para a proxima execucao.
     state["live_snapshots"][fid] = current
 
     return delta, previous
@@ -911,7 +906,6 @@ def analyse_new_chat(match, stats, state):
     dangerous = total_stat(stats, "dangerous")
     corners = total_stat(stats, "corners")
 
-    # Estatisticas essenciais em falta: nao inventar.
     if shots is None or target is None or dangerous is None:
         return None
 
@@ -966,7 +960,6 @@ def analyse_new_chat(match, stats, state):
     quality = 0
     indicators = []
 
-    # Volume total.
     if shots >= 15:
         quality += 2
         indicators.append("Volume elevado de remates")
@@ -995,15 +988,12 @@ def analyse_new_chat(match, stats, state):
         elif corners >= 5:
             quality += 0.5
 
-    # Momentum recente.
     quality += min(momentum_hits, 3)
 
     if delta.get("on_target") is not None and delta["on_target"] >= 2:
         quality += 1
         indicators.append("Aumento recente de remates enquadrados")
 
-    # Jogo empatado ou equipa em desvantagem pode manter
-    # incentivo ofensivo; nao e por si so uma aprovacao.
     if home == away:
         indicators.append("Resultado empatado")
 
@@ -1365,7 +1355,6 @@ def register_signal(engine, match, data, state):
     else:
         message = build_nando_message(engine, match, data)
 
-    # Primeiro enviar; so depois marcar como enviado.
     send_telegram(engine, message)
 
     home_id = team_id(match, "home")
@@ -1568,7 +1557,7 @@ def resolve_pending(matches, state):
             print("Erro a enviar resultado:", e)
 
     state["pending"] = remaining
-    print("Sinais pendentes:", len(remaining))
+    print("Sinais pendentes:", len(state["pending"]))
 
 
 # ============================================================
@@ -1589,7 +1578,6 @@ def analyse_all(match, state):
 
     candidates = []
 
-    # Novo motor CHAT: elegibilidade dinamica.
     if (
         CHAT_MIN_MINUTE <= minute <= CHAT_MAX_MINUTE
         and abs(home - away) <= CHAT_MAX_GOAL_DIFF
@@ -1598,7 +1586,6 @@ def analyse_all(match, state):
         if fid not in state["sent"]["CHAT"]:
             candidates.append("CHAT")
 
-    # Motores NANDO: criterios mantidos.
     if (
         CN_MIN_MINUTE <= minute <= CN_MAX_MINUTE
         and is_second_half(match)
@@ -1678,8 +1665,6 @@ def clean_state(state, live_ids):
         if age is None or age > HISTORY_CACHE_HOURS * 60:
             del state["history_cache"][key]
 
-    # Guardar snapshots apenas dos jogos recentes.
-    # Evita crescimento infinito do ficheiro de estado.
     for fid in list(state["live_snapshots"]):
         if fid not in live_ids:
             del state["live_snapshots"][fid]
@@ -1777,7 +1762,7 @@ def run_cycle():
 
 
 # ============================================================
-# INICIO
+# INICIO - GESTAO CORRIGIDA DE ERROS
 # ============================================================
 
 def main():
@@ -1796,7 +1781,17 @@ def main():
     print("ALL GREEN ULTIMATE - INICIADO")
 
     if LOOP_MINUTES <= 0:
-        run_cycle()
+        try:
+            run_cycle()
+
+        except BudgetExceeded as e:
+            print("=" * 60)
+            print("ALL GREEN - QUOTA DA API ATINGIDA")
+            print(str(e))
+            print("Execucao terminada de forma controlada.")
+            print("Nao foram feitas novas tentativas.")
+            print("=" * 60)
+
         return
 
     end_time = time.time() + LOOP_MINUTES * 60
@@ -1813,14 +1808,12 @@ def main():
             run_cycle()
 
         except BudgetExceeded as e:
-            print("Limite API:", e)
-            time.sleep(120)
+            print("QUOTA API ATINGIDA:", e)
+            print("A terminar o modo continuo.")
+            break
 
         except Exception as e:
             print("Erro no ciclo:", e)
-
-            if "429" in str(e):
-                time.sleep(120)
 
         remaining = (
             LOOP_INTERVAL_SECONDS - (time.time() - started)
