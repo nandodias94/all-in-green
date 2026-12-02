@@ -24,7 +24,8 @@
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
       "cmwvd0e3u2e4bod08y8fcdeo1",
-      "cmu74jg2rp1vqqu07isulpj5m"
+      "cmu74jg2rp1vqqu07isulpj5m",
+      "cmvx4wwoo9dffp70744mxk57w"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -72,6 +73,16 @@
       "sent_at": "2026-12-02T18:13:04.449510+00:00",
       "baseline": 1,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmvx4wwoo9dffp70744mxk57w",
+      "home_id": "cmri4pccbd2wwlb07fbnfuh66",
+      "home": "Odra Opole",
+      "away": "Ruch Chorzów",
+      "sent_at": "2026-12-02T18:13:08.092484+00:00",
+      "baseline": 1,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -133,6 +144,36 @@
         7,
         3,
         2
+      ]
+    },
+    "cmri4pccbd2wwlb07fbnfuh66": {
+      "timestamp": "2026-12-02T18:13:07.206464+00:00",
+      "totals": [
+        4,
+        3,
+        8,
+        3,
+        1,
+        3,
+        1,
+        2,
+        1,
+        3
+      ]
+    },
+    "cmri4pcbkd2wilb07n29qcper": {
+      "timestamp": "2026-12-02T18:13:07.528441+00:00",
+      "totals": [
+        3,
+        3,
+        2,
+        2,
+        1,
+        2,
+        3,
+        2,
+        4,
+        6
       ]
     }
   },
@@ -196,14 +237,14 @@
       "timestamp": "2026-12-02T18:13:04.025673+00:00"
     },
     "cmvx4wwoo9dffp70744mxk57w": {
-      "minute": 46,
+      "minute": 52,
       "home_score": 0,
       "away_score": 1,
-      "shots": 10.0,
-      "on_target": 3.0,
-      "dangerous": 54.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-02T18:06:24.994530+00:00"
+      "shots": 13.0,
+      "on_target": 5.0,
+      "dangerous": 68.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-02T18:13:06.019195+00:00"
     },
     "cmu74jg2rp1vqqu07isulpj5m": {
       "minute": 49,
