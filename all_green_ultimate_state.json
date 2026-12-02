@@ -19,7 +19,8 @@
       "cmv6bxtg0fhp5o207nfp9tpmd",
       "cmvvphevdltffp707h1rpd36x",
       "cmu74hxc2okqaqu073qvgid9e",
-      "cmu74h6eyobt4qu0729g98uz1"
+      "cmu74h6eyobt4qu0729g98uz1",
+      "cmvzzsgvzht63lj073zo6z3cm"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -145,6 +146,16 @@
       "sent_at": "2026-12-02T18:40:49.383531+00:00",
       "baseline": 0,
       "market": "golos"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmvzzsgvzht63lj073zo6z3cm",
+      "home_id": "cmr79jabn03znrx06961yek1a",
+      "home": "Bayer Leverkusen",
+      "away": "RB Leipzig",
+      "sent_at": "2026-12-02T18:40:52.979390+00:00",
+      "baseline": 13.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -469,14 +480,14 @@
       "timestamp": "2026-12-02T18:19:42.001397+00:00"
     },
     "cmu74jf73p1koqu07f63zbavm": {
-      "minute": 48,
+      "minute": 54,
       "home_score": 1,
       "away_score": 1,
       "shots": 13.0,
       "on_target": 4.0,
-      "dangerous": 76.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-02T18:34:24.759434+00:00"
+      "dangerous": 86.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T18:40:51.007228+00:00"
     },
     "cmtlehlwfmi9dlh06yhl5ai4o": {
       "minute": 57,
@@ -549,14 +560,14 @@
       "timestamp": "2026-12-02T18:40:45.818415+00:00"
     },
     "cmw4a46m80bwalj074dcz4r1i": {
-      "minute": 46,
+      "minute": 53,
       "home_score": 1,
       "away_score": 0,
-      "shots": 10.0,
+      "shots": 11.0,
       "on_target": 5.0,
-      "dangerous": 41.0,
+      "dangerous": 45.0,
       "corners": 3.0,
-      "timestamp": "2026-12-02T18:34:24.961927+00:00"
+      "timestamp": "2026-12-02T18:40:51.545725+00:00"
     },
     "cmu75lku04xyvkm08gofltde3": {
       "minute": 39,
@@ -567,6 +578,16 @@
       "dangerous": 48.0,
       "corners": 9.0,
       "timestamp": "2026-12-02T18:40:48.330042+00:00"
+    },
+    "cmu74jf7dp1ksqu07jwb72r7h": {
+      "minute": 51,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 4.0,
+      "dangerous": 54.0,
+      "corners": 1.0,
+      "timestamp": "2026-12-02T18:40:52.207215+00:00"
     }
   }
 }
