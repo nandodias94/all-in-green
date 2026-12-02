@@ -32,7 +32,8 @@
       "cmv6d53yhmioqo207ikuqf3rm",
       "cmu74flf3nu0oqu07mzqxid5m",
       "cmu74jg2rp1vqqu07isulpj5m",
-      "cmtlehlwfmi9dlh06yhl5ai4o"
+      "cmtlehlwfmi9dlh06yhl5ai4o",
+      "cmtlehlwymi9tlh062ep6533y"
     ]
   },
   "pending": [
@@ -93,6 +94,16 @@
       "home": "Apollon",
       "away": "Omonia Aradippou",
       "sent_at": "2026-12-02T18:19:37.444222+00:00",
+      "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmtlehlwymi9tlh062ep6533y",
+      "home_id": "cmrikymmtf67ts1072shx9ubh",
+      "home": "Olympiakos Nicosia",
+      "away": "Anorthosis",
+      "sent_at": "2026-12-02T18:19:39.291155+00:00",
       "baseline": 2,
       "market": "goals"
     }
@@ -339,14 +350,14 @@
       "timestamp": "2026-12-02T18:13:09.459771+00:00"
     },
     "cmtlehlwymi9tlh062ep6533y": {
-      "minute": 51,
+      "minute": 57,
       "home_score": 0,
       "away_score": 2,
-      "shots": 13.0,
-      "on_target": 7.0,
-      "dangerous": 75.0,
+      "shots": 15.0,
+      "on_target": 8.0,
+      "dangerous": 82.0,
       "corners": 6.0,
-      "timestamp": "2026-12-02T18:13:09.970562+00:00"
+      "timestamp": "2026-12-02T18:19:38.774217+00:00"
     },
     "cmu74jg1tp1v6qu074dcfwngs": {
       "minute": 58,
