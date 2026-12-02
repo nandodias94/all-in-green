@@ -11,16 +11,14 @@ import requests
 from datetime import datetime, timezone
 
 # ============================================================
-# ALL GREEN ULTIMATE
+# ALL GREEN ULTIMATE - NOVA VERSAO
 #
 # ALL GREEN CHAT:
-#   1. ALL GREEN 45-65
-#   2. OVER 0.5 HT
-#   3. GOLO LIMITE 60-65
+#   1. MOTOR UNICO - PRESSAO + MOMENTUM + CONTEXTO
 #
 # ALL GREEN NANDO:
-#   4. CANTOS
-#   5. OVER GOLOS
+#   2. CANTOS
+#   3. OVER GOLOS
 #
 # GOAL API | DOIS TELEGRAMS | UMA EXECUCAO
 # SEM ODDS | SEM MULTIPLAS | SEM APOSTAS AUTOMATICAS
@@ -51,40 +49,34 @@ REQUEST_TIMEOUT = 20
 MAX_API_REQUESTS = 55
 MAX_LIVE_MATCHES = 100
 
-# ------------------------------------------------------------
-# MODO DE EXECUCAO
-# ------------------------------------------------------------
-
 LOOP_MINUTES = int(os.getenv("LOOP_MINUTES", "0"))
-LOOP_INTERVAL_SECONDS = int(os.getenv("LOOP_INTERVAL_SECONDS", "60"))
+LOOP_INTERVAL_SECONDS = int(os.getenv("LOOP_INTERVAL_SECONDS", "300"))
 
-# 0 = uma execucao
-# 50 = verifica continuamente durante 50 minutos
+# ============================================================
+# NOVO MOTOR CHAT - PRESSAO E MOMENTUM
+# ============================================================
 
-# ------------------------------------------------------------
-# ALL GREEN CHAT - MOTOR 1
-# ------------------------------------------------------------
+CHAT_MIN_MINUTE = 12
+CHAT_MAX_MINUTE = 88
 
-M45_MIN = 45
-M45_MAX = 65
+CHAT_MIN_QUALITY = 7
+CHAT_MIN_MOMENTUM_INDICATORS = 2
 
-# ------------------------------------------------------------
-# ALL GREEN CHAT - MOTOR 2
-# ------------------------------------------------------------
+CHAT_MIN_TOTAL_SHOTS = 9
+CHAT_MIN_TOTAL_TARGET = 3
+CHAT_MIN_TOTAL_DANGEROUS = 30
+CHAT_MIN_TOTAL_CORNERS = 3
 
-HT_MIN = 15
-HT_MAX = 45
+CHAT_DELTA_SHOTS = 2
+CHAT_DELTA_TARGET = 1
+CHAT_DELTA_DANGEROUS = 7
+CHAT_DELTA_CORNERS = 1
 
-# ------------------------------------------------------------
-# ALL GREEN CHAT - MOTOR 3
-# ------------------------------------------------------------
+CHAT_MAX_GOAL_DIFF = 2
 
-GL_MIN = 60
-GL_MAX = 65
-
-# ------------------------------------------------------------
-# ALL GREEN NANDO - MOTOR 4: CANTOS
-# ------------------------------------------------------------
+# ============================================================
+# ALL GREEN NANDO - CANTOS
+# ============================================================
 
 CN_MIN_MINUTE = int(os.getenv("CN_MIN_MINUTE", "80"))
 CN_MAX_MINUTE = int(os.getenv("CN_MAX_MINUTE", "88"))
@@ -96,9 +88,9 @@ CN_MIN_TEAM_SHOTS = 10
 CN_MIN_DA_PER_MINUTE = 0.45
 CN_LINE_OFFSET = 0.5
 
-# ------------------------------------------------------------
-# ALL GREEN NANDO - MOTOR 5: OVER GOLOS
-# ------------------------------------------------------------
+# ============================================================
+# ALL GREEN NANDO - OVER GOLOS
+# ============================================================
 
 OG_MIN_MINUTE = 30
 OG_MAX_MINUTE = 70
@@ -112,9 +104,9 @@ OG_RECENT_MATCHES = 10
 OG_MIN_HISTORY_AVG_GOALS = 2.6
 OG_LINE_OFFSET = 0.5
 
-# ------------------------------------------------------------
-# PROTECAO DA API
-# ------------------------------------------------------------
+# ============================================================
+# PROTECAO API
+# ============================================================
 
 API_COUNTER = 0
 API_CACHE = {}
@@ -124,21 +116,9 @@ HISTORY_CACHE_HOURS = 12
 SIGNAL_EXPIRY_HOURS = 6
 FAST_GREEN_MINUTES = 3
 
-# ------------------------------------------------------------
-# MOTORES E DESTINOS
-# ------------------------------------------------------------
-
 ENGINES = {
-    "M45": {
-        "name": "ALL GREEN 45-65",
-        "destination": "CHAT"
-    },
-    "HT": {
-        "name": "ALL GREEN OVER 0.5 HT",
-        "destination": "CHAT"
-    },
-    "GL": {
-        "name": "GOLO LIMITE",
+    "CHAT": {
+        "name": "ALL GREEN CHAT - PRESSAO",
         "destination": "CHAT"
     },
     "CN": {
@@ -151,12 +131,7 @@ ENGINES = {
     }
 }
 
-# ------------------------------------------------------------
-# SESSAO HTTP
-# ------------------------------------------------------------
-
 session = requests.Session()
-
 session.headers.update({
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",
@@ -240,9 +215,18 @@ def get_list(data):
 def minutes_since(value):
     try:
         dt = datetime.fromisoformat(value)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
         return (now_utc() - dt).total_seconds() / 60
     except Exception:
         return None
+
+
+def safe_int(value, default=0):
+    try:
+        return int(value)
+    except Exception:
+        return default
 
 
 # ============================================================
@@ -292,7 +276,6 @@ def api_get(endpoint, params=None):
         result = result.get("data", result)
 
     API_CACHE[cache_key] = result
-
     return result
 
 
@@ -333,7 +316,6 @@ def send_telegram(engine, message):
     )
 
     response.raise_for_status()
-
     data = response.json()
 
     if not data.get("ok"):
@@ -363,7 +345,8 @@ def default_state():
         "record": {
             engine: empty_record()
             for engine in ENGINES
-        }
+        },
+        "live_snapshots": {}
     }
 
 
@@ -371,7 +354,6 @@ def load_state():
     defaults = default_state()
     state = None
 
-    # Primeiro tenta recuperar do GitHub.
     if GITHUB_TOKEN and GITHUB_REPOSITORY:
         try:
             url = (
@@ -390,7 +372,6 @@ def load_state():
 
             if response.status_code == 200:
                 data = response.json()
-
                 content = base64.b64decode(
                     data["content"]
                 ).decode("utf-8")
@@ -408,6 +389,7 @@ def load_state():
         except Exception:
             state = defaults
 
+    # Migracao segura da memoria antiga.
     for key, value in defaults.items():
         state.setdefault(key, value)
 
@@ -418,6 +400,12 @@ def load_state():
         for key, value in empty_record().items():
             state["record"][engine].setdefault(key, value)
 
+    # Eliminar pendentes de motores antigos que ja nao existem.
+    state["pending"] = [
+        item for item in state["pending"]
+        if item.get("engine") in ENGINES
+    ]
+
     return state
 
 
@@ -426,7 +414,8 @@ def save_state(state):
         "sent": state["sent"],
         "pending": state["pending"],
         "history_cache": state["history_cache"],
-        "record": state["record"]
+        "record": state["record"],
+        "live_snapshots": state["live_snapshots"]
     }
 
     try:
@@ -450,7 +439,7 @@ def save_state(state):
         )
 
         payload = {
-            "message": "ALL GREEN ULTIMATE - atualizar estado",
+            "message": "ALL GREEN - atualizar memoria",
             "content": base64.b64encode(
                 json.dumps(
                     clean,
@@ -475,9 +464,13 @@ def save_state(state):
 
         if response.status_code in (200, 201):
             state["_sha"] = response.json()["content"]["sha"]
-            print("Estado guardado no GitHub.")
+            print("Memoria guardada no GitHub.")
         else:
-            print("Erro GitHub:", response.status_code)
+            print(
+                "Erro GitHub ao guardar memoria:",
+                response.status_code,
+                response.text[:200]
+            )
 
     except Exception as e:
         print("Erro a persistir estado:", e)
@@ -491,13 +484,11 @@ def fixture_id(match):
     value = get_value(
         match, "id", "fixtureId", "matchId"
     )
-
     return str(value) if value else None
 
 
 def get_team(match, side):
     team = match.get(side + "Team", {})
-
     return team if isinstance(team, dict) else {}
 
 
@@ -526,11 +517,7 @@ def team_id(match, side):
 
 def league_name(match):
     league = match.get("league")
-
-    if isinstance(league, dict):
-        name = league.get("name")
-    else:
-        name = None
+    name = league.get("name") if isinstance(league, dict) else None
 
     return html.escape(
         str(match.get("leagueName") or name or "Competicao")
@@ -574,7 +561,6 @@ def get_minute(match):
 
     if value is None:
         clock = match.get("clock")
-
         if isinstance(clock, dict):
             value = get_value(
                 clock,
@@ -652,7 +638,7 @@ def is_completed(match, allow_empty=False):
 
 
 # ============================================================
-# ESTATISTICAS LIVE - UMA CONSULTA POR JOGO
+# ESTATISTICAS LIVE
 # ============================================================
 
 ALIASES = {
@@ -693,7 +679,6 @@ def extract_stat_list(data):
 
     if isinstance(match, dict):
         full = match.get("fullTime")
-
         if isinstance(full, list):
             return full
 
@@ -736,7 +721,6 @@ def extract_pair(stats, aliases, use_max=False):
 
         if home is None or away is None:
             values = stat.get("values")
-
             if isinstance(values, list) and len(values) >= 2:
                 home = number(values[0])
                 away = number(values[1])
@@ -776,25 +760,29 @@ def live_stats(fid):
             use_max=(name == "corners")
         )
 
-    # Se nao existir total de remates, tentar somar
-    # remates enquadrados e remates nao enquadrados.
     shots = result["shots"]
     on = result["on_target"]
     off = result["off_target"]
 
-    if shots[0] is None and on[0] is not None and off[0] is not None:
+    if (
+        shots[0] is None
+        and on[0] is not None
+        and off[0] is not None
+    ):
         result["shots"] = (
             on[0] + off[0],
             on[1] + off[1]
         )
 
     result["home"] = {
-        name: pair[0] for name, pair in result.items()
+        name: pair[0]
+        for name, pair in result.items()
         if isinstance(pair, tuple)
     }
 
     result["away"] = {
-        name: pair[1] for name, pair in result.items()
+        name: pair[1]
+        for name, pair in result.items()
         if isinstance(pair, tuple)
     }
 
@@ -803,11 +791,15 @@ def live_stats(fid):
 
 
 def total_stat(stats, name):
-    if not stats:
+    if not stats or name not in stats:
         return None
 
-    h = stats[name][0]
-    a = stats[name][1]
+    pair = stats[name]
+
+    if not isinstance(pair, tuple):
+        return None
+
+    h, a = pair
 
     if h is None or a is None:
         return None
@@ -824,12 +816,224 @@ def has_red_card(stats):
         return False
 
     pair = stats.get("red_cards", (None, None))
-
     return any(x is not None and x > 0 for x in pair)
 
 
 # ============================================================
-# HISTORICO DE GOLOS - MOTOR OVER GOLOS NANDO
+# NOVO MOTOR CHAT - MEMORIA DE MOMENTUM
+# ============================================================
+
+def current_snapshot(stats, match):
+    home, away = get_score(match)
+
+    return {
+        "minute": get_minute(match),
+        "home_score": home,
+        "away_score": away,
+        "shots": total_stat(stats, "shots"),
+        "on_target": total_stat(stats, "on_target"),
+        "dangerous": total_stat(stats, "dangerous"),
+        "corners": total_stat(stats, "corners"),
+        "timestamp": timestamp()
+    }
+
+
+def calculate_delta(current, previous):
+    result = {}
+
+    for key in (
+        "shots", "on_target", "dangerous", "corners"
+    ):
+        now_value = current.get(key)
+        old_value = previous.get(key)
+
+        if now_value is None or old_value is None:
+            result[key] = None
+        else:
+            # Protecao contra correcao de estatisticas da API.
+            result[key] = max(0, now_value - old_value)
+
+    return result
+
+
+def update_and_get_momentum(fid, stats, match, state):
+    current = current_snapshot(stats, match)
+    previous = state["live_snapshots"].get(fid)
+
+    # Primeira observacao: guardar base, ainda sem momentum.
+    if not previous:
+        state["live_snapshots"][fid] = current
+        return None, None
+
+    old_minute = previous.get("minute")
+    new_minute = current.get("minute")
+
+    # Se o jogo recuou de minuto ou houve reinicio,
+    # atualizar a base sem calcular um delta incorreto.
+    if (
+        old_minute is None
+        or new_minute is None
+        or new_minute <= old_minute
+    ):
+        state["live_snapshots"][fid] = current
+        return None, None
+
+    delta = calculate_delta(current, previous)
+
+    # Atualizar sempre a memoria para a proxima execucao.
+    state["live_snapshots"][fid] = current
+
+    return delta, previous
+
+
+def analyse_new_chat(match, stats, state):
+    fid = fixture_id(match)
+    minute = get_minute(match)
+    home, away = get_score(match)
+
+    if not fid or minute is None or home is None or away is None:
+        return None
+
+    if not CHAT_MIN_MINUTE <= minute <= CHAT_MAX_MINUTE:
+        return None
+
+    if abs(home - away) > CHAT_MAX_GOAL_DIFF:
+        return None
+
+    if is_half_time(match) or is_completed(match):
+        return None
+
+    if has_red_card(stats):
+        return None
+
+    shots = total_stat(stats, "shots")
+    target = total_stat(stats, "on_target")
+    dangerous = total_stat(stats, "dangerous")
+    corners = total_stat(stats, "corners")
+
+    # Estatisticas essenciais em falta: nao inventar.
+    if shots is None or target is None or dangerous is None:
+        return None
+
+    if (
+        shots < CHAT_MIN_TOTAL_SHOTS
+        or target < CHAT_MIN_TOTAL_TARGET
+        or dangerous < CHAT_MIN_TOTAL_DANGEROUS
+    ):
+        return None
+
+    delta, previous = update_and_get_momentum(
+        fid, stats, match, state
+    )
+
+    if delta is None:
+        return None
+
+    momentum_hits = 0
+    reasons = []
+
+    if delta.get("shots") is not None:
+        if delta["shots"] >= CHAT_DELTA_SHOTS:
+            momentum_hits += 1
+            reasons.append(
+                f"+{delta['shots']:.0f} remates desde a observacao anterior"
+            )
+
+    if delta.get("on_target") is not None:
+        if delta["on_target"] >= CHAT_DELTA_TARGET:
+            momentum_hits += 1
+            reasons.append(
+                f"+{delta['on_target']:.0f} remates enquadrados"
+            )
+
+    if delta.get("dangerous") is not None:
+        if delta["dangerous"] >= CHAT_DELTA_DANGEROUS:
+            momentum_hits += 1
+            reasons.append(
+                f"+{delta['dangerous']:.0f} ataques perigosos"
+            )
+
+    if delta.get("corners") is not None:
+        if delta["corners"] >= CHAT_DELTA_CORNERS:
+            momentum_hits += 1
+            reasons.append(
+                f"+{delta['corners']:.0f} cantos"
+            )
+
+    if momentum_hits < CHAT_MIN_MOMENTUM_INDICATORS:
+        return None
+
+    quality = 0
+    indicators = []
+
+    # Volume total.
+    if shots >= 15:
+        quality += 2
+        indicators.append("Volume elevado de remates")
+    elif shots >= 11:
+        quality += 1
+        indicators.append("Bom volume de remates")
+
+    if target >= 6:
+        quality += 2
+        indicators.append("6+ remates enquadrados")
+    elif target >= 4:
+        quality += 1
+        indicators.append("4+ remates enquadrados")
+
+    if dangerous >= 55:
+        quality += 2
+        indicators.append("55+ ataques perigosos")
+    elif dangerous >= 40:
+        quality += 1
+        indicators.append("40+ ataques perigosos")
+
+    if corners is not None:
+        if corners >= 8:
+            quality += 1
+            indicators.append("Pressao traduzida em cantos")
+        elif corners >= 5:
+            quality += 0.5
+
+    # Momentum recente.
+    quality += min(momentum_hits, 3)
+
+    if delta.get("on_target") is not None and delta["on_target"] >= 2:
+        quality += 1
+        indicators.append("Aumento recente de remates enquadrados")
+
+    # Jogo empatado ou equipa em desvantagem pode manter
+    # incentivo ofensivo; nao e por si so uma aprovacao.
+    if home == away:
+        indicators.append("Resultado empatado")
+
+    quality = min(10, round(quality))
+
+    if quality < CHAT_MIN_QUALITY:
+        return None
+
+    if not reasons:
+        return None
+
+    return {
+        "score": quality,
+        "minute": minute,
+        "home_score": home,
+        "away_score": away,
+        "baseline": home + away,
+        "what": "goals",
+        "shots": shots,
+        "target": target,
+        "dangerous": dangerous,
+        "corners": corners,
+        "momentum_hits": momentum_hits,
+        "reasons": reasons,
+        "indicators": indicators
+    }
+
+
+# ============================================================
+# HISTORICO DE GOLOS - OVER GOLOS NANDO
 # ============================================================
 
 def team_goal_history(team, state):
@@ -884,144 +1088,6 @@ def team_goal_history(team, state):
     }
 
     return totals
-
-
-# ============================================================
-# PONTUACAO ALL GREEN CHAT
-# ============================================================
-
-def score_chat(stats):
-    shots = total_stat(stats, "shots")
-    target = total_stat(stats, "on_target")
-    dangerous = total_stat(stats, "dangerous")
-    corners = total_stat(stats, "corners")
-
-    points = 0
-    reasons = []
-
-    if shots is not None:
-        if shots >= 15:
-            points += 2
-            reasons.append("15+ remates")
-        elif shots >= 11:
-            points += 1
-            reasons.append("11+ remates")
-
-    if target is not None:
-        if target >= 6:
-            points += 2
-            reasons.append("6+ remates enquadrados")
-        elif target >= 4:
-            points += 1
-            reasons.append("4+ remates enquadrados")
-
-    if dangerous is not None:
-        if dangerous >= 55:
-            points += 2
-            reasons.append("55+ ataques perigosos")
-        elif dangerous >= 35:
-            points += 1
-            reasons.append("35+ ataques perigosos")
-
-    if corners is not None:
-        if corners >= 9:
-            points += 2
-            reasons.append("9+ cantos")
-        elif corners >= 6:
-            points += 1
-            reasons.append("6+ cantos")
-
-    if shots is not None and target is not None:
-        if shots >= 10 and target >= 4:
-            points += 1
-            reasons.append("volume ofensivo consistente")
-
-    return min(points, 10), reasons
-
-
-# ============================================================
-# MOTORES ALL GREEN CHAT
-# ============================================================
-
-def eligible_m45(match, minute, home, away):
-    return (
-        minute is not None
-        and M45_MIN <= minute <= M45_MAX
-        and home is not None
-        and away is not None
-    )
-
-
-def eligible_ht(match, minute):
-    if minute is None:
-        return False
-
-    return (
-        HT_MIN <= minute <= HT_MAX
-        and (
-            not is_second_half(match)
-            or is_half_time(match)
-        )
-    )
-
-
-def eligible_gl(match, minute, home, away):
-    return (
-        minute is not None
-        and GL_MIN <= minute <= GL_MAX
-        and home == 0
-        and away == 0
-    )
-
-
-def analyse_chat_engine(engine, match, stats):
-    minute = get_minute(match)
-    home, away = get_score(match)
-
-    if engine == "M45":
-        if not eligible_m45(match, minute, home, away):
-            return None
-
-    elif engine == "HT":
-        if not eligible_ht(match, minute):
-            return None
-
-    elif engine == "GL":
-        if not eligible_gl(match, minute, home, away):
-            return None
-
-    if has_red_card(stats):
-        return None
-
-    shots = total_stat(stats, "shots")
-    target = total_stat(stats, "on_target")
-
-    if shots is None or target is None:
-        return None
-
-    score, reasons = score_chat(stats)
-
-    required_score = 8 if engine == "GL" else 7
-
-    if engine == "HT":
-        required_score = 7
-
-    if score < required_score:
-        return None
-
-    if target < (4 if engine != "HT" else 3):
-        return None
-
-    return {
-        "score": score,
-        "reasons": reasons,
-        "minute": minute,
-        "home_score": home,
-        "away_score": away,
-        "baseline": home + away,
-        "market": "Mais um golo",
-        "what": "goals"
-    }
 
 
 # ============================================================
@@ -1142,9 +1208,7 @@ def analyse_over_goals(match, stats, state):
     ):
         return None
 
-    on_total = (
-        hs["on_target"] + aws["on_target"]
-    )
+    on_total = hs["on_target"] + aws["on_target"]
 
     da_rate = (
         hs["dangerous"] + aws["dangerous"]
@@ -1169,12 +1233,10 @@ def analyse_over_goals(match, stats, state):
         return None
 
     home_history = team_goal_history(home_id, state)
-
     if not home_history:
         return None
 
     away_history = team_goal_history(away_id, state)
-
     if not away_history:
         return None
 
@@ -1216,26 +1278,42 @@ def match_title(match):
     )
 
 
-def build_chat_message(engine, match, data):
-    name = ENGINES[engine]["name"]
-
+def build_chat_message(match, data):
     reasons = "\n".join(
         "• " + html.escape(x)
         for x in data["reasons"]
     )
 
+    indicators = "\n".join(
+        "• " + html.escape(x)
+        for x in data["indicators"]
+    )
+
+    corners = (
+        f"{data['corners']:.0f}"
+        if data["corners"] is not None else "N/D"
+    )
+
     return (
         f"🟢 <b>ALL GREEN CHAT</b>\n"
-        f"🔥 <b>{name}</b>\n\n"
+        f"🔥 <b>MOTOR PRESSAO E MOMENTUM</b>\n\n"
         f"⚽ <b>{match_title(match)}</b>\n"
         f"🏆 {league_name(match)}\n"
         f"📊 Resultado: <b>{data['home_score']}-{data['away_score']}</b>\n"
         f"⏱ Minuto: <b>{data['minute']}'</b>\n\n"
-        f"⭐ <b>CLASSIFICACAO: {data['score']}/10</b>\n\n"
-        f"<b>Indicadores:</b>\n{reasons}\n\n"
-        f"📈 Remates: {total_stat(live_stats(fixture_id(match)), 'shots')}\n"
-        f"🎯 Remates enquadrados: {total_stat(live_stats(fixture_id(match)), 'on_target')}\n"
-        f"⚠️ Sinal estatistico. Sem garantia de golo."
+        f"🎯 <b>QUALIDADE: {data['score']}/10</b>\n"
+        f"📈 Indicadores de momentum: <b>{data['momentum_hits']}</b>\n\n"
+        f"<b>Evolucao desde a observacao anterior:</b>\n"
+        f"{reasons}\n\n"
+        f"<b>Volume total do jogo:</b>\n"
+        f"Remates: <b>{data['shots']:.0f}</b>\n"
+        f"Enquadrados: <b>{data['target']:.0f}</b>\n"
+        f"Ataques perigosos: <b>{data['dangerous']:.0f}</b>\n"
+        f"Cantos: <b>{corners}</b>\n\n"
+        f"<b>Leitura estatistica:</b>\n"
+        f"{indicators}\n\n"
+        f"🎯 Mercado em observacao: <b>Mais um golo no jogo</b>\n"
+        f"⚠️ Sinal estatistico, nao garantia de golo."
     )
 
 
@@ -1244,11 +1322,11 @@ def build_nando_message(engine, match, data):
 
     if engine == "CN":
         icon = "🚩"
-        market = "Mais de " + f"{data['line']:.1f} cantos"
+        market = f"Mais de {data['line']:.1f} cantos"
         current = f"Cantos no jogo: <b>{data['baseline']:.0f}</b>"
     else:
         icon = "⚽"
-        market = "Mais de " + f"{data['line']:.1f} golos"
+        market = f"Mais de {data['line']:.1f} golos"
         current = f"Golos no jogo: <b>{data['baseline']}</b>"
 
     lines = "\n".join(
@@ -1282,11 +1360,12 @@ def register_signal(engine, match, data, state):
     if fid in state["sent"][engine]:
         return False
 
-    if engine in ("M45", "HT", "GL"):
-        message = build_chat_message(engine, match, data)
+    if engine == "CHAT":
+        message = build_chat_message(match, data)
     else:
         message = build_nando_message(engine, match, data)
 
+    # Primeiro enviar; so depois marcar como enviado.
     send_telegram(engine, message)
 
     home_id = team_id(match, "home")
@@ -1304,7 +1383,6 @@ def register_signal(engine, match, data, state):
 
     state["sent"][engine].append(fid)
     state["sent"][engine] = state["sent"][engine][-500:]
-
     state["pending"].append(pending)
 
     print(
@@ -1324,7 +1402,7 @@ def final_score(signal):
 
     data = api_get(
         f"/teams/{signal['home_id']}/results",
-        {"limit": 10}
+        {"limit": 15}
     )
 
     for match in get_list(data):
@@ -1350,7 +1428,7 @@ def evaluate_signal(signal, live_match):
     fid = signal["fid"]
 
     if live_match:
-        if engine in ("CN",):
+        if engine == "CN":
             stats = live_stats(fid)
             total = total_corners(stats)
 
@@ -1366,14 +1444,12 @@ def evaluate_signal(signal, live_match):
 
         return None
 
-    # Jogo desapareceu da lista live: procurar resultado final.
     score = final_score(signal)
 
     if score is None:
         return None
 
     if engine == "CN":
-        # Para cantos, e obrigatorio obter estatistica final.
         stats = live_stats(fid)
         total = total_corners(stats)
 
@@ -1486,19 +1562,17 @@ def resolve_pending(matches, state):
                 state,
                 delay
             )
-
             send_telegram(signal["engine"], message)
 
         except Exception as e:
             print("Erro a enviar resultado:", e)
 
     state["pending"] = remaining
-
     print("Sinais pendentes:", len(remaining))
 
 
 # ============================================================
-# ANALISE CENTRAL DOS 5 MOTORES
+# ANALISE CENTRAL - TRES MOTORES
 # ============================================================
 
 def analyse_all(match, state):
@@ -1513,35 +1587,25 @@ def analyse_all(match, state):
     if minute is None or home is None or away is None:
         return
 
-    # Primeiro verificar se algum motor pode ser elegivel.
-    possible = (
-        M45_MIN <= minute <= M45_MAX
-        or HT_MIN <= minute <= HT_MAX
-        or GL_MIN <= minute <= GL_MAX
-        or CN_MIN_MINUTE <= minute <= CN_MAX_MINUTE
-        or OG_MIN_MINUTE <= minute <= OG_MAX_MINUTE
-    )
-
-    if not possible:
-        return
-
     candidates = []
 
-    if eligible_m45(match, minute, home, away):
-        candidates.append("M45")
+    # Novo motor CHAT: elegibilidade dinamica.
+    if (
+        CHAT_MIN_MINUTE <= minute <= CHAT_MAX_MINUTE
+        and abs(home - away) <= CHAT_MAX_GOAL_DIFF
+        and not is_half_time(match)
+    ):
+        if fid not in state["sent"]["CHAT"]:
+            candidates.append("CHAT")
 
-    if eligible_ht(match, minute):
-        candidates.append("HT")
-
-    if eligible_gl(match, minute, home, away):
-        candidates.append("GL")
-
+    # Motores NANDO: criterios mantidos.
     if (
         CN_MIN_MINUTE <= minute <= CN_MAX_MINUTE
         and is_second_half(match)
         and abs(home - away) <= CN_MAX_GOAL_DIFF
     ):
-        candidates.append("CN")
+        if fid not in state["sent"]["CN"]:
+            candidates.append("CN")
 
     if (
         OG_MIN_MINUTE <= minute <= OG_MAX_MINUTE
@@ -1549,12 +1613,8 @@ def analyse_all(match, state):
         and home + away <= OG_MAX_TOTAL_GOALS
         and not is_half_time(match)
     ):
-        candidates.append("OG")
-
-    candidates = [
-        engine for engine in candidates
-        if fid not in state["sent"][engine]
-    ]
+        if fid not in state["sent"]["OG"]:
+            candidates.append("OG")
 
     if not candidates:
         return
@@ -1566,14 +1626,16 @@ def analyse_all(match, state):
 
     for engine in candidates:
         try:
-            if engine in ("M45", "HT", "GL"):
-                data = analyse_chat_engine(
-                    engine,
+            if engine == "CHAT":
+                data = analyse_new_chat(
                     match,
-                    stats
+                    stats,
+                    state
                 )
+
             elif engine == "CN":
                 data = analyse_corners(match, stats)
+
             else:
                 data = analyse_over_goals(
                     match,
@@ -1588,7 +1650,6 @@ def analyse_all(match, state):
                     data,
                     state
                 )
-
                 save_state(state)
 
         except BudgetExceeded:
@@ -1598,7 +1659,7 @@ def analyse_all(match, state):
             print(
                 "Erro motor",
                 engine,
-                fixture_id(match),
+                fid,
                 str(e)[:200]
             )
 
@@ -1607,7 +1668,7 @@ def analyse_all(match, state):
 # LIMPEZA DA MEMORIA
 # ============================================================
 
-def clean_state(state):
+def clean_state(state, live_ids):
     for engine in ENGINES:
         state["sent"][engine] = state["sent"][engine][-500:]
 
@@ -1616,6 +1677,20 @@ def clean_state(state):
 
         if age is None or age > HISTORY_CACHE_HOURS * 60:
             del state["history_cache"][key]
+
+    # Guardar snapshots apenas dos jogos recentes.
+    # Evita crescimento infinito do ficheiro de estado.
+    for fid in list(state["live_snapshots"]):
+        if fid not in live_ids:
+            del state["live_snapshots"][fid]
+
+    if len(state["live_snapshots"]) > 300:
+        ordered = sorted(
+            state["live_snapshots"].items(),
+            key=lambda item: item[1].get("timestamp", ""),
+            reverse=True
+        )
+        state["live_snapshots"] = dict(ordered[:300])
 
 
 # ============================================================
@@ -1635,8 +1710,8 @@ def run_cycle():
     print("             ALL GREEN ULTIMATE")
     print("=" * 60)
 
-    print("ALL GREEN CHAT: 3 motores")
-    print("ALL GREEN NANDO: 2 motores")
+    print("ALL GREEN CHAT: 1 motor novo - PRESSAO/MOMENTUM")
+    print("ALL GREEN NANDO: CANTOS + OVER GOLOS")
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
 
@@ -1645,7 +1720,6 @@ def run_cycle():
 
     print("Jogos live:", len(matches))
 
-    # Validar sinais anteriores antes de procurar novos.
     try:
         resolve_pending(matches, state)
     except BudgetExceeded as e:
@@ -1675,7 +1749,13 @@ def run_cycle():
                 str(e)[:200]
             )
 
-    clean_state(state)
+    live_ids = {
+        fixture_id(match)
+        for match in matches
+        if isinstance(match, dict) and fixture_id(match)
+    }
+
+    clean_state(state, live_ids)
     save_state(state)
 
     print("-" * 60)
