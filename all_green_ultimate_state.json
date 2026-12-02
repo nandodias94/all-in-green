@@ -25,7 +25,8 @@
       "cmu74jgg0p1zhqu07wjscm5ey",
       "cmwvd0e3u2e4bod08y8fcdeo1",
       "cmu74jg2rp1vqqu07isulpj5m",
-      "cmvx4wwoo9dffp70744mxk57w"
+      "cmvx4wwoo9dffp70744mxk57w",
+      "cmu74flf3nu0oqu07mzqxid5m"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -128,6 +129,16 @@
       "sent_at": "2026-12-02T18:19:44.473455+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74flf3nu0oqu07mzqxid5m",
+      "home_id": "cmri4pzerddcylb073t5e3pim",
+      "home": "Slovan Liberec",
+      "away": "Baník Ostrava",
+      "sent_at": "2026-12-02T18:19:47.266603+00:00",
+      "baseline": 1,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -219,6 +230,36 @@
         2,
         4,
         6
+      ]
+    },
+    "cmri4pzerddcylb073t5e3pim": {
+      "timestamp": "2026-12-02T18:19:46.320816+00:00",
+      "totals": [
+        4,
+        4,
+        3,
+        1,
+        1,
+        2,
+        3,
+        0,
+        2,
+        3
+      ]
+    },
+    "cmri4pzfndddqlb072ycvl4cn": {
+      "timestamp": "2026-12-02T18:19:46.720283+00:00",
+      "totals": [
+        5,
+        3,
+        4,
+        4,
+        2,
+        0,
+        1,
+        4,
+        3,
+        3
       ]
     }
   },
