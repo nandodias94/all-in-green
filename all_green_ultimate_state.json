@@ -37,20 +37,11 @@
       "cmtlehlwymi9tlh062ep6533y",
       "cmvzzsgvzht63lj073zo6z3cm",
       "cmv6c57a9gssso207nel0pajx",
-      "cmvx4wwoo9dffp70744mxk57w"
+      "cmvx4wwoo9dffp70744mxk57w",
+      "cmu74jg1op1v2qu075han3x97"
     ]
   },
   "pending": [
-    {
-      "engine": "CHAT",
-      "fid": "cmtlehl2mmhx4lh06ddxz1i0g",
-      "home_id": "cmrjf0ql793xkt507m27bu3cl",
-      "home": "Al Markhiya",
-      "away": "Al Mesaimeer",
-      "sent_at": "2026-12-02T17:58:37.772686+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
     {
       "engine": "OG",
       "fid": "cmu74jg2rp1vqqu07isulpj5m",
@@ -69,16 +60,6 @@
       "away": "Cotonsport",
       "sent_at": "2026-12-02T18:13:02.852683+00:00",
       "baseline": 0,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74flf3nu0oqu07mzqxid5m",
-      "home_id": "cmri4pzerddcylb073t5e3pim",
-      "home": "Slovan Liberec",
-      "away": "Baník Ostrava",
-      "sent_at": "2026-12-02T18:13:04.449510+00:00",
-      "baseline": 1,
       "market": "goals"
     },
     {
@@ -132,16 +113,6 @@
       "market": "goals"
     },
     {
-      "engine": "OG",
-      "fid": "cmu74flf3nu0oqu07mzqxid5m",
-      "home_id": "cmri4pzerddcylb073t5e3pim",
-      "home": "Slovan Liberec",
-      "away": "Baník Ostrava",
-      "sent_at": "2026-12-02T18:19:47.266603+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
       "engine": "CHAT",
       "fid": "cmvx4wwoo9dffp70744mxk57w",
       "home_id": "cmri4pccbd2wwlb07fbnfuh66",
@@ -149,6 +120,16 @@
       "away": "Ruch Chorzów",
       "sent_at": "2026-12-02T18:19:49.123392+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jg1op1v2qu075han3x97",
+      "home_id": "cmrib5seufmvtlb07afphob3j",
+      "home": "Kalamata",
+      "away": "PAOK",
+      "sent_at": "2026-12-02T18:25:09.170306+00:00",
+      "baseline": 3,
       "market": "goals"
     }
   ],
@@ -300,14 +281,14 @@
       "fast_green": 0
     },
     "OG": {
-      "green": 3,
+      "green": 4,
       "red": 0,
       "void": 0,
       "fast_green": 0
     },
     "CHAT": {
-      "green": 0,
-      "red": 0,
+      "green": 1,
+      "red": 1,
       "void": 0,
       "fast_green": 0
     }
@@ -414,14 +395,14 @@
       "timestamp": "2026-12-02T18:19:36.957986+00:00"
     },
     "cmu74jg1op1v2qu075han3x97": {
-      "minute": 55,
+      "minute": 61,
       "home_score": 2,
-      "away_score": 0,
-      "shots": 13.0,
-      "on_target": 3.0,
-      "dangerous": 68.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-02T18:19:41.212859+00:00"
+      "away_score": 1,
+      "shots": 16.0,
+      "on_target": 6.0,
+      "dangerous": 76.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-02T18:25:08.664421+00:00"
     },
     "cmtlehlwymi9tlh062ep6533y": {
       "minute": 57,
@@ -434,14 +415,14 @@
       "timestamp": "2026-12-02T18:19:38.774217+00:00"
     },
     "cmu74jg1tp1v6qu074dcfwngs": {
-      "minute": 58,
+      "minute": 64,
       "home_score": 1,
       "away_score": 1,
-      "shots": 9.0,
+      "shots": 10.0,
       "on_target": 6.0,
-      "dangerous": 55.0,
-      "corners": 1.0,
-      "timestamp": "2026-12-02T18:19:36.486049+00:00"
+      "dangerous": 62.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-02T18:25:07.834021+00:00"
     },
     "cmu74jg1xp1v8qu075ukosvi3": {
       "minute": 62,
@@ -452,6 +433,16 @@
       "dangerous": 88.0,
       "corners": 6.0,
       "timestamp": "2026-12-02T18:19:40.793856+00:00"
+    },
+    "cmu74jg1zp1vaqu079o1sx5p5": {
+      "minute": 61,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 6.0,
+      "dangerous": 99.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-02T18:25:08.032000+00:00"
     }
   }
 }
