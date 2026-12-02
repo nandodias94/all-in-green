@@ -20,7 +20,8 @@
       "cmvvphevdltffp707h1rpd36x",
       "cmu74hxc2okqaqu073qvgid9e",
       "cmu74h6eyobt4qu0729g98uz1",
-      "cmvzzsgvzht63lj073zo6z3cm"
+      "cmvzzsgvzht63lj073zo6z3cm",
+      "cmu74jg2rp1vqqu07isulpj5m"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -167,6 +168,16 @@
       "sent_at": "2026-12-02T18:40:55.915718+00:00",
       "baseline": 3,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74jg2rp1vqqu07isulpj5m",
+      "home_id": "cmrib5shdfmxalb07sx4orfri",
+      "home": "AEK Athens",
+      "away": "Asteras Tripolis",
+      "sent_at": "2026-12-02T18:40:58.376826+00:00",
+      "baseline": 11.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
