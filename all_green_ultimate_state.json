@@ -18,7 +18,8 @@
       "cmtlehlw7mi99lh06so58i097",
       "cmv6bxtg0fhp5o207nfp9tpmd",
       "cmvvphevdltffp707h1rpd36x",
-      "cmu74hxc2okqaqu073qvgid9e"
+      "cmu74hxc2okqaqu073qvgid9e",
+      "cmu74h6eyobt4qu0729g98uz1"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -35,6 +36,16 @@
       "away": "Sandecja Nowy Sącz",
       "sent_at": "2026-12-02T12:42:39.616531+00:00",
       "baseline": 6.0,
+      "market": "cantos"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74h6eyobt4qu0729g98uz1",
+      "home_id": "cmtd51v7h1qifp807qu5g8l21",
+      "home": "Migori Youth",
+      "away": "3K",
+      "sent_at": "2026-12-02T12:42:41.263911+00:00",
+      "baseline": 11.0,
       "market": "cantos"
     }
   ],
@@ -127,6 +138,16 @@
       "dangerous": 140.0,
       "corners": 6.0,
       "timestamp": "2026-12-02T12:42:39.213799+00:00"
+    },
+    "cmu74h6eyobt4qu0729g98uz1": {
+      "minute": 82,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 31.0,
+      "on_target": 6.0,
+      "dangerous": 155.0,
+      "corners": 11.0,
+      "timestamp": "2026-12-02T12:42:40.895960+00:00"
     }
   }
 }
