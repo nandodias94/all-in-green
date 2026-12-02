@@ -17,7 +17,8 @@
     "CN": [
       "cmtlehlw7mi99lh06so58i097",
       "cmv6bxtg0fhp5o207nfp9tpmd",
-      "cmvvphevdltffp707h1rpd36x"
+      "cmvvphevdltffp707h1rpd36x",
+      "cmu74hxc2okqaqu073qvgid9e"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -25,7 +26,18 @@
     ],
     "CHAT": []
   },
-  "pending": [],
+  "pending": [
+    {
+      "engine": "CN",
+      "fid": "cmu74hxc2okqaqu073qvgid9e",
+      "home_id": "cmri4pcawd2w4lb0733w9zgd7",
+      "home": "Legia Warszawa II",
+      "away": "Sandecja Nowy Sącz",
+      "sent_at": "2026-12-02T12:42:39.616531+00:00",
+      "baseline": 6.0,
+      "market": "cantos"
+    }
+  ],
   "history_cache": {},
   "record": {
     "M45": {
@@ -65,5 +77,56 @@
       "fast_green": 0
     }
   },
-  "live_snapshots": {}
+  "live_snapshots": {
+    "cmw2uo7je1qmblj07qvfcqex1": {
+      "minute": 39,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 33.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-02T12:42:37.348167+00:00"
+    },
+    "cmw4a46ma0bwclj072to4vm43": {
+      "minute": 41,
+      "home_score": 1,
+      "away_score": 2,
+      "shots": 13.0,
+      "on_target": 7.0,
+      "dangerous": 41.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-02T12:42:37.980997+00:00"
+    },
+    "cmtlehl44mhy4lh068ma4npb9": {
+      "minute": 85,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 19.0,
+      "on_target": 7.0,
+      "dangerous": 122.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T12:42:38.899125+00:00"
+    },
+    "cmtlehl3zmhy0lh06b4lnni78": {
+      "minute": 83,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 16.0,
+      "on_target": 7.0,
+      "dangerous": 143.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-02T12:42:39.050362+00:00"
+    },
+    "cmu74hxc2okqaqu073qvgid9e": {
+      "minute": 82,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 5.0,
+      "dangerous": 140.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-02T12:42:39.213799+00:00"
+    }
+  }
 }
