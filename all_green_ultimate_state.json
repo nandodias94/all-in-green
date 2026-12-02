@@ -25,9 +25,22 @@
       "cmu74jgg0p1zhqu07wjscm5ey",
       "cmwvd0e3u2e4bod08y8fcdeo1"
     ],
-    "CHAT": []
+    "CHAT": [
+      "cmtlehl2mmhx4lh06ddxz1i0g"
+    ]
   },
-  "pending": [],
+  "pending": [
+    {
+      "engine": "CHAT",
+      "fid": "cmtlehl2mmhx4lh06ddxz1i0g",
+      "home_id": "cmrjf0ql793xkt507m27bu3cl",
+      "home": "Al Markhiya",
+      "away": "Al Mesaimeer",
+      "sent_at": "2026-12-02T17:58:37.772686+00:00",
+      "baseline": 3,
+      "market": "goals"
+    }
+  ],
   "history_cache": {},
   "record": {
     "M45": {
@@ -69,14 +82,14 @@
   },
   "live_snapshots": {
     "cmtlehl2mmhx4lh06ddxz1i0g": {
-      "minute": 66,
+      "minute": 71,
       "home_score": 2,
       "away_score": 1,
       "shots": 20.0,
       "on_target": 8.0,
-      "dangerous": 57.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-02T17:53:47.590500+00:00"
+      "dangerous": 66.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T17:58:37.238403+00:00"
     }
   }
 }
