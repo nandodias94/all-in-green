@@ -26,7 +26,8 @@
       "cmwvd0e3u2e4bod08y8fcdeo1",
       "cmu74jg2rp1vqqu07isulpj5m",
       "cmvx4wwoo9dffp70744mxk57w",
-      "cmu74flf3nu0oqu07mzqxid5m"
+      "cmu74flf3nu0oqu07mzqxid5m",
+      "cmu74jg1xp1v8qu075ukosvi3"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -94,16 +95,6 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmvzzsgvzht63lj073zo6z3cm",
-      "home_id": "cmr79jabn03znrx06961yek1a",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "sent_at": "2026-12-02T18:19:42.493510+00:00",
-      "baseline": 4,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmv6c57a9gssso207nel0pajx",
       "home_id": "cmr79j1uh00z4rx066izxye4l",
       "home": "Kaiserslautern",
@@ -131,6 +122,16 @@
       "sent_at": "2026-12-02T18:25:09.170306+00:00",
       "baseline": 3,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jg1xp1v8qu075ukosvi3",
+      "home_id": "cmrib5shkfmxdlb072wgsk143",
+      "home": "OFI",
+      "away": "Volos NFC",
+      "sent_at": "2026-12-02T18:27:50.124819+00:00",
+      "baseline": 1,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -253,6 +254,36 @@
         3,
         3
       ]
+    },
+    "cmrib5shkfmxdlb072wgsk143": {
+      "timestamp": "2026-12-02T18:27:49.257450+00:00",
+      "totals": [
+        1,
+        4,
+        2,
+        2,
+        2,
+        7,
+        3,
+        4,
+        2,
+        2
+      ]
+    },
+    "cmrib5shyfmxklb07n3jigfuk": {
+      "timestamp": "2026-12-02T18:27:49.492771+00:00",
+      "totals": [
+        0,
+        1,
+        0,
+        5,
+        3,
+        2,
+        2,
+        4,
+        2,
+        5
+      ]
     }
   },
   "record": {
@@ -287,7 +318,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 1,
+      "green": 2,
       "red": 1,
       "void": 0,
       "fast_green": 0
@@ -405,24 +436,24 @@
       "timestamp": "2026-12-02T18:19:38.774217+00:00"
     },
     "cmu74jg1tp1v6qu074dcfwngs": {
-      "minute": 64,
+      "minute": 66,
       "home_score": 1,
       "away_score": 1,
       "shots": 10.0,
       "on_target": 6.0,
-      "dangerous": 62.0,
+      "dangerous": 64.0,
       "corners": 3.0,
-      "timestamp": "2026-12-02T18:25:07.834021+00:00"
+      "timestamp": "2026-12-02T18:27:48.236355+00:00"
     },
     "cmu74jg1xp1v8qu075ukosvi3": {
-      "minute": 67,
+      "minute": 70,
       "home_score": 0,
       "away_score": 1,
-      "shots": 15.0,
-      "on_target": 4.0,
-      "dangerous": 91.0,
+      "shots": 16.0,
+      "on_target": 5.0,
+      "dangerous": 92.0,
       "corners": 6.0,
-      "timestamp": "2026-12-02T18:25:10.854724+00:00"
+      "timestamp": "2026-12-02T18:27:48.887781+00:00"
     },
     "cmu74jg1zp1vaqu079o1sx5p5": {
       "minute": 61,
