@@ -23,7 +23,8 @@
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
-      "cmwvd0e3u2e4bod08y8fcdeo1"
+      "cmwvd0e3u2e4bod08y8fcdeo1",
+      "cmu74jg2rp1vqqu07isulpj5m"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g"
@@ -39,9 +40,50 @@
       "sent_at": "2026-12-02T17:58:37.772686+00:00",
       "baseline": 3,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jg2rp1vqqu07isulpj5m",
+      "home_id": "cmrib5shdfmxalb07sx4orfri",
+      "home": "AEK Athens",
+      "away": "Asteras Tripolis",
+      "sent_at": "2026-12-02T18:06:26.680333+00:00",
+      "baseline": 0,
+      "market": "golos"
     }
   ],
-  "history_cache": {},
+  "history_cache": {
+    "cmrib5shdfmxalb07sx4orfri": {
+      "timestamp": "2026-12-02T18:06:25.665520+00:00",
+      "totals": [
+        5,
+        1,
+        1,
+        5,
+        5,
+        6,
+        4,
+        3,
+        1,
+        5
+      ]
+    },
+    "cmrib5si3fmxolb07bambzayw": {
+      "timestamp": "2026-12-02T18:06:26.087044+00:00",
+      "totals": [
+        0,
+        1,
+        6,
+        3,
+        4,
+        2,
+        1,
+        4,
+        2,
+        0
+      ]
+    }
+  },
   "record": {
     "M45": {
       "green": 4,
@@ -90,6 +132,36 @@
       "dangerous": 66.0,
       "corners": 5.0,
       "timestamp": "2026-12-02T17:58:37.238403+00:00"
+    },
+    "cmu74flf3nu0oqu07mzqxid5m": {
+      "minute": 48,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 20.0,
+      "on_target": 4.0,
+      "dangerous": 59.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T18:06:24.748739+00:00"
+    },
+    "cmvx4wwoo9dffp70744mxk57w": {
+      "minute": 46,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 54.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-02T18:06:24.994530+00:00"
+    },
+    "cmu74jg2rp1vqqu07isulpj5m": {
+      "minute": 49,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 14.0,
+      "on_target": 5.0,
+      "dangerous": 66.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-02T18:06:25.250406+00:00"
     }
   }
 }
