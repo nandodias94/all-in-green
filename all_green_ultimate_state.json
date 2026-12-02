@@ -53,7 +53,8 @@
       "cmu74jf73p1koqu07f63zbavm",
       "cmw4a46m80bwalj074dcz4r1i",
       "cmu75lku04xyvkm08gofltde3",
-      "cmu74jf6tp1kkqu07detf3lgg"
+      "cmu74jf6tp1kkqu07detf3lgg",
+      "cmwmn3rt66ocrod08mm65paa0"
     ]
   },
   "pending": [
@@ -156,6 +157,16 @@
       "sent_at": "2026-12-02T19:21:19.856637+00:00",
       "baseline": 2,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmwmn3rt66ocrod08mm65paa0",
+      "home_id": "cmr7m5bp35gp2rx06cpkklz1g",
+      "home": "Sant Andreu",
+      "away": "Eibar",
+      "sent_at": "2026-12-02T19:21:21.980703+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -560,14 +571,14 @@
       "timestamp": "2026-12-02T19:08:18.033777+00:00"
     },
     "cmwmn3rt66ocrod08mm65paa0": {
-      "minute": 57,
+      "minute": 59,
       "home_score": 2,
       "away_score": 0,
-      "shots": 18.0,
-      "on_target": 3.0,
-      "dangerous": 58.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-02T19:18:13.433836+00:00"
+      "shots": 20.0,
+      "on_target": 4.0,
+      "dangerous": 63.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-02T19:21:21.420326+00:00"
     },
     "cmu74jfzpp1u8qu07k83v9yqx": {
       "minute": 80,
@@ -628,6 +639,16 @@
       "dangerous": 69.0,
       "corners": 7.0,
       "timestamp": "2026-12-02T19:18:13.820160+00:00"
+    },
+    "cmvf12c5ratc3nv07tznjo9dt": {
+      "minute": 62,
+      "home_score": 2,
+      "away_score": 1,
+      "shots": 9.0,
+      "on_target": 5.0,
+      "dangerous": 47.0,
+      "corners": 1.0,
+      "timestamp": "2026-12-02T19:21:21.202610+00:00"
     }
   }
 }
