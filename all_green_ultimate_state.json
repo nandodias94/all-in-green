@@ -30,7 +30,8 @@
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
       "cmv6d53yhmioqo207ikuqf3rm",
-      "cmu74flf3nu0oqu07mzqxid5m"
+      "cmu74flf3nu0oqu07mzqxid5m",
+      "cmu74jg2rp1vqqu07isulpj5m"
     ]
   },
   "pending": [
@@ -83,6 +84,16 @@
       "sent_at": "2026-12-02T18:13:08.092484+00:00",
       "baseline": 1,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jg2rp1vqqu07isulpj5m",
+      "home_id": "cmrib5shdfmxalb07sx4orfri",
+      "home": "AEK Athens",
+      "away": "Asteras Tripolis",
+      "sent_at": "2026-12-02T18:13:10.928265+00:00",
+      "baseline": 0,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -247,14 +258,14 @@
       "timestamp": "2026-12-02T18:13:06.019195+00:00"
     },
     "cmu74jg2rp1vqqu07isulpj5m": {
-      "minute": 49,
+      "minute": 56,
       "home_score": 0,
       "away_score": 0,
-      "shots": 14.0,
-      "on_target": 5.0,
-      "dangerous": 66.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-02T18:06:25.250406+00:00"
+      "shots": 15.0,
+      "on_target": 6.0,
+      "dangerous": 78.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-02T18:13:10.503875+00:00"
     },
     "cmv6d53yhmioqo207ikuqf3rm": {
       "minute": 56,
@@ -267,14 +278,14 @@
       "timestamp": "2026-12-02T18:13:02.406332+00:00"
     },
     "cmv6c57a9gssso207nel0pajx": {
-      "minute": 48,
-      "home_score": 0,
+      "minute": 55,
+      "home_score": 1,
       "away_score": 1,
       "shots": 12.0,
       "on_target": 4.0,
-      "dangerous": 45.0,
+      "dangerous": 51.0,
       "corners": 3.0,
-      "timestamp": "2026-12-02T18:06:29.168847+00:00"
+      "timestamp": "2026-12-02T18:13:10.157065+00:00"
     },
     "cmu74jg0ep1uoqu07tqgq1dt7": {
       "minute": 47,
@@ -287,14 +298,14 @@
       "timestamp": "2026-12-02T18:06:29.957800+00:00"
     },
     "cmvzzsgvzht63lj073zo6z3cm": {
-      "minute": 46,
+      "minute": 52,
       "home_score": 1,
       "away_score": 2,
       "shots": 15.0,
       "on_target": 4.0,
-      "dangerous": 39.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-02T18:06:30.537377+00:00"
+      "dangerous": 44.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-02T18:13:10.334120+00:00"
     },
     "cmu74jf73p1koqu07f63zbavm": {
       "minute": 43,
@@ -315,6 +326,26 @@
       "dangerous": 69.0,
       "corners": 6.0,
       "timestamp": "2026-12-02T18:13:01.705784+00:00"
+    },
+    "cmu74jg1op1v2qu075han3x97": {
+      "minute": 47,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 12.0,
+      "on_target": 3.0,
+      "dangerous": 65.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-02T18:13:09.459771+00:00"
+    },
+    "cmtlehlwymi9tlh062ep6533y": {
+      "minute": 51,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 13.0,
+      "on_target": 7.0,
+      "dangerous": 75.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-02T18:13:09.970562+00:00"
     }
   }
 }
