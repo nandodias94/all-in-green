@@ -51,7 +51,8 @@
       "cmu74jf7dp1ksqu07jwb72r7h",
       "cmu74jf73p1koqu07f63zbavm",
       "cmw4a46m80bwalj074dcz4r1i",
-      "cmu75lku04xyvkm08gofltde3"
+      "cmu75lku04xyvkm08gofltde3",
+      "cmu74jf6tp1kkqu07detf3lgg"
     ]
   },
   "pending": [
@@ -183,6 +184,16 @@
       "away": "Real Madrid",
       "sent_at": "2026-12-02T19:08:16.665757+00:00",
       "baseline": 0,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jf6tp1kkqu07detf3lgg",
+      "home_id": "cmri6v6pke9ozlb07tqu048g7",
+      "home": "Rapid Bucureşti",
+      "away": "UTA Arad",
+      "sent_at": "2026-12-02T19:08:18.396498+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -548,14 +559,14 @@
       "timestamp": "2026-12-02T19:08:12.264172+00:00"
     },
     "cmu74jf6tp1kkqu07detf3lgg": {
-      "minute": 73,
+      "minute": 79,
       "home_score": 1,
-      "away_score": 0,
-      "shots": 13.0,
-      "on_target": 6.0,
-      "dangerous": 72.0,
-      "corners": 9.0,
-      "timestamp": "2026-12-02T19:01:52.975152+00:00"
+      "away_score": 1,
+      "shots": 14.0,
+      "on_target": 7.0,
+      "dangerous": 80.0,
+      "corners": 10.0,
+      "timestamp": "2026-12-02T19:08:18.033777+00:00"
     },
     "cmwmn3rt66ocrod08mm65paa0": {
       "minute": 47,
