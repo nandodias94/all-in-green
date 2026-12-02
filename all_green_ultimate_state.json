@@ -46,7 +46,8 @@
       "cmu74jg1op1v2qu075han3x97",
       "cmu74jg1xp1v8qu075ukosvi3",
       "cmu74i3b5ombdqu0798les7tp",
-      "cmu74jg1tp1v6qu074dcfwngs"
+      "cmu74jg1tp1v6qu074dcfwngs",
+      "cmu74jf7dp1ksqu07jwb72r7h"
     ]
   },
   "pending": [
@@ -59,16 +60,6 @@
       "sent_at": "2026-12-02T18:06:26.680333+00:00",
       "baseline": 0,
       "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmv6d53yhmioqo207ikuqf3rm",
-      "home_id": "cmrjf0ps493out507jyyy9d73",
-      "home": "Unisport Bafang",
-      "away": "Cotonsport",
-      "sent_at": "2026-12-02T18:13:02.852683+00:00",
-      "baseline": 0,
-      "market": "goals"
     },
     {
       "engine": "CHAT",
@@ -98,16 +89,6 @@
       "away": "Ruch Chorzów",
       "sent_at": "2026-12-02T18:19:49.123392+00:00",
       "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jg1op1v2qu075han3x97",
-      "home_id": "cmrib5seufmvtlb07afphob3j",
-      "home": "Kalamata",
-      "away": "PAOK",
-      "sent_at": "2026-12-02T18:25:09.170306+00:00",
-      "baseline": 3,
       "market": "goals"
     },
     {
@@ -152,26 +133,6 @@
     },
     {
       "engine": "CN",
-      "fid": "cmvzzsgvzht63lj073zo6z3cm",
-      "home_id": "cmr79jabn03znrx06961yek1a",
-      "home": "Bayer Leverkusen",
-      "away": "RB Leipzig",
-      "sent_at": "2026-12-02T18:40:52.979390+00:00",
-      "baseline": 13.0,
-      "market": "cantos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jg1tp1v6qu074dcfwngs",
-      "home_id": "cmrib5se0fmvllb07e174fycn",
-      "home": "Niki Volos",
-      "away": "Marko",
-      "sent_at": "2026-12-02T18:40:55.915718+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
-    {
-      "engine": "CN",
       "fid": "cmu74jg2rp1vqqu07isulpj5m",
       "home_id": "cmrib5shdfmxalb07sx4orfri",
       "home": "AEK Athens",
@@ -189,6 +150,16 @@
       "sent_at": "2026-12-02T18:41:00.742510+00:00",
       "baseline": 10.0,
       "market": "cantos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jf7dp1ksqu07jwb72r7h",
+      "home_id": "cmri6v6pee9ovlb0750ecueg0",
+      "home": "SSU Poli Timişoara",
+      "away": "Corvinul Hunedoara",
+      "sent_at": "2026-12-02T19:01:45.869961+00:00",
+      "baseline": 1,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -423,7 +394,7 @@
       "fast_green": 0
     },
     "CN": {
-      "green": 5,
+      "green": 6,
       "red": 0,
       "void": 0,
       "fast_green": 0
@@ -435,8 +406,8 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 4,
-      "red": 1,
+      "green": 5,
+      "red": 3,
       "void": 0,
       "fast_green": 0
     }
@@ -613,14 +584,24 @@
       "timestamp": "2026-12-02T18:40:48.330042+00:00"
     },
     "cmu74jf7dp1ksqu07jwb72r7h": {
-      "minute": 51,
+      "minute": 73,
       "home_score": 0,
-      "away_score": 0,
+      "away_score": 1,
+      "shots": 14.0,
+      "on_target": 8.0,
+      "dangerous": 74.0,
+      "corners": 2.0,
+      "timestamp": "2026-12-02T19:01:45.443575+00:00"
+    },
+    "cmu74jg44p1w2qu078b88w94u": {
+      "minute": 30,
+      "home_score": 0,
+      "away_score": 1,
       "shots": 9.0,
       "on_target": 4.0,
-      "dangerous": 54.0,
-      "corners": 1.0,
-      "timestamp": "2026-12-02T18:40:52.207215+00:00"
+      "dangerous": 45.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-02T19:01:44.762551+00:00"
     }
   }
 }
