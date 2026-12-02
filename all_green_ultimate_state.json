@@ -34,7 +34,8 @@
       "cmu74jg2rp1vqqu07isulpj5m",
       "cmtlehlwfmi9dlh06yhl5ai4o",
       "cmtlehlwymi9tlh062ep6533y",
-      "cmvzzsgvzht63lj073zo6z3cm"
+      "cmvzzsgvzht63lj073zo6z3cm",
+      "cmv6c57a9gssso207nel0pajx"
     ]
   },
   "pending": [
@@ -116,6 +117,16 @@
       "away": "RB Leipzig",
       "sent_at": "2026-12-02T18:19:42.493510+00:00",
       "baseline": 4,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmv6c57a9gssso207nel0pajx",
+      "home_id": "cmr79j1uh00z4rx066izxye4l",
+      "home": "Kaiserslautern",
+      "away": "Freiburg",
+      "sent_at": "2026-12-02T18:19:44.473455+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -301,14 +312,14 @@
       "timestamp": "2026-12-02T18:13:02.406332+00:00"
     },
     "cmv6c57a9gssso207nel0pajx": {
-      "minute": 55,
+      "minute": 61,
       "home_score": 1,
       "away_score": 1,
-      "shots": 12.0,
-      "on_target": 4.0,
-      "dangerous": 51.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-02T18:13:10.157065+00:00"
+      "shots": 14.0,
+      "on_target": 6.0,
+      "dangerous": 57.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-02T18:19:43.975162+00:00"
     },
     "cmu74jg0ep1uoqu07tqgq1dt7": {
       "minute": 47,
