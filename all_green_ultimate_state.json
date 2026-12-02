@@ -31,7 +31,8 @@
       "cmtlehl2mmhx4lh06ddxz1i0g",
       "cmv6d53yhmioqo207ikuqf3rm",
       "cmu74flf3nu0oqu07mzqxid5m",
-      "cmu74jg2rp1vqqu07isulpj5m"
+      "cmu74jg2rp1vqqu07isulpj5m",
+      "cmtlehlwfmi9dlh06yhl5ai4o"
     ]
   },
   "pending": [
@@ -76,16 +77,6 @@
       "market": "goals"
     },
     {
-      "engine": "OG",
-      "fid": "cmvx4wwoo9dffp70744mxk57w",
-      "home_id": "cmri4pccbd2wwlb07fbnfuh66",
-      "home": "Odra Opole",
-      "away": "Ruch Chorzów",
-      "sent_at": "2026-12-02T18:13:08.092484+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
       "engine": "CHAT",
       "fid": "cmu74jg2rp1vqqu07isulpj5m",
       "home_id": "cmrib5shdfmxalb07sx4orfri",
@@ -93,6 +84,16 @@
       "away": "Asteras Tripolis",
       "sent_at": "2026-12-02T18:13:10.928265+00:00",
       "baseline": 0,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmtlehlwfmi9dlh06yhl5ai4o",
+      "home_id": "cmrikymmbf67ls107xbiychbi",
+      "home": "Apollon",
+      "away": "Omonia Aradippou",
+      "sent_at": "2026-12-02T18:19:37.444222+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -214,7 +215,7 @@
       "fast_green": 0
     },
     "OG": {
-      "green": 2,
+      "green": 3,
       "red": 0,
       "void": 0,
       "fast_green": 0
@@ -318,14 +319,14 @@
       "timestamp": "2026-12-02T18:13:00.690584+00:00"
     },
     "cmtlehlwfmi9dlh06yhl5ai4o": {
-      "minute": 51,
-      "home_score": 1,
+      "minute": 57,
+      "home_score": 2,
       "away_score": 0,
-      "shots": 12.0,
-      "on_target": 6.0,
-      "dangerous": 69.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-02T18:13:01.705784+00:00"
+      "shots": 14.0,
+      "on_target": 8.0,
+      "dangerous": 75.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-02T18:19:36.957986+00:00"
     },
     "cmu74jg1op1v2qu075han3x97": {
       "minute": 47,
@@ -346,6 +347,16 @@
       "dangerous": 75.0,
       "corners": 6.0,
       "timestamp": "2026-12-02T18:13:09.970562+00:00"
+    },
+    "cmu74jg1tp1v6qu074dcfwngs": {
+      "minute": 58,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 9.0,
+      "on_target": 6.0,
+      "dangerous": 55.0,
+      "corners": 1.0,
+      "timestamp": "2026-12-02T18:19:36.486049+00:00"
     }
   }
 }
