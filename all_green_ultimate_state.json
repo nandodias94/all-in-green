@@ -48,7 +48,8 @@
       "cmu74i3b5ombdqu0798les7tp",
       "cmu74jg1tp1v6qu074dcfwngs",
       "cmu74jf7dp1ksqu07jwb72r7h",
-      "cmu74jf73p1koqu07f63zbavm"
+      "cmu74jf73p1koqu07f63zbavm",
+      "cmw4a46m80bwalj074dcz4r1i"
     ]
   },
   "pending": [
@@ -169,6 +170,16 @@
       "home": "Minerul Lupeni",
       "away": "Botoșani",
       "sent_at": "2026-12-02T19:01:49.407377+00:00",
+      "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmw4a46m80bwalj074dcz4r1i",
+      "home_id": "cmri0eyi3b6rolb07evqna1ua",
+      "home": "Amed",
+      "away": "Karşıyaka",
+      "sent_at": "2026-12-02T19:01:51.630610+00:00",
       "baseline": 2,
       "market": "goals"
     }
@@ -575,14 +586,14 @@
       "timestamp": "2026-12-02T18:40:45.818415+00:00"
     },
     "cmw4a46m80bwalj074dcz4r1i": {
-      "minute": 53,
-      "home_score": 1,
+      "minute": 74,
+      "home_score": 2,
       "away_score": 0,
-      "shots": 11.0,
-      "on_target": 5.0,
-      "dangerous": 45.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-02T18:40:51.545725+00:00"
+      "shots": 13.0,
+      "on_target": 6.0,
+      "dangerous": 66.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-02T19:01:50.559191+00:00"
     },
     "cmu75lku04xyvkm08gofltde3": {
       "minute": 39,
