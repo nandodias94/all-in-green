@@ -34,7 +34,8 @@
       "cmu75lku04xyvkm08gofltde3",
       "cmu74jg44p1w2qu078b88w94u",
       "cmvf12c5uatc5nv07tc4ai5hj",
-      "cmu74jop0p4k6qu073zr6tpsx"
+      "cmu74jop0p4k6qu073zr6tpsx",
+      "cmvx4wwom9dfdp707ncq62fdw"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -69,6 +70,16 @@
       "sent_at": "2026-12-03T12:14:56.001514+00:00",
       "baseline": 1,
       "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmvx4wwom9dfdp707ncq62fdw",
+      "home_id": "cmri4pcbcd2wdlb07w33de137",
+      "home": "Górnik Łęczna",
+      "away": "Wisła Płock",
+      "sent_at": "2026-12-03T12:14:58.168621+00:00",
+      "baseline": 1,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -100,6 +111,36 @@
         3,
         2,
         2
+      ]
+    },
+    "cmri4pcbcd2wdlb07w33de137": {
+      "timestamp": "2026-12-03T12:14:57.437311+00:00",
+      "totals": [
+        4,
+        6,
+        1,
+        0,
+        5,
+        4,
+        1,
+        2,
+        7,
+        2
+      ]
+    },
+    "cmri4pc2cd2lelb074mo18gxc": {
+      "timestamp": "2026-12-03T12:14:57.730995+00:00",
+      "totals": [
+        5,
+        1,
+        4,
+        2,
+        5,
+        2,
+        5,
+        3,
+        0,
+        3
       ]
     }
   },
@@ -181,6 +222,16 @@
       "dangerous": 63.0,
       "corners": 5.0,
       "timestamp": "2026-12-03T12:14:54.990008+00:00"
+    },
+    "cmvx4wwom9dfdp707ncq62fdw": {
+      "minute": 57,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 18.0,
+      "on_target": 10.0,
+      "dangerous": 76.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-03T12:14:57.114362+00:00"
     }
   }
 }
