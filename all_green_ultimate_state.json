@@ -43,7 +43,8 @@
       "cmuj4y7gct227pv07vo9leq7g",
       "cmu74i9ooooatqu07yzmjh5po",
       "cmtlehlw4mi97lh06im3rbmvx",
-      "cmv6d7m9an03to2074cg33vhw"
+      "cmv6d7m9an03to2074cg33vhw",
+      "cmu74jfozp1sqqu07merjaq46"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -179,16 +180,6 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmwr53uq75ip6od085cfhp9ov",
-      "home_id": "cmrib5gssfinplb07lfrzplue",
-      "home": "Al Ittifaq Maqaba",
-      "away": "Sitra",
-      "sent_at": "2026-12-03T17:41:03.634780+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmu74jgj0p213qu07b0lvs7pe",
       "home_id": "cmrjf28c69mdbt507r6igqdkj",
       "home": "Entebbe UPPC",
@@ -216,6 +207,16 @@
       "sent_at": "2026-12-03T18:02:24.592000+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jfozp1sqqu07merjaq46",
+      "home_id": "cmrikz7d6fdqus1071aboedwx",
+      "home": "Partizani Tirana",
+      "away": "Egnatia Rrogozhinë",
+      "sent_at": "2026-12-03T18:13:50.083923+00:00",
+      "baseline": 1,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -563,6 +564,36 @@
         2,
         2
       ]
+    },
+    "cmrikz7d6fdqus1071aboedwx": {
+      "timestamp": "2026-12-03T18:13:49.236423+00:00",
+      "totals": [
+        5,
+        1,
+        1,
+        1,
+        3,
+        6,
+        5,
+        2,
+        2,
+        3
+      ]
+    },
+    "cmri0gkd9br7glb07x7zod7gz": {
+      "timestamp": "2026-12-03T18:13:49.539432+00:00",
+      "totals": [
+        3,
+        3,
+        1,
+        6,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3
+      ]
     }
   },
   "record": {
@@ -598,7 +629,7 @@
     },
     "CHAT": {
       "green": 17,
-      "red": 9,
+      "red": 10,
       "void": 4,
       "fast_green": 0
     }
@@ -635,14 +666,14 @@
       "timestamp": "2026-12-03T17:40:51.751680+00:00"
     },
     "cmw4a46o70bwulj07t88ovlyf": {
-      "minute": 32,
+      "minute": 44,
       "home_score": 2,
       "away_score": 0,
-      "shots": 9.0,
+      "shots": 14.0,
       "on_target": 5.0,
-      "dangerous": 48.0,
+      "dangerous": 66.0,
       "corners": 2.0,
-      "timestamp": "2026-12-03T18:02:21.138480+00:00"
+      "timestamp": "2026-12-03T18:13:48.511462+00:00"
     },
     "cmt71r8c1su5at107m25oicnx": {
       "minute": 72,
@@ -663,6 +694,16 @@
       "dangerous": 108.0,
       "corners": 8.0,
       "timestamp": "2026-12-03T18:02:23.853732+00:00"
+    },
+    "cmu74jfozp1sqqu07merjaq46": {
+      "minute": 41,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 11.0,
+      "on_target": 5.0,
+      "dangerous": 85.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-03T18:13:48.932571+00:00"
     }
   }
 }
