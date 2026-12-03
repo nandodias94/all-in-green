@@ -812,16 +812,6 @@
       "corners": 6.0,
       "timestamp": "2026-12-03T19:21:06.253859+00:00"
     },
-    "cmv6dccyho1dco207mf9wncyw": {
-      "minute": 77,
-      "home_score": 2,
-      "away_score": 4,
-      "shots": 24.0,
-      "on_target": 12.0,
-      "dangerous": 69.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-03T19:21:08.721286+00:00"
-    },
     "cmu74jfinp1q2qu071xikjpu9": {
       "minute": 77,
       "home_score": 1,
@@ -843,14 +833,14 @@
       "timestamp": "2026-12-03T19:24:24.812976+00:00"
     },
     "cmu75ka5k4iq1km081szecrnk": {
-      "minute": 67,
+      "minute": 75,
       "home_score": 1,
       "away_score": 1,
-      "shots": 9.0,
-      "on_target": 3.0,
-      "dangerous": 39.0,
-      "corners": 2.0,
-      "timestamp": "2026-12-03T19:30:49.993353+00:00"
+      "shots": 11.0,
+      "on_target": 4.0,
+      "dangerous": 41.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T19:38:33.043047+00:00"
     },
     "cmu74jfipp1q4qu078zvpmnzc": {
       "minute": 80,
