@@ -78,7 +78,8 @@
       "cmv6cyzbklie6o2077tqau1j0",
       "cmtlehlw4mi97lh06im3rbmvx",
       "cmv6d7m9an03to2074cg33vhw",
-      "cmu74jkgyp35oqu07qu97dzst"
+      "cmu74jkgyp35oqu07qu97dzst",
+      "cmu74jkidp35squ077yuytm4l"
     ]
   },
   "pending": [
@@ -190,6 +191,16 @@
       "away": "Sderot",
       "sent_at": "2026-12-03T17:41:00.040297+00:00",
       "baseline": 4,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jkidp35squ077yuytm4l",
+      "home_id": "cmri8zi1cegu9lb07g1zdspca",
+      "home": "Hapoel Ramat HaSharon",
+      "away": "FC Jerusalem",
+      "sent_at": "2026-12-03T17:41:01.677571+00:00",
+      "baseline": 0,
       "market": "goals"
     }
   ],
@@ -650,14 +661,14 @@
       "timestamp": "2026-12-03T17:40:59.492422+00:00"
     },
     "cmu74jkidp35squ077yuytm4l": {
-      "minute": 67,
+      "minute": 78,
       "home_score": 0,
       "away_score": 0,
-      "shots": 20.0,
-      "on_target": 7.0,
-      "dangerous": 60.0,
+      "shots": 23.0,
+      "on_target": 8.0,
+      "dangerous": 77.0,
       "corners": 10.0,
-      "timestamp": "2026-12-03T17:25:43.832267+00:00"
+      "timestamp": "2026-12-03T17:41:01.312767+00:00"
     },
     "cmwr53uq75ip6od085cfhp9ov": {
       "minute": 63,
