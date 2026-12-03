@@ -82,7 +82,8 @@
       "cmu74jkidp35squ077yuytm4l",
       "cmwr53uq75ip6od085cfhp9ov",
       "cmu74jgj0p213qu07b0lvs7pe",
-      "cmt71r8c1su5at107m25oicnx"
+      "cmt71r8c1su5at107m25oicnx",
+      "cmvx4wwq99dfnp707zviinwf8"
     ]
   },
   "pending": [
@@ -204,6 +205,16 @@
       "away": "Ludogorets Razgrad",
       "sent_at": "2026-12-03T18:02:22.516653+00:00",
       "baseline": 1,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmvx4wwq99dfnp707zviinwf8",
+      "home_id": "cmri4pc2id2lhlb07l74gnczg",
+      "home": "Nieciecza",
+      "away": "Jagiellonia Białystok",
+      "sent_at": "2026-12-03T18:02:24.592000+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -694,14 +705,14 @@
       "timestamp": "2026-12-03T18:02:21.807607+00:00"
     },
     "cmvx4wwq99dfnp707zviinwf8": {
-      "minute": 60,
+      "minute": 72,
       "home_score": 0,
       "away_score": 2,
-      "shots": 11.0,
-      "on_target": 8.0,
-      "dangerous": 89.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-03T17:50:24.660560+00:00"
+      "shots": 16.0,
+      "on_target": 9.0,
+      "dangerous": 108.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T18:02:23.853732+00:00"
     }
   }
 }
