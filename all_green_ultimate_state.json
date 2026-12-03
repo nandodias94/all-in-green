@@ -88,7 +88,8 @@
       "cmvx4wwq99dfnp707zviinwf8",
       "cmu74jfozp1sqqu07merjaq46",
       "cms9lwmz5g07dkw0685jru25m",
-      "cmu74jkgfp358qu07j9khg9de"
+      "cmu74jkgfp358qu07j9khg9de",
+      "cmtlehl3gmhxmlh06bryq45zl"
     ]
   },
   "pending": [
@@ -220,6 +221,16 @@
       "away": "Hapoel Ironi Karmiel",
       "sent_at": "2026-12-03T18:32:19.559910+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmtlehl3gmhxmlh06bryq45zl",
+      "home_id": "cmrikymm8f67js107b5jh5adp",
+      "home": "Omonia Nicosia",
+      "away": "Pafos",
+      "sent_at": "2026-12-03T18:32:21.094111+00:00",
+      "baseline": 0,
       "market": "goals"
     }
   ],
@@ -780,14 +791,14 @@
       "timestamp": "2026-12-03T18:17:22.644803+00:00"
     },
     "cmtlehl3gmhxmlh06bryq45zl": {
-      "minute": 56,
+      "minute": 71,
       "home_score": 0,
       "away_score": 0,
-      "shots": 20.0,
-      "on_target": 6.0,
-      "dangerous": 76.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-03T18:17:21.343830+00:00"
+      "shots": 25.0,
+      "on_target": 7.0,
+      "dangerous": 90.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T18:32:20.769190+00:00"
     },
     "cmu74jgl3p21tqu078i0tnt91": {
       "minute": 45,
@@ -798,6 +809,16 @@
       "dangerous": 100.0,
       "corners": 5.0,
       "timestamp": "2026-12-03T18:32:18.854116+00:00"
+    },
+    "cmu74jkgip35aqu0719q3hzu7": {
+      "minute": 69,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 15.0,
+      "on_target": 3.0,
+      "dangerous": 112.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T18:32:20.633852+00:00"
     }
   }
 }
