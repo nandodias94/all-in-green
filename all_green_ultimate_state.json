@@ -22,7 +22,8 @@
       "cmu74h6eyobt4qu0729g98uz1",
       "cmvzzsgvzht63lj073zo6z3cm",
       "cmu74jg2rp1vqqu07isulpj5m",
-      "cmu74jg1xp1v8qu075ukosvi3"
+      "cmu74jg1xp1v8qu075ukosvi3",
+      "cmv6cyzbklie6o2077tqau1j0"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -124,6 +125,16 @@
       "sent_at": "2026-12-03T14:40:32.411072+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmv6cyzbklie6o2077tqau1j0",
+      "home_id": "cmrjf04wp8wj7t507ddo3k7mu",
+      "home": "Al Salt",
+      "away": "Al Arabi",
+      "sent_at": "2026-12-03T14:40:33.688918+00:00",
+      "baseline": 11.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
