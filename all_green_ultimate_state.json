@@ -612,26 +612,6 @@
     }
   },
   "live_snapshots": {
-    "cmwjzx6ue522sod0832qnb0i2": {
-      "minute": 69,
-      "home_score": 2,
-      "away_score": 1,
-      "shots": 18.0,
-      "on_target": 7.0,
-      "dangerous": 112.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-03T17:00:45.972618+00:00"
-    },
-    "cmunff6hmyxm8qq07h52ebr6f": {
-      "minute": 68,
-      "home_score": 2,
-      "away_score": 0,
-      "shots": 19.0,
-      "on_target": 5.0,
-      "dangerous": 52.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-03T17:00:46.544087+00:00"
-    },
     "cmu74i9p4ooavqu07g1ki6sl1": {
       "minute": 46,
       "home_score": 2,
@@ -640,7 +620,7 @@
       "on_target": 10.0,
       "dangerous": 92.0,
       "corners": 4.0,
-      "timestamp": "2026-12-03T17:25:44.666836+00:00"
+      "timestamp": "2026-12-03T17:41:06.650110+00:00"
     },
     "cmtlehlw4mi97lh06im3rbmvx": {
       "minute": 72,
