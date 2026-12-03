@@ -79,7 +79,8 @@
       "cmtlehlw4mi97lh06im3rbmvx",
       "cmv6d7m9an03to2074cg33vhw",
       "cmu74jkgyp35oqu07qu97dzst",
-      "cmu74jkidp35squ077yuytm4l"
+      "cmu74jkidp35squ077yuytm4l",
+      "cmwr53uq75ip6od085cfhp9ov"
     ]
   },
   "pending": [
@@ -201,6 +202,16 @@
       "away": "FC Jerusalem",
       "sent_at": "2026-12-03T17:41:01.677571+00:00",
       "baseline": 0,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmwr53uq75ip6od085cfhp9ov",
+      "home_id": "cmrib5gssfinplb07lfrzplue",
+      "home": "Al Ittifaq Maqaba",
+      "away": "Sitra",
+      "sent_at": "2026-12-03T17:41:03.634780+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -671,14 +682,14 @@
       "timestamp": "2026-12-03T17:41:01.312767+00:00"
     },
     "cmwr53uq75ip6od085cfhp9ov": {
-      "minute": 63,
+      "minute": 74,
       "home_score": 0,
       "away_score": 2,
-      "shots": 21.0,
-      "on_target": 6.0,
-      "dangerous": 72.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-03T17:25:44.446626+00:00"
+      "shots": 24.0,
+      "on_target": 7.0,
+      "dangerous": 96.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-03T17:41:03.232436+00:00"
     },
     "cmsp4me60u2zkpn064npwi8l0": {
       "minute": 49,
