@@ -23,7 +23,8 @@
       "cmvzzsgvzht63lj073zo6z3cm",
       "cmu74jg2rp1vqqu07isulpj5m",
       "cmu74jg1xp1v8qu075ukosvi3",
-      "cmv6cyzbklie6o2077tqau1j0"
+      "cmv6cyzbklie6o2077tqau1j0",
+      "cmtlehl3gmhxmlh06bryq45zl"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -224,6 +225,16 @@
       "sent_at": "2026-12-03T18:47:30.832004+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmtlehl3gmhxmlh06bryq45zl",
+      "home_id": "cmrikymm8f67js107b5jh5adp",
+      "home": "Omonia Nicosia",
+      "away": "Pafos",
+      "sent_at": "2026-12-03T18:47:34.051535+00:00",
+      "baseline": 6.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -791,6 +802,26 @@
       "dangerous": 54.0,
       "corners": 4.0,
       "timestamp": "2026-12-03T18:47:28.989602+00:00"
+    },
+    "cmu74i9dvoo8squ07fyvofghi": {
+      "minute": 57,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 12.0,
+      "on_target": 4.0,
+      "dangerous": 51.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T18:47:32.381894+00:00"
+    },
+    "cmx4gwn0hwcn8p8086zqyl0ed": {
+      "minute": 56,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 4.0,
+      "dangerous": 79.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T18:47:32.540922+00:00"
     }
   }
 }
