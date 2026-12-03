@@ -90,7 +90,8 @@
       "cms9lwmz5g07dkw0685jru25m",
       "cmu74jkgfp358qu07j9khg9de",
       "cmtlehl3gmhxmlh06bryq45zl",
-      "cmu74jkgip35aqu0719q3hzu7"
+      "cmu74jkgip35aqu0719q3hzu7",
+      "cmw4a46o70bwulj07t88ovlyf"
     ]
   },
   "pending": [
@@ -216,12 +217,12 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmu74jkgip35aqu0719q3hzu7",
-      "home_id": "cmri8zi2zegv6lb07c9xnqfuu",
-      "home": "Maccabi Neve Sha'anan",
-      "away": "Ironi Nesher",
-      "sent_at": "2026-12-03T18:38:10.250497+00:00",
-      "baseline": 1,
+      "fid": "cmw4a46o70bwulj07t88ovlyf",
+      "home_id": "cmri0ey40b6k8lb07gosnnsnl",
+      "home": "Göztepe",
+      "away": "Erciyes 38 FK",
+      "sent_at": "2026-12-03T18:47:30.832004+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -694,7 +695,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 19,
+      "green": 20,
       "red": 10,
       "void": 4,
       "fast_green": 0
@@ -702,14 +703,14 @@
   },
   "live_snapshots": {
     "cmw4a46o70bwulj07t88ovlyf": {
-      "minute": 44,
+      "minute": 57,
       "home_score": 2,
       "away_score": 0,
-      "shots": 14.0,
-      "on_target": 5.0,
-      "dangerous": 66.0,
-      "corners": 2.0,
-      "timestamp": "2026-12-03T18:13:48.511462+00:00"
+      "shots": 20.0,
+      "on_target": 6.0,
+      "dangerous": 89.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T18:47:30.287787+00:00"
     },
     "cmu74jfozp1sqqu07merjaq46": {
       "minute": 45,
@@ -772,14 +773,24 @@
       "timestamp": "2026-12-03T18:38:09.854758+00:00"
     },
     "cmwvd0e3i2e47od08zg0jifct": {
-      "minute": 38,
+      "minute": 45,
       "home_score": 1,
       "away_score": 3,
       "shots": 11.0,
       "on_target": 7.0,
-      "dangerous": 46.0,
+      "dangerous": 51.0,
       "corners": 2.0,
-      "timestamp": "2026-12-03T18:38:08.506381+00:00"
+      "timestamp": "2026-12-03T18:47:29.325513+00:00"
+    },
+    "cmu74jgl5p21vqu07ldkhtvnu": {
+      "minute": 44,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 5.0,
+      "dangerous": 54.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T18:47:28.989602+00:00"
     }
   }
 }
