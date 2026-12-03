@@ -24,7 +24,8 @@
       "cmu74jg2rp1vqqu07isulpj5m",
       "cmu74jg1xp1v8qu075ukosvi3",
       "cmv6cyzbklie6o2077tqau1j0",
-      "cmtlehl3gmhxmlh06bryq45zl"
+      "cmtlehl3gmhxmlh06bryq45zl",
+      "cmu74jgl3p21tqu078i0tnt91"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -241,6 +242,16 @@
       "sent_at": "2026-12-03T19:24:25.305136+00:00",
       "baseline": 1,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74jgl3p21tqu078i0tnt91",
+      "home_id": "cmri8ziiqegzklb07hl0v66rk",
+      "home": "Hapoel Be'er Sheva",
+      "away": "Bnei Sakhnin",
+      "sent_at": "2026-12-03T19:24:28.089912+00:00",
+      "baseline": 12.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -870,14 +881,14 @@
       "timestamp": "2026-12-03T18:54:51.320971+00:00"
     },
     "cmu74jfinp1q2qu071xikjpu9": {
-      "minute": 59,
+      "minute": 63,
       "home_score": 0,
       "away_score": 2,
       "shots": 9.0,
       "on_target": 3.0,
-      "dangerous": 110.0,
+      "dangerous": 115.0,
       "corners": 5.0,
-      "timestamp": "2026-12-03T19:21:04.168521+00:00"
+      "timestamp": "2026-12-03T19:24:26.785917+00:00"
     },
     "cmwmn25pt67g3od081c6y7n2v": {
       "minute": 66,
