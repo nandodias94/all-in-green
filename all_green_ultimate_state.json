@@ -99,7 +99,8 @@
       "cmwvd0e3i2e47od08zg0jifct",
       "cmu74jgl5p21vqu07ldkhtvnu",
       "cmv6dccyho1dco207mf9wncyw",
-      "cmwmn25pt67g3od081c6y7n2v"
+      "cmwmn25pt67g3od081c6y7n2v",
+      "cmu74jfinp1q2qu071xikjpu9"
     ]
   },
   "pending": [
@@ -215,22 +216,22 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmu74jgl5p21vqu07ldkhtvnu",
-      "home_id": "cmri0gzprbwt9lb07z57wk308",
-      "home": "Hapoel Tel Aviv",
-      "away": "Maccabi Netanya",
-      "sent_at": "2026-12-03T19:21:06.563560+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmwmn25pt67g3od081c6y7n2v",
       "home_id": "cmr7m5bp85gp7rx06d7p37usw",
       "home": "Real Ávila",
       "away": "Getafe",
       "sent_at": "2026-12-03T19:24:25.305136+00:00",
       "baseline": 1,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jfinp1q2qu071xikjpu9",
+      "home_id": "cmri6v6lke9ltlb07byh6xaq7",
+      "home": "Sporting Lieşti",
+      "away": "Chindia Târgovişte",
+      "sent_at": "2026-12-03T19:38:29.605661+00:00",
+      "baseline": 4,
       "market": "goals"
     }
   ],
@@ -763,7 +764,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 25,
+      "green": 26,
       "red": 11,
       "void": 4,
       "fast_green": 0
@@ -811,14 +812,14 @@
       "timestamp": "2026-12-03T19:21:08.721286+00:00"
     },
     "cmu74jfinp1q2qu071xikjpu9": {
-      "minute": 69,
-      "home_score": 0,
-      "away_score": 2,
-      "shots": 10.0,
-      "on_target": 3.0,
-      "dangerous": 122.0,
+      "minute": 77,
+      "home_score": 1,
+      "away_score": 3,
+      "shots": 12.0,
+      "on_target": 5.0,
+      "dangerous": 129.0,
       "corners": 5.0,
-      "timestamp": "2026-12-03T19:30:49.427044+00:00"
+      "timestamp": "2026-12-03T19:38:28.971024+00:00"
     },
     "cmwmn25pt67g3od081c6y7n2v": {
       "minute": 66,
