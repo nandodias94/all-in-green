@@ -87,7 +87,8 @@
       "cmt71r8c1su5at107m25oicnx",
       "cmvx4wwq99dfnp707zviinwf8",
       "cmu74jfozp1sqqu07merjaq46",
-      "cms9lwmz5g07dkw0685jru25m"
+      "cms9lwmz5g07dkw0685jru25m",
+      "cmu74jkgfp358qu07j9khg9de"
     ]
   },
   "pending": [
@@ -210,6 +211,16 @@
       "sent_at": "2026-12-03T18:17:26.151478+00:00",
       "baseline": 2,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jkgfp358qu07j9khg9de",
+      "home_id": "cmri8zi1neguclb07e09qfuv3",
+      "home": "Hapoel Migdal HaEmek",
+      "away": "Hapoel Ironi Karmiel",
+      "sent_at": "2026-12-03T18:32:19.559910+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -749,14 +760,14 @@
       "timestamp": "2026-12-03T18:17:18.895799+00:00"
     },
     "cmu74jkgfp358qu07j9khg9de": {
-      "minute": 58,
-      "home_score": 0,
+      "minute": 73,
+      "home_score": 1,
       "away_score": 1,
-      "shots": 9.0,
-      "on_target": 4.0,
-      "dangerous": 47.0,
+      "shots": 13.0,
+      "on_target": 5.0,
+      "dangerous": 59.0,
       "corners": 3.0,
-      "timestamp": "2026-12-03T18:17:21.125486+00:00"
+      "timestamp": "2026-12-03T18:32:19.022727+00:00"
     },
     "cms9lwmz5g07dkw0685jru25m": {
       "minute": 60,
@@ -777,6 +788,16 @@
       "dangerous": 76.0,
       "corners": 3.0,
       "timestamp": "2026-12-03T18:17:21.343830+00:00"
+    },
+    "cmu74jgl3p21tqu078i0tnt91": {
+      "minute": 45,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 100.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-03T18:32:18.854116+00:00"
     }
   }
 }
