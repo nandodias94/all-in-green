@@ -94,7 +94,8 @@
       "cmu74jkgip35aqu0719q3hzu7",
       "cmw4a46o70bwulj07t88ovlyf",
       "cmu74jgl3p21tqu078i0tnt91",
-      "cmx4gwn0hwcn8p8086zqyl0ed"
+      "cmx4gwn0hwcn8p8086zqyl0ed",
+      "cmwvd0e3i2e47od08zg0jifct"
     ]
   },
   "pending": [
@@ -200,16 +201,6 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmu74jkgfp358qu07j9khg9de",
-      "home_id": "cmri8zi1neguclb07e09qfuv3",
-      "home": "Hapoel Migdal HaEmek",
-      "away": "Hapoel Ironi Karmiel",
-      "sent_at": "2026-12-03T18:32:19.559910+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmtlehl3gmhxmlh06bryq45zl",
       "home_id": "cmrikymm8f67js107b5jh5adp",
       "home": "Omonia Nicosia",
@@ -230,12 +221,12 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmx4gwn0hwcn8p8086zqyl0ed",
-      "home_id": "cmrjf2b7h9ndkt507dp4yxag7",
-      "home": "Gendrim",
-      "away": "Pompiers",
-      "sent_at": "2026-12-03T18:54:52.031020+00:00",
-      "baseline": 0,
+      "fid": "cmwvd0e3i2e47od08zg0jifct",
+      "home_id": "cmr7m6kou5wd8rx069kt59wpf",
+      "home": "Atlético Paso",
+      "away": "Sevilla",
+      "sent_at": "2026-12-03T19:21:05.003857+00:00",
+      "baseline": 4,
       "market": "goals"
     }
   ],
@@ -738,8 +729,8 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 21,
-      "red": 10,
+      "green": 22,
+      "red": 11,
       "void": 4,
       "fast_green": 0
     }
@@ -806,14 +797,14 @@
       "timestamp": "2026-12-03T18:38:09.854758+00:00"
     },
     "cmwvd0e3i2e47od08zg0jifct": {
-      "minute": 45,
+      "minute": 56,
       "home_score": 1,
       "away_score": 3,
-      "shots": 11.0,
-      "on_target": 7.0,
-      "dangerous": 51.0,
-      "corners": 2.0,
-      "timestamp": "2026-12-03T18:47:29.325513+00:00"
+      "shots": 14.0,
+      "on_target": 8.0,
+      "dangerous": 69.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-03T19:21:04.695591+00:00"
     },
     "cmu74jgl5p21vqu07ldkhtvnu": {
       "minute": 44,
@@ -864,6 +855,16 @@
       "dangerous": 75.0,
       "corners": 2.0,
       "timestamp": "2026-12-03T18:54:51.320971+00:00"
+    },
+    "cmu74jfinp1q2qu071xikjpu9": {
+      "minute": 59,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 9.0,
+      "on_target": 3.0,
+      "dangerous": 110.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-03T19:21:04.168521+00:00"
     }
   }
 }
