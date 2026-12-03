@@ -61,7 +61,8 @@
       "cmu74jf6tp1kkqu07detf3lgg",
       "cmwmn3rt66ocrod08mm65paa0",
       "cmu75k9ou4ihrkm08yrpweouw",
-      "cmw4a46mo0bwolj07q053sn5y"
+      "cmw4a46mo0bwolj07q053sn5y",
+      "cmu74jgihp20nqu07nfyl5i8h"
     ]
   },
   "pending": [
@@ -122,6 +123,16 @@
       "home": "Eyüpspor",
       "away": "Muş Spor FC",
       "sent_at": "2026-12-03T13:48:41.795425+00:00",
+      "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgihp20nqu07nfyl5i8h",
+      "home_id": "cmrjf0ycd96oat507lfnit59g",
+      "home": "Kitchee",
+      "away": "Kuching City",
+      "sent_at": "2026-12-03T13:48:43.704277+00:00",
       "baseline": 2,
       "market": "goals"
     }
@@ -373,14 +384,14 @@
       "timestamp": "2026-12-03T13:48:41.174808+00:00"
     },
     "cmu74jgihp20nqu07nfyl5i8h": {
-      "minute": 61,
+      "minute": 76,
       "home_score": 2,
       "away_score": 0,
-      "shots": 11.0,
-      "on_target": 6.0,
-      "dangerous": 70.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-03T13:34:36.497749+00:00"
+      "shots": 14.0,
+      "on_target": 7.0,
+      "dangerous": 89.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T13:48:43.314838+00:00"
     },
     "cmtyc06dbp67dlc07meq34j02": {
       "minute": 74,
