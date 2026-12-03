@@ -75,7 +75,8 @@
       "cmunff6fvyxluqq07y9327n4u",
       "cmu74jgisp20xqu07s7r9x7va",
       "cmuj4y7gct227pv07vo9leq7g",
-      "cmv6cyzbklie6o2077tqau1j0"
+      "cmv6cyzbklie6o2077tqau1j0",
+      "cmtlehlw4mi97lh06im3rbmvx"
     ]
   },
   "pending": [
@@ -160,14 +161,14 @@
       "market": "golos"
     },
     {
-      "engine": "OG",
-      "fid": "cmv6d7m9an03to2074cg33vhw",
-      "home_id": "cmrjf04wy8wjat507d4ub38aj",
-      "home": "Al Jazeera",
-      "away": "Al Hussein",
-      "sent_at": "2026-12-03T17:25:42.284283+00:00",
+      "engine": "CHAT",
+      "fid": "cmtlehlw4mi97lh06im3rbmvx",
+      "home_id": "cmrikymmnf67ps107s7j11hj0",
+      "home": "Aris Limassol",
+      "away": "Omonia 29is Maiou",
+      "sent_at": "2026-12-03T17:40:54.188531+00:00",
       "baseline": 1,
-      "market": "golos"
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -485,6 +486,36 @@
         5,
         3
       ]
+    },
+    "cmri0gkbhbr6nlb071kwj7o6t": {
+      "timestamp": "2026-12-03T17:40:52.230553+00:00",
+      "totals": [
+        1,
+        5,
+        3,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    "cmri0gzohbwsblb07sf5h2m2m": {
+      "timestamp": "2026-12-03T17:40:52.487727+00:00",
+      "totals": [
+        1,
+        4,
+        3,
+        2,
+        3,
+        5,
+        3,
+        3,
+        2,
+        2
+      ]
     }
   },
   "record": {
@@ -513,7 +544,7 @@
       "fast_green": 0
     },
     "OG": {
-      "green": 9,
+      "green": 10,
       "red": 0,
       "void": 4,
       "fast_green": 0
@@ -557,14 +588,14 @@
       "timestamp": "2026-12-03T17:25:44.666836+00:00"
     },
     "cmtlehlw4mi97lh06im3rbmvx": {
-      "minute": 61,
+      "minute": 72,
       "home_score": 1,
       "away_score": 0,
-      "shots": 19.0,
-      "on_target": 6.0,
-      "dangerous": 90.0,
+      "shots": 23.0,
+      "on_target": 7.0,
+      "dangerous": 109.0,
       "corners": 8.0,
-      "timestamp": "2026-12-03T17:25:38.187356+00:00"
+      "timestamp": "2026-12-03T17:40:52.665110+00:00"
     },
     "cmu74jgj0p213qu07b0lvs7pe": {
       "minute": 66,
@@ -615,6 +646,16 @@
       "dangerous": 72.0,
       "corners": 6.0,
       "timestamp": "2026-12-03T17:25:44.446626+00:00"
+    },
+    "cmsp4me60u2zkpn064npwi8l0": {
+      "minute": 49,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 17.0,
+      "on_target": 8.0,
+      "dangerous": 93.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-03T17:40:51.751680+00:00"
     }
   }
 }
