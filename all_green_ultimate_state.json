@@ -62,7 +62,8 @@
       "cmwmn3rt66ocrod08mm65paa0",
       "cmu75k9ou4ihrkm08yrpweouw",
       "cmw4a46mo0bwolj07q053sn5y",
-      "cmu74jgihp20nqu07nfyl5i8h"
+      "cmu74jgihp20nqu07nfyl5i8h",
+      "cmu74jgilp20rqu073kq84orh"
     ]
   },
   "pending": [
@@ -134,6 +135,16 @@
       "away": "Kuching City",
       "sent_at": "2026-12-03T13:48:43.704277+00:00",
       "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgilp20rqu073kq84orh",
+      "home_id": "cmri90wjdezislb07mkup7a0c",
+      "home": "El Mansura",
+      "away": "El Sekka El Hadid",
+      "sent_at": "2026-12-03T13:52:44.618977+00:00",
+      "baseline": 3,
       "market": "goals"
     }
   ],
@@ -404,14 +415,14 @@
       "timestamp": "2026-12-03T13:34:36.718610+00:00"
     },
     "cmuj4y7gct227pv07vo9leq7g": {
-      "minute": 43,
+      "minute": 45,
       "home_score": 0,
       "away_score": 0,
       "shots": 11.0,
       "on_target": 5.0,
-      "dangerous": 42.0,
+      "dangerous": 44.0,
       "corners": 4.0,
-      "timestamp": "2026-12-03T13:48:40.098358+00:00"
+      "timestamp": "2026-12-03T13:52:44.097918+00:00"
     },
     "cmu74jgisp20xqu07s7r9x7va": {
       "minute": 47,
@@ -424,14 +435,14 @@
       "timestamp": "2026-12-03T13:48:40.801445+00:00"
     },
     "cmu74jgilp20rqu073kq84orh": {
-      "minute": 48,
+      "minute": 52,
       "home_score": 1,
       "away_score": 2,
-      "shots": 20.0,
+      "shots": 23.0,
       "on_target": 9.0,
-      "dangerous": 52.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-03T13:48:41.003958+00:00"
+      "dangerous": 57.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-03T13:52:44.259188+00:00"
     },
     "cmu74jgijp20pqu075k7i1768": {
       "minute": 77,
