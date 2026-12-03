@@ -33,7 +33,8 @@
       "cmu74jg1xp1v8qu075ukosvi3",
       "cmu75lku04xyvkm08gofltde3",
       "cmu74jg44p1w2qu078b88w94u",
-      "cmvf12c5uatc5nv07tc4ai5hj"
+      "cmvf12c5uatc5nv07tc4ai5hj",
+      "cmu74jop0p4k6qu073zr6tpsx"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -58,8 +59,50 @@
       "cmu75k9ou4ihrkm08yrpweouw"
     ]
   },
-  "pending": [],
-  "history_cache": {},
+  "pending": [
+    {
+      "engine": "OG",
+      "fid": "cmu74jop0p4k6qu073zr6tpsx",
+      "home_id": "cmr7m6ktx5whmrx06hd78zpnl",
+      "home": "Aoiz",
+      "away": "Beti Onak",
+      "sent_at": "2026-12-03T12:14:56.001514+00:00",
+      "baseline": 1,
+      "market": "golos"
+    }
+  ],
+  "history_cache": {
+    "cmr7m6ktx5whmrx06hd78zpnl": {
+      "timestamp": "2026-12-03T12:14:55.168592+00:00",
+      "totals": [
+        0,
+        6,
+        2,
+        6,
+        2,
+        2,
+        3,
+        1,
+        1,
+        2
+      ]
+    },
+    "cmr7m6kni5wc1rx06ltdip0sc": {
+      "timestamp": "2026-12-03T12:14:55.606561+00:00",
+      "totals": [
+        2,
+        4,
+        3,
+        1,
+        3,
+        5,
+        4,
+        3,
+        2,
+        2
+      ]
+    }
+  },
   "record": {
     "M45": {
       "green": 4,
@@ -128,6 +171,16 @@
       "dangerous": 59.0,
       "corners": 2.0,
       "timestamp": "2026-12-03T11:16:31.230273+00:00"
+    },
+    "cmu74jop0p4k6qu073zr6tpsx": {
+      "minute": 61,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 12.0,
+      "on_target": 6.0,
+      "dangerous": 63.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-03T12:14:54.990008+00:00"
     }
   }
 }
