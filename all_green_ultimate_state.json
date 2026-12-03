@@ -77,7 +77,8 @@
       "cmuj4y7gct227pv07vo9leq7g",
       "cmv6cyzbklie6o2077tqau1j0",
       "cmtlehlw4mi97lh06im3rbmvx",
-      "cmv6d7m9an03to2074cg33vhw"
+      "cmv6d7m9an03to2074cg33vhw",
+      "cmu74jkgyp35oqu07qu97dzst"
     ]
   },
   "pending": [
@@ -179,6 +180,16 @@
       "away": "Al Hussein",
       "sent_at": "2026-12-03T17:40:58.082177+00:00",
       "baseline": 3,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jkgyp35oqu07qu97dzst",
+      "home_id": "cmri8zi2aeguslb07vja2akj8",
+      "home": "Hapoel Marmorek",
+      "away": "Sderot",
+      "sent_at": "2026-12-03T17:41:00.040297+00:00",
+      "baseline": 4,
       "market": "goals"
     }
   ],
@@ -629,14 +640,14 @@
       "timestamp": "2026-12-03T17:40:55.396398+00:00"
     },
     "cmu74jkgyp35oqu07qu97dzst": {
-      "minute": 63,
+      "minute": 74,
       "home_score": 1,
       "away_score": 3,
-      "shots": 25.0,
-      "on_target": 11.0,
-      "dangerous": 121.0,
+      "shots": 27.0,
+      "on_target": 12.0,
+      "dangerous": 140.0,
       "corners": 6.0,
-      "timestamp": "2026-12-03T17:25:43.613075+00:00"
+      "timestamp": "2026-12-03T17:40:59.492422+00:00"
     },
     "cmu74jkidp35squ077yuytm4l": {
       "minute": 67,
