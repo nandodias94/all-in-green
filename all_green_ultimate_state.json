@@ -40,7 +40,8 @@
       "cmwjzx6sm522aod08uj4ltyl8",
       "cmunff6fvyxluqq07y9327n4u",
       "cmuj4y96bt46zpv07vyj29l1z",
-      "cmuj4y7gct227pv07vo9leq7g"
+      "cmuj4y7gct227pv07vo9leq7g",
+      "cmu74i9ooooatqu07yzmjh5po"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -135,6 +136,16 @@
       "sent_at": "2026-12-03T14:40:33.688918+00:00",
       "baseline": 11.0,
       "market": "cantos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74i9ooooatqu07yzmjh5po",
+      "home_id": "cmr7dj6671hbsrx060m3qgxt8",
+      "home": "Al Shabab",
+      "away": "Al Ettifaq",
+      "sent_at": "2026-12-03T15:47:59.885596+00:00",
+      "baseline": 0,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -332,6 +343,36 @@
         5,
         5
       ]
+    },
+    "cmr7dj6671hbsrx060m3qgxt8": {
+      "timestamp": "2026-12-03T15:47:59.290526+00:00",
+      "totals": [
+        1,
+        7,
+        4,
+        4,
+        3,
+        0,
+        3,
+        2,
+        2,
+        6
+      ]
+    },
+    "cmr7wtntf9gbzrx06ppe18bvg": {
+      "timestamp": "2026-12-03T15:47:59.560063+00:00",
+      "totals": [
+        4,
+        3,
+        2,
+        2,
+        3,
+        5,
+        1,
+        2,
+        2,
+        6
+      ]
     }
   },
   "record": {
@@ -442,6 +483,26 @@
       "dangerous": 72.0,
       "corners": 6.0,
       "timestamp": "2026-12-03T14:40:35.256853+00:00"
+    },
+    "cmu74jopbp4kequ07gngxxk4w": {
+      "minute": 45,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 16.0,
+      "on_target": 10.0,
+      "dangerous": 52.0,
+      "corners": 2.0,
+      "timestamp": "2026-12-03T15:47:58.849518+00:00"
+    },
+    "cmu74i9ooooatqu07yzmjh5po": {
+      "minute": 48,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 16.0,
+      "on_target": 6.0,
+      "dangerous": 52.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-03T15:47:59.020210+00:00"
     }
   }
 }
