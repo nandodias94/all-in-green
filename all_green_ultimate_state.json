@@ -41,7 +41,8 @@
       "cmunff6fvyxluqq07y9327n4u",
       "cmuj4y96bt46zpv07vyj29l1z",
       "cmuj4y7gct227pv07vo9leq7g",
-      "cmu74i9ooooatqu07yzmjh5po"
+      "cmu74i9ooooatqu07yzmjh5po",
+      "cmtlehlw4mi97lh06im3rbmvx"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -145,6 +146,16 @@
       "away": "Al Ettifaq",
       "sent_at": "2026-12-03T15:47:59.885596+00:00",
       "baseline": 0,
+      "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmtlehlw4mi97lh06im3rbmvx",
+      "home_id": "cmrikymmnf67ps107s7j11hj0",
+      "home": "Aris Limassol",
+      "away": "Omonia 29is Maiou",
+      "sent_at": "2026-12-03T17:25:39.256035+00:00",
+      "baseline": 1,
       "market": "golos"
     }
   ],
@@ -373,6 +384,36 @@
         2,
         6
       ]
+    },
+    "cmrikymmnf67ps107s7j11hj0": {
+      "timestamp": "2026-12-03T17:25:38.501230+00:00",
+      "totals": [
+        1,
+        4,
+        4,
+        6,
+        0,
+        1,
+        5,
+        1,
+        1,
+        2
+      ]
+    },
+    "cmrikym8vf631s107l8jekjm2": {
+      "timestamp": "2026-12-03T17:25:38.762718+00:00",
+      "totals": [
+        2,
+        1,
+        8,
+        3,
+        6,
+        3,
+        6,
+        7,
+        3,
+        6
+      ]
     }
   },
   "record": {
@@ -443,6 +484,16 @@
       "dangerous": 92.0,
       "corners": 4.0,
       "timestamp": "2026-12-03T17:00:47.300436+00:00"
+    },
+    "cmtlehlw4mi97lh06im3rbmvx": {
+      "minute": 61,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 19.0,
+      "on_target": 6.0,
+      "dangerous": 90.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T17:25:38.187356+00:00"
     }
   }
 }
