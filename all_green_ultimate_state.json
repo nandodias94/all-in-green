@@ -432,6 +432,16 @@
       "dangerous": 52.0,
       "corners": 5.0,
       "timestamp": "2026-12-03T13:48:41.003958+00:00"
+    },
+    "cmu74jgijp20pqu075k7i1768": {
+      "minute": 77,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 11.0,
+      "on_target": 3.0,
+      "dangerous": 93.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T13:48:44.774262+00:00"
     }
   }
 }
