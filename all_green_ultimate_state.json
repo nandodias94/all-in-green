@@ -177,16 +177,6 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmv6d7m9an03to2074cg33vhw",
-      "home_id": "cmrjf04wy8wjat507d4ub38aj",
-      "home": "Al Jazeera",
-      "away": "Al Hussein",
-      "sent_at": "2026-12-03T17:40:58.082177+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmu74jkgyp35oqu07qu97dzst",
       "home_id": "cmri8zi2aeguslb07vja2akj8",
       "home": "Hapoel Marmorek",
@@ -605,7 +595,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 16,
+      "green": 17,
       "red": 7,
       "void": 4,
       "fast_green": 0
@@ -620,7 +610,7 @@
       "on_target": 10.0,
       "dangerous": 92.0,
       "corners": 4.0,
-      "timestamp": "2026-12-03T17:41:06.650110+00:00"
+      "timestamp": "2026-12-03T17:50:25.160819+00:00"
     },
     "cmtlehlw4mi97lh06im3rbmvx": {
       "minute": 72,
@@ -691,6 +681,36 @@
       "dangerous": 93.0,
       "corners": 9.0,
       "timestamp": "2026-12-03T17:40:51.751680+00:00"
+    },
+    "cmw4a46o70bwulj07t88ovlyf": {
+      "minute": 20,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 5.0,
+      "dangerous": 31.0,
+      "corners": 1.0,
+      "timestamp": "2026-12-03T17:50:23.430147+00:00"
+    },
+    "cmt71r8c1su5at107m25oicnx": {
+      "minute": 60,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 10.0,
+      "on_target": 6.0,
+      "dangerous": 99.0,
+      "corners": 1.0,
+      "timestamp": "2026-12-03T17:50:24.295475+00:00"
+    },
+    "cmvx4wwq99dfnp707zviinwf8": {
+      "minute": 60,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 11.0,
+      "on_target": 8.0,
+      "dangerous": 89.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-03T17:50:24.660560+00:00"
     }
   }
 }
