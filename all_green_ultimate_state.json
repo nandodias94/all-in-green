@@ -84,30 +84,11 @@
       "cmwr53uq75ip6od085cfhp9ov",
       "cmu74jgj0p213qu07b0lvs7pe",
       "cmt71r8c1su5at107m25oicnx",
-      "cmvx4wwq99dfnp707zviinwf8"
+      "cmvx4wwq99dfnp707zviinwf8",
+      "cmu74jfozp1sqqu07merjaq46"
     ]
   },
   "pending": [
-    {
-      "engine": "OG",
-      "fid": "cmu74jop0p4k6qu073zr6tpsx",
-      "home_id": "cmr7m6ktx5whmrx06hd78zpnl",
-      "home": "Aoiz",
-      "away": "Beti Onak",
-      "sent_at": "2026-12-03T12:14:56.001514+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmvx4wwom9dfdp707ncq62fdw",
-      "home_id": "cmri4pcbcd2wdlb07w33de137",
-      "home": "Górnik Łęczna",
-      "away": "Wisła Płock",
-      "sent_at": "2026-12-03T12:14:58.168621+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
     {
       "engine": "CHAT",
       "fid": "cmuj4y96bt46zpv07vyj29l1z",
@@ -200,23 +181,13 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmvx4wwq99dfnp707zviinwf8",
-      "home_id": "cmri4pc2id2lhlb07l74gnczg",
-      "home": "Nieciecza",
-      "away": "Jagiellonia Białystok",
-      "sent_at": "2026-12-03T18:02:24.592000+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "OG",
       "fid": "cmu74jfozp1sqqu07merjaq46",
       "home_id": "cmrikz7d6fdqus1071aboedwx",
       "home": "Partizani Tirana",
       "away": "Egnatia Rrogozhinë",
-      "sent_at": "2026-12-03T18:13:50.083923+00:00",
-      "baseline": 1,
-      "market": "golos"
+      "sent_at": "2026-12-03T18:17:19.617601+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -622,13 +593,13 @@
       "fast_green": 0
     },
     "OG": {
-      "green": 10,
+      "green": 11,
       "red": 0,
-      "void": 4,
+      "void": 6,
       "fast_green": 0
     },
     "CHAT": {
-      "green": 17,
+      "green": 18,
       "red": 10,
       "void": 4,
       "fast_green": 0
@@ -686,14 +657,14 @@
       "timestamp": "2026-12-03T18:02:23.853732+00:00"
     },
     "cmu74jfozp1sqqu07merjaq46": {
-      "minute": 41,
-      "home_score": 0,
+      "minute": 45,
+      "home_score": 1,
       "away_score": 1,
-      "shots": 11.0,
-      "on_target": 5.0,
-      "dangerous": 85.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-03T18:13:48.932571+00:00"
+      "shots": 13.0,
+      "on_target": 6.0,
+      "dangerous": 90.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T18:17:18.895799+00:00"
     },
     "cmu74jkgfp358qu07j9khg9de": {
       "minute": 55,
