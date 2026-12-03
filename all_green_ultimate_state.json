@@ -97,7 +97,8 @@
       "cmx4gwn0hwcn8p8086zqyl0ed",
       "cmwvd0e3i2e47od08zg0jifct",
       "cmu74jgl5p21vqu07ldkhtvnu",
-      "cmv6dccyho1dco207mf9wncyw"
+      "cmv6dccyho1dco207mf9wncyw",
+      "cmwmn25pt67g3od081c6y7n2v"
     ]
   },
   "pending": [
@@ -223,16 +224,6 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmwvd0e3i2e47od08zg0jifct",
-      "home_id": "cmr7m6kou5wd8rx069kt59wpf",
-      "home": "Atlético Paso",
-      "away": "Sevilla",
-      "sent_at": "2026-12-03T19:21:05.003857+00:00",
-      "baseline": 4,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
       "fid": "cmu74jgl5p21vqu07ldkhtvnu",
       "home_id": "cmri0gzprbwt9lb07z57wk308",
       "home": "Hapoel Tel Aviv",
@@ -243,12 +234,12 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmv6dccyho1dco207mf9wncyw",
-      "home_id": "cmr7qewyw74r0rx06159z2xie",
-      "home": "Emmen",
-      "away": "Utrecht",
-      "sent_at": "2026-12-03T19:21:09.031150+00:00",
-      "baseline": 6,
+      "fid": "cmwmn25pt67g3od081c6y7n2v",
+      "home_id": "cmr7m5bp85gp7rx06d7p37usw",
+      "home": "Real Ávila",
+      "away": "Getafe",
+      "sent_at": "2026-12-03T19:24:25.305136+00:00",
+      "baseline": 1,
       "market": "goals"
     }
   ],
@@ -781,7 +772,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 22,
+      "green": 24,
       "red": 11,
       "void": 4,
       "fast_green": 0
@@ -889,14 +880,14 @@
       "timestamp": "2026-12-03T19:21:04.168521+00:00"
     },
     "cmwmn25pt67g3od081c6y7n2v": {
-      "minute": 63,
+      "minute": 66,
       "home_score": 1,
       "away_score": 0,
       "shots": 14.0,
       "on_target": 5.0,
-      "dangerous": 100.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-03T19:21:07.876565+00:00"
+      "dangerous": 110.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-03T19:24:24.812976+00:00"
     }
   }
 }
