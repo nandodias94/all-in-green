@@ -65,7 +65,8 @@
       "cmw4a46mo0bwolj07q053sn5y",
       "cmu74jgihp20nqu07nfyl5i8h",
       "cmu74jgilp20rqu073kq84orh",
-      "cmu74jgijp20pqu075k7i1768"
+      "cmu74jgijp20pqu075k7i1768",
+      "cmwjzx6sm522aod08uj4ltyl8"
     ]
   },
   "pending": [
@@ -138,6 +139,16 @@
       "sent_at": "2026-12-03T14:14:04.444521+00:00",
       "baseline": 0,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmwjzx6sm522aod08uj4ltyl8",
+      "home_id": "cmrjf0ql393xit507kcgfzszn",
+      "home": "Al Shamal",
+      "away": "Al Arabi",
+      "sent_at": "2026-12-03T14:14:06.056783+00:00",
+      "baseline": 0,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -377,14 +388,14 @@
   },
   "live_snapshots": {
     "cmwjzx6sm522aod08uj4ltyl8": {
-      "minute": 34,
+      "minute": 51,
       "home_score": 0,
       "away_score": 0,
-      "shots": 11.0,
-      "on_target": 6.0,
-      "dangerous": 75.0,
-      "corners": 1.0,
-      "timestamp": "2026-12-03T13:34:27.854324+00:00"
+      "shots": 14.0,
+      "on_target": 8.0,
+      "dangerous": 116.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-03T14:14:05.671194+00:00"
     },
     "cmunff6fvyxluqq07y9327n4u": {
       "minute": 45,
