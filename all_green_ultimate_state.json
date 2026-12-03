@@ -63,7 +63,8 @@
       "cmu75k9ou4ihrkm08yrpweouw",
       "cmw4a46mo0bwolj07q053sn5y",
       "cmu74jgihp20nqu07nfyl5i8h",
-      "cmu74jgilp20rqu073kq84orh"
+      "cmu74jgilp20rqu073kq84orh",
+      "cmu74jgijp20pqu075k7i1768"
     ]
   },
   "pending": [
@@ -145,6 +146,16 @@
       "away": "El Sekka El Hadid",
       "sent_at": "2026-12-03T13:52:44.618977+00:00",
       "baseline": 3,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgijp20pqu075k7i1768",
+      "home_id": "cmr7bfapp1675rx06hzy3j3gf",
+      "home": "Phnom Penh Crown FC",
+      "away": "Gangwon",
+      "sent_at": "2026-12-03T13:52:46.585192+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -425,14 +436,14 @@
       "timestamp": "2026-12-03T13:52:44.097918+00:00"
     },
     "cmu74jgisp20xqu07s7r9x7va": {
-      "minute": 47,
+      "minute": 51,
       "home_score": 2,
       "away_score": 0,
-      "shots": 15.0,
+      "shots": 16.0,
       "on_target": 10.0,
-      "dangerous": 45.0,
-      "corners": 9.0,
-      "timestamp": "2026-12-03T13:48:40.801445+00:00"
+      "dangerous": 50.0,
+      "corners": 10.0,
+      "timestamp": "2026-12-03T13:52:45.667589+00:00"
     },
     "cmu74jgilp20rqu073kq84orh": {
       "minute": 52,
@@ -445,14 +456,14 @@
       "timestamp": "2026-12-03T13:52:44.259188+00:00"
     },
     "cmu74jgijp20pqu075k7i1768": {
-      "minute": 77,
+      "minute": 81,
       "home_score": 0,
       "away_score": 2,
-      "shots": 11.0,
-      "on_target": 3.0,
-      "dangerous": 93.0,
+      "shots": 13.0,
+      "on_target": 4.0,
+      "dangerous": 99.0,
       "corners": 8.0,
-      "timestamp": "2026-12-03T13:48:44.774262+00:00"
+      "timestamp": "2026-12-03T13:52:46.130186+00:00"
     }
   }
 }
