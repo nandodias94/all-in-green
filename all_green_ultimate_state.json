@@ -92,7 +92,8 @@
       "cmu74jkgfp358qu07j9khg9de",
       "cmtlehl3gmhxmlh06bryq45zl",
       "cmu74jkgip35aqu0719q3hzu7",
-      "cmw4a46o70bwulj07t88ovlyf"
+      "cmw4a46o70bwulj07t88ovlyf",
+      "cmu74jgl3p21tqu078i0tnt91"
     ]
   },
   "pending": [
@@ -218,23 +219,13 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmw4a46o70bwulj07t88ovlyf",
-      "home_id": "cmri0ey40b6k8lb07gosnnsnl",
-      "home": "Göztepe",
-      "away": "Erciyes 38 FK",
-      "sent_at": "2026-12-03T18:47:30.832004+00:00",
-      "baseline": 2,
+      "fid": "cmu74jgl3p21tqu078i0tnt91",
+      "home_id": "cmri8ziiqegzklb07hl0v66rk",
+      "home": "Hapoel Be'er Sheva",
+      "away": "Bnei Sakhnin",
+      "sent_at": "2026-12-03T18:54:49.886542+00:00",
+      "baseline": 0,
       "market": "goals"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmtlehl3gmhxmlh06bryq45zl",
-      "home_id": "cmrikymm8f67js107b5jh5adp",
-      "home": "Omonia Nicosia",
-      "away": "Pafos",
-      "sent_at": "2026-12-03T18:47:34.051535+00:00",
-      "baseline": 6.0,
-      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -694,7 +685,7 @@
       "fast_green": 0
     },
     "CN": {
-      "green": 6,
+      "green": 7,
       "red": 0,
       "void": 2,
       "fast_green": 0
@@ -706,7 +697,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 20,
+      "green": 21,
       "red": 10,
       "void": 4,
       "fast_green": 0
@@ -764,14 +755,14 @@
       "timestamp": "2026-12-03T18:32:20.769190+00:00"
     },
     "cmu74jgl3p21tqu078i0tnt91": {
-      "minute": 45,
+      "minute": 52,
       "home_score": 0,
       "away_score": 0,
-      "shots": 10.0,
-      "on_target": 3.0,
-      "dangerous": 100.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-03T18:32:18.854116+00:00"
+      "shots": 13.0,
+      "on_target": 4.0,
+      "dangerous": 114.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-03T18:54:49.523947+00:00"
     },
     "cmu74jkgip35aqu0719q3hzu7": {
       "minute": 75,
