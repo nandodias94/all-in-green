@@ -85,7 +85,8 @@
       "cmu74jgj0p213qu07b0lvs7pe",
       "cmt71r8c1su5at107m25oicnx",
       "cmvx4wwq99dfnp707zviinwf8",
-      "cmu74jfozp1sqqu07merjaq46"
+      "cmu74jfozp1sqqu07merjaq46",
+      "cms9lwmz5g07dkw0685jru25m"
     ]
   },
   "pending": [
@@ -186,6 +187,16 @@
       "home": "Partizani Tirana",
       "away": "Egnatia Rrogozhinë",
       "sent_at": "2026-12-03T18:17:19.617601+00:00",
+      "baseline": 2,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cms9lwmz5g07dkw0685jru25m",
+      "home_id": "cmri6uo0ze322lb07txom0b8a",
+      "home": "Rijeka",
+      "away": "Dinamo Zagreb",
+      "sent_at": "2026-12-03T18:17:23.430693+00:00",
       "baseline": 2,
       "market": "goals"
     }
@@ -565,6 +576,36 @@
         3,
         3
       ]
+    },
+    "cmrikymm8f67js107b5jh5adp": {
+      "timestamp": "2026-12-03T18:17:21.668335+00:00",
+      "totals": [
+        2,
+        5,
+        2,
+        4,
+        5,
+        3,
+        5,
+        1,
+        0,
+        1
+      ]
+    },
+    "cmrikymmxf67ws107u93xrbip": {
+      "timestamp": "2026-12-03T18:17:21.986333+00:00",
+      "totals": [
+        1,
+        2,
+        3,
+        4,
+        2,
+        4,
+        2,
+        1,
+        1,
+        2
+      ]
     }
   },
   "record": {
@@ -667,24 +708,34 @@
       "timestamp": "2026-12-03T18:17:18.895799+00:00"
     },
     "cmu74jkgfp358qu07j9khg9de": {
-      "minute": 55,
+      "minute": 58,
       "home_score": 0,
       "away_score": 1,
       "shots": 9.0,
       "on_target": 4.0,
-      "dangerous": 45.0,
+      "dangerous": 47.0,
       "corners": 3.0,
-      "timestamp": "2026-12-03T18:13:51.765154+00:00"
+      "timestamp": "2026-12-03T18:17:21.125486+00:00"
     },
     "cms9lwmz5g07dkw0685jru25m": {
-      "minute": 57,
+      "minute": 60,
       "home_score": 1,
+      "away_score": 1,
+      "shots": 14.0,
+      "on_target": 5.0,
+      "dangerous": 106.0,
+      "corners": 12.0,
+      "timestamp": "2026-12-03T18:17:22.644803+00:00"
+    },
+    "cmtlehl3gmhxmlh06bryq45zl": {
+      "minute": 56,
+      "home_score": 0,
       "away_score": 0,
-      "shots": 11.0,
-      "on_target": 4.0,
-      "dangerous": 101.0,
-      "corners": 11.0,
-      "timestamp": "2026-12-03T18:13:52.167343+00:00"
+      "shots": 20.0,
+      "on_target": 6.0,
+      "dangerous": 76.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-03T18:17:21.343830+00:00"
     }
   }
 }
