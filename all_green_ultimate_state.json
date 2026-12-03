@@ -67,7 +67,8 @@
       "cmu74jgilp20rqu073kq84orh",
       "cmu74jgijp20pqu075k7i1768",
       "cmwjzx6sm522aod08uj4ltyl8",
-      "cmuj4y96bt46zpv07vyj29l1z"
+      "cmuj4y96bt46zpv07vyj29l1z",
+      "cmunff6fvyxluqq07y9327n4u"
     ]
   },
   "pending": [
@@ -158,6 +159,16 @@
       "home": "Al Ansar",
       "away": "Jwaya",
       "sent_at": "2026-12-03T14:14:08.214409+00:00",
+      "baseline": 1,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmunff6fvyxluqq07y9327n4u",
+      "home_id": "cmr7be2qm0qlrrx06ljrfrs8g",
+      "home": "Al Wahda",
+      "away": "Al Wasl",
+      "sent_at": "2026-12-03T14:14:09.901483+00:00",
       "baseline": 1,
       "market": "goals"
     }
@@ -409,14 +420,14 @@
       "timestamp": "2026-12-03T14:14:05.671194+00:00"
     },
     "cmunff6fvyxluqq07y9327n4u": {
-      "minute": 45,
+      "minute": 66,
       "home_score": 0,
       "away_score": 1,
-      "shots": 17.0,
-      "on_target": 8.0,
-      "dangerous": 46.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-03T13:34:31.032480+00:00"
+      "shots": 24.0,
+      "on_target": 10.0,
+      "dangerous": 65.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-03T14:14:09.476428+00:00"
     },
     "cmuj4y96bt46zpv07vyj29l1z": {
       "minute": 63,
