@@ -69,7 +69,8 @@
       "cmwjzx6sm522aod08uj4ltyl8",
       "cmuj4y96bt46zpv07vyj29l1z",
       "cmunff6fvyxluqq07y9327n4u",
-      "cmu74jgisp20xqu07s7r9x7va"
+      "cmu74jgisp20xqu07s7r9x7va",
+      "cmuj4y7gct227pv07vo9leq7g"
     ]
   },
   "pending": [
@@ -94,66 +95,6 @@
       "market": "golos"
     },
     {
-      "engine": "OG",
-      "fid": "cmwjzx6sm522aod08uj4ltyl8",
-      "home_id": "cmrjf0ql393xit507kcgfzszn",
-      "home": "Al Shamal",
-      "away": "Al Arabi",
-      "sent_at": "2026-12-03T13:34:28.932315+00:00",
-      "baseline": 0,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmunff6fvyxluqq07y9327n4u",
-      "home_id": "cmr7be2qm0qlrrx06ljrfrs8g",
-      "home": "Al Wahda",
-      "away": "Al Wasl",
-      "sent_at": "2026-12-03T13:34:32.045367+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgilp20rqu073kq84orh",
-      "home_id": "cmri90wjdezislb07mkup7a0c",
-      "home": "El Mansura",
-      "away": "El Sekka El Hadid",
-      "sent_at": "2026-12-03T13:52:44.618977+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgijp20pqu075k7i1768",
-      "home_id": "cmr7bfapp1675rx06hzy3j3gf",
-      "home": "Phnom Penh Crown FC",
-      "away": "Gangwon",
-      "sent_at": "2026-12-03T13:52:46.585192+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmuj4y7gct227pv07vo9leq7g",
-      "home_id": "cmrjf2euf9ogct507jyjvuibe",
-      "home": "Dhofar",
-      "away": "Al Shabab",
-      "sent_at": "2026-12-03T14:14:04.444521+00:00",
-      "baseline": 0,
-      "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmwjzx6sm522aod08uj4ltyl8",
-      "home_id": "cmrjf0ql393xit507kcgfzszn",
-      "home": "Al Shamal",
-      "away": "Al Arabi",
-      "sent_at": "2026-12-03T14:14:06.056783+00:00",
-      "baseline": 0,
-      "market": "goals"
-    },
-    {
       "engine": "CHAT",
       "fid": "cmuj4y96bt46zpv07vyj29l1z",
       "home_id": "cmr7bfaq01677rx06quvy43pp",
@@ -165,22 +106,12 @@
     },
     {
       "engine": "CHAT",
-      "fid": "cmunff6fvyxluqq07y9327n4u",
-      "home_id": "cmr7be2qm0qlrrx06ljrfrs8g",
-      "home": "Al Wahda",
-      "away": "Al Wasl",
-      "sent_at": "2026-12-03T14:14:09.901483+00:00",
+      "fid": "cmuj4y7gct227pv07vo9leq7g",
+      "home_id": "cmrjf2euf9ogct507jyjvuibe",
+      "home": "Dhofar",
+      "away": "Al Shabab",
+      "sent_at": "2026-12-03T14:40:30.946713+00:00",
       "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgisp20xqu07s7r9x7va",
-      "home_id": "cmri90pc7ewtrlb07p84q2k63",
-      "home": "Pharco",
-      "away": "Ismaily",
-      "sent_at": "2026-12-03T14:14:11.693027+00:00",
-      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -407,14 +338,14 @@
       "fast_green": 0
     },
     "OG": {
-      "green": 6,
+      "green": 9,
       "red": 0,
       "void": 4,
       "fast_green": 0
     },
     "CHAT": {
-      "green": 13,
-      "red": 5,
+      "green": 16,
+      "red": 7,
       "void": 4,
       "fast_green": 0
     }
@@ -461,14 +392,14 @@
       "timestamp": "2026-12-03T13:48:41.174808+00:00"
     },
     "cmuj4y7gct227pv07vo9leq7g": {
-      "minute": 48,
-      "home_score": 0,
+      "minute": 75,
+      "home_score": 1,
       "away_score": 0,
-      "shots": 11.0,
-      "on_target": 5.0,
-      "dangerous": 48.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-03T14:14:03.628267+00:00"
+      "shots": 13.0,
+      "on_target": 6.0,
+      "dangerous": 80.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-03T14:40:30.634606+00:00"
     },
     "cmu74jgisp20xqu07s7r9x7va": {
       "minute": 71,
