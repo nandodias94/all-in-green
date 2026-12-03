@@ -414,65 +414,35 @@
     }
   },
   "live_snapshots": {
-    "cmuj4y96bt46zpv07vyj29l1z": {
-      "minute": 63,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 18.0,
-      "on_target": 8.0,
-      "dangerous": 58.0,
-      "corners": 13.0,
-      "timestamp": "2026-12-03T14:14:07.855164+00:00"
-    },
-    "cmu74jhflp29hqu07hjbujfar": {
-      "minute": 81,
-      "home_score": 0,
-      "away_score": 0,
-      "shots": 10.0,
-      "on_target": 4.0,
-      "dangerous": 72.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-03T14:40:35.256853+00:00"
-    },
-    "cmu74jopbp4kequ07gngxxk4w": {
-      "minute": 45,
-      "home_score": 0,
-      "away_score": 2,
-      "shots": 16.0,
-      "on_target": 10.0,
-      "dangerous": 52.0,
-      "corners": 2.0,
-      "timestamp": "2026-12-03T15:47:58.849518+00:00"
-    },
-    "cmu74i9ooooatqu07yzmjh5po": {
-      "minute": 48,
-      "home_score": 0,
-      "away_score": 0,
-      "shots": 16.0,
-      "on_target": 6.0,
-      "dangerous": 52.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-03T15:47:59.020210+00:00"
-    },
-    "cmv6d5410mipqo207bfeuiulu": {
-      "minute": 59,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 12.0,
-      "on_target": 4.0,
-      "dangerous": 97.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-03T15:48:01.216315+00:00"
-    },
-    "cmv6d5412mipso2078jj94n5v": {
-      "minute": 62,
+    "cmwjzx6ue522sod0832qnb0i2": {
+      "minute": 69,
       "home_score": 2,
       "away_score": 1,
-      "shots": 15.0,
-      "on_target": 9.0,
-      "dangerous": 72.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-03T15:48:01.382103+00:00"
+      "shots": 18.0,
+      "on_target": 7.0,
+      "dangerous": 112.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T17:00:45.972618+00:00"
+    },
+    "cmunff6hmyxm8qq07h52ebr6f": {
+      "minute": 68,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 19.0,
+      "on_target": 5.0,
+      "dangerous": 52.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-03T17:00:46.544087+00:00"
+    },
+    "cmu74i9p4ooavqu07g1ki6sl1": {
+      "minute": 46,
+      "home_score": 2,
+      "away_score": 1,
+      "shots": 21.0,
+      "on_target": 10.0,
+      "dangerous": 92.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-03T17:00:47.300436+00:00"
     }
   }
 }
