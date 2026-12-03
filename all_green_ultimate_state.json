@@ -44,7 +44,8 @@
       "cmu74i9ooooatqu07yzmjh5po",
       "cmtlehlw4mi97lh06im3rbmvx",
       "cmv6d7m9an03to2074cg33vhw",
-      "cmu74jfozp1sqqu07merjaq46"
+      "cmu74jfozp1sqqu07merjaq46",
+      "cms9lwmz5g07dkw0685jru25m"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -199,6 +200,16 @@
       "sent_at": "2026-12-03T18:17:23.430693+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cms9lwmz5g07dkw0685jru25m",
+      "home_id": "cmri6uo0ze322lb07txom0b8a",
+      "home": "Rijeka",
+      "away": "Dinamo Zagreb",
+      "sent_at": "2026-12-03T18:17:26.151478+00:00",
+      "baseline": 2,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -605,6 +616,36 @@
         1,
         1,
         2
+      ]
+    },
+    "cmri6uo0ze322lb07txom0b8a": {
+      "timestamp": "2026-12-03T18:17:25.098338+00:00",
+      "totals": [
+        1,
+        2,
+        4,
+        4,
+        2,
+        3,
+        5,
+        3,
+        1,
+        6
+      ]
+    },
+    "cmri0gkb4br6jlb07mvax47zh": {
+      "timestamp": "2026-12-03T18:17:25.472835+00:00",
+      "totals": [
+        3,
+        2,
+        5,
+        2,
+        1,
+        3,
+        6,
+        6,
+        1,
+        3
       ]
     }
   },
