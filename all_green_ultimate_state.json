@@ -25,7 +25,8 @@
       "cmu74jg1xp1v8qu075ukosvi3",
       "cmv6cyzbklie6o2077tqau1j0",
       "cmtlehl3gmhxmlh06bryq45zl",
-      "cmu74jgl3p21tqu078i0tnt91"
+      "cmu74jgl3p21tqu078i0tnt91",
+      "cmwmn25pt67g3od081c6y7n2v"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -233,6 +234,16 @@
       "sent_at": "2026-12-03T19:38:29.605661+00:00",
       "baseline": 4,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmwmn25pt67g3od081c6y7n2v",
+      "home_id": "cmr7m5bp85gp7rx06d7p37usw",
+      "home": "Real Ávila",
+      "away": "Getafe",
+      "sent_at": "2026-12-03T19:38:31.781611+00:00",
+      "baseline": 12.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -840,6 +851,16 @@
       "dangerous": 39.0,
       "corners": 2.0,
       "timestamp": "2026-12-03T19:30:49.993353+00:00"
+    },
+    "cmu74jfipp1q4qu078zvpmnzc": {
+      "minute": 80,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 87.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-03T19:38:30.890518+00:00"
     }
   }
 }
