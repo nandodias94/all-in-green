@@ -95,7 +95,8 @@
       "cmw4a46o70bwulj07t88ovlyf",
       "cmu74jgl3p21tqu078i0tnt91",
       "cmx4gwn0hwcn8p8086zqyl0ed",
-      "cmwvd0e3i2e47od08zg0jifct"
+      "cmwvd0e3i2e47od08zg0jifct",
+      "cmu74jgl5p21vqu07ldkhtvnu"
     ]
   },
   "pending": [
@@ -227,6 +228,16 @@
       "away": "Sevilla",
       "sent_at": "2026-12-03T19:21:05.003857+00:00",
       "baseline": 4,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgl5p21vqu07ldkhtvnu",
+      "home_id": "cmri0gzprbwt9lb07z57wk308",
+      "home": "Hapoel Tel Aviv",
+      "away": "Maccabi Netanya",
+      "sent_at": "2026-12-03T19:21:06.563560+00:00",
+      "baseline": 3,
       "market": "goals"
     }
   ],
@@ -807,14 +818,14 @@
       "timestamp": "2026-12-03T19:21:04.695591+00:00"
     },
     "cmu74jgl5p21vqu07ldkhtvnu": {
-      "minute": 44,
+      "minute": 57,
       "home_score": 2,
-      "away_score": 0,
-      "shots": 9.0,
-      "on_target": 5.0,
-      "dangerous": 54.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-03T18:47:28.989602+00:00"
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 7.0,
+      "dangerous": 77.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-03T19:21:06.253859+00:00"
     },
     "cmu74i9dvoo8squ07fyvofghi": {
       "minute": 65,
