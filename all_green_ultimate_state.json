@@ -161,16 +161,6 @@
       "sent_at": "2026-12-04T20:20:49.546658+00:00",
       "baseline": 1,
       "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jcw9p0nfqu07cc3abeco",
-      "home_id": "cmr7benhx0yeorx06cft3569e",
-      "home": "Olimpia",
-      "away": "Sportivo San Lorenzo",
-      "sent_at": "2026-12-04T22:10:59.777806+00:00",
-      "baseline": 2,
-      "market": "goals"
     }
   ],
   "history_cache": {
@@ -507,7 +497,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 30,
+      "green": 31,
       "red": 17,
       "void": 16,
       "fast_green": 0
