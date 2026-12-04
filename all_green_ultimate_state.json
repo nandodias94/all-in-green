@@ -54,7 +54,8 @@
       "cmu74jgx8p24lqu07g8bg6scm",
       "cmuwa6mowe4rqti07ao04ib1z",
       "cmu74jgzjp25dqu07vjlfmw2d",
-      "cmu74jitdp2oqqu07h89izw3m"
+      "cmu74jitdp2oqqu07h89izw3m",
+      "cmwjzx7zw52fhod089f4oxh58"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -161,16 +162,6 @@
       "market": "golos"
     },
     {
-      "engine": "OG",
-      "fid": "cmu74jgzjp25dqu07vjlfmw2d",
-      "home_id": "cmr7bfaq51679rx068ixej9cj",
-      "home": "Dewa United",
-      "away": "Madura United",
-      "sent_at": "2026-12-04T13:18:28.891804+00:00",
-      "baseline": 0,
-      "market": "golos"
-    },
-    {
       "engine": "CHAT",
       "fid": "cmuwa6mowe4rqti07ao04ib1z",
       "home_id": "cmrib5gsyfintlb07ceexom6m",
@@ -178,16 +169,6 @@
       "away": "Al Arabi",
       "sent_at": "2026-12-04T13:24:27.295062+00:00",
       "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jnsbp49rqu076e97c0zg",
-      "home_id": "cmri6uvc2e5nmlb07l5cra5mu",
-      "home": "Hrvace",
-      "away": "Cibalia",
-      "sent_at": "2026-12-04T13:24:30.731231+00:00",
-      "baseline": 3,
       "market": "goals"
     },
     {
@@ -201,34 +182,14 @@
       "market": "goals"
     },
     {
-      "engine": "CHAT",
-      "fid": "cmu74jgzbp259qu07c625rvat",
-      "home_id": "cmrib6914ft1flb072ve0xbyp",
-      "home": "Rayong",
-      "away": "Sukhothai",
-      "sent_at": "2026-12-04T13:24:34.712154+00:00",
-      "baseline": 4,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgzjp25dqu07vjlfmw2d",
-      "home_id": "cmr7bfaq51679rx068ixej9cj",
-      "home": "Dewa United",
-      "away": "Madura United",
-      "sent_at": "2026-12-04T13:24:36.837664+00:00",
-      "baseline": 0,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jkgap354qu07pbxk7hle",
-      "home_id": "cmri8zi2qegv3lb07nsf9na1c",
-      "home": "Hapoel Bnei Musmus",
-      "away": "Hapoel Umm al-Fahm",
-      "sent_at": "2026-12-04T13:24:38.576124+00:00",
-      "baseline": 4,
-      "market": "goals"
+      "engine": "OG",
+      "fid": "cmwjzx7zw52fhod089f4oxh58",
+      "home_id": "cmrjf0ql993xmt507dug1ughj",
+      "home": "Al Shahaniya",
+      "away": "Al Gharafa",
+      "sent_at": "2026-12-04T13:51:56.259298+00:00",
+      "baseline": 2,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -411,6 +372,36 @@
         1,
         4
       ]
+    },
+    "cmrjf0ql993xmt507dug1ughj": {
+      "timestamp": "2026-12-04T13:51:55.568613+00:00",
+      "totals": [
+        4,
+        8,
+        3,
+        3,
+        4,
+        4,
+        1,
+        3,
+        2,
+        2
+      ]
+    },
+    "cmr7be2og0ql9rx068q06zphc": {
+      "timestamp": "2026-12-04T13:51:55.918929+00:00",
+      "totals": [
+        2,
+        3,
+        5,
+        3,
+        5,
+        2,
+        3,
+        3,
+        6,
+        3
+      ]
     }
   },
   "record": {
@@ -439,14 +430,14 @@
       "fast_green": 1
     },
     "OG": {
-      "green": 13,
+      "green": 14,
       "red": 0,
       "void": 8,
       "fast_green": 0
     },
     "CHAT": {
-      "green": 27,
-      "red": 14,
+      "green": 29,
+      "red": 16,
       "void": 12,
       "fast_green": 0
     }
@@ -531,6 +522,26 @@
       "dangerous": 60.0,
       "corners": 6.0,
       "timestamp": "2026-12-04T13:24:26.598564+00:00"
+    },
+    "cmu74jnb1p43lqu07ravcn5au": {
+      "minute": 36,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 9.0,
+      "on_target": 3.0,
+      "dangerous": 54.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-04T13:51:54.654969+00:00"
+    },
+    "cmwjzx7zw52fhod089f4oxh58": {
+      "minute": 45,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 16.0,
+      "on_target": 5.0,
+      "dangerous": 64.0,
+      "corners": 1.0,
+      "timestamp": "2026-12-04T13:51:55.390680+00:00"
     }
   }
 }
