@@ -112,7 +112,8 @@
       "cmu74jie0p2kaqu07lyhop9om",
       "cmu74jgxbp24nqu0776zr5s2d",
       "cmuwa6mowe4rqti07ao04ib1z",
-      "cmu74jnsbp49rqu076e97c0zg"
+      "cmu74jnsbp49rqu076e97c0zg",
+      "cmu74jitdp2oqqu07h89izw3m"
     ]
   },
   "pending": [
@@ -183,6 +184,16 @@
       "home": "Hrvace",
       "away": "Cibalia",
       "sent_at": "2026-12-04T13:24:30.731231+00:00",
+      "baseline": 3,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jitdp2oqqu07h89izw3m",
+      "home_id": "cmri6uv8ge5malb07uya3frxg",
+      "home": "Uskok Klis",
+      "away": "Radnik Križevci",
+      "sent_at": "2026-12-04T13:24:32.516470+00:00",
       "baseline": 3,
       "market": "goals"
     }
@@ -449,14 +460,14 @@
       "timestamp": "2026-12-04T13:18:29.968263+00:00"
     },
     "cmt71qwddsqtmt1074v19zecw": {
-      "minute": 59,
+      "minute": 65,
       "home_score": 1,
       "away_score": 1,
-      "shots": 9.0,
+      "shots": 10.0,
       "on_target": 3.0,
-      "dangerous": 44.0,
+      "dangerous": 51.0,
       "corners": 5.0,
-      "timestamp": "2026-12-04T13:18:30.114822+00:00"
+      "timestamp": "2026-12-04T13:24:31.828698+00:00"
     },
     "cmu74jnsbp49rqu076e97c0zg": {
       "minute": 71,
@@ -469,14 +480,14 @@
       "timestamp": "2026-12-04T13:24:30.209041+00:00"
     },
     "cmu74jitdp2oqqu07h89izw3m": {
-      "minute": 60,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 18.0,
-      "on_target": 7.0,
-      "dangerous": 94.0,
-      "corners": 11.0,
-      "timestamp": "2026-12-04T13:18:30.515966+00:00"
+      "minute": 66,
+      "home_score": 2,
+      "away_score": 1,
+      "shots": 21.0,
+      "on_target": 9.0,
+      "dangerous": 98.0,
+      "corners": 12.0,
+      "timestamp": "2026-12-04T13:24:32.048523+00:00"
     },
     "cmuwa6mope4riti07d7vcuyhu": {
       "minute": 44,
