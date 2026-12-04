@@ -103,7 +103,8 @@
       "cmu74jgl5p21vqu07ldkhtvnu",
       "cmv6dccyho1dco207mf9wncyw",
       "cmwmn25pt67g3od081c6y7n2v",
-      "cmu74jfinp1q2qu071xikjpu9"
+      "cmu74jfinp1q2qu071xikjpu9",
+      "cmu74jgx8p24lqu07g8bg6scm"
     ]
   },
   "pending": [
@@ -126,6 +127,16 @@
       "sent_at": "2026-12-04T09:49:45.076465+00:00",
       "baseline": 0,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgx8p24lqu07g8bg6scm",
+      "home_id": "cmrjf1apb9azmt507rbjev0ds",
+      "home": "Mohammedan Dhaka",
+      "away": "Bangladesh Police",
+      "sent_at": "2026-12-04T10:28:49.538401+00:00",
+      "baseline": 0,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -290,14 +301,14 @@
       "timestamp": "2026-12-04T09:49:42.912456+00:00"
     },
     "cmu74jgx8p24lqu07g8bg6scm": {
-      "minute": 48,
+      "minute": 88,
       "home_score": 0,
       "away_score": 0,
-      "shots": 17.0,
-      "on_target": 6.0,
-      "dangerous": 64.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-04T09:49:44.399446+00:00"
+      "shots": 27.0,
+      "on_target": 11.0,
+      "dangerous": 108.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-04T10:28:49.220949+00:00"
     }
   }
 }
