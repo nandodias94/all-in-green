@@ -515,14 +515,14 @@
       "timestamp": "2026-12-04T21:16:39.062595+00:00"
     },
     "cmx31go87vjxup8085vtzul2o": {
-      "minute": 67,
+      "minute": 71,
       "home_score": 1,
       "away_score": 0,
       "shots": 12.0,
       "on_target": 3.0,
-      "dangerous": 126.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-04T22:27:14.773587+00:00"
+      "dangerous": 132.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-04T22:30:39.350012+00:00"
     }
   }
 }
