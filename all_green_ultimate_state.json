@@ -55,7 +55,8 @@
       "cmuwa6mowe4rqti07ao04ib1z",
       "cmu74jgzjp25dqu07vjlfmw2d",
       "cmu74jitdp2oqqu07h89izw3m",
-      "cmwjzx7zw52fhod089f4oxh58"
+      "cmwjzx7zw52fhod089f4oxh58",
+      "cmuwa6mope4riti07d7vcuyhu"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -201,6 +202,16 @@
       "sent_at": "2026-12-04T13:51:58.088169+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmuwa6mope4riti07d7vcuyhu",
+      "home_id": "cmrib5gsgfinjlb07358s6hag",
+      "home": "Al Hamriyah",
+      "away": "Al Jazira Al Hamra",
+      "sent_at": "2026-12-04T13:51:59.665169+00:00",
+      "baseline": 2,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -412,6 +423,36 @@
         3,
         6,
         3
+      ]
+    },
+    "cmrib5gsgfinjlb07358s6hag": {
+      "timestamp": "2026-12-04T13:51:59.158341+00:00",
+      "totals": [
+        2,
+        1,
+        2,
+        3,
+        3,
+        4,
+        2,
+        3,
+        1,
+        4
+      ]
+    },
+    "cmrib5gsvfinrlb07n5ly7z57": {
+      "timestamp": "2026-12-04T13:51:59.320070+00:00",
+      "totals": [
+        3,
+        5,
+        4,
+        1,
+        2,
+        4,
+        2,
+        0,
+        6,
+        4
       ]
     }
   },
