@@ -26,7 +26,8 @@
       "cmv6cyzbklie6o2077tqau1j0",
       "cmtlehl3gmhxmlh06bryq45zl",
       "cmu74jgl3p21tqu078i0tnt91",
-      "cmwmn25pt67g3od081c6y7n2v"
+      "cmwmn25pt67g3od081c6y7n2v",
+      "cmu74jidvp2k6qu07mln65h31"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -159,6 +160,16 @@
       "sent_at": "2026-12-04T11:15:33.970651+00:00",
       "baseline": 1,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74jidvp2k6qu07mln65h31",
+      "home_id": "cmril1uz9g7tzs107fl5p6lcp",
+      "home": "Aragvi Dusheti",
+      "away": "Sioni",
+      "sent_at": "2026-12-04T11:15:35.643673+00:00",
+      "baseline": 6.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -381,6 +392,16 @@
       "dangerous": 39.0,
       "corners": 5.0,
       "timestamp": "2026-12-04T11:15:33.363194+00:00"
+    },
+    "cmu74jidvp2k6qu07mln65h31": {
+      "minute": 85,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 16.0,
+      "on_target": 8.0,
+      "dangerous": 120.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-04T11:15:35.270766+00:00"
     }
   }
 }
