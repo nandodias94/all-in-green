@@ -127,7 +127,8 @@
       "cmu74jkgap354qu07pbxk7hle",
       "cmuwa6mope4riti07d7vcuyhu",
       "cmwcuqubbuqf3s1072teaekwb",
-      "cmu74jwv8p73oqu07gugffu1j"
+      "cmu74jwv8p73oqu07gugffu1j",
+      "cmu74jcw9p0nfqu07cc3abeco"
     ]
   },
   "pending": [
@@ -160,6 +161,16 @@
       "sent_at": "2026-12-04T20:20:49.546658+00:00",
       "baseline": 1,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jcw9p0nfqu07cc3abeco",
+      "home_id": "cmr7benhx0yeorx06cft3569e",
+      "home": "Olimpia",
+      "away": "Sportivo San Lorenzo",
+      "sent_at": "2026-12-04T22:10:59.777806+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -514,14 +525,14 @@
       "timestamp": "2026-12-04T21:16:39.062595+00:00"
     },
     "cmu74jcw9p0nfqu07cc3abeco": {
-      "minute": 75,
-      "home_score": 0,
+      "minute": 82,
+      "home_score": 1,
       "away_score": 1,
-      "shots": 14.0,
-      "on_target": 6.0,
-      "dangerous": 68.0,
-      "corners": 2.0,
-      "timestamp": "2026-12-04T22:05:43.446956+00:00"
+      "shots": 18.0,
+      "on_target": 8.0,
+      "dangerous": 73.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-04T22:10:59.320781+00:00"
     }
   }
 }
