@@ -28,7 +28,8 @@
       "cmu74jgl3p21tqu078i0tnt91",
       "cmwmn25pt67g3od081c6y7n2v",
       "cmu74jidvp2k6qu07mln65h31",
-      "cmu74jwf3p6ztqu07cu3x828m"
+      "cmu74jwf3p6ztqu07cu3x828m",
+      "cmu74jojup4hyqu07cy9s0etn"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -188,6 +189,16 @@
       "away": "Lumezzane",
       "sent_at": "2026-12-04T21:16:46.974559+00:00",
       "baseline": 8.0,
+      "market": "cantos"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74jojup4hyqu07cy9s0etn",
+      "home_id": "cmri4pc2rd2lplb07yw4d63sg",
+      "home": "Zagłębie Lubin",
+      "away": "Wisła Kraków",
+      "sent_at": "2026-12-04T21:16:48.874544+00:00",
+      "baseline": 7.0,
       "market": "cantos"
     }
   ],
@@ -961,6 +972,26 @@
       "dangerous": 99.0,
       "corners": 8.0,
       "timestamp": "2026-12-04T21:16:46.355127+00:00"
+    },
+    "cmu74jmfxp3siqu072up67k6q": {
+      "minute": 88,
+      "home_score": 3,
+      "away_score": 1,
+      "shots": 16.0,
+      "on_target": 5.0,
+      "dangerous": 80.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-04T21:16:48.175209+00:00"
+    },
+    "cmu74jojup4hyqu07cy9s0etn": {
+      "minute": 82,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 23.0,
+      "on_target": 4.0,
+      "dangerous": 125.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-04T21:16:48.416375+00:00"
     }
   }
 }
