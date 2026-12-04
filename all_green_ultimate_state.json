@@ -515,15 +515,15 @@
     }
   },
   "live_snapshots": {
-    "cmx31go87vjxup8085vtzul2o": {
-      "minute": 82,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 17.0,
-      "on_target": 5.0,
-      "dangerous": 153.0,
-      "corners": 9.0,
-      "timestamp": "2026-12-04T22:41:59.998796+00:00"
+    "cmwwuv686umayp808ly99jvyb": {
+      "minute": 57,
+      "home_score": 2,
+      "away_score": 1,
+      "shots": 12.0,
+      "on_target": 6.0,
+      "dangerous": 62.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-04T23:15:28.798890+00:00"
     }
   }
 }
