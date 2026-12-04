@@ -124,7 +124,8 @@
       "cmu74jgzjp25dqu07vjlfmw2d",
       "cmu74jkgap354qu07pbxk7hle",
       "cmuwa6mope4riti07d7vcuyhu",
-      "cmwcuqubbuqf3s1072teaekwb"
+      "cmwcuqubbuqf3s1072teaekwb",
+      "cmu74jwv8p73oqu07gugffu1j"
     ]
   },
   "pending": [
@@ -165,6 +166,16 @@
       "home": "Wycombe Wanderers",
       "away": "Milton Keynes Dons",
       "sent_at": "2026-12-04T21:16:40.705010+00:00",
+      "baseline": 1,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jwv8p73oqu07gugffu1j",
+      "home_id": "cmr7m6brn5t32rx06bh9mmll4",
+      "home": "Bologna",
+      "away": "Roma",
+      "sent_at": "2026-12-04T21:16:43.788608+00:00",
       "baseline": 1,
       "market": "goals"
     }
@@ -601,14 +612,14 @@
   },
   "live_snapshots": {
     "cmu74jwv8p73oqu07gugffu1j": {
-      "minute": 35,
-      "home_score": 0,
+      "minute": 74,
+      "home_score": 1,
       "away_score": 0,
-      "shots": 12.0,
-      "on_target": 4.0,
-      "dangerous": 36.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-04T20:20:46.359891+00:00"
+      "shots": 21.0,
+      "on_target": 7.0,
+      "dangerous": 83.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-04T21:16:43.206525+00:00"
     },
     "cmwcuqubbuqf3s1072teaekwb": {
       "minute": 73,
@@ -869,6 +880,46 @@
       "dangerous": 49.0,
       "corners": 11.0,
       "timestamp": "2026-12-04T21:16:39.848809+00:00"
+    },
+    "cmu74jm63p3qfqu07r2ipph4t": {
+      "minute": 72,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 15.0,
+      "on_target": 6.0,
+      "dangerous": 50.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-04T21:16:42.187515+00:00"
+    },
+    "cmu74jlogp3jxqu07ttqdlu0z": {
+      "minute": 75,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 5.0,
+      "dangerous": 66.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-04T21:16:42.392152+00:00"
+    },
+    "cmu74jloap3jrqu07f2dxkpob": {
+      "minute": 68,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 11.0,
+      "on_target": 8.0,
+      "dangerous": 64.0,
+      "corners": 10.0,
+      "timestamp": "2026-12-04T21:16:42.605900+00:00"
+    },
+    "cmu74jns3p49jqu075rqvxn9w": {
+      "minute": 74,
+      "home_score": 0,
+      "away_score": 2,
+      "shots": 18.0,
+      "on_target": 5.0,
+      "dangerous": 85.0,
+      "corners": 10.0,
+      "timestamp": "2026-12-04T21:16:43.015716+00:00"
     }
   }
 }
