@@ -547,116 +547,6 @@
     }
   },
   "live_snapshots": {
-    "cmuwa6mowe4rqti07ao04ib1z": {
-      "minute": 43,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 19.0,
-      "on_target": 9.0,
-      "dangerous": 64.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-04T13:24:26.806336+00:00"
-    },
-    "cmu74jgzbp259qu07c625rvat": {
-      "minute": 64,
-      "home_score": 3,
-      "away_score": 1,
-      "shots": 18.0,
-      "on_target": 12.0,
-      "dangerous": 43.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-04T13:24:34.225235+00:00"
-    },
-    "cmu74jgzjp25dqu07vjlfmw2d": {
-      "minute": 67,
-      "home_score": 0,
-      "away_score": 0,
-      "shots": 19.0,
-      "on_target": 6.0,
-      "dangerous": 98.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-04T13:24:36.370091+00:00"
-    },
-    "cmt71qwddsqtmt1074v19zecw": {
-      "minute": 65,
-      "home_score": 1,
-      "away_score": 1,
-      "shots": 10.0,
-      "on_target": 3.0,
-      "dangerous": 51.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-04T13:24:31.828698+00:00"
-    },
-    "cmuwa6mope4riti07d7vcuyhu": {
-      "minute": 51,
-      "home_score": 1,
-      "away_score": 1,
-      "shots": 12.0,
-      "on_target": 6.0,
-      "dangerous": 78.0,
-      "corners": 11.0,
-      "timestamp": "2026-12-04T13:51:57.733209+00:00"
-    },
-    "cmu74jnb1p43lqu07ravcn5au": {
-      "minute": 36,
-      "home_score": 0,
-      "away_score": 1,
-      "shots": 9.0,
-      "on_target": 3.0,
-      "dangerous": 54.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-04T13:51:54.654969+00:00"
-    },
-    "cmwjzx7zw52fhod089f4oxh58": {
-      "minute": 45,
-      "home_score": 1,
-      "away_score": 1,
-      "shots": 16.0,
-      "on_target": 5.0,
-      "dangerous": 64.0,
-      "corners": 1.0,
-      "timestamp": "2026-12-04T13:51:55.390680+00:00"
-    },
-    "cmu74i9p7ooaxqu07lq4vm6sz": {
-      "minute": 51,
-      "home_score": 0,
-      "away_score": 1,
-      "shots": 10.0,
-      "on_target": 4.0,
-      "dangerous": 55.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-04T13:51:57.470845+00:00"
-    },
-    "cmu74jh24p26pqu071yddg3oo": {
-      "minute": 54,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 9.0,
-      "on_target": 3.0,
-      "dangerous": 75.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-04T13:52:01.294392+00:00"
-    },
-    "cmu74jh1vp26hqu078jq0cmoo": {
-      "minute": 50,
-      "home_score": 0,
-      "away_score": 0,
-      "shots": 10.0,
-      "on_target": 3.0,
-      "dangerous": 50.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-04T13:52:01.458271+00:00"
-    },
-    "cmv6gumx7tukoo20805scsbm6": {
-      "minute": 81,
-      "home_score": 3,
-      "away_score": 1,
-      "shots": 24.0,
-      "on_target": 5.0,
-      "dangerous": 120.0,
-      "corners": 12.0,
-      "timestamp": "2026-12-04T13:52:02.446218+00:00"
-    },
     "cmu74jhigp2apqu078s06l3q3": {
       "minute": 68,
       "home_score": 0,
@@ -696,6 +586,16 @@
       "dangerous": 82.0,
       "corners": 13.0,
       "timestamp": "2026-12-04T18:57:01.253923+00:00"
+    },
+    "cmu74jqgwp546qu073jhfow3n": {
+      "minute": 64,
+      "home_score": 2,
+      "away_score": 1,
+      "shots": 20.0,
+      "on_target": 10.0,
+      "dangerous": 67.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-04T18:57:03.971925+00:00"
     }
   }
 }
