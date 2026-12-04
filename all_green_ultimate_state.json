@@ -114,7 +114,8 @@
       "cmuwa6mowe4rqti07ao04ib1z",
       "cmu74jnsbp49rqu076e97c0zg",
       "cmu74jitdp2oqqu07h89izw3m",
-      "cmu74jgzbp259qu07c625rvat"
+      "cmu74jgzbp259qu07c625rvat",
+      "cmu74jgzjp25dqu07vjlfmw2d"
     ]
   },
   "pending": [
@@ -206,6 +207,16 @@
       "away": "Sukhothai",
       "sent_at": "2026-12-04T13:24:34.712154+00:00",
       "baseline": 4,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgzjp25dqu07vjlfmw2d",
+      "home_id": "cmr7bfaq51679rx068ixej9cj",
+      "home": "Dewa United",
+      "away": "Madura United",
+      "sent_at": "2026-12-04T13:24:36.837664+00:00",
+      "baseline": 0,
       "market": "goals"
     }
   ],
@@ -451,14 +462,14 @@
       "timestamp": "2026-12-04T13:24:34.225235+00:00"
     },
     "cmu74jgzjp25dqu07vjlfmw2d": {
-      "minute": 61,
+      "minute": 67,
       "home_score": 0,
       "away_score": 0,
-      "shots": 17.0,
-      "on_target": 5.0,
-      "dangerous": 82.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-04T13:18:28.148046+00:00"
+      "shots": 19.0,
+      "on_target": 6.0,
+      "dangerous": 98.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-04T13:24:36.370091+00:00"
     },
     "cmu74jkgap354qu07pbxk7hle": {
       "minute": 62,
