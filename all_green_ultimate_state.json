@@ -48,7 +48,8 @@
       "cmtlehlw4mi97lh06im3rbmvx",
       "cmv6d7m9an03to2074cg33vhw",
       "cmu74jfozp1sqqu07merjaq46",
-      "cms9lwmz5g07dkw0685jru25m"
+      "cms9lwmz5g07dkw0685jru25m",
+      "cmv6d9pm1nfloo207vpd6o9sk"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -106,144 +107,14 @@
   },
   "pending": [
     {
-      "engine": "CHAT",
-      "fid": "cmuj4y96bt46zpv07vyj29l1z",
-      "home_id": "cmr7bfaq01677rx06quvy43pp",
-      "home": "Al Ansar",
-      "away": "Jwaya",
-      "sent_at": "2026-12-03T14:14:08.214409+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmuj4y7gct227pv07vo9leq7g",
-      "home_id": "cmrjf2euf9ogct507jyjvuibe",
-      "home": "Dhofar",
-      "away": "Al Shabab",
-      "sent_at": "2026-12-03T14:40:30.946713+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmv6cyzbklie6o2077tqau1j0",
-      "home_id": "cmrjf04wp8wj7t507ddo3k7mu",
-      "home": "Al Salt",
-      "away": "Al Arabi",
-      "sent_at": "2026-12-03T14:40:32.411072+00:00",
+      "engine": "OG",
+      "fid": "cmv6d9pm1nfloo207vpd6o9sk",
+      "home_id": "cmrib6faffv9wlb079h1im2ne",
+      "home": "Bangkok",
+      "away": "Thai Honda",
+      "sent_at": "2026-12-04T09:46:50.637920+00:00",
       "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmv6cyzbklie6o2077tqau1j0",
-      "home_id": "cmrjf04wp8wj7t507ddo3k7mu",
-      "home": "Al Salt",
-      "away": "Al Arabi",
-      "sent_at": "2026-12-03T14:40:33.688918+00:00",
-      "baseline": 11.0,
-      "market": "cantos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmu74i9ooooatqu07yzmjh5po",
-      "home_id": "cmr7dj6671hbsrx060m3qgxt8",
-      "home": "Al Shabab",
-      "away": "Al Ettifaq",
-      "sent_at": "2026-12-03T15:47:59.885596+00:00",
-      "baseline": 0,
       "market": "golos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmtlehlw4mi97lh06im3rbmvx",
-      "home_id": "cmrikymmnf67ps107s7j11hj0",
-      "home": "Aris Limassol",
-      "away": "Omonia 29is Maiou",
-      "sent_at": "2026-12-03T17:25:39.256035+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmtlehlw4mi97lh06im3rbmvx",
-      "home_id": "cmrikymmnf67ps107s7j11hj0",
-      "home": "Aris Limassol",
-      "away": "Omonia 29is Maiou",
-      "sent_at": "2026-12-03T17:40:54.188531+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgj0p213qu07b0lvs7pe",
-      "home_id": "cmrjf28c69mdbt507r6igqdkj",
-      "home": "Entebbe UPPC",
-      "away": "Express",
-      "sent_at": "2026-12-03T17:41:05.246593+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmt71r8c1su5at107m25oicnx",
-      "home_id": "cmri0gkbhbr6nlb071kwj7o6t",
-      "home": "Levski Sofia",
-      "away": "Ludogorets Razgrad",
-      "sent_at": "2026-12-03T18:02:22.516653+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmtlehl3gmhxmlh06bryq45zl",
-      "home_id": "cmrikymm8f67js107b5jh5adp",
-      "home": "Omonia Nicosia",
-      "away": "Pafos",
-      "sent_at": "2026-12-03T18:32:21.094111+00:00",
-      "baseline": 0,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgl3p21tqu078i0tnt91",
-      "home_id": "cmri8ziiqegzklb07hl0v66rk",
-      "home": "Hapoel Be'er Sheva",
-      "away": "Bnei Sakhnin",
-      "sent_at": "2026-12-03T18:54:49.886542+00:00",
-      "baseline": 0,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmwmn25pt67g3od081c6y7n2v",
-      "home_id": "cmr7m5bp85gp7rx06d7p37usw",
-      "home": "Real Ávila",
-      "away": "Getafe",
-      "sent_at": "2026-12-03T19:24:25.305136+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jfinp1q2qu071xikjpu9",
-      "home_id": "cmri6v6lke9ltlb07byh6xaq7",
-      "home": "Sporting Lieşti",
-      "away": "Chindia Târgovişte",
-      "sent_at": "2026-12-03T19:38:29.605661+00:00",
-      "baseline": 4,
-      "market": "goals"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmwmn25pt67g3od081c6y7n2v",
-      "home_id": "cmr7m5bp85gp7rx06d7p37usw",
-      "home": "Real Ávila",
-      "away": "Getafe",
-      "sent_at": "2026-12-03T19:38:31.781611+00:00",
-      "baseline": 12.0,
-      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -741,6 +612,66 @@
         1,
         2
       ]
+    },
+    "cmrib691pft1olb0747yt207w": {
+      "timestamp": "2026-12-04T09:46:49.090641+00:00",
+      "totals": [
+        2,
+        1,
+        3,
+        0,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1
+      ]
+    },
+    "cmu2wgxaoy22gob07kquqgdv2": {
+      "timestamp": "2026-12-04T09:46:49.299345+00:00",
+      "totals": [
+        3,
+        3,
+        5,
+        4,
+        3,
+        3,
+        3,
+        2,
+        2,
+        1
+      ]
+    },
+    "cmrib6faffv9wlb079h1im2ne": {
+      "timestamp": "2026-12-04T09:46:49.918720+00:00",
+      "totals": [
+        5,
+        2,
+        3,
+        2,
+        3,
+        1,
+        3,
+        3,
+        2,
+        4
+      ]
+    },
+    "cmu2wgxaky22fob07dfsl38jx": {
+      "timestamp": "2026-12-04T09:46:50.143408+00:00",
+      "totals": [
+        4,
+        4,
+        8,
+        0,
+        3,
+        4,
+        1,
+        3,
+        7,
+        2
+      ]
     }
   },
   "record": {
@@ -765,19 +696,19 @@
     "CN": {
       "green": 8,
       "red": 0,
-      "void": 2,
+      "void": 4,
       "fast_green": 1
     },
     "OG": {
       "green": 12,
       "red": 0,
-      "void": 6,
+      "void": 8,
       "fast_green": 0
     },
     "CHAT": {
-      "green": 26,
-      "red": 11,
-      "void": 4,
+      "green": 27,
+      "red": 12,
+      "void": 12,
       "fast_green": 0
     }
   },
@@ -851,6 +782,26 @@
       "dangerous": 87.0,
       "corners": 6.0,
       "timestamp": "2026-12-03T19:38:30.890518+00:00"
+    },
+    "cmv6d9plxnflko20789rtlzqd": {
+      "minute": 59,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 7.0,
+      "dangerous": 88.0,
+      "corners": 2.0,
+      "timestamp": "2026-12-04T09:46:48.840958+00:00"
+    },
+    "cmv6d9pm1nfloo207vpd6o9sk": {
+      "minute": 57,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 7.0,
+      "dangerous": 66.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-04T09:46:49.697747+00:00"
     }
   }
 }
