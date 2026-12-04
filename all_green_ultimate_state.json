@@ -51,7 +51,8 @@
       "cmu74jfozp1sqqu07merjaq46",
       "cms9lwmz5g07dkw0685jru25m",
       "cmv6d9pm1nfloo207vpd6o9sk",
-      "cmu74jgx8p24lqu07g8bg6scm"
+      "cmu74jgx8p24lqu07g8bg6scm",
+      "cmuwa6mowe4rqti07ao04ib1z"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -142,34 +143,14 @@
       "market": "goals"
     },
     {
-      "engine": "CHAT",
-      "fid": "cmu74jie0p2kaqu07lyhop9om",
-      "home_id": "cmril1uz3g7tus107ba83qkne",
-      "home": "Kolkheti Poti",
-      "away": "Gori",
-      "sent_at": "2026-12-04T10:43:20.690458+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jgxbp24nqu0776zr5s2d",
-      "home_id": "cmril1r9rg5yus107g34hsm6u",
-      "home": "Tokyo",
-      "away": "Kawasaki Frontale",
-      "sent_at": "2026-12-04T11:15:33.970651+00:00",
+      "engine": "OG",
+      "fid": "cmuwa6mowe4rqti07ao04ib1z",
+      "home_id": "cmrib5gsyfintlb07ceexom6m",
+      "home": "Emirates",
+      "away": "Al Arabi",
+      "sent_at": "2026-12-04T13:18:24.864328+00:00",
       "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CN",
-      "fid": "cmu74jidvp2k6qu07mln65h31",
-      "home_id": "cmril1uz9g7tzs107fl5p6lcp",
-      "home": "Aragvi Dusheti",
-      "away": "Sioni",
-      "sent_at": "2026-12-04T11:15:35.643673+00:00",
-      "baseline": 6.0,
-      "market": "cantos"
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -262,6 +243,36 @@
         5,
         2
       ]
+    },
+    "cmrib5gsyfintlb07ceexom6m": {
+      "timestamp": "2026-12-04T13:18:24.287850+00:00",
+      "totals": [
+        3,
+        1,
+        3,
+        3,
+        5,
+        4,
+        1,
+        1,
+        4,
+        3
+      ]
+    },
+    "cmrib5gsbfinhlb077ijaf0kw": {
+      "timestamp": "2026-12-04T13:18:24.482003+00:00",
+      "totals": [
+        5,
+        2,
+        3,
+        2,
+        5,
+        5,
+        2,
+        3,
+        5,
+        7
+      ]
     }
   },
   "record": {
@@ -285,7 +296,7 @@
     },
     "CN": {
       "green": 8,
-      "red": 0,
+      "red": 1,
       "void": 4,
       "fast_green": 1
     },
@@ -297,7 +308,7 @@
     },
     "CHAT": {
       "green": 27,
-      "red": 12,
+      "red": 14,
       "void": 12,
       "fast_green": 0
     }
@@ -402,6 +413,16 @@
       "dangerous": 120.0,
       "corners": 6.0,
       "timestamp": "2026-12-04T11:15:35.270766+00:00"
+    },
+    "cmuwa6mowe4rqti07ao04ib1z": {
+      "minute": 37,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 18.0,
+      "on_target": 8.0,
+      "dangerous": 56.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-04T13:18:24.056531+00:00"
     }
   }
 }
