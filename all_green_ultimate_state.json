@@ -115,7 +115,8 @@
       "cmu74jnsbp49rqu076e97c0zg",
       "cmu74jitdp2oqqu07h89izw3m",
       "cmu74jgzbp259qu07c625rvat",
-      "cmu74jgzjp25dqu07vjlfmw2d"
+      "cmu74jgzjp25dqu07vjlfmw2d",
+      "cmu74jkgap354qu07pbxk7hle"
     ]
   },
   "pending": [
@@ -217,6 +218,16 @@
       "away": "Madura United",
       "sent_at": "2026-12-04T13:24:36.837664+00:00",
       "baseline": 0,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jkgap354qu07pbxk7hle",
+      "home_id": "cmri8zi2qegv3lb07nsf9na1c",
+      "home": "Hapoel Bnei Musmus",
+      "away": "Hapoel Umm al-Fahm",
+      "sent_at": "2026-12-04T13:24:38.576124+00:00",
+      "baseline": 4,
       "market": "goals"
     }
   ],
@@ -472,14 +483,14 @@
       "timestamp": "2026-12-04T13:24:36.370091+00:00"
     },
     "cmu74jkgap354qu07pbxk7hle": {
-      "minute": 62,
+      "minute": 68,
       "home_score": 1,
-      "away_score": 2,
-      "shots": 13.0,
-      "on_target": 5.0,
-      "dangerous": 73.0,
+      "away_score": 3,
+      "shots": 15.0,
+      "on_target": 6.0,
+      "dangerous": 81.0,
       "corners": 7.0,
-      "timestamp": "2026-12-04T13:18:29.968263+00:00"
+      "timestamp": "2026-12-04T13:24:38.028000+00:00"
     },
     "cmt71qwddsqtmt1074v19zecw": {
       "minute": 65,
