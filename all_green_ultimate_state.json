@@ -128,7 +128,8 @@
       "cmuwa6mope4riti07d7vcuyhu",
       "cmwcuqubbuqf3s1072teaekwb",
       "cmu74jwv8p73oqu07gugffu1j",
-      "cmu74jcw9p0nfqu07cc3abeco"
+      "cmu74jcw9p0nfqu07cc3abeco",
+      "cmx31go87vjxup8085vtzul2o"
     ]
   },
   "pending": [
@@ -161,6 +162,16 @@
       "sent_at": "2026-12-04T20:20:49.546658+00:00",
       "baseline": 1,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmx31go87vjxup8085vtzul2o",
+      "home_id": "cmr7uq18u951lrx06repuui2l",
+      "home": "Envigado FC",
+      "away": "Real Cartagena",
+      "sent_at": "2026-12-04T22:42:00.562837+00:00",
+      "baseline": 1,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -515,14 +526,14 @@
       "timestamp": "2026-12-04T21:16:39.062595+00:00"
     },
     "cmx31go87vjxup8085vtzul2o": {
-      "minute": 71,
+      "minute": 82,
       "home_score": 1,
       "away_score": 0,
-      "shots": 12.0,
-      "on_target": 3.0,
-      "dangerous": 132.0,
+      "shots": 17.0,
+      "on_target": 5.0,
+      "dangerous": 153.0,
       "corners": 9.0,
-      "timestamp": "2026-12-04T22:30:39.350012+00:00"
+      "timestamp": "2026-12-04T22:41:59.998796+00:00"
     }
   }
 }
