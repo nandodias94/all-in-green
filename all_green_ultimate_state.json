@@ -58,7 +58,8 @@
       "cmwjzx7zw52fhod089f4oxh58",
       "cmuwa6mope4riti07d7vcuyhu",
       "cmu74i9oeooapqu07bho2uoie",
-      "cmu74jhi9p2alqu071am6dfgn"
+      "cmu74jhi9p2alqu071am6dfgn",
+      "cmu74jhxep2elqu07oadwo6k9"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -127,66 +128,6 @@
   "pending": [
     {
       "engine": "OG",
-      "fid": "cmuwa6mowe4rqti07ao04ib1z",
-      "home_id": "cmrib5gsyfintlb07ceexom6m",
-      "home": "Emirates",
-      "away": "Al Arabi",
-      "sent_at": "2026-12-04T13:18:24.864328+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmuwa6mowe4rqti07ao04ib1z",
-      "home_id": "cmrib5gsyfintlb07ceexom6m",
-      "home": "Emirates",
-      "away": "Al Arabi",
-      "sent_at": "2026-12-04T13:24:27.295062+00:00",
-      "baseline": 1,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jitdp2oqqu07h89izw3m",
-      "home_id": "cmri6uv8ge5malb07uya3frxg",
-      "home": "Uskok Klis",
-      "away": "Radnik Križevci",
-      "sent_at": "2026-12-04T13:24:32.516470+00:00",
-      "baseline": 3,
-      "market": "goals"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmwjzx7zw52fhod089f4oxh58",
-      "home_id": "cmrjf0ql993xmt507dug1ughj",
-      "home": "Al Shahaniya",
-      "away": "Al Gharafa",
-      "sent_at": "2026-12-04T13:51:56.259298+00:00",
-      "baseline": 2,
-      "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmuwa6mope4riti07d7vcuyhu",
-      "home_id": "cmrib5gsgfinjlb07358s6hag",
-      "home": "Al Hamriyah",
-      "away": "Al Jazira Al Hamra",
-      "sent_at": "2026-12-04T13:51:58.088169+00:00",
-      "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmuwa6mope4riti07d7vcuyhu",
-      "home_id": "cmrib5gsgfinjlb07358s6hag",
-      "home": "Al Hamriyah",
-      "away": "Al Jazira Al Hamra",
-      "sent_at": "2026-12-04T13:51:59.665169+00:00",
-      "baseline": 2,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
       "fid": "cmu74i9oeooapqu07bho2uoie",
       "home_id": "cmr7be2nz0ql1rx06hzhrsjxw",
       "home": "Al Nassr",
@@ -202,6 +143,16 @@
       "home": "Liefering",
       "away": "Amstetten",
       "sent_at": "2026-12-04T18:57:02.507846+00:00",
+      "baseline": 1,
+      "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jhxep2elqu07oadwo6k9",
+      "home_id": "cmr7fpx432yc3rx06wk1f7pqf",
+      "home": "Nottingham Forest U21",
+      "away": "Peterborough United U21",
+      "sent_at": "2026-12-04T20:20:49.546658+00:00",
       "baseline": 1,
       "market": "golos"
     }
@@ -506,6 +457,36 @@
         7,
         6
       ]
+    },
+    "cmr7fpx432yc3rx06wk1f7pqf": {
+      "timestamp": "2026-12-04T20:20:48.932029+00:00",
+      "totals": [
+        4,
+        4,
+        5,
+        3,
+        4,
+        7,
+        5,
+        1,
+        5,
+        6
+      ]
+    },
+    "cmr7k1ah7543prx06h6qy48kt": {
+      "timestamp": "2026-12-04T20:20:49.140691+00:00",
+      "totals": [
+        3,
+        6,
+        2,
+        1,
+        2,
+        9,
+        4,
+        4,
+        6,
+        1
+      ]
     }
   },
   "record": {
@@ -536,13 +517,13 @@
     "OG": {
       "green": 14,
       "red": 0,
-      "void": 10,
+      "void": 13,
       "fast_green": 0
     },
     "CHAT": {
       "green": 29,
       "red": 16,
-      "void": 13,
+      "void": 16,
       "fast_green": 0
     }
   },
@@ -596,6 +577,56 @@
       "dangerous": 67.0,
       "corners": 9.0,
       "timestamp": "2026-12-04T18:57:03.971925+00:00"
+    },
+    "cmu74jwv8p73oqu07gugffu1j": {
+      "minute": 35,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 12.0,
+      "on_target": 4.0,
+      "dangerous": 36.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-04T20:20:46.359891+00:00"
+    },
+    "cmwcuqubbuqf3s1072teaekwb": {
+      "minute": 35,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 59.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-04T20:20:47.303964+00:00"
+    },
+    "cmu74jwhap70lqu07l73dmme9": {
+      "minute": 45,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 16.0,
+      "on_target": 5.0,
+      "dangerous": 70.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-04T20:20:47.729828+00:00"
+    },
+    "cmu74jnpdp485qu07x1xvv46u": {
+      "minute": 49,
+      "home_score": 3,
+      "away_score": 1,
+      "shots": 16.0,
+      "on_target": 11.0,
+      "dangerous": 77.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-04T20:20:48.084294+00:00"
+    },
+    "cmu74jhxep2elqu07oadwo6k9": {
+      "minute": 62,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 15.0,
+      "on_target": 8.0,
+      "dangerous": 69.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-04T20:20:48.688528+00:00"
     }
   }
 }
