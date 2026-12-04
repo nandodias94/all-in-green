@@ -110,7 +110,8 @@
       "cmu74jfinp1q2qu071xikjpu9",
       "cmu74jgx8p24lqu07g8bg6scm",
       "cmu74jie0p2kaqu07lyhop9om",
-      "cmu74jgxbp24nqu0776zr5s2d"
+      "cmu74jgxbp24nqu0776zr5s2d",
+      "cmuwa6mowe4rqti07ao04ib1z"
     ]
   },
   "pending": [
@@ -165,14 +166,14 @@
       "market": "golos"
     },
     {
-      "engine": "OG",
-      "fid": "cmu74jitdp2oqqu07h89izw3m",
-      "home_id": "cmri6uv8ge5malb07uya3frxg",
-      "home": "Uskok Klis",
-      "away": "Radnik Križevci",
-      "sent_at": "2026-12-04T13:18:31.216982+00:00",
+      "engine": "CHAT",
+      "fid": "cmuwa6mowe4rqti07ao04ib1z",
+      "home_id": "cmrib5gsyfintlb07ceexom6m",
+      "home": "Emirates",
+      "away": "Al Arabi",
+      "sent_at": "2026-12-04T13:24:27.295062+00:00",
       "baseline": 1,
-      "market": "golos"
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -383,7 +384,7 @@
       "fast_green": 1
     },
     "OG": {
-      "green": 12,
+      "green": 13,
       "red": 0,
       "void": 8,
       "fast_green": 0
@@ -397,14 +398,14 @@
   },
   "live_snapshots": {
     "cmuwa6mowe4rqti07ao04ib1z": {
-      "minute": 37,
+      "minute": 43,
       "home_score": 1,
       "away_score": 0,
-      "shots": 18.0,
-      "on_target": 8.0,
-      "dangerous": 56.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-04T13:18:24.056531+00:00"
+      "shots": 19.0,
+      "on_target": 9.0,
+      "dangerous": 64.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-04T13:24:26.806336+00:00"
     },
     "cmu74jgzbp259qu07c625rvat": {
       "minute": 57,
@@ -465,6 +466,16 @@
       "dangerous": 94.0,
       "corners": 11.0,
       "timestamp": "2026-12-04T13:18:30.515966+00:00"
+    },
+    "cmuwa6mope4riti07d7vcuyhu": {
+      "minute": 44,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 10.0,
+      "on_target": 4.0,
+      "dangerous": 60.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-04T13:24:26.598564+00:00"
     }
   }
 }
