@@ -525,16 +525,6 @@
       "corners": 8.0,
       "timestamp": "2026-12-04T13:24:36.370091+00:00"
     },
-    "cmu74jkgap354qu07pbxk7hle": {
-      "minute": 68,
-      "home_score": 1,
-      "away_score": 3,
-      "shots": 15.0,
-      "on_target": 6.0,
-      "dangerous": 81.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-04T13:24:38.028000+00:00"
-    },
     "cmt71qwddsqtmt1074v19zecw": {
       "minute": 65,
       "home_score": 1,
@@ -544,26 +534,6 @@
       "dangerous": 51.0,
       "corners": 5.0,
       "timestamp": "2026-12-04T13:24:31.828698+00:00"
-    },
-    "cmu74jnsbp49rqu076e97c0zg": {
-      "minute": 71,
-      "home_score": 1,
-      "away_score": 2,
-      "shots": 14.0,
-      "on_target": 5.0,
-      "dangerous": 99.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-04T13:24:30.209041+00:00"
-    },
-    "cmu74jitdp2oqqu07h89izw3m": {
-      "minute": 66,
-      "home_score": 2,
-      "away_score": 1,
-      "shots": 21.0,
-      "on_target": 9.0,
-      "dangerous": 98.0,
-      "corners": 12.0,
-      "timestamp": "2026-12-04T13:24:32.048523+00:00"
     },
     "cmuwa6mope4riti07d7vcuyhu": {
       "minute": 51,
@@ -604,6 +574,36 @@
       "dangerous": 55.0,
       "corners": 6.0,
       "timestamp": "2026-12-04T13:51:57.470845+00:00"
+    },
+    "cmu74jh24p26pqu071yddg3oo": {
+      "minute": 54,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 3.0,
+      "dangerous": 75.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-04T13:52:01.294392+00:00"
+    },
+    "cmu74jh1vp26hqu078jq0cmoo": {
+      "minute": 50,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 50.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-04T13:52:01.458271+00:00"
+    },
+    "cmv6gumx7tukoo20805scsbm6": {
+      "minute": 81,
+      "home_score": 3,
+      "away_score": 1,
+      "shots": 24.0,
+      "on_target": 5.0,
+      "dangerous": 120.0,
+      "corners": 12.0,
+      "timestamp": "2026-12-04T13:52:02.446218+00:00"
     }
   }
 }
