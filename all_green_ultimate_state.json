@@ -516,14 +516,14 @@
   },
   "live_snapshots": {
     "cmwwuv686umayp808ly99jvyb": {
-      "minute": 57,
+      "minute": 58,
       "home_score": 2,
       "away_score": 1,
       "shots": 12.0,
       "on_target": 6.0,
-      "dangerous": 62.0,
-      "corners": 4.0,
-      "timestamp": "2026-12-04T23:15:28.798890+00:00"
+      "dangerous": 63.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-04T23:16:39.052118+00:00"
     }
   }
 }
