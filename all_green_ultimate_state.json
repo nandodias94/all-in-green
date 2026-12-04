@@ -113,7 +113,8 @@
       "cmu74jgxbp24nqu0776zr5s2d",
       "cmuwa6mowe4rqti07ao04ib1z",
       "cmu74jnsbp49rqu076e97c0zg",
-      "cmu74jitdp2oqqu07h89izw3m"
+      "cmu74jitdp2oqqu07h89izw3m",
+      "cmu74jgzbp259qu07c625rvat"
     ]
   },
   "pending": [
@@ -195,6 +196,16 @@
       "away": "Radnik Križevci",
       "sent_at": "2026-12-04T13:24:32.516470+00:00",
       "baseline": 3,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jgzbp259qu07c625rvat",
+      "home_id": "cmrib6914ft1flb072ve0xbyp",
+      "home": "Rayong",
+      "away": "Sukhothai",
+      "sent_at": "2026-12-04T13:24:34.712154+00:00",
+      "baseline": 4,
       "market": "goals"
     }
   ],
@@ -430,14 +441,14 @@
       "timestamp": "2026-12-04T13:24:26.806336+00:00"
     },
     "cmu74jgzbp259qu07c625rvat": {
-      "minute": 57,
+      "minute": 64,
       "home_score": 3,
       "away_score": 1,
-      "shots": 15.0,
-      "on_target": 10.0,
-      "dangerous": 37.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-04T13:18:27.834434+00:00"
+      "shots": 18.0,
+      "on_target": 12.0,
+      "dangerous": 43.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-04T13:24:34.225235+00:00"
     },
     "cmu74jgzjp25dqu07vjlfmw2d": {
       "minute": 61,
