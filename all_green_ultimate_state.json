@@ -63,7 +63,8 @@
       "cmu74jhi9p2alqu071am6dfgn",
       "cmu74jhxep2elqu07oadwo6k9",
       "cmu74jhwip2dpqu078glze4ms",
-      "cmv6ch3leilkko20736fz31gj"
+      "cmv6ch3leilkko20736fz31gj",
+      "cmu74jicxp2jequ07schq8nnd"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -143,6 +144,16 @@
       "sent_at": "2026-12-05T09:38:56.127397+00:00",
       "baseline": 0,
       "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jicxp2jequ07schq8nnd",
+      "home_id": "cmri6v6n8e9n7lb07u8v5r2f5",
+      "home": "Dumbrăviţa",
+      "away": "Metalul Buzău",
+      "sent_at": "2026-12-05T09:38:58.654467+00:00",
+      "baseline": 0,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -174,6 +185,36 @@
         8,
         4,
         2
+      ]
+    },
+    "cmri6v6n8e9n7lb07u8v5r2f5": {
+      "timestamp": "2026-12-05T09:38:57.958942+00:00",
+      "totals": [
+        2,
+        3,
+        5,
+        1,
+        4,
+        3,
+        2,
+        4,
+        2,
+        2
+      ]
+    },
+    "cmri6v6ohe9o4lb07pjzluvpx": {
+      "timestamp": "2026-12-05T09:38:58.187914+00:00",
+      "totals": [
+        5,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        4
       ]
     }
   },
@@ -245,6 +286,16 @@
       "dangerous": 54.0,
       "corners": 2.0,
       "timestamp": "2026-12-05T09:38:55.219023+00:00"
+    },
+    "cmu74jicxp2jequ07schq8nnd": {
+      "minute": 38,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 11.0,
+      "on_target": 5.0,
+      "dangerous": 51.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-05T09:38:57.728767+00:00"
     }
   }
 }
