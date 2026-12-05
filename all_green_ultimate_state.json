@@ -450,6 +450,21 @@
         5,
         3
       ]
+    },
+    "cmrib691rft1plb07i64750z5": {
+      "timestamp": "2026-12-05T12:12:25.447051+00:00",
+      "totals": [
+        3,
+        3,
+        2,
+        1,
+        3,
+        3,
+        3,
+        1,
+        5,
+        1
+      ]
     }
   },
   "record": {
@@ -590,6 +605,26 @@
       "dangerous": 72.0,
       "corners": 5.0,
       "timestamp": "2026-12-05T12:12:22.124563+00:00"
+    },
+    "cmu74jueqp67pqu07993sb64j": {
+      "minute": 52,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 14.0,
+      "on_target": 4.0,
+      "dangerous": 38.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-05T12:12:24.672313+00:00"
+    },
+    "cmu74jip2p2n0qu07xqkif5t3": {
+      "minute": 55,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 18.0,
+      "on_target": 5.0,
+      "dangerous": 108.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-05T12:12:25.208530+00:00"
     }
   }
 }
