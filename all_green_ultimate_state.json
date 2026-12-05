@@ -354,16 +354,6 @@
     }
   },
   "live_snapshots": {
-    "cmu74jhztp2fjqu077bphwdw1": {
-      "minute": 46,
-      "home_score": 3,
-      "away_score": 2,
-      "shots": 42.0,
-      "on_target": 16.0,
-      "dangerous": 98.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-05T09:27:52.780997+00:00"
-    },
     "cmv6d93wznb0fo207gbugpjlw": {
       "minute": 36,
       "home_score": 0,
