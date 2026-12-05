@@ -30,7 +30,8 @@
       "cmu74jidvp2k6qu07mln65h31",
       "cmu74jwf3p6ztqu07cu3x828m",
       "cmu74jojup4hyqu07cy9s0etn",
-      "cmu74jiczp2jgqu074gtgj6a6"
+      "cmu74jiczp2jgqu074gtgj6a6",
+      "cmu74jicxp2jequ07schq8nnd"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -199,6 +200,16 @@
       "sent_at": "2026-12-05T10:42:47.763289+00:00",
       "baseline": 0,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74jicxp2jequ07schq8nnd",
+      "home_id": "cmri6v6n8e9n7lb07u8v5r2f5",
+      "home": "Dumbrăviţa",
+      "away": "Metalul Buzău",
+      "sent_at": "2026-12-05T10:42:49.339139+00:00",
+      "baseline": 13.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
