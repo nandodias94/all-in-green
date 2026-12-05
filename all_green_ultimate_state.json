@@ -314,16 +314,6 @@
       "sent_at": "2026-12-05T14:41:49.313767+00:00",
       "baseline": 0,
       "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jlaqp3esqu07a5vhs0kl",
-      "home_id": "cmr7o91b262smrx06croqonmt",
-      "home": "Venezia U19",
-      "away": "Pro Vercelli U19",
-      "sent_at": "2026-12-05T14:41:51.656952+00:00",
-      "baseline": 4,
-      "market": "goals"
     }
   ],
   "history_cache": {
@@ -870,7 +860,7 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 32,
+      "green": 33,
       "red": 17,
       "void": 17,
       "fast_green": 0
@@ -888,14 +878,14 @@
       "timestamp": "2026-12-05T14:41:47.239718+00:00"
     },
     "cmu74jvxop6ucqu072auh7qgt": {
-      "minute": 38,
+      "minute": 41,
       "home_score": 0,
       "away_score": 2,
-      "shots": 11.0,
-      "on_target": 3.0,
-      "dangerous": 40.0,
+      "shots": 14.0,
+      "on_target": 5.0,
+      "dangerous": 46.0,
       "corners": 2.0,
-      "timestamp": "2026-12-05T14:41:50.530190+00:00"
+      "timestamp": "2026-12-05T14:45:18.824693+00:00"
     },
     "cmu74jlaqp3esqu07a5vhs0kl": {
       "minute": 41,
@@ -908,24 +898,24 @@
       "timestamp": "2026-12-05T14:41:51.327464+00:00"
     },
     "cmu74jl89p3doqu07aaff89bf": {
-      "minute": 40,
+      "minute": 43,
       "home_score": 1,
       "away_score": 0,
       "shots": 10.0,
       "on_target": 4.0,
       "dangerous": 46.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-05T14:41:50.268417+00:00"
+      "corners": 8.0,
+      "timestamp": "2026-12-05T14:45:15.971502+00:00"
     },
     "cmu74jkwmp3a5qu076m2j2x0w": {
-      "minute": 39,
+      "minute": 42,
       "home_score": 1,
       "away_score": 1,
       "shots": 10.0,
       "on_target": 6.0,
-      "dangerous": 48.0,
+      "dangerous": 54.0,
       "corners": 2.0,
-      "timestamp": "2026-12-05T14:41:52.837708+00:00"
+      "timestamp": "2026-12-05T14:45:17.879933+00:00"
     },
     "cmu74jkwgp39zqu07qzqrznor": {
       "minute": 41,
@@ -938,24 +928,24 @@
       "timestamp": "2026-12-05T14:41:53.500625+00:00"
     },
     "cmu74jlmrp3jhqu07u0kfqadn": {
-      "minute": 36,
+      "minute": 39,
       "home_score": 3,
       "away_score": 2,
       "shots": 12.0,
       "on_target": 7.0,
-      "dangerous": 34.0,
+      "dangerous": 38.0,
       "corners": 4.0,
-      "timestamp": "2026-12-05T14:41:53.894431+00:00"
+      "timestamp": "2026-12-05T14:45:20.507069+00:00"
     },
     "cmu74jl87p3dmqu07oap687ji": {
-      "minute": 39,
-      "home_score": 1,
+      "minute": 42,
+      "home_score": 2,
       "away_score": 1,
       "shots": 12.0,
       "on_target": 3.0,
-      "dangerous": 39.0,
+      "dangerous": 40.0,
       "corners": 6.0,
-      "timestamp": "2026-12-05T14:41:54.020809+00:00"
+      "timestamp": "2026-12-05T14:45:20.751554+00:00"
     },
     "cmv6clomsj8w3o207eghfxw4v": {
       "minute": 41,
