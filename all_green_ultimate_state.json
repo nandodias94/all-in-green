@@ -75,7 +75,8 @@
       "cmu74jnaqp439qu07vzcwm7ux",
       "cmu74jk2jp31lqu0746stzgs7",
       "cmu74jtw2p5yhqu07vjuo5bp8",
-      "cmu74jkwmp3a5qu076m2j2x0w"
+      "cmu74jkwmp3a5qu076m2j2x0w",
+      "cmu74jkwnp3a7qu07hfrqv4l5"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -302,6 +303,16 @@
       "sent_at": "2026-12-05T14:41:47.570220+00:00",
       "baseline": 0,
       "market": "goals"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jkwnp3a7qu07hfrqv4l5",
+      "home_id": "cmr7qff0d7bmnrx06l2dbic24",
+      "home": "Sparta Rotterdam II",
+      "away": "Kloetinge",
+      "sent_at": "2026-12-05T14:41:49.313767+00:00",
+      "baseline": 0,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -782,6 +793,36 @@
         1,
         10,
         4,
+        6
+      ]
+    },
+    "cmr7qff0d7bmnrx06l2dbic24": {
+      "timestamp": "2026-12-05T14:41:48.706327+00:00",
+      "totals": [
+        3,
+        1,
+        4,
+        10,
+        6,
+        3,
+        5,
+        5,
+        3,
+        2
+      ]
+    },
+    "cmr7qeumj744xrx064cvbi06x": {
+      "timestamp": "2026-12-05T14:41:48.990425+00:00",
+      "totals": [
+        8,
+        5,
+        5,
+        5,
+        2,
+        4,
+        3,
+        6,
+        5,
         6
       ]
     }
