@@ -72,7 +72,8 @@
       "cmu74jiqhp2n4qu07sc8sfojw",
       "cmu74jlagp3eiqu070y7oxu8m",
       "cmu74jke5p34aqu072f6n6nwr",
-      "cmu74jnaqp439qu07vzcwm7ux"
+      "cmu74jnaqp439qu07vzcwm7ux",
+      "cmu74jk2jp31lqu0746stzgs7"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -244,6 +245,16 @@
       "away": "Lokomotiv Sofia 1929",
       "sent_at": "2026-12-05T13:40:39.707236+00:00",
       "baseline": 2,
+      "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jk2jp31lqu0746stzgs7",
+      "home_id": "cmri8ziijegzhlb073gyg77r4",
+      "home": "Maccabi Tel Aviv",
+      "away": "Ironi Tiberias",
+      "sent_at": "2026-12-05T13:40:43.883269+00:00",
+      "baseline": 1,
       "market": "golos"
     }
   ],
@@ -547,6 +558,36 @@
         2,
         4
       ]
+    },
+    "cmri8ziijegzhlb073gyg77r4": {
+      "timestamp": "2026-12-05T13:40:43.124297+00:00",
+      "totals": [
+        4,
+        4,
+        4,
+        5,
+        5,
+        8,
+        0,
+        0,
+        3,
+        2
+      ]
+    },
+    "cmri8zijneh01lb07dkj4w79n": {
+      "timestamp": "2026-12-05T13:40:43.339024+00:00",
+      "totals": [
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        5,
+        3,
+        3
+      ]
     }
   },
   "record": {
@@ -767,6 +808,16 @@
       "dangerous": 76.0,
       "corners": 3.0,
       "timestamp": "2026-12-05T13:40:38.879490+00:00"
+    },
+    "cmu74jk2jp31lqu0746stzgs7": {
+      "minute": 39,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 22.0,
+      "on_target": 7.0,
+      "dangerous": 67.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-05T13:40:42.835659+00:00"
     }
   }
 }
