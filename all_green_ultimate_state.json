@@ -151,7 +151,8 @@
       "cmu74jke5p34aqu072f6n6nwr",
       "cmx5s1903y2dcmp07l93jmpgc",
       "cmu74jkwnp3a7qu07hfrqv4l5",
-      "cmu74jlaqp3esqu07a5vhs0kl"
+      "cmu74jlaqp3esqu07a5vhs0kl",
+      "cmu74jvxop6ucqu072auh7qgt"
     ]
   },
   "pending": [
@@ -237,16 +238,6 @@
     },
     {
       "engine": "OG",
-      "fid": "cmu74jke5p34aqu072f6n6nwr",
-      "home_id": "cmr79jkwd08bfrx06frzpfyz7",
-      "home": "Verl",
-      "away": "Ingolstadt",
-      "sent_at": "2026-12-05T13:40:36.190708+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
       "fid": "cmu74jnaqp439qu07vzcwm7ux",
       "home_id": "cmri0gzr0bwualb072i3ilbz5",
       "home": "CSKA 1948 Sofia",
@@ -273,16 +264,6 @@
       "away": "Kamuzu Barracks",
       "sent_at": "2026-12-05T13:47:34.539146+00:00",
       "baseline": 2,
-      "market": "goals"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jke5p34aqu072f6n6nwr",
-      "home_id": "cmr79jkwd08bfrx06frzpfyz7",
-      "home": "Verl",
-      "away": "Ingolstadt",
-      "sent_at": "2026-12-05T13:47:37.128450+00:00",
-      "baseline": 1,
       "market": "goals"
     },
     {
@@ -314,6 +295,16 @@
       "sent_at": "2026-12-05T14:41:49.313767+00:00",
       "baseline": 0,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jvxop6ucqu072auh7qgt",
+      "home_id": "cmrib61jufq48lb07gomlke8m",
+      "home": "Spartak Subotica",
+      "away": "Jedinstvo Ub",
+      "sent_at": "2026-12-05T14:48:56.062311+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -854,13 +845,13 @@
       "fast_green": 1
     },
     "OG": {
-      "green": 18,
+      "green": 19,
       "red": 0,
       "void": 16,
       "fast_green": 0
     },
     "CHAT": {
-      "green": 33,
+      "green": 34,
       "red": 17,
       "void": 17,
       "fast_green": 0
@@ -878,14 +869,14 @@
       "timestamp": "2026-12-05T14:41:47.239718+00:00"
     },
     "cmu74jvxop6ucqu072auh7qgt": {
-      "minute": 42,
+      "minute": 45,
       "home_score": 0,
       "away_score": 2,
-      "shots": 14.0,
-      "on_target": 5.0,
-      "dangerous": 46.0,
+      "shots": 16.0,
+      "on_target": 7.0,
+      "dangerous": 49.0,
       "corners": 2.0,
-      "timestamp": "2026-12-05T14:46:08.764759+00:00"
+      "timestamp": "2026-12-05T14:48:55.721129+00:00"
     },
     "cmu74jlaqp3esqu07a5vhs0kl": {
       "minute": 41,
@@ -923,9 +914,9 @@
       "away_score": 0,
       "shots": 11.0,
       "on_target": 5.0,
-      "dangerous": 39.0,
+      "dangerous": 42.0,
       "corners": 4.0,
-      "timestamp": "2026-12-05T14:46:08.040626+00:00"
+      "timestamp": "2026-12-05T14:48:55.143401+00:00"
     },
     "cmu74jlmrp3jhqu07u0kfqadn": {
       "minute": 39,
