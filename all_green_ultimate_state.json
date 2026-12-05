@@ -741,44 +741,44 @@
       "timestamp": "2026-12-05T13:40:37.771861+00:00"
     },
     "cmx02ankufazap808qb3mhoj8": {
-      "minute": 38,
+      "minute": 42,
       "home_score": 1,
       "away_score": 1,
-      "shots": 9.0,
+      "shots": 10.0,
       "on_target": 4.0,
-      "dangerous": 40.0,
+      "dangerous": 44.0,
       "corners": 2.0,
-      "timestamp": "2026-12-05T13:40:38.370367+00:00"
+      "timestamp": "2026-12-05T13:43:44.152939+00:00"
     },
     "cmu74jnaqp439qu07vzcwm7ux": {
-      "minute": 39,
+      "minute": 42,
       "home_score": 1,
       "away_score": 1,
-      "shots": 13.0,
+      "shots": 14.0,
       "on_target": 5.0,
-      "dangerous": 76.0,
+      "dangerous": 80.0,
       "corners": 3.0,
-      "timestamp": "2026-12-05T13:40:38.879490+00:00"
+      "timestamp": "2026-12-05T13:43:44.316260+00:00"
     },
     "cmu74jk2jp31lqu0746stzgs7": {
-      "minute": 39,
+      "minute": 42,
       "home_score": 1,
       "away_score": 0,
       "shots": 22.0,
       "on_target": 7.0,
       "dangerous": 67.0,
       "corners": 6.0,
-      "timestamp": "2026-12-05T13:40:42.835659+00:00"
+      "timestamp": "2026-12-05T13:43:41.997441+00:00"
     },
     "cmu74jkivp368qu07m3o216i7": {
-      "minute": 36,
-      "home_score": 0,
+      "minute": 39,
+      "home_score": 1,
       "away_score": 1,
       "shots": 13.0,
       "on_target": 7.0,
-      "dangerous": 44.0,
+      "dangerous": 48.0,
       "corners": 1.0,
-      "timestamp": "2026-12-05T13:40:46.150516+00:00"
+      "timestamp": "2026-12-05T13:43:43.339976+00:00"
     },
     "cmu74jtw2p5yhqu07vjuo5bp8": {
       "minute": 43,
@@ -789,6 +789,26 @@
       "dangerous": 45.0,
       "corners": 6.0,
       "timestamp": "2026-12-05T13:43:37.006363+00:00"
+    },
+    "cmx5s1903y2dcmp07l93jmpgc": {
+      "minute": 43,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 16.0,
+      "on_target": 7.0,
+      "dangerous": 56.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-05T13:43:41.035279+00:00"
+    },
+    "cmx02ankpfaz6p8083k2bs5q4": {
+      "minute": 39,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 3.0,
+      "dangerous": 36.0,
+      "corners": 2.0,
+      "timestamp": "2026-12-05T13:43:43.175743+00:00"
     }
   }
 }
