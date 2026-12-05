@@ -29,7 +29,8 @@
       "cmwmn25pt67g3od081c6y7n2v",
       "cmu74jidvp2k6qu07mln65h31",
       "cmu74jwf3p6ztqu07cu3x828m",
-      "cmu74jojup4hyqu07cy9s0etn"
+      "cmu74jojup4hyqu07cy9s0etn",
+      "cmu74jiczp2jgqu074gtgj6a6"
     ],
     "OG": [
       "cmu74jgg0p1zhqu07wjscm5ey",
@@ -177,6 +178,16 @@
       "sent_at": "2026-12-05T10:42:39.324595+00:00",
       "baseline": 2,
       "market": "goals"
+    },
+    {
+      "engine": "CN",
+      "fid": "cmu74jiczp2jgqu074gtgj6a6",
+      "home_id": "cmri6v6pte9p6lb07rk96ry11",
+      "home": "CSM Reşiţa",
+      "away": "CS Dinamo București",
+      "sent_at": "2026-12-05T10:42:45.848023+00:00",
+      "baseline": 7.0,
+      "market": "cantos"
     }
   ],
   "history_cache": {
@@ -434,6 +445,26 @@
       "dangerous": 71.0,
       "corners": 7.0,
       "timestamp": "2026-12-05T09:39:04.671053+00:00"
+    },
+    "cmu74jte3p5tzqu07bdlw7gey": {
+      "minute": 41,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 11.0,
+      "on_target": 5.0,
+      "dangerous": 37.0,
+      "corners": 2.0,
+      "timestamp": "2026-12-05T10:42:44.570830+00:00"
+    },
+    "cmu74jiczp2jgqu074gtgj6a6": {
+      "minute": 83,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 7.0,
+      "dangerous": 110.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-05T10:42:45.397930+00:00"
     }
   }
 }
