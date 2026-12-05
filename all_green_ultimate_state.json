@@ -73,7 +73,8 @@
       "cmu74jlagp3eiqu070y7oxu8m",
       "cmu74jke5p34aqu072f6n6nwr",
       "cmu74jnaqp439qu07vzcwm7ux",
-      "cmu74jk2jp31lqu0746stzgs7"
+      "cmu74jk2jp31lqu0746stzgs7",
+      "cmu74jtw2p5yhqu07vjuo5bp8"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -255,6 +256,16 @@
       "away": "Ironi Tiberias",
       "sent_at": "2026-12-05T13:40:43.883269+00:00",
       "baseline": 1,
+      "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jtw2p5yhqu07vjuo5bp8",
+      "home_id": "cmr7m55rl5eejrx062tzrza9u",
+      "home": "Racing de Santander",
+      "away": "Deportivo de La Coruña",
+      "sent_at": "2026-12-05T13:43:37.909087+00:00",
+      "baseline": 2,
       "market": "golos"
     }
   ],
@@ -618,6 +629,36 @@
         5,
         2
       ]
+    },
+    "cmr7m55rl5eejrx062tzrza9u": {
+      "timestamp": "2026-12-05T13:43:37.240233+00:00",
+      "totals": [
+        4,
+        4,
+        5,
+        3,
+        3,
+        5,
+        9,
+        3,
+        5,
+        5
+      ]
+    },
+    "cmr7m55r25ee5rx06izw186sh": {
+      "timestamp": "2026-12-05T13:43:37.523732+00:00",
+      "totals": [
+        5,
+        6,
+        4,
+        0,
+        3,
+        4,
+        1,
+        2,
+        5,
+        4
+      ]
     }
   },
   "record": {
@@ -738,6 +779,16 @@
       "dangerous": 44.0,
       "corners": 1.0,
       "timestamp": "2026-12-05T13:40:46.150516+00:00"
+    },
+    "cmu74jtw2p5yhqu07vjuo5bp8": {
+      "minute": 43,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 17.0,
+      "on_target": 6.0,
+      "dangerous": 45.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-05T13:43:37.006363+00:00"
     }
   }
 }
