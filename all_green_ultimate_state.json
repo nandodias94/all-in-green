@@ -135,7 +135,8 @@
       "cmu74jwv8p73oqu07gugffu1j",
       "cmu74jcw9p0nfqu07cc3abeco",
       "cmx31go87vjxup8085vtzul2o",
-      "cmv6d93wznb0fo207gbugpjlw"
+      "cmv6d93wznb0fo207gbugpjlw",
+      "cmu74jicxp2jequ07schq8nnd"
     ]
   },
   "pending": [
@@ -188,6 +189,16 @@
       "sent_at": "2026-12-05T10:42:45.848023+00:00",
       "baseline": 7.0,
       "market": "cantos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jicxp2jequ07schq8nnd",
+      "home_id": "cmri6v6n8e9n7lb07u8v5r2f5",
+      "home": "Dumbrăviţa",
+      "away": "Metalul Buzău",
+      "sent_at": "2026-12-05T10:42:47.763289+00:00",
+      "baseline": 0,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -387,14 +398,14 @@
       "timestamp": "2026-12-05T09:38:55.219023+00:00"
     },
     "cmu74jicxp2jequ07schq8nnd": {
-      "minute": 38,
+      "minute": 86,
       "home_score": 0,
       "away_score": 0,
-      "shots": 11.0,
+      "shots": 20.0,
       "on_target": 5.0,
-      "dangerous": 51.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-05T09:38:57.728767+00:00"
+      "dangerous": 121.0,
+      "corners": 13.0,
+      "timestamp": "2026-12-05T10:42:47.318482+00:00"
     },
     "cmu74jicvp2jcqu07rlu9k5t2": {
       "minute": 36,
