@@ -69,7 +69,8 @@
       "cmu74jicxp2jequ07schq8nnd",
       "cmu74jicvp2jcqu07rlu9k5t2",
       "cmx1m0wab5t97p808u78yvnb8",
-      "cmu74jiqhp2n4qu07sc8sfojw"
+      "cmu74jiqhp2n4qu07sc8sfojw",
+      "cmu74jlagp3eiqu070y7oxu8m"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -211,6 +212,16 @@
       "away": "Visakha",
       "sent_at": "2026-12-05T12:12:19.848329+00:00",
       "baseline": 2,
+      "market": "golos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jlagp3eiqu070y7oxu8m",
+      "home_id": "cmr7o91af62s4rx06b1y37nbr",
+      "home": "Palermo U19",
+      "away": "Ascoli U19",
+      "sent_at": "2026-12-05T12:12:22.903863+00:00",
+      "baseline": 0,
       "market": "golos"
     }
   ],
@@ -409,6 +420,36 @@
         3,
         2
       ]
+    },
+    "cmr7o91af62s4rx06b1y37nbr": {
+      "timestamp": "2026-12-05T12:12:22.323097+00:00",
+      "totals": [
+        1,
+        4,
+        0,
+        4,
+        3,
+        1,
+        4,
+        1,
+        4,
+        2
+      ]
+    },
+    "cmr7o91b962srrx0651eos2b4": {
+      "timestamp": "2026-12-05T12:12:22.536019+00:00",
+      "totals": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        5,
+        7,
+        2,
+        5,
+        3
+      ]
     }
   },
   "record": {
@@ -529,6 +570,26 @@
       "dangerous": 83.0,
       "corners": 7.0,
       "timestamp": "2026-12-05T12:12:18.921571+00:00"
+    },
+    "cmu74jv1pp6k4qu07dawbta30": {
+      "minute": 54,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 14.0,
+      "on_target": 4.0,
+      "dangerous": 104.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-05T12:12:21.607371+00:00"
+    },
+    "cmu74jlagp3eiqu070y7oxu8m": {
+      "minute": 54,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 15.0,
+      "on_target": 8.0,
+      "dangerous": 72.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-05T12:12:22.124563+00:00"
     }
   }
 }
