@@ -132,259 +132,8 @@
       "cmx31go87vjxup8085vtzul2o"
     ]
   },
-  "pending": [
-    {
-      "engine": "OG",
-      "fid": "cmu74i9oeooapqu07bho2uoie",
-      "home_id": "cmr7be2nz0ql1rx06hzhrsjxw",
-      "home": "Al Nassr",
-      "away": "Al-Qadsiah",
-      "sent_at": "2026-12-04T18:56:59.837942+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmu74jhi9p2alqu071am6dfgn",
-      "home_id": "cmr7hulr63pkirx06htr7nomi",
-      "home": "Liefering",
-      "away": "Amstetten",
-      "sent_at": "2026-12-04T18:57:02.507846+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "OG",
-      "fid": "cmu74jhxep2elqu07oadwo6k9",
-      "home_id": "cmr7fpx432yc3rx06wk1f7pqf",
-      "home": "Nottingham Forest U21",
-      "away": "Peterborough United U21",
-      "sent_at": "2026-12-04T20:20:49.546658+00:00",
-      "baseline": 1,
-      "market": "golos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmx31go87vjxup8085vtzul2o",
-      "home_id": "cmr7uq18u951lrx06repuui2l",
-      "home": "Envigado FC",
-      "away": "Real Cartagena",
-      "sent_at": "2026-12-04T22:42:00.562837+00:00",
-      "baseline": 1,
-      "market": "goals"
-    }
-  ],
+  "pending": [],
   "history_cache": {
-    "cmrib5gsyfintlb07ceexom6m": {
-      "timestamp": "2026-12-04T13:18:24.287850+00:00",
-      "totals": [
-        3,
-        1,
-        3,
-        3,
-        5,
-        4,
-        1,
-        1,
-        4,
-        3
-      ]
-    },
-    "cmrib5gsbfinhlb077ijaf0kw": {
-      "timestamp": "2026-12-04T13:18:24.482003+00:00",
-      "totals": [
-        5,
-        2,
-        3,
-        2,
-        5,
-        5,
-        2,
-        3,
-        5,
-        7
-      ]
-    },
-    "cmr7bfaq51679rx068ixej9cj": {
-      "timestamp": "2026-12-04T13:18:28.341212+00:00",
-      "totals": [
-        3,
-        1,
-        4,
-        2,
-        4,
-        3,
-        4,
-        4,
-        1,
-        4
-      ]
-    },
-    "cmr7qggvx7lc2rx061y4ujqip": {
-      "timestamp": "2026-12-04T13:18:28.577976+00:00",
-      "totals": [
-        4,
-        1,
-        1,
-        4,
-        1,
-        6,
-        2,
-        3,
-        4,
-        2
-      ]
-    },
-    "cmri6uv8ge5malb07uya3frxg": {
-      "timestamp": "2026-12-04T13:18:30.701351+00:00",
-      "totals": [
-        0,
-        5,
-        2,
-        1,
-        4,
-        1,
-        4,
-        2,
-        5,
-        5
-      ]
-    },
-    "cmri6uo3we331lb07ytdgxbyw": {
-      "timestamp": "2026-12-04T13:18:30.888071+00:00",
-      "totals": [
-        4,
-        2,
-        1,
-        2,
-        2,
-        2,
-        4,
-        2,
-        1,
-        4
-      ]
-    },
-    "cmrjf0ql993xmt507dug1ughj": {
-      "timestamp": "2026-12-04T13:51:55.568613+00:00",
-      "totals": [
-        4,
-        8,
-        3,
-        3,
-        4,
-        4,
-        1,
-        3,
-        2,
-        2
-      ]
-    },
-    "cmr7be2og0ql9rx068q06zphc": {
-      "timestamp": "2026-12-04T13:51:55.918929+00:00",
-      "totals": [
-        2,
-        3,
-        5,
-        3,
-        5,
-        2,
-        3,
-        3,
-        6,
-        3
-      ]
-    },
-    "cmrib5gsgfinjlb07358s6hag": {
-      "timestamp": "2026-12-04T13:51:59.158341+00:00",
-      "totals": [
-        2,
-        1,
-        2,
-        3,
-        3,
-        4,
-        2,
-        3,
-        1,
-        4
-      ]
-    },
-    "cmrib5gsvfinrlb07n5ly7z57": {
-      "timestamp": "2026-12-04T13:51:59.320070+00:00",
-      "totals": [
-        3,
-        5,
-        4,
-        1,
-        2,
-        4,
-        2,
-        0,
-        6,
-        4
-      ]
-    },
-    "cmr7be2nz0ql1rx06hzhrsjxw": {
-      "timestamp": "2026-12-04T18:56:58.967770+00:00",
-      "totals": [
-        1,
-        3,
-        4,
-        8,
-        8,
-        4,
-        1,
-        4,
-        3,
-        4
-      ]
-    },
-    "cmr7wtnsw9gbqrx068u0da4p7": {
-      "timestamp": "2026-12-04T18:56:59.241377+00:00",
-      "totals": [
-        2,
-        6,
-        5,
-        6,
-        2,
-        5,
-        1,
-        3,
-        2,
-        5
-      ]
-    },
-    "cmr7hulr63pkirx06htr7nomi": {
-      "timestamp": "2026-12-04T18:57:01.615902+00:00",
-      "totals": [
-        3,
-        3,
-        5,
-        3,
-        4,
-        5,
-        4,
-        1,
-        4,
-        4
-      ]
-    },
-    "cmr7hulrm3pkprx068v6kf7sk": {
-      "timestamp": "2026-12-04T18:57:01.925663+00:00",
-      "totals": [
-        1,
-        2,
-        5,
-        3,
-        5,
-        0,
-        2,
-        6,
-        7,
-        6
-      ]
-    },
     "cmr7fpx432yc3rx06wk1f7pqf": {
       "timestamp": "2026-12-04T20:20:48.932029+00:00",
       "totals": [
@@ -504,26 +253,26 @@
     "OG": {
       "green": 15,
       "red": 0,
-      "void": 13,
+      "void": 16,
       "fast_green": 0
     },
     "CHAT": {
       "green": 31,
       "red": 17,
-      "void": 16,
+      "void": 17,
       "fast_green": 0
     }
   },
   "live_snapshots": {
-    "cmwwuv686umayp808ly99jvyb": {
-      "minute": 58,
-      "home_score": 2,
-      "away_score": 1,
-      "shots": 12.0,
-      "on_target": 6.0,
-      "dangerous": 63.0,
-      "corners": 5.0,
-      "timestamp": "2026-12-04T23:16:39.052118+00:00"
+    "cmu74jhztp2fjqu077bphwdw1": {
+      "minute": 46,
+      "home_score": 3,
+      "away_score": 2,
+      "shots": 42.0,
+      "on_target": 16.0,
+      "dangerous": 98.0,
+      "corners": 8.0,
+      "timestamp": "2026-12-05T08:13:06.691085+00:00"
     }
   }
 }
