@@ -146,7 +146,8 @@
       "cmu74jicxp2jequ07schq8nnd",
       "cmu74jirap2nyqu076deh2c20",
       "cmu74jjjep2vequ072wsyggty",
-      "cmu74jke5p34aqu072f6n6nwr"
+      "cmu74jke5p34aqu072f6n6nwr",
+      "cmx5s1903y2dcmp07l93jmpgc"
     ]
   },
   "pending": [
@@ -288,6 +289,16 @@
       "away": "Ingolstadt",
       "sent_at": "2026-12-05T13:47:37.128450+00:00",
       "baseline": 1,
+      "market": "goals"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmx5s1903y2dcmp07l93jmpgc",
+      "home_id": "cmr7becli0ub6rx06qo1r03jp",
+      "home": "Singida Black Stars",
+      "away": "Belouizdad",
+      "sent_at": "2026-12-05T13:47:39.983393+00:00",
+      "baseline": 2,
       "market": "goals"
     }
   ],
@@ -873,14 +884,14 @@
       "timestamp": "2026-12-05T13:45:25.139934+00:00"
     },
     "cmx5s1903y2dcmp07l93jmpgc": {
-      "minute": 44,
+      "minute": 45,
       "home_score": 2,
       "away_score": 0,
-      "shots": 16.0,
-      "on_target": 7.0,
-      "dangerous": 56.0,
+      "shots": 19.0,
+      "on_target": 9.0,
+      "dangerous": 59.0,
       "corners": 3.0,
-      "timestamp": "2026-12-05T13:45:24.946997+00:00"
+      "timestamp": "2026-12-05T13:47:39.615045+00:00"
     },
     "cmx02ankpfaz6p8083k2bs5q4": {
       "minute": 40,
