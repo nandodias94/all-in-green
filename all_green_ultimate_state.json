@@ -68,7 +68,8 @@
       "cmv6ch3leilkko20736fz31gj",
       "cmu74jicxp2jequ07schq8nnd",
       "cmu74jicvp2jcqu07rlu9k5t2",
-      "cmx1m0wab5t97p808u78yvnb8"
+      "cmx1m0wab5t97p808u78yvnb8",
+      "cmu74jiqhp2n4qu07sc8sfojw"
     ],
     "CHAT": [
       "cmtlehl2mmhx4lh06ddxz1i0g",
@@ -201,6 +202,16 @@
       "sent_at": "2026-12-05T10:42:49.339139+00:00",
       "baseline": 13.0,
       "market": "cantos"
+    },
+    {
+      "engine": "OG",
+      "fid": "cmu74jiqhp2n4qu07sc8sfojw",
+      "home_id": "cmrjf1dkl9btqt507zpqxe4gx",
+      "home": "NagaWorld FC",
+      "away": "Visakha",
+      "sent_at": "2026-12-05T12:12:19.848329+00:00",
+      "baseline": 2,
+      "market": "golos"
     }
   ],
   "history_cache": {
@@ -338,6 +349,66 @@
         1,
         0
       ]
+    },
+    "cmri4ptdldaemlb07x2q2nzjn": {
+      "timestamp": "2026-12-05T12:12:14.744587+00:00",
+      "totals": [
+        0,
+        5,
+        3,
+        3,
+        5,
+        3,
+        4,
+        4,
+        2,
+        7
+      ]
+    },
+    "cmri4ptdpdaeplb07nli2rkcy": {
+      "timestamp": "2026-12-05T12:12:14.949256+00:00",
+      "totals": [
+        3,
+        4,
+        3,
+        4,
+        2,
+        4,
+        3,
+        2,
+        7,
+        3
+      ]
+    },
+    "cmrjf1dkl9btqt507zpqxe4gx": {
+      "timestamp": "2026-12-05T12:12:19.192933+00:00",
+      "totals": [
+        3,
+        1,
+        4,
+        2,
+        4,
+        5,
+        3,
+        4,
+        2,
+        4
+      ]
+    },
+    "cmrjf1dkf9btlt507n98lkp8w": {
+      "timestamp": "2026-12-05T12:12:19.431550+00:00",
+      "totals": [
+        2,
+        7,
+        3,
+        4,
+        3,
+        2,
+        4,
+        9,
+        3,
+        2
+      ]
     }
   },
   "record": {
@@ -408,6 +479,56 @@
       "dangerous": 54.0,
       "corners": 3.0,
       "timestamp": "2026-12-05T11:57:30.203601+00:00"
+    },
+    "cmu74jir6p2nuqu07d88a2gxh": {
+      "minute": 41,
+      "home_score": 2,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 4.0,
+      "dangerous": 73.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-05T12:12:12.939130+00:00"
+    },
+    "cmu74jndlp44lqu07dhhkj9zc": {
+      "minute": 35,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 9.0,
+      "on_target": 3.0,
+      "dangerous": 48.0,
+      "corners": 6.0,
+      "timestamp": "2026-12-05T12:12:13.111605+00:00"
+    },
+    "cmu74jiqwp2nkqu0725fv6dys": {
+      "minute": 55,
+      "home_score": 0,
+      "away_score": 0,
+      "shots": 11.0,
+      "on_target": 5.0,
+      "dangerous": 44.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-05T12:12:14.011916+00:00"
+    },
+    "cmu74jndmp44nqu077gqpwnj2": {
+      "minute": 53,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 15.0,
+      "on_target": 7.0,
+      "dangerous": 78.0,
+      "corners": 9.0,
+      "timestamp": "2026-12-05T12:12:14.542604+00:00"
+    },
+    "cmu74jiqhp2n4qu07sc8sfojw": {
+      "minute": 54,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 23.0,
+      "on_target": 11.0,
+      "dangerous": 83.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-05T12:12:18.921571+00:00"
     }
   }
 }
