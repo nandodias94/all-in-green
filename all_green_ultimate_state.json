@@ -144,7 +144,8 @@
       "cmx31go87vjxup8085vtzul2o",
       "cmv6d93wznb0fo207gbugpjlw",
       "cmu74jicxp2jequ07schq8nnd",
-      "cmu74jirap2nyqu076deh2c20"
+      "cmu74jirap2nyqu076deh2c20",
+      "cmu74jjjep2vequ072wsyggty"
     ]
   },
   "pending": [
@@ -267,6 +268,16 @@
       "sent_at": "2026-12-05T13:43:37.909087+00:00",
       "baseline": 2,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jjjep2vequ072wsyggty",
+      "home_id": "cmrjf2gdc9owat507wtlo4k0p",
+      "home": "Nyasa Big Bullets",
+      "away": "Kamuzu Barracks",
+      "sent_at": "2026-12-05T13:47:34.539146+00:00",
+      "baseline": 2,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -701,24 +712,24 @@
   },
   "live_snapshots": {
     "cmx02ankifaz0p808kq1ayrk3": {
-      "minute": 36,
+      "minute": 42,
       "home_score": 0,
       "away_score": 1,
-      "shots": 12.0,
+      "shots": 13.0,
       "on_target": 7.0,
-      "dangerous": 34.0,
-      "corners": 3.0,
-      "timestamp": "2026-12-05T13:40:33.975743+00:00"
+      "dangerous": 38.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-05T13:47:33.797058+00:00"
     },
     "cmu74jjjep2vequ072wsyggty": {
-      "minute": 40,
-      "home_score": 0,
-      "away_score": 0,
-      "shots": 13.0,
-      "on_target": 4.0,
-      "dangerous": 107.0,
-      "corners": 6.0,
-      "timestamp": "2026-12-05T13:40:34.304651+00:00"
+      "minute": 45,
+      "home_score": 1,
+      "away_score": 1,
+      "shots": 19.0,
+      "on_target": 8.0,
+      "dangerous": 130.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-05T13:47:34.105891+00:00"
     },
     "cmu74jke5p34aqu072f6n6nwr": {
       "minute": 39,
