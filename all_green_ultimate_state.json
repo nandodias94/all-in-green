@@ -150,7 +150,8 @@
       "cmu74jjjep2vequ072wsyggty",
       "cmu74jke5p34aqu072f6n6nwr",
       "cmx5s1903y2dcmp07l93jmpgc",
-      "cmu74jkwnp3a7qu07hfrqv4l5"
+      "cmu74jkwnp3a7qu07hfrqv4l5",
+      "cmu74jlaqp3esqu07a5vhs0kl"
     ]
   },
   "pending": [
@@ -313,6 +314,16 @@
       "sent_at": "2026-12-05T14:41:49.313767+00:00",
       "baseline": 0,
       "market": "golos"
+    },
+    {
+      "engine": "CHAT",
+      "fid": "cmu74jlaqp3esqu07a5vhs0kl",
+      "home_id": "cmr7o91b262smrx06croqonmt",
+      "home": "Venezia U19",
+      "away": "Pro Vercelli U19",
+      "sent_at": "2026-12-05T14:41:51.656952+00:00",
+      "baseline": 4,
+      "market": "goals"
     }
   ],
   "history_cache": {
@@ -877,24 +888,34 @@
       "timestamp": "2026-12-05T14:41:47.239718+00:00"
     },
     "cmu74jvxop6ucqu072auh7qgt": {
-      "minute": 32,
+      "minute": 38,
       "home_score": 0,
       "away_score": 2,
       "shots": 11.0,
       "on_target": 3.0,
-      "dangerous": 33.0,
+      "dangerous": 40.0,
       "corners": 2.0,
-      "timestamp": "2026-12-05T14:36:20.745668+00:00"
+      "timestamp": "2026-12-05T14:41:50.530190+00:00"
     },
     "cmu74jlaqp3esqu07a5vhs0kl": {
-      "minute": 35,
-      "home_score": 1,
+      "minute": 41,
+      "home_score": 2,
       "away_score": 2,
-      "shots": 13.0,
-      "on_target": 7.0,
-      "dangerous": 38.0,
+      "shots": 15.0,
+      "on_target": 8.0,
+      "dangerous": 43.0,
       "corners": 7.0,
-      "timestamp": "2026-12-05T14:36:21.696074+00:00"
+      "timestamp": "2026-12-05T14:41:51.327464+00:00"
+    },
+    "cmu74jl89p3doqu07aaff89bf": {
+      "minute": 40,
+      "home_score": 1,
+      "away_score": 0,
+      "shots": 10.0,
+      "on_target": 4.0,
+      "dangerous": 46.0,
+      "corners": 7.0,
+      "timestamp": "2026-12-05T14:41:50.268417+00:00"
     }
   }
 }
