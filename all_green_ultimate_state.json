@@ -183,16 +183,6 @@
       "market": "goals"
     },
     {
-      "engine": "CN",
-      "fid": "cmu74jiczp2jgqu074gtgj6a6",
-      "home_id": "cmri6v6pte9p6lb07rk96ry11",
-      "home": "CSM Reşiţa",
-      "away": "CS Dinamo București",
-      "sent_at": "2026-12-05T10:42:45.848023+00:00",
-      "baseline": 7.0,
-      "market": "cantos"
-    },
-    {
       "engine": "CHAT",
       "fid": "cmu74jicxp2jequ07schq8nnd",
       "home_id": "cmri6v6n8e9n7lb07u8v5r2f5",
@@ -211,16 +201,6 @@
       "sent_at": "2026-12-05T10:42:49.339139+00:00",
       "baseline": 13.0,
       "market": "cantos"
-    },
-    {
-      "engine": "CHAT",
-      "fid": "cmu74jirap2nyqu076deh2c20",
-      "home_id": "cmrjf11ec97nct507odmqj5ym",
-      "home": "Sabah",
-      "away": "Melaka",
-      "sent_at": "2026-12-05T10:42:51.144008+00:00",
-      "baseline": 2,
-      "market": "goals"
     }
   ],
   "history_cache": {
@@ -380,7 +360,7 @@
       "fast_green": 0
     },
     "CN": {
-      "green": 9,
+      "green": 10,
       "red": 2,
       "void": 4,
       "fast_green": 1
@@ -392,92 +372,42 @@
       "fast_green": 0
     },
     "CHAT": {
-      "green": 31,
+      "green": 32,
       "red": 17,
       "void": 17,
       "fast_green": 0
     }
   },
   "live_snapshots": {
-    "cmv6d93wznb0fo207gbugpjlw": {
-      "minute": 77,
+    "cmu74jnbgp43zqu07msy2hay5": {
+      "minute": 66,
       "home_score": 1,
-      "away_score": 1,
-      "shots": 27.0,
-      "on_target": 12.0,
-      "dangerous": 72.0,
-      "corners": 11.0,
-      "timestamp": "2026-12-05T10:42:38.875494+00:00"
-    },
-    "cmu74jicxp2jequ07schq8nnd": {
-      "minute": 86,
-      "home_score": 0,
-      "away_score": 0,
-      "shots": 20.0,
+      "away_score": 2,
+      "shots": 17.0,
       "on_target": 5.0,
-      "dangerous": 121.0,
-      "corners": 13.0,
-      "timestamp": "2026-12-05T10:42:47.318482+00:00"
-    },
-    "cmu74jicvp2jcqu07rlu9k5t2": {
-      "minute": 36,
-      "home_score": 1,
-      "away_score": 0,
-      "shots": 13.0,
-      "on_target": 8.0,
-      "dangerous": 63.0,
+      "dangerous": 80.0,
       "corners": 6.0,
-      "timestamp": "2026-12-05T09:39:00.208573+00:00"
+      "timestamp": "2026-12-05T11:54:58.917795+00:00"
     },
-    "cmu74jirap2nyqu076deh2c20": {
-      "minute": 79,
-      "home_score": 2,
-      "away_score": 0,
-      "shots": 25.0,
-      "on_target": 7.0,
-      "dangerous": 98.0,
-      "corners": 8.0,
-      "timestamp": "2026-12-05T10:42:50.576319+00:00"
-    },
-    "cmu74jte3p5tzqu07bdlw7gey": {
-      "minute": 41,
-      "home_score": 1,
+    "cmu74jhdpp28xqu07mvwrvb5t": {
+      "minute": 65,
+      "home_score": 0,
       "away_score": 1,
       "shots": 11.0,
       "on_target": 5.0,
-      "dangerous": 37.0,
-      "corners": 2.0,
-      "timestamp": "2026-12-05T10:42:44.570830+00:00"
+      "dangerous": 43.0,
+      "corners": 4.0,
+      "timestamp": "2026-12-05T11:54:59.726576+00:00"
     },
-    "cmu74jiczp2jgqu074gtgj6a6": {
-      "minute": 83,
+    "cmu74jo5cp4d9qu07e8otpaze": {
+      "minute": 68,
       "home_score": 0,
-      "away_score": 1,
-      "shots": 15.0,
-      "on_target": 7.0,
-      "dangerous": 110.0,
-      "corners": 7.0,
-      "timestamp": "2026-12-05T10:42:45.397930+00:00"
-    },
-    "cmu74jidbp2jsqu07d2ozemco": {
-      "minute": 81,
-      "home_score": 1,
       "away_score": 0,
-      "shots": 11.0,
-      "on_target": 4.0,
-      "dangerous": 102.0,
-      "corners": 10.0,
-      "timestamp": "2026-12-05T10:42:52.364580+00:00"
-    },
-    "cmu74jidhp2jwqu07zs23vykd": {
-      "minute": 85,
-      "home_score": 1,
-      "away_score": 3,
-      "shots": 16.0,
-      "on_target": 6.0,
-      "dangerous": 102.0,
-      "corners": 10.0,
-      "timestamp": "2026-12-05T10:42:52.561248+00:00"
+      "shots": 15.0,
+      "on_target": 5.0,
+      "dangerous": 51.0,
+      "corners": 3.0,
+      "timestamp": "2026-12-05T11:55:00.516130+00:00"
     }
   }
 }
