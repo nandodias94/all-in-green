@@ -38,7 +38,9 @@
       "cmu74jhuxp2dbqu07gjf370ca",
       "cmu74jufnp687qu07pt3dkxhq",
       "cmu74jt88p5rnqu07bwcnfl17",
-      "cmu74jnbwp449qu07n5mbp0iy"
+      "cmu74jnbwp449qu07n5mbp0iy",
+      "cmu74jnazp43jqu07p7btgfdb",
+      "cmu74jtaip5snqu07ys7h64pz"
     ]
   },
   "pending": [
@@ -154,16 +156,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jn8tp42hqu07o6utlqz2",
-      "home_id": "cmril06rsfq4ms10737lnzh7g",
-      "home": "Mgarr United",
-      "away": "Pietà Hotspurs",
-      "sent_at": "2026-12-06T17:04:32.041212+00:00",
-      "baseline": 4,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jhuxp2dbqu07gjf370ca",
       "home_id": "cmr7qewzx74rprx06rs193zau",
       "home": "Den Bosch",
@@ -201,6 +193,26 @@
       "sent_at": "2026-12-06T17:12:46.912161+00:00",
       "baseline": 6,
       "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jnazp43jqu07p7btgfdb",
+      "home_id": "cmri6ui89e0utlb0787g9oryy",
+      "home": "Spartak Varna",
+      "away": "Botev Plovdiv",
+      "sent_at": "2026-12-06T17:22:10.882209+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jtaip5snqu07ys7h64pz",
+      "home_id": "cmr7qeup57472rx06nmqhbniz",
+      "home": "NAC Breda",
+      "away": "Volendam",
+      "sent_at": "2026-12-06T17:22:11.325025+00:00",
+      "baseline": 1,
+      "market": "GOLOS"
     }
   ],
   "record": {
@@ -210,7 +222,7 @@
       "void": 0
     },
     "GOLOS": {
-      "green": 5,
+      "green": 6,
       "red": 6,
       "void": 0
     }
