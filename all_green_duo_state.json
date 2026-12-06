@@ -1,14 +1,22 @@
 {
   "sent": {
     "CANTOS": [
-      "cmu74j9j5ozkyqu0745qydvl1"
+      "cmu74j9j5ozkyqu0745qydvl1",
+      "cmu74jv14p6jqqu07a9eaaxm3",
+      "cmu74jp2kp4nqqu07z0e6mt7r",
+      "cmu74js8mp5jzqu07431v58ie",
+      "cmu74jvi3p6plqu07z8amhln7",
+      "cmu74jk02p30dqu07k2qyarby"
     ],
     "GOLOS": [
       "cmu74jl7qp3dcqu0773yiqq33",
       "cmu74jmj3p3u8qu07wiaw9f4i",
       "cmu74js8ip5jvqu07rbgb3x4h",
       "cmu74jns5p49lqu07tli6r9kj",
-      "cmu74jo5lp4dfqu07782tw8dv"
+      "cmu74jo5lp4dfqu07782tw8dv",
+      "cmu74j5gtoyhhqu07jilsjuqn",
+      "cmu74jvi3p6plqu07z8amhln7",
+      "cmu74jk02p30dqu07k2qyarby"
     ]
   },
   "pending": [
@@ -44,16 +52,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74js8ip5jvqu07rbgb3x4h",
-      "home_id": "cmri4qqi5dp6xlb0750panm46",
-      "home": "Knokke",
-      "away": "Lyra-Lierse Berlaar",
-      "sent_at": "2026-12-06T15:40:37.881120+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jns5p49lqu07tli6r9kj",
       "home_id": "cmr7oa1fn6g0brx06pws43dsd",
       "home": "Troyes",
@@ -71,6 +69,86 @@
       "sent_at": "2026-12-06T15:40:39.749760+00:00",
       "baseline": 2,
       "market": "GOLOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jv14p6jqqu07a9eaaxm3",
+      "home_id": "cmrikz78tfdpss107jxnng09b",
+      "home": "Flamurtari",
+      "away": "Kastrioti Krujë",
+      "sent_at": "2026-12-06T15:53:47.407348+00:00",
+      "baseline": 4,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jp2kp4nqqu07z0e6mt7r",
+      "home_id": "cmri6v6jze9kqlb07btskhyid",
+      "home": "Botoșani",
+      "away": "FC Universitatea Cluj",
+      "sent_at": "2026-12-06T15:53:48.693589+00:00",
+      "baseline": 5,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74j5gtoyhhqu07jilsjuqn",
+      "home_id": "cmrjf01938vgvt507h7bp3gb8",
+      "home": "Al Jahra",
+      "away": "Al Tadhamon",
+      "sent_at": "2026-12-06T15:53:49.484578+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74js8mp5jzqu07431v58ie",
+      "home_id": "cmrib5si3fmxolb07bambzayw",
+      "home": "Asteras Tripolis",
+      "away": "Kifisia",
+      "sent_at": "2026-12-06T15:53:50.060236+00:00",
+      "baseline": 9,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jvi3p6plqu07z8amhln7",
+      "home_id": "cmrib61j7fq3rlb0745pg5wj0",
+      "home": "Mačva Šabac",
+      "away": "Radnik Surdulica",
+      "sent_at": "2026-12-06T15:53:50.939432+00:00",
+      "baseline": 8,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jvi3p6plqu07z8amhln7",
+      "home_id": "cmrib61j7fq3rlb0745pg5wj0",
+      "home": "Mačva Šabac",
+      "away": "Radnik Surdulica",
+      "sent_at": "2026-12-06T15:53:51.458317+00:00",
+      "baseline": 1,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jk02p30dqu07k2qyarby",
+      "home_id": "cmri0fmw3bftclb079atlos6b",
+      "home": "Fredericia",
+      "away": "Hvidovre",
+      "sent_at": "2026-12-06T15:53:52.384881+00:00",
+      "baseline": 9,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jk02p30dqu07k2qyarby",
+      "home_id": "cmri0fmw3bftclb079atlos6b",
+      "home": "Fredericia",
+      "away": "Hvidovre",
+      "sent_at": "2026-12-06T15:53:52.744774+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
     }
   ],
   "record": {
@@ -81,7 +159,7 @@
     },
     "GOLOS": {
       "green": 0,
-      "red": 0,
+      "red": 1,
       "void": 0
     }
   }
