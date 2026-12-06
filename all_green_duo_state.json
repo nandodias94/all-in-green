@@ -7,7 +7,8 @@
       "cmu74js8mp5jzqu07431v58ie",
       "cmu74jvi3p6plqu07z8amhln7",
       "cmu74jk02p30dqu07k2qyarby",
-      "cmu74jtwlp5ytqu07kvv0w64u"
+      "cmu74jtwlp5ytqu07kvv0w64u",
+      "cmu74jn8tp42hqu07o6utlqz2"
     ],
     "GOLOS": [
       "cmu74jl7qp3dcqu0773yiqq33",
@@ -64,16 +65,6 @@
     },
     {
       "engine": "CANTOS",
-      "fid": "cmu74jv14p6jqqu07a9eaaxm3",
-      "home_id": "cmrikz78tfdpss107jxnng09b",
-      "home": "Flamurtari",
-      "away": "Kastrioti Krujë",
-      "sent_at": "2026-12-06T15:53:47.407348+00:00",
-      "baseline": 4,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "CANTOS",
       "fid": "cmu74jp2kp4nqqu07z0e6mt7r",
       "home_id": "cmri6v6jze9kqlb07btskhyid",
       "home": "Botoșani",
@@ -111,11 +102,21 @@
       "sent_at": "2026-12-06T16:00:28.051087+00:00",
       "baseline": 3,
       "market": "GOLOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jn8tp42hqu07o6utlqz2",
+      "home_id": "cmril06rsfq4ms10737lnzh7g",
+      "home": "Mgarr United",
+      "away": "Pietà Hotspurs",
+      "sent_at": "2026-12-06T16:17:21.667002+00:00",
+      "baseline": 5,
+      "market": "CANTOS"
     }
   ],
   "record": {
     "CANTOS": {
-      "green": 0,
+      "green": 1,
       "red": 3,
       "void": 0
     },
