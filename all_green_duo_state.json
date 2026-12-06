@@ -1,0 +1,88 @@
+{
+  "sent": {
+    "CANTOS": [
+      "cmu74j9j5ozkyqu0745qydvl1"
+    ],
+    "GOLOS": [
+      "cmu74jl7qp3dcqu0773yiqq33",
+      "cmu74jmj3p3u8qu07wiaw9f4i",
+      "cmu74js8ip5jvqu07rbgb3x4h",
+      "cmu74jns5p49lqu07tli6r9kj",
+      "cmu74jo5lp4dfqu07782tw8dv"
+    ]
+  },
+  "pending": [
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74j9j5ozkyqu0745qydvl1",
+      "home_id": "cmr49zlo50007p407iw4z6qyo",
+      "home": "Medeama",
+      "away": "Karela United",
+      "sent_at": "2026-12-06T15:40:35.335702+00:00",
+      "baseline": 5,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jl7qp3dcqu0773yiqq33",
+      "home_id": "cmr7m6bwy5t4orx06irf3faft",
+      "home": "Avellino",
+      "away": "Südtirol",
+      "sent_at": "2026-12-06T15:40:36.413881+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jmj3p3u8qu07wiaw9f4i",
+      "home_id": "cmr7hvaw43yv8rx0660amc6is",
+      "home": "Everton",
+      "away": "Fulham",
+      "sent_at": "2026-12-06T15:40:37.018773+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74js8ip5jvqu07rbgb3x4h",
+      "home_id": "cmri4qqi5dp6xlb0750panm46",
+      "home": "Knokke",
+      "away": "Lyra-Lierse Berlaar",
+      "sent_at": "2026-12-06T15:40:37.881120+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jns5p49lqu07tli6r9kj",
+      "home_id": "cmr7oa1fn6g0brx06pws43dsd",
+      "home": "Troyes",
+      "away": "Olympique Lyonnais",
+      "sent_at": "2026-12-06T15:40:38.943818+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jo5lp4dfqu07782tw8dv",
+      "home_id": "cmrikzw6ffm7ss107y0w620fw",
+      "home": "Sumqayıt",
+      "away": "Turan",
+      "sent_at": "2026-12-06T15:40:39.749760+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    }
+  ],
+  "record": {
+    "CANTOS": {
+      "green": 0,
+      "red": 0,
+      "void": 0
+    },
+    "GOLOS": {
+      "green": 0,
+      "red": 0,
+      "void": 0
+    }
+  }
+}
