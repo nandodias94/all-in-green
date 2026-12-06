@@ -29,7 +29,10 @@
       "cmu74jugtp68hqu07fwp7hfzz",
       "cmu74jvg2p6ozqu071gzzqjso",
       "cmu74jugwp68jqu07hx9tq713",
-      "cmu74jubbp66fqu07km3ie1pv"
+      "cmu74jubbp66fqu07km3ie1pv",
+      "cmu74jsq9p5onqu07h3nd8gak",
+      "cmu74jsppp5ojqu07p6zjq1si",
+      "cmu74jsnsp5nxqu07wpm8h431"
     ]
   },
   "pending": [
@@ -84,16 +87,6 @@
       "market": "GOLOS"
     },
     {
-      "engine": "CANTOS",
-      "fid": "cmu74jnazp43jqu07p7btgfdb",
-      "home_id": "cmri6ui89e0utlb0787g9oryy",
-      "home": "Spartak Varna",
-      "away": "Botev Plovdiv",
-      "sent_at": "2026-12-06T16:29:57.806958+00:00",
-      "baseline": 7,
-      "market": "CANTOS"
-    },
-    {
       "engine": "GOLOS",
       "fid": "cmu74jsn2p5nlqu077gcu412u",
       "home_id": "cmri4qqhcdp6glb07mv0zm23y",
@@ -111,16 +104,6 @@
       "away": "Karela United",
       "sent_at": "2026-12-06T16:29:59.356719+00:00",
       "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jsnjp5nvqu07u93au1vc",
-      "home_id": "cmr7upc0r8vrdrx06jynbuqq3",
-      "home": "Tirsense",
-      "away": "Ponte da Barca",
-      "sent_at": "2026-12-06T16:30:00.276614+00:00",
-      "baseline": 2,
       "market": "GOLOS"
     },
     {
@@ -165,16 +148,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jugwp68jqu07hx9tq713",
-      "home_id": "cmrikz7d1fdqps107r7u537m1",
-      "home": "Tirana",
-      "away": "Partizani Tirana",
-      "sent_at": "2026-12-06T16:30:05.264557+00:00",
-      "baseline": 1,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jubbp66fqu07km3ie1pv",
       "home_id": "cmr7m5x6j5olorx062nqrd7fz",
       "home": "Deportivo La Coruña II",
@@ -182,16 +155,46 @@
       "sent_at": "2026-12-06T16:30:07.213290+00:00",
       "baseline": 2,
       "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jsq9p5onqu07h3nd8gak",
+      "home_id": "cmsba29jaklt2kw06rbvrzh3k",
+      "home": "AD Nogueirense",
+      "away": "Atlético Malveira",
+      "sent_at": "2026-12-06T16:39:46.040097+00:00",
+      "baseline": 4,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jsppp5ojqu07p6zjq1si",
+      "home_id": "cmr7upnp6904wrx06ia7s6j62",
+      "home": "Mortágua",
+      "away": "O Elvas",
+      "sent_at": "2026-12-06T16:39:46.618397+00:00",
+      "baseline": 0,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jsnsp5nxqu07wpm8h431",
+      "home_id": "cmr7upbzn8vqzrx06es1nsmwe",
+      "home": "Vila Meã",
+      "away": "Montalegre",
+      "sent_at": "2026-12-06T16:39:47.959538+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
     }
   ],
   "record": {
     "CANTOS": {
-      "green": 5,
+      "green": 6,
       "red": 3,
       "void": 0
     },
     "GOLOS": {
-      "green": 1,
+      "green": 3,
       "red": 3,
       "void": 0
     }
