@@ -1,14 +1,17 @@
 
-name: ALL IN GREEN
+name: ALL GREEN DUO
 
 on:
   workflow_dispatch:
+
+  schedule:
+    - cron: "*/5 * * * *"
 
 permissions:
   contents: write
 
 concurrency:
-  group: all-in-green
+  group: all-green-duo
   cancel-in-progress: false
 
 jobs:
@@ -28,9 +31,11 @@ jobs:
           python-version: '3.11'
 
       - name: Instalar dependencias
-        run: pip install requests
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests
 
-      - name: Executar ALL GREEN ULTIMATE
+      - name: Executar ALL GREEN DUO
         env:
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
@@ -40,15 +45,9 @@ jobs:
           TELEGRAM_CHAT_ID_CHAT: ${{ secrets.TELEGRAM_CHAT_ID_CHAT }}
           TELEGRAM_CHAT_ID_NANDO: ${{ secrets.TELEGRAM_CHAT_ID_NANDO }}
 
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python all_green_duo.py
 
-          LOOP_MINUTES: "0"
-          LOOP_INTERVAL_SECONDS: "60"
-
-        run: python motor_all_in_green.py
-
-      - name: Guardar estado e cache no GitHub
+      - name: Guardar estado no GitHub
         if: always()
         env:
           GITHUB_REF_NAME: ${{ github.ref_name }}
@@ -56,20 +55,20 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if [ -f all_green_ultimate_state.json ]; then
+          if [ -f all_green_duo_state.json ]; then
 
-            git add all_green_ultimate_state.json
+            git add all_green_duo_state.json
 
             if ! git diff --cached --quiet; then
 
-              git commit -m "Atualizar estado ALL GREEN ULTIMATE"
+              git commit -m "Atualizar estado ALL GREEN DUO"
 
               git fetch origin ${GITHUB_REF_NAME}
 
               if git rebase origin/${GITHUB_REF_NAME}; then
                 git push origin HEAD:${GITHUB_REF_NAME}
               else
-                echo "Conflito durante rebase. A cancelar para proteger os dados."
+                echo "Conflito durante rebase. A cancelar."
                 git rebase --abort
                 exit 1
               fi
