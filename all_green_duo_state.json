@@ -33,7 +33,8 @@
       "cmu74jsq9p5onqu07h3nd8gak",
       "cmu74jsppp5ojqu07p6zjq1si",
       "cmu74jsnsp5nxqu07wpm8h431",
-      "cmu74jtwlp5ytqu07kvv0w64u"
+      "cmu74jtwlp5ytqu07kvv0w64u",
+      "cmu74jn8tp42hqu07o6utlqz2"
     ]
   },
   "pending": [
@@ -109,16 +110,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jspsp5olqu07puag5f1w",
-      "home_id": "cmr7upnpq905brx06q7udm4zh",
-      "home": "Naval 1º de Maio",
-      "away": "Fátima",
-      "sent_at": "2026-12-06T16:30:02.397386+00:00",
-      "baseline": 1,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmudfgnjtj906po07xee57hcw",
       "home_id": "cmri4p638czg1lb0726licbl9",
       "home": "Stade Marocain",
@@ -166,6 +157,16 @@
       "sent_at": "2026-12-06T16:55:14.543164+00:00",
       "baseline": 2,
       "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jn8tp42hqu07o6utlqz2",
+      "home_id": "cmril06rsfq4ms10737lnzh7g",
+      "home": "Mgarr United",
+      "away": "Pietà Hotspurs",
+      "sent_at": "2026-12-06T17:04:32.041212+00:00",
+      "baseline": 4,
+      "market": "GOLOS"
     }
   ],
   "record": {
@@ -176,7 +177,7 @@
     },
     "GOLOS": {
       "green": 5,
-      "red": 4,
+      "red": 5,
       "void": 0
     }
   }
