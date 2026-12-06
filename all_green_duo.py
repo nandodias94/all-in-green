@@ -13,13 +13,13 @@ from datetime import datetime, timezone
 # ALL GREEN DUO
 #
 # MOTOR 1: CANTOS
-#   - Primeira parte: 40-45
-#   - Segunda parte: 85-90
+#   - Primeira parte: 40-44
+#   - Segunda parte: 85-88
 #   - Mercado: Mais de X.5 cantos
 #   - Uma entrada por jogo
 #
 # MOTOR 2: GOLOS
-#   - Minutos 70-90+
+#   - Minutos 70-87
 #   - Mercado: Mais de X.5 golos
 #   - Uma entrada por jogo
 #
@@ -56,11 +56,11 @@ SIGNAL_EXPIRY_HOURS = 48
 
 # CANTOS - PRIMEIRA PARTE
 CN_1H_MIN = 40
-CN_1H_MAX = 45
+CN_1H_MAX = 44
 
 # CANTOS - SEGUNDA PARTE
 CN_2H_MIN = 85
-CN_2H_MAX = 90
+CN_2H_MAX = 88
 
 # CANTOS - CRITERIOS PRIMEIRA PARTE
 CN_1H_MIN_TOTAL_CORNERS = 4
@@ -78,7 +78,7 @@ CN_2H_MIN_TOTAL_SHOTS = 13
 
 # GOLOS
 OG_MIN_MINUTE = 70
-OG_MAX_MINUTE = 90
+OG_MAX_MINUTE = 87
 
 OG_MAX_GOAL_DIFF = 2
 OG_MIN_TOTAL_SHOTS = 14
@@ -1137,8 +1137,8 @@ def run_cycle():
     print("              ALL GREEN DUO")
     print("=" * 60)
 
-    print("MOTOR 1: CANTOS - 40-45 / 85-90")
-    print("MOTOR 2: GOLOS - 70-90+")
+    print("MOTOR 1: CANTOS - 40-44 / 85-88")
+    print("MOTOR 2: GOLOS - 70-87")
     print("Uma entrada por jogo e por motor.")
     print("Odds desativadas.")
     print("Apostas automaticas desativadas.")
