@@ -195,5 +195,16 @@
       "fast_green": 0
     }
   },
-  "live_snapshots": {}
+  "live_snapshots": {
+    "cmu74j9j5ozkyqu0745qydvl1": {
+      "minute": 30,
+      "home_score": 0,
+      "away_score": 1,
+      "shots": 9.0,
+      "on_target": 4.0,
+      "dangerous": 40.0,
+      "corners": 5.0,
+      "timestamp": "2026-12-06T15:28:52.633969+00:00"
+    }
+  }
 }
