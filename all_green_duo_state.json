@@ -32,7 +32,8 @@
       "cmu74jubbp66fqu07km3ie1pv",
       "cmu74jsq9p5onqu07h3nd8gak",
       "cmu74jsppp5ojqu07p6zjq1si",
-      "cmu74jsnsp5nxqu07wpm8h431"
+      "cmu74jsnsp5nxqu07wpm8h431",
+      "cmu74jtwlp5ytqu07kvv0w64u"
     ]
   },
   "pending": [
@@ -148,42 +149,22 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jubbp66fqu07km3ie1pv",
-      "home_id": "cmr7m5x6j5olorx062nqrd7fz",
-      "home": "Deportivo La Coruña II",
-      "away": "Real Avilés",
-      "sent_at": "2026-12-06T16:30:07.213290+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jsq9p5onqu07h3nd8gak",
-      "home_id": "cmsba29jaklt2kw06rbvrzh3k",
-      "home": "AD Nogueirense",
-      "away": "Atlético Malveira",
-      "sent_at": "2026-12-06T16:39:46.040097+00:00",
-      "baseline": 4,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jsppp5ojqu07p6zjq1si",
-      "home_id": "cmr7upnp6904wrx06ia7s6j62",
-      "home": "Mortágua",
-      "away": "O Elvas",
-      "sent_at": "2026-12-06T16:39:46.618397+00:00",
-      "baseline": 0,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jsnsp5nxqu07wpm8h431",
       "home_id": "cmr7upbzn8vqzrx06es1nsmwe",
       "home": "Vila Meã",
       "away": "Montalegre",
       "sent_at": "2026-12-06T16:39:47.959538+00:00",
       "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jtwlp5ytqu07kvv0w64u",
+      "home_id": "cmr7m55r25ee6rx06g7jtsrpy",
+      "home": "Castellón",
+      "away": "Almería",
+      "sent_at": "2026-12-06T16:55:14.543164+00:00",
+      "baseline": 2,
       "market": "GOLOS"
     }
   ],
@@ -194,8 +175,8 @@
       "void": 0
     },
     "GOLOS": {
-      "green": 3,
-      "red": 3,
+      "green": 5,
+      "red": 4,
       "void": 0
     }
   }
