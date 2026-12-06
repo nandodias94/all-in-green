@@ -24,16 +24,6 @@
   },
   "pending": [
     {
-      "engine": "CANTOS",
-      "fid": "cmu74j9j5ozkyqu0745qydvl1",
-      "home_id": "cmr49zlo50007p407iw4z6qyo",
-      "home": "Medeama",
-      "away": "Karela United",
-      "sent_at": "2026-12-06T15:40:35.335702+00:00",
-      "baseline": 5,
-      "market": "CANTOS"
-    },
-    {
       "engine": "GOLOS",
       "fid": "cmu74jl7qp3dcqu0773yiqq33",
       "home_id": "cmr7m6bwy5t4orx06irf3faft",
@@ -116,7 +106,7 @@
   ],
   "record": {
     "CANTOS": {
-      "green": 1,
+      "green": 2,
       "red": 3,
       "void": 0
     },
