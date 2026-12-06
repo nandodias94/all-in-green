@@ -34,7 +34,11 @@
       "cmu74jsppp5ojqu07p6zjq1si",
       "cmu74jsnsp5nxqu07wpm8h431",
       "cmu74jtwlp5ytqu07kvv0w64u",
-      "cmu74jn8tp42hqu07o6utlqz2"
+      "cmu74jn8tp42hqu07o6utlqz2",
+      "cmu74jhuxp2dbqu07gjf370ca",
+      "cmu74jufnp687qu07pt3dkxhq",
+      "cmu74jt88p5rnqu07bwcnfl17",
+      "cmu74jnbwp449qu07n5mbp0iy"
     ]
   },
   "pending": [
@@ -150,22 +154,52 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jtwlp5ytqu07kvv0w64u",
-      "home_id": "cmr7m55r25ee6rx06g7jtsrpy",
-      "home": "Castellón",
-      "away": "Almería",
-      "sent_at": "2026-12-06T16:55:14.543164+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jn8tp42hqu07o6utlqz2",
       "home_id": "cmril06rsfq4ms10737lnzh7g",
       "home": "Mgarr United",
       "away": "Pietà Hotspurs",
       "sent_at": "2026-12-06T17:04:32.041212+00:00",
       "baseline": 4,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jhuxp2dbqu07gjf370ca",
+      "home_id": "cmr7qewzx74rprx06rs193zau",
+      "home": "Den Bosch",
+      "away": "Ajax II",
+      "sent_at": "2026-12-06T17:12:41.946563+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jufnp687qu07pt3dkxhq",
+      "home_id": "cmr7upbva8voqrx06rqrhcsin",
+      "home": "Rio Ave",
+      "away": "Casa Pia",
+      "sent_at": "2026-12-06T17:12:43.802119+00:00",
+      "baseline": 4,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jt88p5rnqu07bwcnfl17",
+      "home_id": "cmrhybeycb00olb07kzosmg4o",
+      "home": "St.Gallen",
+      "away": "Grasshoppers",
+      "sent_at": "2026-12-06T17:12:45.445376+00:00",
+      "baseline": 4,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jnbwp449qu07n5mbp0iy",
+      "home_id": "cmri8zkwqehwclb077729c9fg",
+      "home": "Puskás",
+      "away": "Vasas",
+      "sent_at": "2026-12-06T17:12:46.912161+00:00",
+      "baseline": 6,
       "market": "GOLOS"
     }
   ],
@@ -177,7 +211,7 @@
     },
     "GOLOS": {
       "green": 5,
-      "red": 5,
+      "red": 6,
       "void": 0
     }
   }
