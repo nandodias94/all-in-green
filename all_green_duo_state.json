@@ -6,7 +6,8 @@
       "cmu74jp2kp4nqqu07z0e6mt7r",
       "cmu74js8mp5jzqu07431v58ie",
       "cmu74jvi3p6plqu07z8amhln7",
-      "cmu74jk02p30dqu07k2qyarby"
+      "cmu74jk02p30dqu07k2qyarby",
+      "cmu74jtwlp5ytqu07kvv0w64u"
     ],
     "GOLOS": [
       "cmu74jl7qp3dcqu0773yiqq33",
@@ -16,7 +17,8 @@
       "cmu74jo5lp4dfqu07782tw8dv",
       "cmu74j5gtoyhhqu07jilsjuqn",
       "cmu74jvi3p6plqu07z8amhln7",
-      "cmu74jk02p30dqu07k2qyarby"
+      "cmu74jk02p30dqu07k2qyarby",
+      "cmu74jlmap3izqu076p7yxnor"
     ]
   },
   "pending": [
@@ -61,16 +63,6 @@
       "market": "GOLOS"
     },
     {
-      "engine": "GOLOS",
-      "fid": "cmu74jo5lp4dfqu07782tw8dv",
-      "home_id": "cmrikzw6ffm7ss107y0w620fw",
-      "home": "Sumqayıt",
-      "away": "Turan",
-      "sent_at": "2026-12-06T15:40:39.749760+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
       "engine": "CANTOS",
       "fid": "cmu74jv14p6jqqu07a9eaaxm3",
       "home_id": "cmrikz78tfdpss107jxnng09b",
@@ -102,64 +94,34 @@
     },
     {
       "engine": "CANTOS",
-      "fid": "cmu74js8mp5jzqu07431v58ie",
-      "home_id": "cmrib5si3fmxolb07bambzayw",
-      "home": "Asteras Tripolis",
-      "away": "Kifisia",
-      "sent_at": "2026-12-06T15:53:50.060236+00:00",
-      "baseline": 9,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmu74jvi3p6plqu07z8amhln7",
-      "home_id": "cmrib61j7fq3rlb0745pg5wj0",
-      "home": "Mačva Šabac",
-      "away": "Radnik Surdulica",
-      "sent_at": "2026-12-06T15:53:50.939432+00:00",
-      "baseline": 8,
+      "fid": "cmu74jtwlp5ytqu07kvv0w64u",
+      "home_id": "cmr7m55r25ee6rx06g7jtsrpy",
+      "home": "Castellón",
+      "away": "Almería",
+      "sent_at": "2026-12-06T16:00:27.081406+00:00",
+      "baseline": 4,
       "market": "CANTOS"
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jvi3p6plqu07z8amhln7",
-      "home_id": "cmrib61j7fq3rlb0745pg5wj0",
-      "home": "Mačva Šabac",
-      "away": "Radnik Surdulica",
-      "sent_at": "2026-12-06T15:53:51.458317+00:00",
-      "baseline": 1,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmu74jk02p30dqu07k2qyarby",
-      "home_id": "cmri0fmw3bftclb079atlos6b",
-      "home": "Fredericia",
-      "away": "Hvidovre",
-      "sent_at": "2026-12-06T15:53:52.384881+00:00",
-      "baseline": 9,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jk02p30dqu07k2qyarby",
-      "home_id": "cmri0fmw3bftclb079atlos6b",
-      "home": "Fredericia",
-      "away": "Hvidovre",
-      "sent_at": "2026-12-06T15:53:52.744774+00:00",
-      "baseline": 2,
+      "fid": "cmu74jlmap3izqu076p7yxnor",
+      "home_id": "cmri2lbvicmvglb07ls23cxs7",
+      "home": "DAC 1904",
+      "away": "Skalica",
+      "sent_at": "2026-12-06T16:00:28.051087+00:00",
+      "baseline": 3,
       "market": "GOLOS"
     }
   ],
   "record": {
     "CANTOS": {
       "green": 0,
-      "red": 0,
+      "red": 3,
       "void": 0
     },
     "GOLOS": {
-      "green": 0,
-      "red": 1,
+      "green": 1,
+      "red": 3,
       "void": 0
     }
   }
