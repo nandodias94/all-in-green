@@ -9,7 +9,13 @@
       "cmu74jk02p30dqu07k2qyarby",
       "cmu74jtwlp5ytqu07kvv0w64u",
       "cmu74jn8tp42hqu07o6utlqz2",
-      "cmu74jnazp43jqu07p7btgfdb"
+      "cmu74jnazp43jqu07p7btgfdb",
+      "cmu74joojp4jsqu07j3xfdxjx",
+      "cmvua21aj1jq5p707wu3uohr3",
+      "cmu74jvimp6q5qu07rctmfy82",
+      "cmu74jv0yp6jmqu073rhzlhw6",
+      "cmu74jnoup47vqu0707eom4y2",
+      "cmvua21ag1jq1p7070fenxilo"
     ],
     "GOLOS": [
       "cmu74jl7qp3dcqu0773yiqq33",
@@ -40,7 +46,17 @@
       "cmu74jt88p5rnqu07bwcnfl17",
       "cmu74jnbwp449qu07n5mbp0iy",
       "cmu74jnazp43jqu07p7btgfdb",
-      "cmu74jtaip5snqu07ys7h64pz"
+      "cmu74jtaip5snqu07ys7h64pz",
+      "cmu74jl8fp3duqu071qttrte2",
+      "cmu74jnrzp49fqu071prv3zkf",
+      "cmvua21aj1jq5p707wu3uohr3",
+      "cmu74jv0yp6jmqu073rhzlhw6",
+      "cmu74jnoup47vqu0707eom4y2",
+      "cmvua21ag1jq1p7070fenxilo"
+    ],
+    "LIMITE_FT": [
+      "cmu74jvimp6q5qu07rctmfy82",
+      "cmu74jnoup47vqu0707eom4y2"
     ]
   },
   "pending": [
@@ -156,16 +172,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jhuxp2dbqu07gjf370ca",
-      "home_id": "cmr7qewzx74rprx06rs193zau",
-      "home": "Den Bosch",
-      "away": "Ajax II",
-      "sent_at": "2026-12-06T17:12:41.946563+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jufnp687qu07pt3dkxhq",
       "home_id": "cmr7upbva8voqrx06rqrhcsin",
       "home": "Rio Ave",
@@ -175,42 +181,142 @@
       "market": "GOLOS"
     },
     {
+      "engine": "CANTOS",
+      "fid": "cmu74joojp4jsqu07j3xfdxjx",
+      "home_id": "cmrikymmnf67os10714mr1zy3",
+      "home": "AEL",
+      "away": "Apollon",
+      "sent_at": "2026-12-06T17:48:10.712538+00:00",
+      "baseline": 4,
+      "market": "CANTOS"
+    },
+    {
       "engine": "GOLOS",
-      "fid": "cmu74jt88p5rnqu07bwcnfl17",
-      "home_id": "cmrhybeycb00olb07kzosmg4o",
-      "home": "St.Gallen",
-      "away": "Grasshoppers",
-      "sent_at": "2026-12-06T17:12:45.445376+00:00",
+      "fid": "cmu74jl8fp3duqu071qttrte2",
+      "home_id": "cmr7m6brm5t31rx06ks6ax6fn",
+      "home": "Hellas Verona",
+      "away": "Palermo",
+      "sent_at": "2026-12-06T17:48:11.399452+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jnrzp49fqu071prv3zkf",
+      "home_id": "cmr7oa1gp6g17rx066jlbscz7",
+      "home": "Rennes",
+      "away": "Brest",
+      "sent_at": "2026-12-06T17:48:11.847026+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmvua21aj1jq5p707wu3uohr3",
+      "home_id": "cmrjf2cq69nsst507ngt8pj4j",
+      "home": "Réal Bamako",
+      "away": "CS Sfaxien",
+      "sent_at": "2026-12-06T17:48:12.676309+00:00",
+      "baseline": 7,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmvua21aj1jq5p707wu3uohr3",
+      "home_id": "cmrjf2cq69nsst507ngt8pj4j",
+      "home": "Réal Bamako",
+      "away": "CS Sfaxien",
+      "sent_at": "2026-12-06T17:48:12.964525+00:00",
       "baseline": 4,
       "market": "GOLOS"
     },
     {
-      "engine": "GOLOS",
-      "fid": "cmu74jnbwp449qu07n5mbp0iy",
-      "home_id": "cmri8zkwqehwclb077729c9fg",
-      "home": "Puskás",
-      "away": "Vasas",
-      "sent_at": "2026-12-06T17:12:46.912161+00:00",
-      "baseline": 6,
-      "market": "GOLOS"
+      "engine": "CANTOS",
+      "fid": "cmu74jvimp6q5qu07rctmfy82",
+      "home_id": "cmri0gk7ibr56lb07wghglir2",
+      "home": "Vojvodina",
+      "away": "Novi Pazar",
+      "sent_at": "2026-12-06T17:48:13.541337+00:00",
+      "baseline": 12,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "LIMITE_FT",
+      "fid": "cmu74jvimp6q5qu07rctmfy82",
+      "home_id": "cmri0gk7ibr56lb07wghglir2",
+      "home": "Vojvodina",
+      "away": "Novi Pazar",
+      "sent_at": "2026-12-06T17:48:13.846610+00:00",
+      "baseline": 12,
+      "market": "LIMITE_FT"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jv0yp6jmqu073rhzlhw6",
+      "home_id": "cmri0gkdbbr7jlb07327dd8qi",
+      "home": "Inter Club d'Escaldes",
+      "away": "FC Santa Coloma",
+      "sent_at": "2026-12-06T17:48:14.431289+00:00",
+      "baseline": 8,
+      "market": "CANTOS"
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jnazp43jqu07p7btgfdb",
-      "home_id": "cmri6ui89e0utlb0787g9oryy",
-      "home": "Spartak Varna",
-      "away": "Botev Plovdiv",
-      "sent_at": "2026-12-06T17:22:10.882209+00:00",
+      "fid": "cmu74jv0yp6jmqu073rhzlhw6",
+      "home_id": "cmri0gkdbbr7jlb07327dd8qi",
+      "home": "Inter Club d'Escaldes",
+      "away": "FC Santa Coloma",
+      "sent_at": "2026-12-06T17:48:14.720570+00:00",
       "baseline": 2,
       "market": "GOLOS"
     },
     {
+      "engine": "CANTOS",
+      "fid": "cmu74jnoup47vqu0707eom4y2",
+      "home_id": "cmri4pcc2d2wslb07e1rqcaxn",
+      "home": "Stal Rzeszów",
+      "away": "Warta Poznań",
+      "sent_at": "2026-12-06T17:48:15.344871+00:00",
+      "baseline": 8,
+      "market": "CANTOS"
+    },
+    {
       "engine": "GOLOS",
-      "fid": "cmu74jtaip5snqu07ys7h64pz",
-      "home_id": "cmr7qeup57472rx06nmqhbniz",
-      "home": "NAC Breda",
-      "away": "Volendam",
-      "sent_at": "2026-12-06T17:22:11.325025+00:00",
+      "fid": "cmu74jnoup47vqu0707eom4y2",
+      "home_id": "cmri4pcc2d2wslb07e1rqcaxn",
+      "home": "Stal Rzeszów",
+      "away": "Warta Poznań",
+      "sent_at": "2026-12-06T17:48:15.648557+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "LIMITE_FT",
+      "fid": "cmu74jnoup47vqu0707eom4y2",
+      "home_id": "cmri4pcc2d2wslb07e1rqcaxn",
+      "home": "Stal Rzeszów",
+      "away": "Warta Poznań",
+      "sent_at": "2026-12-06T17:48:15.935878+00:00",
+      "baseline": 8,
+      "market": "LIMITE_FT"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmvua21ag1jq1p7070fenxilo",
+      "home_id": "cmr7bedkz0ukjrx06tp0vsm2c",
+      "home": "Kara",
+      "away": "Al Ahly",
+      "sent_at": "2026-12-06T17:48:16.613332+00:00",
+      "baseline": 7,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmvua21ag1jq1p7070fenxilo",
+      "home_id": "cmr7bedkz0ukjrx06tp0vsm2c",
+      "home": "Kara",
+      "away": "Al Ahly",
+      "sent_at": "2026-12-06T17:48:16.903180+00:00",
       "baseline": 1,
       "market": "GOLOS"
     }
@@ -222,9 +328,88 @@
       "void": 0
     },
     "GOLOS": {
-      "green": 6,
-      "red": 6,
+      "green": 7,
+      "red": 10,
       "void": 0
+    },
+    "LIMITE_FT": {
+      "green": 0,
+      "red": 0,
+      "void": 0
+    }
+  },
+  "pressure_history": {
+    "cmvua21cd1jqnp707hc1k5ijn": {
+      "home": {
+        "shots": 7.0,
+        "dangerous": 41.0,
+        "at": "2026-12-06T17:48:12.206733+00:00"
+      },
+      "away": {
+        "shots": 12.0,
+        "dangerous": 47.0,
+        "at": "2026-12-06T17:48:12.206750+00:00"
+      }
+    },
+    "cmvua21aj1jq5p707wu3uohr3": {
+      "home": {
+        "shots": 24.0,
+        "dangerous": 55.0,
+        "at": "2026-12-06T17:48:12.965071+00:00"
+      },
+      "away": {
+        "shots": 12.0,
+        "dangerous": 31.0,
+        "at": "2026-12-06T17:48:12.965078+00:00"
+      }
+    },
+    "cmu74jvimp6q5qu07rctmfy82": {
+      "home": {
+        "shots": 23.0,
+        "dangerous": 89.0,
+        "at": "2026-12-06T17:48:13.541865+00:00"
+      },
+      "away": {
+        "shots": 12.0,
+        "dangerous": 38.0,
+        "at": "2026-12-06T17:48:13.541872+00:00"
+      }
+    },
+    "cmu74jv0yp6jmqu073rhzlhw6": {
+      "home": {
+        "shots": 7.0,
+        "dangerous": 38.0,
+        "at": "2026-12-06T17:48:14.721160+00:00"
+      },
+      "away": {
+        "shots": 11.0,
+        "dangerous": 34.0,
+        "at": "2026-12-06T17:48:14.721167+00:00"
+      }
+    },
+    "cmu74jnoup47vqu0707eom4y2": {
+      "home": {
+        "shots": 11.0,
+        "dangerous": 98.0,
+        "at": "2026-12-06T17:48:15.649147+00:00"
+      },
+      "away": {
+        "shots": 8.0,
+        "dangerous": 45.0,
+        "at": "2026-12-06T17:48:15.649153+00:00"
+      }
+    },
+    "cmvua21ag1jq1p7070fenxilo": {
+      "home": {
+        "shots": 4.0,
+        "dangerous": 23.0,
+        "at": "2026-12-06T17:48:16.903799+00:00"
+      },
+      "away": {
+        "shots": 29.0,
+        "dangerous": 73.0,
+        "at": "2026-12-06T17:48:16.903805+00:00"
+      }
     }
   }
 }
