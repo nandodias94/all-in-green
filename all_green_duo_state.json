@@ -18,7 +18,8 @@
       "cmvua21ag1jq1p7070fenxilo",
       "cmu74jtvtp5ydqu07psfhjp08",
       "cmu74jsm8p5mxqu077pi6y31y",
-      "cmu74jwhzp711qu07ypv9xzn0"
+      "cmu74jwhzp711qu07ypv9xzn0",
+      "cmwmn3xg06qfkod081pbuhfy4"
     ],
     "GOLOS": [
       "cmu74jl7qp3dcqu0773yiqq33",
@@ -67,7 +68,8 @@
     "LIMITE_FT": [
       "cmu74jvimp6q5qu07rctmfy82",
       "cmu74jnoup47vqu0707eom4y2",
-      "cmu74jwhzp711qu07ypv9xzn0"
+      "cmu74jwhzp711qu07ypv9xzn0",
+      "cmwmn3xg06qfkod081pbuhfy4"
     ]
   },
   "pending": [
@@ -190,16 +192,6 @@
       "sent_at": "2026-12-06T17:12:43.802119+00:00",
       "baseline": 4,
       "market": "GOLOS"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmu74joojp4jsqu07j3xfdxjx",
-      "home_id": "cmrikymmnf67os10714mr1zy3",
-      "home": "AEL",
-      "away": "Apollon",
-      "sent_at": "2026-12-06T17:48:10.712538+00:00",
-      "baseline": 4,
-      "market": "CANTOS"
     },
     {
       "engine": "GOLOS",
@@ -352,25 +344,35 @@
       "market": "LIMITE_FT"
     },
     {
-      "engine": "GOLOS",
-      "fid": "cmu74jo69p4dzqu07p4oq12x1",
-      "home_id": "cmri0gzr4bwuelb07878jdegu",
-      "home": "Velež",
-      "away": "Zrinjski",
-      "sent_at": "2026-12-06T18:17:06.469184+00:00",
-      "baseline": 0,
-      "market": "GOLOS"
+      "engine": "CANTOS",
+      "fid": "cmwmn3xg06qfkod081pbuhfy4",
+      "home_id": "cmrjf1u3r9hqmt507tmed8wnf",
+      "home": "Guédiawaye",
+      "away": "HLM",
+      "sent_at": "2026-12-06T18:25:18.884992+00:00",
+      "baseline": 12,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "LIMITE_FT",
+      "fid": "cmwmn3xg06qfkod081pbuhfy4",
+      "home_id": "cmrjf1u3r9hqmt507tmed8wnf",
+      "home": "Guédiawaye",
+      "away": "HLM",
+      "sent_at": "2026-12-06T18:25:19.208760+00:00",
+      "baseline": 12,
+      "market": "LIMITE_FT"
     }
   ],
   "record": {
     "CANTOS": {
-      "green": 9,
+      "green": 10,
       "red": 4,
       "void": 0
     },
     "GOLOS": {
       "green": 9,
-      "red": 10,
+      "red": 11,
       "void": 0
     },
     "LIMITE_FT": {
@@ -498,6 +500,18 @@
         "shots": 7.0,
         "dangerous": 61.0,
         "at": "2026-12-06T18:17:06.470238+00:00"
+      }
+    },
+    "cmwmn3xg06qfkod081pbuhfy4": {
+      "home": {
+        "shots": 11.0,
+        "dangerous": 75.0,
+        "at": "2026-12-06T18:25:18.885674+00:00"
+      },
+      "away": {
+        "shots": 10.0,
+        "dangerous": 110.0,
+        "at": "2026-12-06T18:25:18.885679+00:00"
       }
     }
   }
