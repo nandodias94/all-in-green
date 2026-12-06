@@ -74,16 +74,6 @@
       "market": "GOLOS"
     },
     {
-      "engine": "CANTOS",
-      "fid": "cmu74jtwlp5ytqu07kvv0w64u",
-      "home_id": "cmr7m55r25ee6rx06g7jtsrpy",
-      "home": "Castellón",
-      "away": "Almería",
-      "sent_at": "2026-12-06T16:00:27.081406+00:00",
-      "baseline": 4,
-      "market": "CANTOS"
-    },
-    {
       "engine": "GOLOS",
       "fid": "cmu74jlmap3izqu076p7yxnor",
       "home_id": "cmri2lbvicmvglb07ls23cxs7",
@@ -92,21 +82,11 @@
       "sent_at": "2026-12-06T16:00:28.051087+00:00",
       "baseline": 3,
       "market": "GOLOS"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmu74jn8tp42hqu07o6utlqz2",
-      "home_id": "cmril06rsfq4ms10737lnzh7g",
-      "home": "Mgarr United",
-      "away": "Pietà Hotspurs",
-      "sent_at": "2026-12-06T16:17:21.667002+00:00",
-      "baseline": 5,
-      "market": "CANTOS"
     }
   ],
   "record": {
     "CANTOS": {
-      "green": 2,
+      "green": 4,
       "red": 3,
       "void": 0
     },
