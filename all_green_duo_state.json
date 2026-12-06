@@ -8,7 +8,8 @@
       "cmu74jvi3p6plqu07z8amhln7",
       "cmu74jk02p30dqu07k2qyarby",
       "cmu74jtwlp5ytqu07kvv0w64u",
-      "cmu74jn8tp42hqu07o6utlqz2"
+      "cmu74jn8tp42hqu07o6utlqz2",
+      "cmu74jnazp43jqu07p7btgfdb"
     ],
     "GOLOS": [
       "cmu74jl7qp3dcqu0773yiqq33",
@@ -19,7 +20,16 @@
       "cmu74j5gtoyhhqu07jilsjuqn",
       "cmu74jvi3p6plqu07z8amhln7",
       "cmu74jk02p30dqu07k2qyarby",
-      "cmu74jlmap3izqu076p7yxnor"
+      "cmu74jlmap3izqu076p7yxnor",
+      "cmu74jsn2p5nlqu077gcu412u",
+      "cmu74j9j5ozkyqu0745qydvl1",
+      "cmu74jsnjp5nvqu07u93au1vc",
+      "cmu74jspsp5olqu07puag5f1w",
+      "cmudfgnjtj906po07xee57hcw",
+      "cmu74jugtp68hqu07fwp7hfzz",
+      "cmu74jvg2p6ozqu071gzzqjso",
+      "cmu74jugwp68jqu07hx9tq713",
+      "cmu74jubbp66fqu07km3ie1pv"
     ]
   },
   "pending": [
@@ -54,16 +64,6 @@
       "market": "GOLOS"
     },
     {
-      "engine": "CANTOS",
-      "fid": "cmu74jp2kp4nqqu07z0e6mt7r",
-      "home_id": "cmri6v6jze9kqlb07btskhyid",
-      "home": "Botoșani",
-      "away": "FC Universitatea Cluj",
-      "sent_at": "2026-12-06T15:53:48.693589+00:00",
-      "baseline": 5,
-      "market": "CANTOS"
-    },
-    {
       "engine": "GOLOS",
       "fid": "cmu74j5gtoyhhqu07jilsjuqn",
       "home_id": "cmrjf01938vgvt507h7bp3gb8",
@@ -82,11 +82,111 @@
       "sent_at": "2026-12-06T16:00:28.051087+00:00",
       "baseline": 3,
       "market": "GOLOS"
+    },
+    {
+      "engine": "CANTOS",
+      "fid": "cmu74jnazp43jqu07p7btgfdb",
+      "home_id": "cmri6ui89e0utlb0787g9oryy",
+      "home": "Spartak Varna",
+      "away": "Botev Plovdiv",
+      "sent_at": "2026-12-06T16:29:57.806958+00:00",
+      "baseline": 7,
+      "market": "CANTOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jsn2p5nlqu077gcu412u",
+      "home_id": "cmri4qqhcdp6glb07mv0zm23y",
+      "home": "Eupen",
+      "away": "Seraing",
+      "sent_at": "2026-12-06T16:29:58.731386+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74j9j5ozkyqu0745qydvl1",
+      "home_id": "cmr49zlo50007p407iw4z6qyo",
+      "home": "Medeama",
+      "away": "Karela United",
+      "sent_at": "2026-12-06T16:29:59.356719+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jsnjp5nvqu07u93au1vc",
+      "home_id": "cmr7upc0r8vrdrx06jynbuqq3",
+      "home": "Tirsense",
+      "away": "Ponte da Barca",
+      "sent_at": "2026-12-06T16:30:00.276614+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jspsp5olqu07puag5f1w",
+      "home_id": "cmr7upnpq905brx06q7udm4zh",
+      "home": "Naval 1º de Maio",
+      "away": "Fátima",
+      "sent_at": "2026-12-06T16:30:02.397386+00:00",
+      "baseline": 1,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmudfgnjtj906po07xee57hcw",
+      "home_id": "cmri4p638czg1lb0726licbl9",
+      "home": "Stade Marocain",
+      "away": "KAC Kénitra",
+      "sent_at": "2026-12-06T16:30:03.262265+00:00",
+      "baseline": 1,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jugtp68hqu07fwp7hfzz",
+      "home_id": "cmri0gkd9br7glb07x7zod7gz",
+      "home": "Egnatia Rrogozhinë",
+      "away": "Laçi",
+      "sent_at": "2026-12-06T16:30:04.244937+00:00",
+      "baseline": 0,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jvg2p6ozqu071gzzqjso",
+      "home_id": "cmr7fq4hk315grx069a58a0ml",
+      "home": "Brøndby",
+      "away": "OB",
+      "sent_at": "2026-12-06T16:30:04.754518+00:00",
+      "baseline": 3,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jugwp68jqu07hx9tq713",
+      "home_id": "cmrikz7d1fdqps107r7u537m1",
+      "home": "Tirana",
+      "away": "Partizani Tirana",
+      "sent_at": "2026-12-06T16:30:05.264557+00:00",
+      "baseline": 1,
+      "market": "GOLOS"
+    },
+    {
+      "engine": "GOLOS",
+      "fid": "cmu74jubbp66fqu07km3ie1pv",
+      "home_id": "cmr7m5x6j5olorx062nqrd7fz",
+      "home": "Deportivo La Coruña II",
+      "away": "Real Avilés",
+      "sent_at": "2026-12-06T16:30:07.213290+00:00",
+      "baseline": 2,
+      "market": "GOLOS"
     }
   ],
   "record": {
     "CANTOS": {
-      "green": 4,
+      "green": 5,
       "red": 3,
       "void": 0
     },
