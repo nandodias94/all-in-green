@@ -85,26 +85,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jmj3p3u8qu07wiaw9f4i",
-      "home_id": "cmr7hvaw43yv8rx0660amc6is",
-      "home": "Everton",
-      "away": "Fulham",
-      "sent_at": "2026-12-06T15:40:37.018773+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jns5p49lqu07tli6r9kj",
-      "home_id": "cmr7oa1fn6g0brx06pws43dsd",
-      "home": "Troyes",
-      "away": "Olympique Lyonnais",
-      "sent_at": "2026-12-06T15:40:38.943818+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74j5gtoyhhqu07jilsjuqn",
       "home_id": "cmrjf01938vgvt507h7bp3gb8",
       "home": "Al Jahra",
@@ -155,16 +135,6 @@
     },
     {
       "engine": "GOLOS",
-      "fid": "cmu74jugtp68hqu07fwp7hfzz",
-      "home_id": "cmri0gkd9br7glb07x7zod7gz",
-      "home": "Egnatia Rrogozhinë",
-      "away": "Laçi",
-      "sent_at": "2026-12-06T16:30:04.244937+00:00",
-      "baseline": 0,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
       "fid": "cmu74jvg2p6ozqu071gzzqjso",
       "home_id": "cmr7fq4hk315grx069a58a0ml",
       "home": "Brøndby",
@@ -194,56 +164,6 @@
       "market": "GOLOS"
     },
     {
-      "engine": "GOLOS",
-      "fid": "cmu74jl8fp3duqu071qttrte2",
-      "home_id": "cmr7m6brm5t31rx06ks6ax6fn",
-      "home": "Hellas Verona",
-      "away": "Palermo",
-      "sent_at": "2026-12-06T17:48:11.399452+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jnrzp49fqu071prv3zkf",
-      "home_id": "cmr7oa1gp6g17rx066jlbscz7",
-      "home": "Rennes",
-      "away": "Brest",
-      "sent_at": "2026-12-06T17:48:11.847026+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmu74jv0yp6jmqu073rhzlhw6",
-      "home_id": "cmri0gkdbbr7jlb07327dd8qi",
-      "home": "Inter Club d'Escaldes",
-      "away": "FC Santa Coloma",
-      "sent_at": "2026-12-06T17:48:14.431289+00:00",
-      "baseline": 8,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jv0yp6jmqu073rhzlhw6",
-      "home_id": "cmri0gkdbbr7jlb07327dd8qi",
-      "home": "Inter Club d'Escaldes",
-      "away": "FC Santa Coloma",
-      "sent_at": "2026-12-06T17:48:14.720570+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jnoup47vqu0707eom4y2",
-      "home_id": "cmri4pcc2d2wslb07e1rqcaxn",
-      "home": "Stal Rzeszów",
-      "away": "Warta Poznań",
-      "sent_at": "2026-12-06T17:48:15.648557+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
       "engine": "CANTOS",
       "fid": "cmu74jtvtp5ydqu07psfhjp08",
       "home_id": "cmr7m55uu5egbrx06gqjyy1mg",
@@ -254,56 +174,6 @@
       "market": "CANTOS"
     },
     {
-      "engine": "CANTOS",
-      "fid": "cmu74jsm8p5mxqu077pi6y31y",
-      "home_id": "cmr7upbr18vmrrx06x34mvx46",
-      "home": "Oliveirense",
-      "away": "União Santarém",
-      "sent_at": "2026-12-06T18:16:55.615228+00:00",
-      "baseline": 4,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74j5groyhfqu07i8qg7gl3",
-      "home_id": "cmrjf019d8vh0t5075ttbn7z2",
-      "home": "Al Fahaheel",
-      "away": "Al Salmiyah",
-      "sent_at": "2026-12-06T18:16:56.437146+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmwmn3xg06qfkod081pbuhfy4",
-      "home_id": "cmrjf1u3r9hqmt507tmed8wnf",
-      "home": "Guédiawaye",
-      "away": "HLM",
-      "sent_at": "2026-12-06T18:16:57.255266+00:00",
-      "baseline": 2,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jo88p4erqu07e1xe3pqo",
-      "home_id": "cmri4p63uczgglb07m6d0fg51",
-      "home": "Celje",
-      "away": "Bravo",
-      "sent_at": "2026-12-06T18:17:02.384991+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jwf1p6zrqu0781sq2139",
-      "home_id": "cmr7o9cmf66x8rx06ad3no7a4",
-      "home": "Lecco",
-      "away": "Ospitaletto",
-      "sent_at": "2026-12-06T18:17:03.200397+00:00",
-      "baseline": 3,
-      "market": "GOLOS"
-    },
-    {
       "engine": "GOLOS",
       "fid": "cmu2wh6uyy58uob07la7106v9",
       "home_id": "cmr7m5bn75gnfrx06tf8ei9qd",
@@ -312,72 +182,22 @@
       "sent_at": "2026-12-06T18:17:04.192067+00:00",
       "baseline": 4,
       "market": "GOLOS"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmu74jwhzp711qu07ypv9xzn0",
-      "home_id": "cmr7o9xwy6erprx063k69grfw",
-      "home": "Scafatese",
-      "away": "Casarano",
-      "sent_at": "2026-12-06T18:17:04.832850+00:00",
-      "baseline": 7,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "GOLOS",
-      "fid": "cmu74jwhzp711qu07ypv9xzn0",
-      "home_id": "cmr7o9xwy6erprx063k69grfw",
-      "home": "Scafatese",
-      "away": "Casarano",
-      "sent_at": "2026-12-06T18:17:05.228805+00:00",
-      "baseline": 1,
-      "market": "GOLOS"
-    },
-    {
-      "engine": "LIMITE_FT",
-      "fid": "cmu74jwhzp711qu07ypv9xzn0",
-      "home_id": "cmr7o9xwy6erprx063k69grfw",
-      "home": "Scafatese",
-      "away": "Casarano",
-      "sent_at": "2026-12-06T18:17:05.650503+00:00",
-      "baseline": 7,
-      "market": "LIMITE_FT"
-    },
-    {
-      "engine": "CANTOS",
-      "fid": "cmwmn3xg06qfkod081pbuhfy4",
-      "home_id": "cmrjf1u3r9hqmt507tmed8wnf",
-      "home": "Guédiawaye",
-      "away": "HLM",
-      "sent_at": "2026-12-06T18:25:18.884992+00:00",
-      "baseline": 12,
-      "market": "CANTOS"
-    },
-    {
-      "engine": "LIMITE_FT",
-      "fid": "cmwmn3xg06qfkod081pbuhfy4",
-      "home_id": "cmrjf1u3r9hqmt507tmed8wnf",
-      "home": "Guédiawaye",
-      "away": "HLM",
-      "sent_at": "2026-12-06T18:25:19.208760+00:00",
-      "baseline": 12,
-      "market": "LIMITE_FT"
     }
   ],
   "record": {
     "CANTOS": {
-      "green": 10,
-      "red": 4,
+      "green": 13,
+      "red": 5,
       "void": 0
     },
     "GOLOS": {
-      "green": 9,
-      "red": 11,
+      "green": 12,
+      "red": 20,
       "void": 0
     },
     "LIMITE_FT": {
-      "green": 2,
-      "red": 0,
+      "green": 3,
+      "red": 1,
       "void": 0
     }
   },
