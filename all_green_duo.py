@@ -1,1054 +1,614 @@
 
 import os
-import re
 import json
-import html
 import time
+import html
 import base64
-import unicodedata
 import requests
 
-from datetime import datetime, timezone
-from zoneinfo import ZoneInfo
-from urllib.parse import quote
+from datetime import datetime, timezone, timedelta
+from collections import defaultdict
 
 # ============================================================
-# ALL GREEN PRE-LIVE - MOTOR ESTATISTICO
+# ALL GREEN PRE-LIVE - TOP 10
 #
-# MERCADOS:
-#   - Mais de 1.5 golos
-#   - Mais de 2.5 golos
-#   - Menos de 3.5 golos
-#   - Ambas marcam SIM / NAO
-#   - Vitoria casa / Empate / Vitoria visitante
-#   - Dupla hipotese 1X / X2
-#   - Mais de 7.5 / 8.5 / 9.5 / 10.5 cantos
+# MOTOR ESTATISTICO INDEPENDENTE
 #
-# FUNCIONAMENTO:
-#   - Apenas jogos por iniciar
-#   - Historico proprio da GOAL API
-#   - Ultimos 10 jogos em casa / fora
-#   - Minimo de 5 jogos por amostra
-#   - Minimo estatistico de 65%
-#   - Uma entrada por jogo
-#   - Sem odds
-#   - Sem apostas automaticas
-#   - Um unico chat Telegram
-#   - Cache persistente no GitHub
-#   - Mensagens Telegram divididas automaticamente
+# - Apenas jogos por iniciar
+# - Historico: ultimos 10 jogos em casa / fora
+# - Amostra minima: 5 jogos por equipa
+# - Probabilidade minima: 65%
+# - Maximo: 10 sinais por execucao
+# - Uma entrada por jogo
+# - Escolhe o mercado com maior frequencia estimada
+# - Sem odds
+# - Sem apostas automaticas
+# - Cantos apenas quando existem dados explicitos
+# - Cache historico
+# - Persistencia GitHub
+# - Telegram dividido em mensagens
 # ============================================================
 
+API_BASE = "https://api.goal-api.com/v1"
 
-# ============================================================
-# CONFIGURACAO GERAL
-# ============================================================
+API_KEY = os.getenv("GOAL_API_KEY") or os.getenv("API_KEY", "")
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "")
 
-BASE_URL = "https://api.goal-api.com/v1"
-TIMEZONE = ZoneInfo("Europe/Lisbon")
+TELEGRAM_CHAT_ID = (
+    os.getenv("TELEGRAM_CHAT_ID_NANDO")
+    or os.getenv("TELEGRAM_CHAT_ID_CHAT")
+    or os.getenv("TELEGRAM_CHAT_ID")
+)
 
 MIN_PROBABILITY = 65.0
+MAX_SIGNALS = 10
 
-PAGE_LIMIT = 100
-MAX_FIXTURES = 1000
-
-MAX_API_REQUESTS = 55
-MAX_HISTORY_MATCHES = 30
-
+HISTORY_LIMIT = 30
 SAMPLE_SIZE = 10
 MIN_SAMPLE = 5
 
-CACHE_HOURS = 24
-REQUEST_TIMEOUT = 30
-
-STATE_FILE = "all_green_pre_live_state.json"
-
-# Margem de seguranca abaixo do limite de 4096
-# caracteres permitido pelo Telegram.
+MAX_API_REQUESTS = 55
 TELEGRAM_MAX_LENGTH = 3500
 
-SESSION = requests.Session()
+CACHE_HOURS = 24
+STATE_FILE = "all_green_duo_state.json"
+
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "")
+GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "")
+GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main")
+
 API_REQUESTS = 0
+ANALYSIS_LIMIT_REACHED = False
+
+session = requests.Session()
+session.headers.update({
+    "Authorization": f"Bearer {API_KEY}",
+    "Accept": "application/json",
+    "User-Agent": "ALL-GREEN-PRELIVE/2.0"
+})
 
 
 # ============================================================
-# CREDENCIAIS
+# UTILITARIOS
 # ============================================================
 
-API_KEY = (
-    os.getenv("FOOTBALL_API_KEY", "").strip()
-    or os.getenv("GOAL_API_KEY", "").strip()
-)
-
-TELEGRAM_TOKEN = os.getenv(
-    "TELEGRAM_BOT_TOKEN", ""
-).strip()
-
-CHAT_ID = (
-    os.getenv("TELEGRAM_CHAT_ID_NANDO", "").strip()
-    or os.getenv("TELEGRAM_CHAT_ID_CHAT", "").strip()
-    or os.getenv("TELEGRAM_CHAT_ID", "").strip()
-)
-
-GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
-
-GITHUB_REPOSITORY = os.getenv(
-    "GITHUB_REPOSITORY", ""
-).strip()
+def portugal_now():
+    return datetime.now(
+        timezone(timedelta(hours=0))
+    )
 
 
-# ============================================================
-# LOG E UTILITARIOS
-# ============================================================
-
-def log(message):
-    print(message, flush=True)
+def portugal_date():
+    return portugal_now().strftime("%Y-%m-%d")
 
 
-def normalize(value):
-    value = str(value or "").lower()
-    value = unicodedata.normalize("NFD", value)
+def extract_list(response):
+    if isinstance(response, list):
+        return response
 
-    return "".join(
-        char for char in value
-        if unicodedata.category(char) != "Mn"
-    ).strip()
+    if not isinstance(response, dict):
+        return []
+
+    for key in ("data", "results", "fixtures", "matches"):
+        value = response.get(key)
+
+        if isinstance(value, list):
+            return value
+
+        if isinstance(value, dict):
+            for subkey in ("data", "results", "items"):
+                if isinstance(value.get(subkey), list):
+                    return value[subkey]
+
+    return []
 
 
-def safe_float(value):
+def extract_object(response):
+    if isinstance(response, dict):
+        for key in ("data", "result", "fixture", "match"):
+            value = response.get(key)
+            if isinstance(value, dict):
+                return value
+
+        return response
+
+    return {}
+
+
+def safe_int(value):
     try:
-        if isinstance(value, str):
-            value = value.strip().replace(",", ".")
+        if value is None:
+            return None
 
-        return float(value)
+        if isinstance(value, bool):
+            return None
+
+        return int(float(str(value).strip()))
 
     except (ValueError, TypeError):
         return None
 
 
-def safe_int(value):
-    number = safe_float(value)
+def get_team_id(match, side):
+    keys = [
+        f"{side}TeamId",
+        f"{side}Id"
+    ]
 
-    if number is None:
-        return None
+    for key in keys:
+        value = match.get(key)
+        if value is not None:
+            return str(value)
 
-    return int(number)
+    team = match.get(f"{side}Team")
 
+    if isinstance(team, dict):
+        value = team.get("id")
+        if value is not None:
+            return str(value)
 
-def utc_now():
-    return datetime.now(timezone.utc)
-
-
-def parse_datetime(value):
-    if not value:
-        return None
-
-    try:
-        value = str(value).replace("Z", "+00:00")
-        result = datetime.fromisoformat(value)
-
-        if result.tzinfo is None:
-            result = result.replace(tzinfo=timezone.utc)
-
-        return result
-
-    except Exception:
-        return None
+    return None
 
 
-# ============================================================
-# ESTRUTURA DAS RESPOSTAS
-# ============================================================
+def get_team_name(match, side):
+    keys = [
+        f"{side}TeamName",
+        f"{side}Name"
+    ]
 
-def extract_list(payload):
-    if isinstance(payload, list):
-        return payload
+    for key in keys:
+        value = match.get(key)
+        if value:
+            return str(value)
 
-    if not isinstance(payload, dict):
-        return []
+    team = match.get(f"{side}Team")
 
-    data = payload.get("data")
+    if isinstance(team, dict):
+        return str(team.get("name") or "Desconhecido")
 
-    if isinstance(data, list):
-        return data
+    return "Desconhecido"
 
-    if isinstance(data, dict):
-        for key in (
-            "fixtures",
-            "results",
-            "matches",
-            "items",
-            "data",
-        ):
-            value = data.get(key)
 
-            if isinstance(value, list):
-                return value
+def get_score(match):
+    home = None
+    away = None
 
+    home_keys = (
+        "homeTeamScore",
+        "homeScore",
+        "homeGoals",
+        "scoreHome"
+    )
+
+    away_keys = (
+        "awayTeamScore",
+        "awayScore",
+        "awayGoals",
+        "scoreAway"
+    )
+
+    for key in home_keys:
+        if match.get(key) is not None:
+            home = safe_int(match.get(key))
+            break
+
+    for key in away_keys:
+        if match.get(key) is not None:
+            away = safe_int(match.get(key))
+            break
+
+    score = match.get("score")
+
+    if (home is None or away is None) and isinstance(score, dict):
+        if home is None:
+            home = safe_int(
+                score.get("home") or score.get("homeScore")
+            )
+
+        if away is None:
+            away = safe_int(
+                score.get("away") or score.get("awayScore")
+            )
+
+    return home, away
+
+
+def kickoff_datetime(match):
     for key in (
-        "fixtures",
-        "results",
-        "matches",
-        "items",
+        "kickoffUtc",
+        "kickoff",
+        "date",
+        "startTime",
+        "fixtureDate"
     ):
-        value = payload.get(key)
+        value = match.get(key)
 
-        if isinstance(value, list):
-            return value
+        if not value:
+            continue
 
-    return []
+        try:
+            dt = datetime.fromisoformat(
+                str(value).replace("Z", "+00:00")
+            )
+
+            if dt.tzinfo is None:
+                dt = dt.replace(tzinfo=timezone.utc)
+
+            return dt.astimezone(
+                timezone(timedelta(hours=0))
+            )
+
+        except ValueError:
+            continue
+
+    return None
+
+
+def is_not_started(match):
+    status = str(
+        match.get("matchStatus")
+        or match.get("status")
+        or match.get("state")
+        or ""
+    ).upper()
+
+    finished = (
+        "FINISHED", "FT", "AET", "PEN",
+        "LIVE", "INPLAY", "IN_PLAY",
+        "HALFTIME", "HT", "1H", "2H",
+        "POSTPONED", "CANCELLED", "ABANDONED"
+    )
+
+    if any(item in status for item in finished):
+        return False
+
+    dt = kickoff_datetime(match)
+
+    if dt is None:
+        return False
+
+    return dt > datetime.now(timezone.utc)
 
 
 # ============================================================
-# GOAL API
+# API
 # ============================================================
 
 def api_get(endpoint, params=None):
     global API_REQUESTS
+    global ANALYSIS_LIMIT_REACHED
 
     if API_REQUESTS >= MAX_API_REQUESTS:
-        raise RuntimeError(
-            "Limite interno de pedidos GOAL API atingido."
-        )
+        ANALYSIS_LIMIT_REACHED = True
+        return None
+
+    if not API_KEY:
+        print("ERRO: GOAL_API_KEY nao configurada.")
+        return None
 
     API_REQUESTS += 1
 
-    url = BASE_URL + endpoint
+    url = API_BASE + endpoint
 
-    headers = {
-        "Authorization": f"Bearer {API_KEY}",
-        "Accept": "application/json",
-    }
-
-    response = SESSION.get(
-        url,
-        headers=headers,
-        params=params or {},
-        timeout=REQUEST_TIMEOUT,
-    )
-
-    if response.status_code >= 400:
-        log("")
-        log("========== ERRO GOAL API ==========")
-        log("URL: " + response.url)
-        log("STATUS: " + str(response.status_code))
-        log("RESPOSTA: " + response.text[:1500])
-        log("===================================")
-        log("")
-
-        response.raise_for_status()
-
-    payload = response.json()
-
-    if isinstance(payload, dict):
-        if payload.get("success") is False:
-            raise RuntimeError(
-                "GOAL API devolveu success=false: "
-                + str(payload.get("error"))
-            )
-
-    return payload
-
-
-# ============================================================
-# TELEGRAM
-# ============================================================
-
-def split_telegram_message(message):
-    """
-    Divide a mensagem em partes sem ultrapassar
-    o limite de seguranca definido.
-    """
-
-    blocks = message.split("\n\n")
-
-    messages = []
-    current = ""
-
-    for block in blocks:
-
-        candidate = (
-            current + "\n\n" + block
-            if current else block
+    try:
+        response = session.get(
+            url,
+            params=params or {},
+            timeout=25
         )
 
-        if len(candidate) <= TELEGRAM_MAX_LENGTH:
-            current = candidate
-            continue
+        if response.status_code == 429:
+            print("API: limite de pedidos atingido.")
+            ANALYSIS_LIMIT_REACHED = True
+            return None
 
-        if current:
-            messages.append(current)
-            current = ""
-
-        # Se um bloco individual for demasiado grande,
-        # divide-o em segmentos mais pequenos.
-        while len(block) > TELEGRAM_MAX_LENGTH:
-            cut = block.rfind(
-                "\n",
-                0,
-                TELEGRAM_MAX_LENGTH,
+        if response.status_code >= 400:
+            print(
+                f"API ERRO {response.status_code}: "
+                f"{response.text[:300]}"
             )
+            return None
 
-            if cut < 1:
-                cut = TELEGRAM_MAX_LENGTH
+        data = response.json()
 
-            messages.append(block[:cut])
-            block = block[cut:].lstrip()
+        if isinstance(data, dict):
+            if data.get("success") is False:
+                print("API devolveu success=false.")
+                return None
 
-        current = block
+        return data
 
-    if current:
-        messages.append(current)
+    except requests.RequestException as error:
+        print(f"Erro de ligacao API: {error}")
+        return None
 
-    return messages
-
-
-def telegram_send(message):
-    if not TELEGRAM_TOKEN or not CHAT_ID:
-        log("Telegram nao configurado.")
-        return False
-
-    url = (
-        "https://api.telegram.org/"
-        f"bot{TELEGRAM_TOKEN}/sendMessage"
-    )
-
-    messages = split_telegram_message(message)
-    total = len(messages)
-
-    log(
-        f"Telegram: mensagem dividida em {total} parte(s)."
-    )
-
-    for index, part in enumerate(messages, start=1):
-
-        header = ""
-
-        if total > 1:
-            header = (
-                f"📨 <b>Parte {index}/{total}</b>\n\n"
-            )
-
-        payload = {
-            "chat_id": CHAT_ID,
-            "text": header + part,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": True,
-        }
-
-        try:
-            response = requests.post(
-                url,
-                json=payload,
-                timeout=REQUEST_TIMEOUT,
-            )
-
-            if response.status_code >= 400:
-                log(
-                    f"Erro Telegram na parte "
-                    f"{index}/{total}:"
-                )
-                log(response.text[:1000])
-                return False
-
-            result = response.json()
-
-            if not result.get("ok"):
-                log("Erro Telegram: " + str(result))
-                return False
-
-            log(
-                f"Telegram: parte {index}/{total} enviada."
-            )
-
-        except Exception as error:
-            log(f"Erro no envio Telegram: {error}")
-            return False
-
-    return True
+    except ValueError:
+        print("Resposta API nao e JSON valido.")
+        return None
 
 
 # ============================================================
-# MEMORIA LOCAL E GITHUB
+# ESTADO E CACHE
 # ============================================================
-
-def empty_state():
-    return {
-        "sent": {},
-        "team_cache": {},
-    }
-
 
 def load_state():
-    if not os.path.exists(STATE_FILE):
-        log("Memoria local: ficheiro ainda nao existe.")
-        return empty_state()
+    if os.path.exists(STATE_FILE):
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as file:
+                state = json.load(file)
 
-    try:
-        with open(STATE_FILE, "r", encoding="utf-8") as file:
-            state = json.load(file)
+            if isinstance(state, dict):
+                state.setdefault("sent", [])
+                state.setdefault("history_cache", {})
+                return state
 
-        if not isinstance(state, dict):
-            state = empty_state()
+        except Exception as error:
+            print(f"Erro a ler estado: {error}")
 
-        state.setdefault("sent", {})
-        state.setdefault("team_cache", {})
-
-        return state
-
-    except Exception as error:
-        log(f"Erro ao ler memoria: {error}")
-        return empty_state()
+    return {
+        "sent": [],
+        "history_cache": {}
+    }
 
 
-def save_state_github():
-    if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
-        log("GitHub: persistencia remota nao configurada.")
-        return
-
-    if not os.path.exists(STATE_FILE):
-        return
-
-    try:
-        with open(STATE_FILE, "rb") as file:
-            content = file.read()
-
-        encoded = base64.b64encode(
-            content
-        ).decode("utf-8")
-
-        url = (
-            "https://api.github.com/repos/"
-            f"{GITHUB_REPOSITORY}/contents/"
-            f"{quote(STATE_FILE)}"
-        )
-
-        headers = {
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Accept": "application/vnd.github+json",
-            "X-GitHub-Api-Version": "2022-11-28",
-        }
-
-        check = requests.get(
-            url,
-            headers=headers,
-            timeout=REQUEST_TIMEOUT,
-        )
-
-        sha = None
-
-        if check.status_code == 200:
-            sha = check.json().get("sha")
-
-        elif check.status_code != 404:
-            log("Erro a consultar ficheiro no GitHub.")
-            log(check.text[:500])
-            return
-
-        payload = {
-            "message": "Atualizar memoria ALL GREEN PRE-LIVE",
-            "content": encoded,
-        }
-
-        if sha:
-            payload["sha"] = sha
-
-        result = requests.put(
-            url,
-            headers=headers,
-            json=payload,
-            timeout=REQUEST_TIMEOUT,
-        )
-
-        if result.status_code in (200, 201):
-            log("Memoria guardada no GitHub.")
-
-        else:
-            log("Erro ao guardar memoria no GitHub.")
-            log(result.text[:1000])
-
-    except Exception as error:
-        log(f"Erro GitHub: {error}")
-
-
-def save_state(state):
+def save_local_state(state):
     try:
         with open(STATE_FILE, "w", encoding="utf-8") as file:
             json.dump(
                 state,
                 file,
                 ensure_ascii=False,
-                indent=2,
+                indent=2
             )
 
-        log("Memoria local guardada.")
-
     except Exception as error:
-        log(f"Erro ao guardar memoria: {error}")
+        print(f"Erro a guardar estado local: {error}")
+
+
+def save_github_state(state):
+    if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
         return
 
-    save_state_github()
+    url = (
+        "https://api.github.com/repos/"
+        f"{GITHUB_REPOSITORY}/contents/{STATE_FILE}"
+    )
 
+    headers = {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json"
+    }
 
-# ============================================================
-# FIXTURES DO DIA
-# ============================================================
-
-def get_fixtures(day):
-    fixtures = []
-    offset = 0
-
-    while len(fixtures) < MAX_FIXTURES:
-
-        log(f"A obter jogos: offset {offset}")
-
-        payload = api_get(
-            f"/fixtures/date/{day}",
-            {
-                "limit": PAGE_LIMIT,
-                "offset": offset,
-            },
+    try:
+        existing = requests.get(
+            url,
+            headers=headers,
+            params={"ref": GITHUB_BRANCH},
+            timeout=20
         )
 
-        page = extract_list(payload)
+        payload = {
+            "message": "Atualizar memoria ALL GREEN PRE-LIVE",
+            "content": base64.b64encode(
+                json.dumps(
+                    state,
+                    ensure_ascii=False,
+                    indent=2
+                ).encode("utf-8")
+            ).decode("utf-8"),
+            "branch": GITHUB_BRANCH
+        }
 
-        if not page:
-            break
+        if existing.status_code == 200:
+            payload["sha"] = existing.json().get("sha")
 
-        fixtures.extend(page)
+        elif existing.status_code != 404:
+            print(
+                "GitHub: nao foi possivel consultar o ficheiro:",
+                existing.status_code
+            )
+            return
 
-        pagination = (
-            payload.get("pagination", {})
-            if isinstance(payload, dict)
-            else {}
+        result = requests.put(
+            url,
+            headers=headers,
+            json=payload,
+            timeout=25
         )
 
-        if isinstance(pagination, dict):
-            if pagination.get("hasMore") is False:
-                break
+        if result.status_code in (200, 201):
+            print("Memoria GitHub atualizada.")
+        else:
+            print(
+                "Erro a guardar no GitHub:",
+                result.status_code,
+                result.text[:300]
+            )
 
-        if len(page) < PAGE_LIMIT:
-            break
-
-        offset += PAGE_LIMIT
-
-    return fixtures[:MAX_FIXTURES]
-
-
-# ============================================================
-# DADOS DOS JOGOS
-# ============================================================
-
-def get_fixture_id(fixture):
-    for key in ("id", "fixtureId", "matchId"):
-        value = fixture.get(key)
-
-        if value is not None:
-            return str(value)
-
-    return None
+    except requests.RequestException as error:
+        print(f"Erro GitHub: {error}")
 
 
-def get_team(fixture, side):
-    keys = (
-        ("homeTeam", "home_team", "home")
-        if side == "home"
-        else ("awayTeam", "away_team", "away")
-    )
-
-    for key in keys:
-        value = fixture.get(key)
-
-        if isinstance(value, dict):
-            return value
-
-    return {}
-
-
-def get_team_id(fixture, side):
-    team = get_team(fixture, side)
-
-    for key in ("id", "teamId", "team_id"):
-        value = team.get(key)
-
-        if value is not None:
-            return str(value)
-
-    alternatives = (
-        (
-            "homeTeamId",
-            "home_team_id",
-            "homeId",
-        )
-        if side == "home"
-        else (
-            "awayTeamId",
-            "away_team_id",
-            "awayId",
-        )
-    )
-
-    for key in alternatives:
-        value = fixture.get(key)
-
-        if value is not None:
-            return str(value)
-
-    return None
-
-
-def get_team_name(fixture, side):
-    team = get_team(fixture, side)
-
-    if team.get("name"):
-        return str(team["name"])
-
-    keys = (
-        ("homeTeamName", "home_team_name")
-        if side == "home"
-        else ("awayTeamName", "away_team_name")
-    )
-
-    for key in keys:
-        if fixture.get(key):
-            return str(fixture[key])
-
-    return "Desconhecido"
-
-
-def get_league_name(fixture):
-    league = fixture.get("league")
-
-    if isinstance(league, dict):
-        return str(
-            league.get("name", "Competicao desconhecida")
-        )
-
-    return str(
-        fixture.get(
-            "leagueName",
-            "Competicao desconhecida",
-        )
-    )
-
-
-def is_not_started(fixture):
-    status = normalize(
-        fixture.get("matchStatus")
-        or fixture.get("status")
-        or fixture.get("shortStatus")
-        or ""
-    )
-
-    invalid_statuses = (
-        "finished",
-        "live",
-        "in play",
-        "first half",
-        "second half",
-        "half time",
-        "extra time",
-        "penalties",
-        "cancelled",
-        "postponed",
-        "abandoned",
-    )
-
-    if any(item in status for item in invalid_statuses):
-        return False
-
-    period = normalize(fixture.get("matchPeriod", ""))
-
-    if period in (
-        "first_half",
-        "second_half",
-        "half_time",
-        "extra_time",
-        "penalties",
-        "finished",
-    ):
-        return False
-
-    kickoff = parse_datetime(
-        fixture.get("kickoffUtc")
-    )
-
-    if kickoff is None:
-        return False
-
-    if kickoff <= utc_now():
-        return False
-
-    return True
-
-
-# ============================================================
-# CACHE HISTORICA
-# ============================================================
-
-def cache_is_valid(cache_item):
-    if not isinstance(cache_item, dict):
-        return False
-
-    updated = parse_datetime(
-        cache_item.get("updated")
-    )
-
-    if updated is None:
-        return False
-
-    age = (
-        utc_now() - updated
-    ).total_seconds() / 3600
-
-    return 0 <= age < CACHE_HOURS
+def save_state(state):
+    save_local_state(state)
+    save_github_state(state)
 
 
 def get_team_history(team_id, state):
-    team_id = str(team_id)
+    cache = state.setdefault("history_cache", {})
+    cached = cache.get(str(team_id))
 
-    cache = state.setdefault("team_cache", {})
-    existing = cache.get(team_id)
+    now = time.time()
 
-    if cache_is_valid(existing):
-        matches = existing.get("matches", [])
+    if isinstance(cached, dict):
+        saved_at = cached.get("timestamp", 0)
 
-        log(
-            f"Historico em cache: equipa {team_id} "
-            f"({len(matches)} jogos)"
-        )
+        if now - saved_at < CACHE_HOURS * 3600:
+            matches = cached.get("matches", [])
 
-        return matches
+            if isinstance(matches, list):
+                return matches
 
-    if API_REQUESTS >= MAX_API_REQUESTS:
-        log("Limite API: sem espaco para novo historico.")
-        return []
-
-    log(f"A obter historico da equipa {team_id}")
-
-    try:
-        payload = api_get(
-            f"/teams/{quote(team_id)}/results",
-            {
-                "limit": MAX_HISTORY_MATCHES,
-                "offset": 0,
-            },
-        )
-
-        matches = extract_list(payload)
-
-        log(
-            f"Historico recebido: {len(matches)} jogos "
-            f"para {team_id}"
-        )
-
-        cache[team_id] = {
-            "updated": utc_now().isoformat(),
-            "matches": matches,
-        }
-
-        return matches
-
-    except requests.exceptions.HTTPError as error:
-        log(
-            f"Erro no historico da equipa {team_id}: {error}"
-        )
-        return []
-
-    except Exception as error:
-        log(
-            f"Historico indisponivel para {team_id}: {error}"
-        )
-        return []
-
-
-# ============================================================
-# RESULTADOS HISTORICOS
-# ============================================================
-
-def get_score(match):
-    home_score = None
-    away_score = None
-
-    score = match.get("score")
-
-    if isinstance(score, dict):
-        for key in ("home", "homeScore", "homeGoals"):
-            if score.get(key) is not None:
-                home_score = score[key]
-                break
-
-        for key in ("away", "awayScore", "awayGoals"):
-            if score.get(key) is not None:
-                away_score = score[key]
-                break
-
-    if home_score is None:
-        for key in (
-            "homeTeamScore",
-            "homeTeamFtScore",
-            "homeScore",
-            "homeGoals",
-            "match_hometeam_score",
-            "home_score",
-        ):
-            if match.get(key) is not None:
-                home_score = match[key]
-                break
-
-    if away_score is None:
-        for key in (
-            "awayTeamScore",
-            "awayTeamFtScore",
-            "awayScore",
-            "awayGoals",
-            "match_awayteam_score",
-            "away_score",
-        ):
-            if match.get(key) is not None:
-                away_score = match[key]
-                break
-
-    home_score = safe_int(home_score)
-    away_score = safe_int(away_score)
-
-    if home_score is None or away_score is None:
-        return None
-
-    if home_score < 0 or away_score < 0:
-        return None
-
-    return home_score, away_score
-
-
-def match_team_ids(match):
-    home = get_team_id(match, "home")
-    away = get_team_id(match, "away")
-
-    return home, away
-
-
-def match_is_finished(match):
-    status = normalize(
-        match.get("matchStatus")
-        or match.get("status")
-        or match.get("shortStatus")
-        or ""
+    response = api_get(
+        f"/teams/{team_id}/results",
+        params={"limit": HISTORY_LIMIT}
     )
 
-    if status:
-        return (
-            "finished" in status
-            or status in ("ft", "full time")
+    if response is None:
+        return []
+
+    matches = extract_list(response)
+
+    matches = [
+        match for match in matches
+        if isinstance(match, dict)
+    ]
+
+    cache[str(team_id)] = {
+        "timestamp": now,
+        "matches": matches
+    }
+
+    return matches
+
+
+# ============================================================
+# JOGOS DO DIA
+# ============================================================
+
+def get_fixtures():
+    date = portugal_date()
+    all_matches = []
+    seen = set()
+
+    # Consulta paginas sucessivas, quando suportadas.
+    for page in range(1, 6):
+        response = api_get(
+            f"/fixtures/date/{date}",
+            params={"page": page}
         )
 
-    return get_score(match) is not None
+        if response is None:
+            break
 
+        matches = extract_list(response)
 
-# ============================================================
-# ESTATISTICAS DE CANTOS
-# ============================================================
+        if not matches:
+            break
 
-def extract_corner_pair(obj):
-    found = []
+        new_count = 0
 
-    def walk(value):
-        if isinstance(value, dict):
+        for match in matches:
+            if not isinstance(match, dict):
+                continue
 
-            name = normalize(
-                value.get("type")
-                or value.get("name")
-                or value.get("statistic")
-                or value.get("label")
+            fixture_id = str(
+                match.get("id")
+                or match.get("fixtureId")
                 or ""
             )
 
-            if "corner" in name:
-                home = None
-                away = None
+            if fixture_id and fixture_id in seen:
+                continue
 
-                for key in (
-                    "home",
-                    "homeValue",
-                    "home_value",
-                ):
-                    if value.get(key) is not None:
-                        home = safe_int(value[key])
-                        break
+            if fixture_id:
+                seen.add(fixture_id)
 
-                for key in (
-                    "away",
-                    "awayValue",
-                    "away_value",
-                ):
-                    if value.get(key) is not None:
-                        away = safe_int(value[key])
-                        break
+            all_matches.append(match)
+            new_count += 1
 
-                if (
-                    home is not None
-                    and away is not None
-                    and home >= 0
-                    and away >= 0
-                ):
-                    found.append((home, away))
+        if new_count == 0:
+            break
 
-            for key, child in value.items():
-                key_norm = normalize(key)
+        pagination = response.get("pagination", {})
+        if isinstance(pagination, dict):
+            current = safe_int(
+                pagination.get("currentPage")
+                or pagination.get("page")
+            )
+            total = safe_int(
+                pagination.get("totalPages")
+                or pagination.get("lastPage")
+            )
 
-                if (
-                    "corner" in key_norm
-                    and isinstance(child, dict)
-                ):
-                    home = (
-                        child.get("home")
-                        or child.get("homeValue")
-                        or child.get("home_value")
-                    )
+            if current is not None and total is not None:
+                if current >= total:
+                    break
 
-                    away = (
-                        child.get("away")
-                        or child.get("awayValue")
-                        or child.get("away_value")
-                    )
+        if len(matches) < 20:
+            break
 
-                    home = safe_int(home)
-                    away = safe_int(away)
+        if API_REQUESTS >= MAX_API_REQUESTS:
+            break
 
-                    if (
-                        home is not None
-                        and away is not None
-                        and home >= 0
-                        and away >= 0
-                    ):
-                        found.append((home, away))
-
-                if isinstance(child, (dict, list)):
-                    walk(child)
-
-        elif isinstance(value, list):
-            for item in value:
-                walk(item)
-
-    walk(obj)
-
-    if not found:
-        return None
-
-    return found[0]
+    return all_matches
 
 
 # ============================================================
-# NORMALIZAR HISTORICO POR EQUIPA
+# HISTORICO
 # ============================================================
 
-def prepare_team_matches(matches, team_id):
+def prepare_team_matches(matches):
     prepared = []
 
     for match in matches:
         if not isinstance(match, dict):
             continue
 
-        if not match_is_finished(match):
+        home, away = get_score(match)
+
+        if home is None or away is None:
             continue
-
-        home_id, away_id = match_team_ids(match)
-
-        if home_id is None or away_id is None:
-            continue
-
-        if str(team_id) == str(home_id):
-            venue = "home"
-
-        elif str(team_id) == str(away_id):
-            venue = "away"
-
-        else:
-            continue
-
-        score = get_score(match)
-
-        if score is None:
-            continue
-
-        home_goals, away_goals = score
-
-        if venue == "home":
-            scored = home_goals
-            conceded = away_goals
-        else:
-            scored = away_goals
-            conceded = home_goals
-
-        if scored > conceded:
-            result = "W"
-        elif scored == conceded:
-            result = "D"
-        else:
-            result = "L"
-
-        corners = extract_corner_pair(match)
-
-        total_corners = None
-
-        if corners is not None:
-            total_corners = corners[0] + corners[1]
 
         prepared.append({
-            "venue": venue,
-            "scored": scored,
-            "conceded": conceded,
-            "total_goals": home_goals + away_goals,
-            "btts": (
-                home_goals > 0 and away_goals > 0
-            ),
-            "result": result,
-            "total_corners": total_corners,
-            "kickoff": match.get("kickoffUtc", ""),
+            "raw": match,
+            "home": home,
+            "away": away,
+            "total": home + away
         })
 
-    # Os resultados da API normalmente ja estao do mais
-    # recente para o mais antigo. Se houver datas, ordenar.
     prepared.sort(
-        key=lambda item: item.get("kickoff") or "",
-        reverse=True,
+        key=lambda item: (
+            kickoff_datetime(item["raw"])
+            or datetime.min.replace(tzinfo=timezone.utc)
+        ),
+        reverse=True
     )
 
     return prepared
 
 
-def select_venue_sample(matches, venue):
-    selected = [
-        match for match in matches
-        if match["venue"] == venue
-    ]
+def select_venue_sample(matches, team_id, venue):
+    selected = []
 
-    return selected[:SAMPLE_SIZE]
+    for match in matches:
+        home_id = get_team_id(match, "home")
+        away_id = get_team_id(match, "away")
+
+        if venue == "home" and home_id == str(team_id):
+            selected.append(match)
+
+        elif venue == "away" and away_id == str(team_id):
+            selected.append(match)
+
+    return prepare_team_matches(selected)[:SAMPLE_SIZE]
 
 
-# ============================================================
-# CALCULOS ESTATISTICOS
-# ============================================================
-
-def frequency(values, condition):
-    valid = [
+def frequency(values):
+    values = [
         value for value in values
         if value is not None
     ]
 
-    if not valid:
+    if not values:
         return None
 
-    successes = sum(
-        1 for value in valid
-        if condition(value)
-    )
-
-    return 100.0 * successes / len(valid)
+    return 100.0 * sum(values) / len(values)
 
 
-def average_probability(probabilities):
+def average_probability(first, second):
     valid = [
-        value for value in probabilities
+        value for value in (first, second)
         if value is not None
     ]
 
@@ -1058,580 +618,664 @@ def average_probability(probabilities):
     return sum(valid) / len(valid)
 
 
-def evaluate_markets(home_sample, away_sample):
-    if (
-        len(home_sample) < MIN_SAMPLE
-        or len(away_sample) < MIN_SAMPLE
-    ):
-        return []
+# ============================================================
+# CANTOS - APENAS DADOS EXPLICITOS
+# ============================================================
 
-    home_goals = [
-        match["total_goals"]
-        for match in home_sample
-    ]
+def find_corner_value(match, side):
+    """
+    Procura apenas campos explicitamente identificados
+    como cantos/corners. Nunca estima cantos a partir
+    de remates, posse ou outros indicadores.
+    """
 
-    away_goals = [
-        match["total_goals"]
-        for match in away_sample
-    ]
+    direct_keys = (
+        f"{side}Corners",
+        f"{side}TeamCorners",
+        f"{side}CornerKicks",
+        f"{side}TeamCornerKicks"
+    )
 
-    home_btts = [
-        match["btts"]
-        for match in home_sample
-    ]
+    for key in direct_keys:
+        value = safe_int(match.get(key))
+        if value is not None:
+            return value
 
-    away_btts = [
-        match["btts"]
-        for match in away_sample
-    ]
+    team_id = get_team_id(match, side)
 
-    home_results = [
-        match["result"]
-        for match in home_sample
-    ]
+    def walk(obj):
+        if isinstance(obj, dict):
+            name = str(
+                obj.get("name")
+                or obj.get("type")
+                or obj.get("statistic")
+                or obj.get("label")
+                or ""
+            ).lower()
 
-    away_results = [
-        match["result"]
-        for match in away_sample
-    ]
+            if "corner" in name or "canto" in name:
+                value = safe_int(
+                    obj.get("value")
+                    or obj.get("total")
+                    or obj.get("count")
+                )
 
-    candidates = []
+                if value is not None:
+                    associated_id = (
+                        obj.get("teamId")
+                        or obj.get("team_id")
+                    )
 
-    def add_market(name, home_rate, away_rate):
-        probability = average_probability(
-            [home_rate, away_rate]
-        )
+                    if associated_id is None:
+                        return value
 
-        if probability is None:
-            return
+                    if team_id and str(associated_id) == str(team_id):
+                        return value
 
-        candidates.append({
-            "market": name,
-            "probability": probability,
-        })
+            for key, value in obj.items():
+                key_lower = str(key).lower()
+
+                if "corner" in key_lower or "canto" in key_lower:
+                    if isinstance(value, (int, float, str)):
+                        parsed = safe_int(value)
+                        if parsed is not None:
+                            return parsed
+
+                result = walk(value)
+
+                if result is not None:
+                    return result
+
+        elif isinstance(obj, list):
+            for item in obj:
+                result = walk(item)
+
+                if result is not None:
+                    return result
+
+        return None
+
+    statistics = (
+        match.get("statistics")
+        or match.get("stats")
+        or match.get("teamStatistics")
+    )
+
+    if isinstance(statistics, (dict, list)):
+        return walk(statistics)
+
+    return None
+
+
+def get_match_corners(match):
+    home = find_corner_value(match, "home")
+    away = find_corner_value(match, "away")
+
+    if home is None or away is None:
+        return None
+
+    return home + away
+
+
+# ============================================================
+# CALCULO DOS MERCADOS
+# ============================================================
+
+def market_probability(home_sample, away_sample):
+    markets = {}
+
+    combined = home_sample + away_sample
+
+    if not home_sample or not away_sample:
+        return markets
 
     # GOLOS
+    markets["Mais de 1.5 golos"] = frequency([
+        item["total"] >= 2 for item in combined
+    ])
 
-    add_market(
-        "Mais de 1.5 golos",
-        frequency(home_goals, lambda x: x >= 2),
-        frequency(away_goals, lambda x: x >= 2),
-    )
+    markets["Mais de 2.5 golos"] = frequency([
+        item["total"] >= 3 for item in combined
+    ])
 
-    add_market(
-        "Mais de 2.5 golos",
-        frequency(home_goals, lambda x: x >= 3),
-        frequency(away_goals, lambda x: x >= 3),
-    )
-
-    add_market(
-        "Menos de 3.5 golos",
-        frequency(home_goals, lambda x: x <= 3),
-        frequency(away_goals, lambda x: x <= 3),
-    )
+    markets["Menos de 3.5 golos"] = frequency([
+        item["total"] <= 3 for item in combined
+    ])
 
     # AMBAS MARCAM
+    markets["Ambas marcam - SIM"] = frequency([
+        item["home"] >= 1 and item["away"] >= 1
+        for item in combined
+    ])
 
-    add_market(
-        "Ambas marcam - SIM",
-        frequency(home_btts, bool),
-        frequency(away_btts, bool),
-    )
-
-    add_market(
-        "Ambas marcam - NAO",
-        frequency(home_btts, lambda x: not x),
-        frequency(away_btts, lambda x: not x),
-    )
+    markets["Ambas marcam - NAO"] = frequency([
+        item["home"] == 0 or item["away"] == 0
+        for item in combined
+    ])
 
     # RESULTADOS
+    home_wins = frequency([
+        item["home"] > item["away"]
+        for item in home_sample
+    ])
 
-    add_market(
-        "Vitoria da casa (1)",
-        frequency(home_results, lambda x: x == "W"),
-        frequency(away_results, lambda x: x == "L"),
+    home_draws = frequency([
+        item["home"] == item["away"]
+        for item in home_sample
+    ])
+
+    away_losses = frequency([
+        item["away"] > item["home"]
+        for item in away_sample
+    ])
+
+    away_draws = frequency([
+        item["away"] == item["home"]
+        for item in away_sample
+    ])
+
+    away_wins = frequency([
+        item["away"] < item["home"]
+        for item in away_sample
+    ])
+
+    home_not_lost = frequency([
+        item["home"] >= item["away"]
+        for item in home_sample
+    ])
+
+    away_not_won = frequency([
+        item["away"] <= item["home"]
+        for item in away_sample
+    ])
+
+    away_not_lost = frequency([
+        item["away"] >= item["home"]
+        for item in away_sample
+    ])
+
+    home_not_won = frequency([
+        item["home"] <= item["away"]
+        for item in home_sample
+    ])
+
+    markets["Vitoria casa"] = average_probability(
+        home_wins, away_losses
     )
 
-    add_market(
-        "Empate (X)",
-        frequency(home_results, lambda x: x == "D"),
-        frequency(away_results, lambda x: x == "D"),
+    markets["Empate"] = average_probability(
+        home_draws, away_draws
     )
 
-    add_market(
-        "Vitoria visitante (2)",
-        frequency(home_results, lambda x: x == "L"),
-        frequency(away_results, lambda x: x == "W"),
+    markets["Vitoria visitante"] = average_probability(
+        away_wins,
+        frequency([
+            item["home"] < item["away"]
+            for item in home_sample
+        ])
     )
 
-    add_market(
-        "Dupla hipotese 1X",
-        frequency(
-            home_results,
-            lambda x: x in ("W", "D"),
-        ),
-        frequency(
-            away_results,
-            lambda x: x in ("L", "D"),
-        ),
+    markets["1X"] = average_probability(
+        home_not_lost, away_not_won
     )
 
-    add_market(
-        "Dupla hipotese X2",
-        frequency(
-            home_results,
-            lambda x: x in ("L", "D"),
-        ),
-        frequency(
-            away_results,
-            lambda x: x in ("W", "D"),
-        ),
+    markets["X2"] = average_probability(
+        away_not_lost, home_not_won
     )
 
     # CANTOS
-    # So entram quando existem dados explicitos
-    # suficientes nas duas amostras.
-
     home_corners = [
-        match["total_corners"]
-        for match in home_sample
+        get_match_corners(item["raw"])
+        for item in home_sample
     ]
 
     away_corners = [
-        match["total_corners"]
-        for match in away_sample
+        get_match_corners(item["raw"])
+        for item in away_sample
     ]
 
-    for line in (7.5, 8.5, 9.5, 10.5):
+    corner_values = [
+        value for value in home_corners + away_corners
+        if value is not None
+    ]
 
-        home_rate = frequency(
-            home_corners,
-            lambda x: x > line,
-        )
+    # So avaliamos cantos se existir uma amostra minima
+    # de 5 jogos com dados explicitos.
+    if len(corner_values) >= MIN_SAMPLE:
+        for line in (7.5, 8.5, 9.5, 10.5):
+            markets[f"Mais de {line} cantos"] = frequency([
+                value > line for value in corner_values
+            ])
 
-        away_rate = frequency(
-            away_corners,
-            lambda x: x > line,
-        )
-
-        if (
-            home_rate is not None
-            and away_rate is not None
-        ):
-            add_market(
-                f"Mais de {line} cantos",
-                home_rate,
-                away_rate,
-            )
-
-    return candidates
+    return markets
 
 
 # ============================================================
-# ANALISE DE UM JOGO
+# ANALISE DE CADA JOGO
 # ============================================================
 
 def analyse_fixture(fixture, state):
-    fixture_id = get_fixture_id(fixture)
+    fixture_id = str(
+        fixture.get("id")
+        or fixture.get("fixtureId")
+        or ""
+    )
 
     home_id = get_team_id(fixture, "home")
     away_id = get_team_id(fixture, "away")
 
     if not fixture_id or not home_id or not away_id:
-        log("  Jogo ignorado: falta ID de equipa ou jogo.")
         return None
 
-    home_history = get_team_history(
-        home_id,
-        state,
-    )
+    home_name = get_team_name(fixture, "home")
+    away_name = get_team_name(fixture, "away")
 
-    if API_REQUESTS >= MAX_API_REQUESTS:
-        log("  Limite API atingido antes do historico visitante.")
+    home_history = get_team_history(home_id, state)
+
+    if ANALYSIS_LIMIT_REACHED:
         return None
 
-    away_history = get_team_history(
-        away_id,
-        state,
-    )
-
-    home_matches = prepare_team_matches(
-        home_history,
-        home_id,
-    )
-
-    away_matches = prepare_team_matches(
-        away_history,
-        away_id,
-    )
+    away_history = get_team_history(away_id, state)
 
     home_sample = select_venue_sample(
-        home_matches,
-        "home",
+        home_history, home_id, "home"
     )
 
     away_sample = select_venue_sample(
-        away_matches,
-        "away",
-    )
-
-    log(
-        f"  Amostra casa: {len(home_sample)} | "
-        f"Amostra fora: {len(away_sample)}"
+        away_history, away_id, "away"
     )
 
     if (
         len(home_sample) < MIN_SAMPLE
         or len(away_sample) < MIN_SAMPLE
     ):
-        log("  Sem amostra suficiente.")
         return None
 
-    candidates = evaluate_markets(
+    probabilities = market_probability(
         home_sample,
-        away_sample,
+        away_sample
     )
 
     eligible = [
-        item for item in candidates
-        if item["probability"] >= MIN_PROBABILITY
+        (market, probability)
+        for market, probability in probabilities.items()
+        if probability is not None
+        and probability >= MIN_PROBABILITY
     ]
 
     if not eligible:
         return None
 
+    # Uma unica entrada por jogo: melhor mercado.
     eligible.sort(
-        key=lambda item: item["probability"],
-        reverse=True,
+        key=lambda item: item[1],
+        reverse=True
     )
 
-    best = eligible[0]
+    market, probability = eligible[0]
 
-    home_corner_count = sum(
-        1 for match in home_sample
-        if match["total_corners"] is not None
-    )
-
-    away_corner_count = sum(
-        1 for match in away_sample
-        if match["total_corners"] is not None
-    )
+    kickoff = kickoff_datetime(fixture)
 
     return {
         "fixture_id": fixture_id,
-        "home": get_team_name(fixture, "home"),
-        "away": get_team_name(fixture, "away"),
-        "league": get_league_name(fixture),
-        "kickoff": fixture.get("kickoffUtc", ""),
-        "market": best["market"],
-        "probability": best["probability"],
+        "home": home_name,
+        "away": away_name,
+        "kickoff": (
+            kickoff.strftime("%H:%M")
+            if kickoff else "Hora n/d"
+        ),
+        "market": market,
+        "probability": round(probability, 1),
         "home_sample": len(home_sample),
-        "away_sample": len(away_sample),
-        "home_corner_sample": home_corner_count,
-        "away_corner_sample": away_corner_count,
+        "away_sample": len(away_sample)
     }
 
 
 # ============================================================
-# FORMATACAO TELEGRAM
+# RANKING TOP 10
 # ============================================================
 
-def format_signal(signal, number):
-    probability = signal["probability"]
+def rank_signals(signals):
+    # Primeiro maior probabilidade.
+    # Em empate, maior amostra historica total.
+    signals.sort(
+        key=lambda signal: (
+            signal["probability"],
+            signal["home_sample"] + signal["away_sample"]
+        ),
+        reverse=True
+    )
 
+    return signals[:MAX_SIGNALS]
+
+
+def signal_key(signal):
     return (
-        f"<b>{number}. "
-        f"{html.escape(signal['home'])} vs "
-        f"{html.escape(signal['away'])}</b>\n"
-        f"🏆 {html.escape(signal['league'])}\n"
-        f"🎯 Mercado: <b>{html.escape(signal['market'])}</b>\n"
-        f"📊 Estimativa estatistica: "
-        f"<b>{probability:.1f}%</b>\n"
-        f"📚 Amostra: "
-        f"{signal['home_sample']} jogos casa / "
-        f"{signal['away_sample']} jogos fora\n"
-        f"🆔 <code>{html.escape(signal['fixture_id'])}</code>"
+        f'{portugal_date()}_'
+        f'{signal["fixture_id"]}_'
+        f'{signal["market"]}'
     )
 
 
-def format_message(day, signals, fixture_count):
-    now = datetime.now(TIMEZONE).strftime("%H:%M")
+# ============================================================
+# TELEGRAM
+# ============================================================
 
-    lines = [
-        "🟢 <b>ALL GREEN PRE-LIVE</b>",
-        "",
-        f"📅 Data: <b>{day}</b>",
-        f"🕒 Analise: {now}",
-        "",
-        f"⚽ Jogos por iniciar: <b>{fixture_count}</b>",
-        f"🎯 Minimo estatistico: <b>{MIN_PROBABILITY:.0f}%</b>",
-        "📌 Uma entrada por jogo",
-        "📊 Motor estatistico proprio",
-        "",
+def telegram_send(message):
+    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT_ID:
+        print("Telegram nao configurado.")
+        return False
+
+    url = (
+        f"https://api.telegram.org/"
+        f"bot{TELEGRAM_TOKEN}/sendMessage"
+    )
+
+    try:
+        response = requests.post(
+            url,
+            json={
+                "chat_id": TELEGRAM_CHAT_ID,
+                "text": message,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True
+            },
+            timeout=25
+        )
+
+        data = response.json()
+
+        if response.status_code != 200 or not data.get("ok"):
+            print("Erro Telegram:", data)
+            return False
+
+        return True
+
+    except Exception as error:
+        print(f"Erro de envio Telegram: {error}")
+        return False
+
+
+def classification(probability):
+    if probability >= 80:
+        return "ELEVADA FREQUENCIA"
+
+    if probability >= 75:
+        return "FORTE"
+
+    if probability >= 70:
+        return "INTERESSANTE"
+
+    return "MINIMO ELEGIVEL"
+
+
+def format_signal(signal, position):
+    home = html.escape(signal["home"])
+    away = html.escape(signal["away"])
+    market = html.escape(signal["market"])
+
+    return (
+        f"<b>#{position} | {home} - {away}</b>\n"
+        f"Hora: {signal['kickoff']}\n"
+        f"Mercado: <b>{market}</b>\n"
+        f"Frequencia historica: "
+        f"<b>{signal['probability']:.1f}%</b>\n"
+        f"Classificacao: {classification(signal['probability'])}\n"
+        f"Amostra: {signal['home_sample']} casa / "
+        f"{signal['away_sample']} fora"
+    )
+
+
+def build_message_batches(signals, partial):
+    if not signals:
+        message = (
+            "<b>ALL GREEN PRE-LIVE</b>\n"
+            f"Data: {portugal_date()}\n\n"
+            "Nao foram encontrados sinais que cumpram "
+            f"os criterios minimos de {MIN_PROBABILITY:.0f}%."
+        )
+
+        if partial:
+            message += (
+                "\n\nAnalise parcial: foi atingido "
+                "o limite interno de pedidos API."
+            )
+
+        return [message]
+
+    batches = []
+    current_entries = []
+
+    for index, signal in enumerate(signals, start=1):
+        entry = format_signal(signal, index)
+
+        test_entries = current_entries + [entry]
+
+        header = (
+            "<b>ALL GREEN PRE-LIVE - TOP 10</b>\n"
+            f"Data: {portugal_date()}\n"
+            f"Probabilidade minima: {MIN_PROBABILITY:.0f}%\n\n"
+        )
+
+        footer = (
+            "\n\n<i>Frequencias historicas, "
+            "nao garantias de resultado.</i>"
+        )
+
+        candidate = header + "\n\n".join(test_entries) + footer
+
+        if (
+            len(candidate) > TELEGRAM_MAX_LENGTH
+            and current_entries
+        ):
+            batches.append(current_entries)
+            current_entries = [entry]
+        else:
+            current_entries = test_entries
+
+    if current_entries:
+        batches.append(current_entries)
+
+    messages = []
+
+    for batch_number, entries in enumerate(batches, start=1):
+        header = (
+            "<b>ALL GREEN PRE-LIVE - TOP 10</b>\n"
+            f"Data: {portugal_date()}\n"
+            f"Probabilidade minima: {MIN_PROBABILITY:.0f}%\n"
+        )
+
+        if len(batches) > 1:
+            header += (
+                f"Parte {batch_number}/{len(batches)}\n"
+            )
+
+        header += "\n"
+
+        footer = (
+            "\n\n<i>Frequencias historicas, "
+            "nao garantias de resultado.</i>"
+        )
+
+        if partial and batch_number == len(batches):
+            footer += (
+                "\n\nAnalise parcial: limite de pedidos "
+                "API atingido. Os sinais apresentados "
+                "foram encontrados antes da interrupcao."
+            )
+
+        messages.append(
+            header + "\n\n".join(entries) + footer
+        )
+
+    return messages
+
+
+def send_signals(signals, state):
+    sent = set(state.get("sent", []))
+
+    new_signals = [
+        signal for signal in signals
+        if signal_key(signal) not in sent
     ]
 
-    if not signals:
-        lines.extend([
-            "ℹ️ <b>Nao foram encontradas entradas.</b>",
-            "",
-            "Nenhum jogo reuniu os criterios ou "
-            "nao existiam amostras historicas suficientes.",
-        ])
+    if not new_signals:
+        print("Nao existem novos sinais para enviar.")
+        return True
 
-    else:
-        lines.append(
-            f"✅ <b>{len(signals)} entradas encontradas</b>"
+    messages = build_message_batches(
+        new_signals,
+        ANALYSIS_LIMIT_REACHED
+    )
+
+    # Apenas marcamos os sinais como enviados depois
+    # de TODOS os blocos terem sido aceites pelo Telegram.
+    for number, message in enumerate(messages, start=1):
+        print(
+            f"Telegram: a enviar mensagem "
+            f"{number}/{len(messages)} "
+            f"({len(message)} caracteres)"
         )
-        lines.append("")
 
-        for number, signal in enumerate(signals, start=1):
-            lines.append(
-                format_signal(signal, number)
+        if not telegram_send(message):
+            print(
+                "Falha no envio. Os sinais nao serao "
+                "marcados como enviados."
             )
-            lines.append("")
+            return False
 
-    lines.extend([
-        "━━━━━━━━━━━━━━━━━━",
-        "ℹ️ Estimativas baseadas em frequencias historicas.",
-        "⚠️ Nao representam probabilidades oficiais.",
-        "⚠️ Resultados passados nao garantem resultados futuros.",
-        "🚫 Odds e apostas automaticas desativadas.",
-    ])
+        time.sleep(1)
 
-    return "\n".join(lines)
+    for signal in new_signals:
+        sent.add(signal_key(signal))
+
+    state["sent"] = sorted(sent)
+
+    print(
+        f"Telegram: {len(new_signals)} sinais enviados."
+    )
+
+    return True
 
 
 # ============================================================
-# CICLO PRINCIPAL
+# EXECUCAO PRINCIPAL
 # ============================================================
 
 def run_cycle():
     global API_REQUESTS
+    global ANALYSIS_LIMIT_REACHED
 
     API_REQUESTS = 0
+    ANALYSIS_LIMIT_REACHED = False
 
-    now = datetime.now(TIMEZONE)
-    day = now.strftime("%Y-%m-%d")
+    print("\n" + "=" * 58)
+    print("          ALL GREEN PRE-LIVE - TOP 10")
+    print("=" * 58)
 
-    log("")
-    log("============================================================")
-    log("        ALL GREEN PRE-LIVE - MOTOR ESTATISTICO")
-    log("============================================================")
-    log(f"Data Portugal: {day}")
-    log(f"Probabilidade minima: {MIN_PROBABILITY}%")
-    log(f"Historico consultado: ate {MAX_HISTORY_MATCHES} jogos")
-    log(f"Amostra pretendida: ultimos {SAMPLE_SIZE} casa/fora")
-    log(f"Amostra minima: {MIN_SAMPLE}")
-    log("Mercados: GOLOS + RESULTADOS + AMBAS MARCAM + CANTOS")
-    log("Uma entrada por jogo: SIM")
-    log("Apenas jogos nao iniciados: SIM")
-    log("Endpoint predictions: DESATIVADO")
-    log("Odds: DESATIVADAS")
-    log("Apostas automaticas: DESATIVADAS")
-    log(f"Limite API: {MAX_API_REQUESTS} pedidos")
-    log("============================================================")
-    log("")
-
-    if not API_KEY:
-        raise RuntimeError(
-            "Falta FOOTBALL_API_KEY ou GOAL_API_KEY."
-        )
-
-    if not TELEGRAM_TOKEN:
-        raise RuntimeError(
-            "Falta TELEGRAM_BOT_TOKEN."
-        )
-
-    if not CHAT_ID:
-        raise RuntimeError(
-            "Falta o ID do chat Telegram."
-        )
+    print(f"Data Portugal: {portugal_date()}")
+    print(f"Probabilidade minima: {MIN_PROBABILITY:.1f}%")
+    print(f"Maximo de sinais: {MAX_SIGNALS}")
+    print(f"Amostra pretendida: ultimos {SAMPLE_SIZE}")
+    print(f"Amostra minima: {MIN_SAMPLE}")
+    print("Analise: APENAS JOGOS NAO INICIADOS")
+    print("Mercados: GOLOS + RESULTADOS + AMBAS MARCAM + CANTOS")
+    print("Odds: DESATIVADAS")
+    print("Apostas automaticas: DESATIVADAS")
+    print("=" * 58)
 
     state = load_state()
 
-    # --------------------------------------------------------
-    # 1. JOGOS DO DIA
-    # --------------------------------------------------------
+    fixtures = get_fixtures()
 
-    fixtures = get_fixtures(day)
+    print(f"\nFixtures recebidos: {len(fixtures)}")
 
     upcoming = [
         fixture for fixture in fixtures
-        if isinstance(fixture, dict)
-        and is_not_started(fixture)
+        if is_not_started(fixture)
     ]
 
-    upcoming.sort(
-        key=lambda item: item.get("kickoffUtc", "")
-    )
-
-    log(f"Jogos recebidos: {len(fixtures)}")
-    log(f"Jogos ainda nao iniciados: {len(upcoming)}")
-    log("")
-
-    # --------------------------------------------------------
-    # 2. ANALISE ESTATISTICA
-    # --------------------------------------------------------
+    print(f"Jogos por iniciar: {len(upcoming)}")
 
     signals = []
+    analysed = 0
 
     for index, fixture in enumerate(upcoming, start=1):
+        if API_REQUESTS >= MAX_API_REQUESTS:
+            ANALYSIS_LIMIT_REACHED = True
+            print("Limite interno de pedidos API atingido.")
+            break
+
+        if ANALYSIS_LIMIT_REACHED:
+            break
 
         home = get_team_name(fixture, "home")
         away = get_team_name(fixture, "away")
 
-        log(
-            f"[{index}/{len(upcoming)}] "
-            f"{home} vs {away}"
+        print(
+            f"\n[{index}/{len(upcoming)}] "
+            f"{home} - {away}"
         )
 
-        # Se ja nao houver pedidos disponiveis,
-        # termina a analise sem interromper o envio.
-        if API_REQUESTS >= MAX_API_REQUESTS:
-            log(
-                "Limite de pedidos atingido. "
-                "Analise interrompida."
+        signal = analyse_fixture(fixture, state)
+        analysed += 1
+
+        if signal:
+            signals.append(signal)
+
+            print(
+                f"SINAL: {signal['market']} "
+                f"- {signal['probability']:.1f}%"
             )
-            break
-
-        try:
-            signal = analyse_fixture(
-                fixture,
-                state,
-            )
-
-            if signal:
-                signals.append(signal)
-
-                log(
-                    f"  SINAL: {signal['market']} "
-                    f"- {signal['probability']:.1f}%"
-                )
-
-            else:
-                log("  Sem sinal elegivel.")
-
-        except RuntimeError as error:
-            log(f"  Analise interrompida: {error}")
-            break
-
-        except Exception as error:
-            log(f"  Erro neste jogo: {error}")
-            continue
-
-    # --------------------------------------------------------
-    # 3. ORDENAR SINAIS
-    # --------------------------------------------------------
-
-    signals.sort(
-        key=lambda item: item["probability"],
-        reverse=True,
-    )
-
-    # --------------------------------------------------------
-    # 4. EVITAR REPETICOES
-    # --------------------------------------------------------
-
-    sent_by_date = state.setdefault("sent", {})
-    sent_ids = set(sent_by_date.get(day, []))
-
-    new_signals = [
-        signal for signal in signals
-        if signal["fixture_id"] not in sent_ids
-    ]
-
-    # --------------------------------------------------------
-    # 5. RESUMO
-    # --------------------------------------------------------
-
-    log("")
-    log("================ RESULTADO ================")
-    log(f"Jogos recebidos: {len(fixtures)}")
-    log(f"Jogos por iniciar: {len(upcoming)}")
-    log(f"Jogos com sinal elegivel: {len(signals)}")
-    log(f"Novos sinais: {len(new_signals)}")
-    log(f"Pedidos API: {API_REQUESTS}/{MAX_API_REQUESTS}")
-    log(
-        f"Equipas em cache: "
-        f"{len(state.get('team_cache', {}))}"
-    )
-    log("===========================================")
-    log("")
-
-    # --------------------------------------------------------
-    # 6. TELEGRAM
-    # --------------------------------------------------------
-
-    if new_signals:
-
-        message = format_message(
-            day,
-            new_signals,
-            len(upcoming),
-        )
-
-        if telegram_send(message):
-
-            for signal in new_signals:
-                sent_ids.add(signal["fixture_id"])
-
-            sent_by_date[day] = sorted(sent_ids)
-
-            log(
-                "Telegram: todos os sinais foram enviados."
-            )
-
         else:
-            log(
-                "Telegram: envio incompleto. "
-                "Os sinais nao foram marcados como enviados."
-            )
+            print("Sem sinal elegivel.")
 
-    else:
-        log("Nao existem novos sinais para enviar.")
+        # Guarda a cache regularmente, incluindo em analise parcial.
+        if index % 5 == 0:
+            save_state(state)
 
-    # --------------------------------------------------------
-    # 7. GUARDAR MEMORIA
-    # --------------------------------------------------------
+    # Ordenar todos os sinais encontrados e limitar aos 10 melhores.
+    ranked_signals = rank_signals(signals)
 
-    state["sent"] = sent_by_date
+    print("\n" + "=" * 58)
+    print("RESUMO DA ANALISE")
+    print("=" * 58)
 
-    # Manter apenas os ultimos 7 dias de sinais.
-    dates = sorted(state["sent"].keys())
+    print(f"Jogos por iniciar: {len(upcoming)}")
+    print(f"Jogos analisados: {analysed}")
+    print(f"Sinais elegiveis encontrados: {len(signals)}")
+    print(f"Sinais selecionados para TOP 10: {len(ranked_signals)}")
+    print(f"Pedidos API: {API_REQUESTS}/{MAX_API_REQUESTS}")
+    print(
+        "Equipas em cache: "
+        f"{len(state.get('history_cache', {}))}"
+    )
 
-    for old_date in dates[:-7]:
-        state["sent"].pop(old_date, None)
+    if ANALYSIS_LIMIT_REACHED:
+        print(
+            "AVISO: ANALISE PARCIAL - limite de pedidos API "
+            "atingido."
+        )
 
+    print("\nRANKING FINAL:")
+
+    for position, signal in enumerate(ranked_signals, start=1):
+        print(
+            f"{position}. {signal['home']} - {signal['away']} | "
+            f"{signal['market']} | "
+            f"{signal['probability']:.1f}%"
+        )
+
+    # Envio mesmo quando a analise foi parcial.
+    # Os sinais encontrados continuam a ser considerados.
+    send_signals(ranked_signals, state)
+
+    # Guarda sempre o estado e a cache.
     save_state(state)
 
-    log("")
-    log("ALL GREEN PRE-LIVE - CICLO CONCLUIDO")
-    log("")
+    print("\nALL GREEN PRE-LIVE - CICLO TERMINADO")
+    print("=" * 58)
 
-
-# ============================================================
-# EXECUCAO
-# ============================================================
 
 if __name__ == "__main__":
-
-    try:
-        run_cycle()
-
-    except requests.exceptions.HTTPError as error:
-        log("")
-        log("ERRO HTTP:")
-        log(str(error))
-        raise
-
-    except requests.exceptions.RequestException as error:
-        log("")
-        log("ERRO DE LIGACAO:")
-        log(str(error))
-        raise
-
-    except Exception as error:
-        log("")
-        log("ERRO GERAL:")
-        log(str(error))
-        raise
+    run_cycle()
