@@ -19,37 +19,43 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      # ==========================================
-      # CHECKOUT
-      # ==========================================
       - name: Checkout repository
         uses: actions/checkout@v5
         with:
           persist-credentials: true
           fetch-depth: 0
 
-      # ==========================================
-      # PYTHON
-      # ==========================================
       - name: Configurar Python
         uses: actions/setup-python@v6
         with:
           python-version: '3.11'
 
-      # ==========================================
-      # DEPENDENCIAS
-      # ==========================================
       - name: Instalar dependencias
         run: |
           python -m pip install --upgrade pip
           pip install requests
 
       # ==========================================
-      # EXECUTAR ALL GREEN DUO
+      # VERIFICAR CHAVE DA GOAL API
+      # ==========================================
+      - name: Verificar GOAL API Key
+        env:
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY || secrets.FOOTBALL_API_KEY }}
+        run: |
+          if [ -z "$GOAL_API_KEY" ]; then
+            echo "ERRO: Nenhuma chave GOAL API encontrada."
+            echo "Verifica os secrets GOAL_API_KEY e FOOTBALL_API_KEY."
+            exit 1
+          else
+            echo "GOAL API Key encontrada."
+          fi
+
+      # ==========================================
+      # EXECUTAR BOT
       # ==========================================
       - name: Executar ALL GREEN DUO
         env:
-          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
+          GOAL_API_KEY: ${{ secrets.GOAL_API_KEY || secrets.FOOTBALL_API_KEY }}
 
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
 
@@ -63,13 +69,11 @@ jobs:
         run: python all_green_duo.py
 
       # ==========================================
-      # GUARDAR ESTADO NO GITHUB
+      # GUARDAR ESTADO
       # ==========================================
       - name: Guardar estado no GitHub
         if: always()
         env:
-          GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
 
         run: |
@@ -77,11 +81,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
           if [ -f all_green_duo_state.json ]; then
-
             git add all_green_duo_state.json
 
             if ! git diff --cached --quiet; then
-
               git commit -m "Atualizar estado ALL GREEN DUO"
 
               git fetch origin "${GITHUB_REF_NAME}"
@@ -89,15 +91,13 @@ jobs:
               if git rebase "origin/${GITHUB_REF_NAME}"; then
                 git push origin "HEAD:${GITHUB_REF_NAME}"
               else
-                echo "Conflito durante rebase. A cancelar."
+                echo "Conflito durante rebase."
                 git rebase --abort
                 exit 1
               fi
-
             else
               echo "Sem alterações no estado."
             fi
-
           else
             echo "Ficheiro de estado ainda não existe."
           fi
