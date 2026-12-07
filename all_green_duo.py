@@ -7,1003 +7,916 @@ import time
 import unicodedata
 import requests
 
-from datetime import datetime, timezone
+from datetime import datetime
 from zoneinfo import ZoneInfo
+from urllib.parse import quote
 
 # ============================================================
 # ALL GREEN PRE-LIVE
 #
-# OBJETIVO:
-# Analisar todos os jogos ainda nao iniciados do dia.
-# Escolher o mercado com maior probabilidade disponivel.
-#
-# MERCADOS:
-# - Vitoria casa / empate / vitoria fora
-# - Dupla possibilidade 1X / X2 / 12
-# - Mais/Menos 0.5, 1.5, 2.5 e 3.5 golos
-# - Ambas marcam SIM / NAO
-# - Handicap asiatico, quando disponivel
-#
-# CANTOS:
-# Sem previsao oficial disponivel na GOAL API.
-# Nao inventar probabilidades.
-#
-# GOAL API + TELEGRAM + GITHUB ACTIONS
-# SEM APOSTAS AUTOMATICAS
+# - Analisa apenas jogos ainda não iniciados
+# - Analisa os jogos do dia em Portugal
+# - Procura todos os mercados disponíveis nas previsões
+# - Escolhe uma entrada por jogo: a de maior probabilidade
+# - Probabilidade mínima: 65%
+# - Envia tudo para um único chat Telegram
+# - Sem apostas automáticas
+# - Guarda histórico para evitar sinais repetidos
 # ============================================================
 
 BASE_URL = "https://api.goal-api.com/v1"
+TIMEZONE = ZoneInfo("Europe/Lisbon")
+
+MIN_PROBABILITY = 65.0
+
+PAGE_LIMIT = 100
+MAX_FIXTURES = 1000
+MAX_API_REQUESTS = 55
+
+STATE_FILE = "all_green_pre_live_state.json"
+
+REQUEST_TIMEOUT = 30
+
+# ============================================================
+# CONFIGURAÇÃO
+# ============================================================
 
 API_KEY = (
     os.getenv("FOOTBALL_API_KEY", "").strip()
     or os.getenv("GOAL_API_KEY", "").strip()
 )
 
-BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
+TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 
-# Os dois IDs podem apontar para o mesmo chat.
-# Apenas um destino sera utilizado.
+# Os dois IDs podem estar definidos.
+# Como indicou que apontam para o mesmo chat, usamos apenas um.
 CHAT_ID = (
     os.getenv("TELEGRAM_CHAT_ID_NANDO", "").strip()
     or os.getenv("TELEGRAM_CHAT_ID_CHAT", "").strip()
     or os.getenv("TELEGRAM_CHAT_ID", "").strip()
 )
 
-STATE_FILE = "all_green_pre_live_state.json"
+GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
+GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
 
-TIMEZONE = ZoneInfo("Europe/Lisbon")
+SESSION = requests.Session()
 
-REQUEST_TIMEOUT = 20
-
-# Protecao contra excesso de pedidos.
-MAX_API_REQUESTS = 55
-
-# Limite de jogos a analisar.
-MAX_FIXTURES = 1000
-
-# Probabilidade minima para enviar sinal.
-MIN_PROBABILITY = 65.0
-
-# Apenas uma entrada por jogo.
-ONE_SIGNAL_PER_MATCH = True
-
-# ============================================================
-# ESTADO GLOBAL
-# ============================================================
-
-API_COUNTER = 0
-API_CACHE = {}
-
-session = requests.Session()
-
-session.headers.update({
-    "Authorization": f"Bearer {API_KEY}",
-    "Accept": "application/json",
-    "Content-Type": "application/json"
-})
-
-
-class BudgetExceeded(Exception):
-    pass
+API_REQUESTS = 0
 
 
 # ============================================================
-# UTILITARIOS
+# UTILITÁRIOS
 # ============================================================
 
-def now_utc():
-    return datetime.now(timezone.utc)
+def log(message):
+    print(message, flush=True)
 
 
-def now_local():
-    return datetime.now(TIMEZONE)
-
-
-def today_local():
-    return now_local().date().isoformat()
-
-
-def timestamp():
-    return now_utc().isoformat()
-
-
-def norm(value):
-    value = unicodedata.normalize(
-        "NFKD", str(value or "").lower()
-    ).encode("ascii", "ignore").decode("ascii")
-
-    return " ".join(
-        re.sub(r"[^a-z0-9]+", " ", value).split()
+def normalize(value):
+    value = str(value or "").lower()
+    value = unicodedata.normalize("NFD", value)
+    value = "".join(
+        char for char in value
+        if unicodedata.category(char) != "Mn"
     )
+    return value.strip()
 
 
-def number(value):
-    if isinstance(value, dict):
-        value = value.get(
-            "probability",
-            value.get("value", value.get("percentage"))
-        )
-
-    if value is None or isinstance(value, bool):
-        return None
-
-    match = re.search(
-        r"-?\d+(?:[.,]\d+)?",
-        str(value).replace("%", "")
-    )
-
-    if not match:
-        return None
-
+def safe_float(value):
     try:
-        return float(match.group().replace(",", "."))
-    except ValueError:
+        if isinstance(value, str):
+            value = value.strip().replace("%", "").replace(",", ".")
+        return float(value)
+    except (ValueError, TypeError):
         return None
 
 
-def probability(value):
-    value = number(value)
+def extract_list(payload):
+    """
+    Extrai listas de respostas da GOAL API.
+    """
 
-    if value is None:
-        return None
+    if isinstance(payload, list):
+        return payload
 
-    if 0 <= value <= 1:
-        value *= 100
+    if not isinstance(payload, dict):
+        return []
 
-    if not 0 <= value <= 100:
-        return None
+    data = payload.get("data")
 
-    return round(value, 2)
-
-
-def get_value(data, *keys):
-    if not isinstance(data, dict):
-        return None
-
-    for key in keys:
-        if data.get(key) is not None:
-            return data[key]
-
-    return None
-
-
-def get_list(data):
     if isinstance(data, list):
         return data
 
     if isinstance(data, dict):
-        if isinstance(data.get("data"), list):
-            return data["data"]
+        for key in ("fixtures", "predictions", "matches", "items", "results"):
+            value = data.get(key)
+            if isinstance(value, list):
+                return value
 
-        for key in (
-            "results", "fixtures", "matches",
-            "predictions", "items", "events"
-        ):
-            if isinstance(data.get(key), list):
-                return data[key]
+    for key in ("fixtures", "predictions", "matches", "items", "results"):
+        value = payload.get(key)
+        if isinstance(value, list):
+            return value
 
     return []
 
 
-def escape(value):
-    return html.escape(str(value or ""))
+def get_pagination(payload):
+    if not isinstance(payload, dict):
+        return {}
+
+    pagination = payload.get("pagination")
+
+    if isinstance(pagination, dict):
+        return pagination
+
+    return {}
 
 
 # ============================================================
-# API
+# GOAL API
 # ============================================================
 
 def api_get(endpoint, params=None):
-    global API_COUNTER
+    global API_REQUESTS
 
-    cache_key = endpoint + "|" + json.dumps(
-        params or {}, sort_keys=True
+    if API_REQUESTS >= MAX_API_REQUESTS:
+        raise RuntimeError(
+            f"Limite interno de pedidos à API atingido: {MAX_API_REQUESTS}"
+        )
+
+    API_REQUESTS += 1
+
+    url = BASE_URL + endpoint
+
+    headers = {
+        "Authorization": f"Bearer {API_KEY}",
+        "Accept": "application/json",
+    }
+
+    response = SESSION.get(
+        url,
+        headers=headers,
+        params=params or {},
+        timeout=REQUEST_TIMEOUT,
     )
 
-    if cache_key in API_CACHE:
-        return API_CACHE[cache_key]
+    if response.status_code >= 400:
+        log("")
+        log("========== ERRO GOAL API ==========")
+        log("URL: " + response.url)
+        log("STATUS: " + str(response.status_code))
+        log("RESPOSTA: " + response.text[:1500])
+        log("===================================")
+        log("")
 
-    if API_COUNTER >= MAX_API_REQUESTS:
-        raise BudgetExceeded(
-            "Limite interno de pedidos API atingido."
+        response.raise_for_status()
+
+    try:
+        return response.json()
+    except ValueError:
+        raise RuntimeError(
+            "A GOAL API devolveu uma resposta que não é JSON."
         )
-
-    response = session.get(
-        BASE_URL + endpoint,
-        params=params,
-        timeout=REQUEST_TIMEOUT
-    )
-
-    API_COUNTER += 1
-
-    if response.status_code == 401:
-        raise Exception("GOAL API: chave invalida.")
-
-    if response.status_code == 403:
-        raise Exception(
-            "GOAL API: acesso recusado ou plano insuficiente."
-        )
-
-    if response.status_code == 429:
-        raise BudgetExceeded(
-            "GOAL API: limite 429 atingido."
-        )
-
-    response.raise_for_status()
-
-    result = response.json()
-
-    if isinstance(result, dict):
-        if result.get("success") is False:
-            raise Exception(str(result))
-
-    API_CACHE[cache_key] = result
-
-    return result
-
-
-def api_data(result):
-    if isinstance(result, dict):
-        return result.get("data", result)
-
-    return result
 
 
 # ============================================================
 # TELEGRAM
 # ============================================================
 
-def send_telegram(message):
-    if not BOT_TOKEN:
-        raise Exception("TELEGRAM_BOT_TOKEN em falta.")
-
-    if not CHAT_ID:
-        raise Exception("ID do chat Telegram em falta.")
+def telegram_send(message):
+    if not TELEGRAM_TOKEN or not CHAT_ID:
+        log("Telegram não configurado. Mensagem não enviada.")
+        return False
 
     url = (
-        f"https://api.telegram.org/bot"
-        f"{BOT_TOKEN}/sendMessage"
+        f"https://api.telegram.org/"
+        f"bot{TELEGRAM_TOKEN}/sendMessage"
     )
+
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": message,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
 
     response = requests.post(
         url,
-        json={
-            "chat_id": CHAT_ID,
-            "text": message,
-            "parse_mode": "HTML",
-            "disable_web_page_preview": True
-        },
-        timeout=REQUEST_TIMEOUT
+        json=payload,
+        timeout=REQUEST_TIMEOUT,
     )
 
-    response.raise_for_status()
+    if response.status_code >= 400:
+        log("ERRO TELEGRAM:")
+        log(response.text[:1000])
+        response.raise_for_status()
 
     result = response.json()
 
     if not result.get("ok"):
-        raise Exception(str(result))
+        log("Telegram devolveu erro: " + str(result))
+        return False
 
     return True
 
 
 # ============================================================
-# MEMORIA
+# MEMÓRIA / HISTÓRICO
 # ============================================================
 
-def default_state():
-    return {
-        "sent": {},
-        "history": []
-    }
-
-
 def load_state():
+    if not os.path.exists(STATE_FILE):
+        return {}
+
     try:
-        with open(STATE_FILE, "r", encoding="utf-8") as f:
-            state = json.load(f)
-    except Exception:
-        state = default_state()
+        with open(STATE_FILE, "r", encoding="utf-8") as file:
+            data = json.load(file)
 
-    if not isinstance(state, dict):
-        state = default_state()
+        return data if isinstance(data, dict) else {}
 
-    state.setdefault("sent", {})
-    state.setdefault("history", [])
-
-    if not isinstance(state["sent"], dict):
-        state["sent"] = {}
-
-    if not isinstance(state["history"], list):
-        state["history"] = []
-
-    return state
+    except Exception as error:
+        log(f"Não foi possível ler o histórico: {error}")
+        return {}
 
 
 def save_state(state):
-    with open(STATE_FILE, "w", encoding="utf-8") as f:
-        json.dump(
-            state,
-            f,
-            ensure_ascii=False,
-            indent=2
+    try:
+        with open(STATE_FILE, "w", encoding="utf-8") as file:
+            json.dump(
+                state,
+                file,
+                ensure_ascii=False,
+                indent=2,
+            )
+
+        log("Histórico guardado localmente.")
+
+    except Exception as error:
+        log(f"Erro ao guardar histórico: {error}")
+
+    save_state_github()
+
+
+def save_state_github():
+    """
+    Guarda o ficheiro de estado diretamente no repositório GitHub.
+    Requer GITHUB_TOKEN com permissões de escrita no repositório.
+    """
+
+    if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
+        log("GitHub: persistência remota não configurada.")
+        return
+
+    if not os.path.exists(STATE_FILE):
+        return
+
+    try:
+        with open(STATE_FILE, "rb") as file:
+            content = file.read()
+
+        import base64
+
+        encoded = base64.b64encode(content).decode("utf-8")
+
+        path = quote(STATE_FILE)
+        url = (
+            f"https://api.github.com/repos/"
+            f"{GITHUB_REPOSITORY}/contents/{path}"
         )
 
-    print("Memoria guardada.")
+        headers = {
+            "Authorization": f"Bearer {GITHUB_TOKEN}",
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+        }
+
+        check = requests.get(
+            url,
+            headers=headers,
+            timeout=REQUEST_TIMEOUT,
+        )
+
+        sha = None
+
+        if check.status_code == 200:
+            sha = check.json().get("sha")
+        elif check.status_code != 404:
+            log("GitHub: não foi possível consultar o estado.")
+            log(check.text[:500])
+            return
+
+        payload = {
+            "message": "Atualizar histórico ALL GREEN PRE-LIVE",
+            "content": encoded,
+        }
+
+        if sha:
+            payload["sha"] = sha
+
+        result = requests.put(
+            url,
+            headers=headers,
+            json=payload,
+            timeout=REQUEST_TIMEOUT,
+        )
+
+        if result.status_code in (200, 201):
+            log("Histórico atualizado no GitHub.")
+        else:
+            log("Erro ao atualizar histórico no GitHub:")
+            log(result.text[:1000])
+
+    except Exception as error:
+        log(f"Erro na persistência GitHub: {error}")
 
 
 # ============================================================
-# DADOS DOS JOGOS
+# FIXTURES
 # ============================================================
 
-def fixture_id(match):
-    value = get_value(
-        match, "id", "fixtureId", "matchId", "match_id"
-    )
+def get_fixtures_for_today(day):
+    """
+    Obtém os jogos do dia.
+    Usa paginação de 100 registos por pedido.
+    """
 
-    return str(value) if value is not None else None
+    fixtures = []
+    offset = 0
 
+    while len(fixtures) < MAX_FIXTURES:
+        params = {
+            "limit": PAGE_LIMIT,
+            "offset": offset,
+        }
 
-def team_object(match, side):
-    team = get_value(
-        match,
-        side + "Team",
-        side + "_team"
-    )
-
-    return team if isinstance(team, dict) else {}
-
-
-def team_name(match, side):
-    team = team_object(match, side)
-
-    return (
-        team.get("name")
-        or get_value(
-            match,
-            side + "TeamName",
-            side + "_team_name"
+        log(
+            f"A obter jogos: página com offset {offset}..."
         )
-        or "Desconhecida"
-    )
 
-
-def team_id(match, side):
-    team = team_object(match, side)
-
-    return (
-        team.get("id")
-        or team.get("teamId")
-        or get_value(
-            match,
-            side + "TeamId",
-            side + "_team_id"
+        payload = api_get(
+            f"/fixtures/date/{day}",
+            params,
         )
+
+        page = extract_list(payload)
+
+        if not page:
+            break
+
+        fixtures.extend(page)
+
+        pagination = get_pagination(payload)
+
+        has_more = pagination.get("hasMore")
+
+        if has_more is False:
+            break
+
+        if len(page) < PAGE_LIMIT:
+            break
+
+        offset += PAGE_LIMIT
+
+    log(f"Jogos recebidos: {len(fixtures)}")
+
+    return fixtures[:MAX_FIXTURES]
+
+
+# ============================================================
+# IDENTIFICAÇÃO DE JOGOS
+# ============================================================
+
+def get_fixture_id(fixture):
+    for key in (
+        "id",
+        "fixtureId",
+        "matchId",
+        "fixture_id",
+        "match_id",
+    ):
+        value = fixture.get(key)
+
+        if value is not None:
+            return str(value)
+
+    return None
+
+
+def get_team_name(fixture, side):
+    possible_keys = (
+        "homeTeam" if side == "home" else "awayTeam",
+        "home_team" if side == "home" else "away_team",
     )
 
+    for key in possible_keys:
+        value = fixture.get(key)
 
-def league_name(match):
-    league = match.get("league", {})
+        if isinstance(value, dict):
+            return (
+                value.get("name")
+                or value.get("teamName")
+                or value.get("shortName")
+                or "Desconhecido"
+            )
+
+        if isinstance(value, str):
+            return value
+
+    alternatives = (
+        ("homeTeamName", "home_team_name", "match_hometeam_name")
+        if side == "home"
+        else ("awayTeamName", "away_team_name", "match_awayteam_name")
+    )
+
+    for key in alternatives:
+        if fixture.get(key):
+            return str(fixture[key])
+
+    return "Desconhecido"
+
+
+def get_league_name(fixture):
+    league = fixture.get("league")
 
     if isinstance(league, dict):
         return (
-            match.get("leagueName")
-            or league.get("name")
-            or "Competicao"
+            league.get("name")
+            or league.get("leagueName")
+            or "Competição desconhecida"
         )
 
-    return match.get("leagueName") or "Competicao"
-
-
-def kickoff_datetime(match):
-    value = get_value(
-        match,
-        "kickoffUtc",
-        "kickoff_utc",
-        "dateTime",
-        "datetime"
+    return (
+        fixture.get("leagueName")
+        or fixture.get("league_name")
+        or "Competição desconhecida"
     )
 
-    if value:
-        try:
-            dt = datetime.fromisoformat(
-                str(value).replace("Z", "+00:00")
+
+def is_not_started(fixture):
+    """
+    Confirma que o jogo ainda não começou.
+    Dá prioridade ao período/estado do jogo.
+    """
+
+    status_values = []
+
+    for key in (
+        "status",
+        "matchStatus",
+        "match_status",
+        "shortStatus",
+        "matchPeriod",
+    ):
+        value = fixture.get(key)
+
+        if isinstance(value, dict):
+            value = (
+                value.get("short")
+                or value.get("long")
+                or value.get("name")
             )
 
-            if dt.tzinfo is None:
-                dt = dt.replace(tzinfo=timezone.utc)
+        if value is not None:
+            status_values.append(normalize(value))
 
-            return dt.astimezone(timezone.utc)
-
-        except Exception:
-            pass
-
-    # Fallback para os campos documentados pela API.
-    match_date = match.get("matchDate")
-    match_time = match.get("matchTime")
-
-    if match_date and match_time:
-        try:
-            dt = datetime.fromisoformat(
-                f"{match_date}T{match_time}:00"
-            )
-
-            return dt.replace(tzinfo=timezone.utc)
-
-        except Exception:
-            pass
-
-    return None
-
-
-def match_status(match):
-    return norm(
-        get_value(
-            match,
-            "matchStatus",
-            "status",
-            "match_status"
-        ) or ""
-    ).replace(" ", "_")
-
-
-def is_not_started(match):
-    status = match_status(match)
-
-    excluded = (
-        "1H", "2H", "LIVE", "IN_PLAY",
-        "FIRST_HALF", "SECOND_HALF",
-        "HALF_TIME", "HT", "FT",
-        "FINISHED", "FULL_TIME",
-        "AET", "PEN", "CANCELLED",
-        "POSTPONED", "ABANDONED"
-    )
-
-    if status in excluded:
-        return False
-
-    clock = match.get("clock", {})
-
-    if isinstance(clock, dict):
-        period = norm(
-            clock.get("period", "")
-        ).replace(" ", "_")
-
-        if period not in ("", "NOT_STARTED", "SCHEDULED"):
+    for status in status_values:
+        if any(word in status for word in (
+            "finished",
+            "live",
+            "in play",
+            "first half",
+            "second half",
+            "half time",
+            "extra time",
+            "penalty",
+            "cancelled",
+            "postponed",
+            "abandoned",
+        )):
             return False
 
-    kickoff = kickoff_datetime(match)
+    period = normalize(fixture.get("matchPeriod"))
 
-    if kickoff is None:
+    if period and period not in (
+        "not_started",
+        "scheduled",
+        "ns",
+        "not started",
+    ):
         return False
 
-    return kickoff > now_utc()
-
-
-def is_today_local(match):
-    kickoff = kickoff_datetime(match)
-
-    if kickoff is None:
-        return False
-
-    return (
-        kickoff.astimezone(TIMEZONE).date().isoformat()
-        == today_local()
+    # Se existir kickoff, confirma que ainda está no futuro.
+    kickoff = (
+        fixture.get("kickoffUtc")
+        or fixture.get("kickoff")
+        or fixture.get("date")
+        or fixture.get("matchDateTime")
     )
 
+    if kickoff:
+        try:
+            kickoff = str(kickoff).replace("Z", "+00:00")
 
-def match_title(match):
-    return (
-        f"{escape(team_name(match, 'home'))} "
-        f"- "
-        f"{escape(team_name(match, 'away'))}"
-    )
+            match_time = datetime.fromisoformat(kickoff)
+
+            if match_time.tzinfo is None:
+                from datetime import timezone
+                match_time = match_time.replace(tzinfo=timezone.utc)
+
+            now = datetime.now(ZoneInfo("UTC"))
+
+            if match_time <= now:
+                return False
+
+        except Exception:
+            pass
+
+    # Verifica também os campos de período.
+    if normalize(fixture.get("matchPeriod")) in (
+        "not_started",
+        "scheduled",
+        "ns",
+    ):
+        return True
+
+    # Se o estado não indicar que começou e o jogo tem hora futura,
+    # pode ser considerado pré-live.
+    return True
 
 
 # ============================================================
-# IDENTIFICACAO DOS MERCADOS
+# PREVISÕES
 # ============================================================
 
-def market_from_path(path):
+def get_global_predictions():
     """
-    Converte nomes de campos da API em mercados.
-    A leitura e feita de forma flexivel para aceitar
-    diferentes estruturas de resposta.
+    Obtém previsões globais usando páginas de 100.
     """
 
-    p = norm(path)
+    predictions = []
+    offset = 0
 
-    # Ambas marcam.
-    if any(x in p for x in (
-        "both teams to score",
-        "bothteamstoscore",
-        "btts"
-    )):
-        if any(x in p for x in (
-            "no", "false", "not", "under"
-        )):
-            return "Ambas marcam - NAO"
+    while API_REQUESTS < MAX_API_REQUESTS:
+        params = {
+            "limit": PAGE_LIMIT,
+            "offset": offset,
+        }
 
-        if any(x in p for x in (
-            "yes", "true", "over"
-        )):
-            return "Ambas marcam - SIM"
+        log(
+            f"A obter previsões: página com offset {offset}..."
+        )
 
-    # Dupla possibilidade.
-    if any(x in p for x in (
-        "home or draw", "homeordraw",
-        "double chance 1x", "doublechance1x",
-        "1x"
-    )):
-        return "Dupla possibilidade 1X"
+        payload = api_get("/predictions", params)
 
-    if any(x in p for x in (
-        "draw or away", "draworaway",
-        "double chance x2", "doublechancex2",
-        "x2"
-    )):
-        return "Dupla possibilidade X2"
+        page = extract_list(payload)
 
-    if any(x in p for x in (
-        "home or away", "homeoraway",
-        "double chance 12", "doublechance12"
-    )):
-        return "Dupla possibilidade 12"
+        if not page:
+            break
 
-    # Golos.
-    for line in ("0.5", "1.5", "2.5", "3.5"):
-        compact = line.replace(".", " ")
-        compact_alt = line.replace(".", "_")
+        predictions.extend(page)
 
-        if (
-            line in p
-            or compact in p
-            or compact_alt in p
-        ):
-            if "over" in p or "more" in p:
-                return f"Mais de {line} golos"
+        pagination = get_pagination(payload)
 
-            if "under" in p or "less" in p:
-                return f"Menos de {line} golos"
+        if pagination.get("hasMore") is False:
+            break
 
-    # Resultado 1X2.
-    if any(x in p for x in (
-        "home win", "homewin",
-        "home victory", "homevictory",
-        "1x2 home"
-    )):
-        return "Vitoria da equipa da casa"
+        if len(page) < PAGE_LIMIT:
+            break
 
-    if any(x in p for x in (
-        "draw", "drawprobability",
-        "1x2 draw", "tie"
-    )):
-        return "Empate"
+        offset += PAGE_LIMIT
 
-    if any(x in p for x in (
-        "away win", "awaywin",
-        "away victory", "awayvictory",
-        "1x2 away"
-    )):
-        return "Vitoria da equipa visitante"
+    log(f"Registos de previsões recebidos: {len(predictions)}")
 
-    # Handicap asiatico.
-    if "handicap" in p or "asian" in p:
-        return "Handicap asiatico"
+    return predictions
+
+
+def get_prediction_fixture_id(prediction):
+    """
+    Tenta encontrar o ID do jogo dentro de uma previsão.
+    """
+
+    direct_keys = (
+        "matchId",
+        "fixtureId",
+        "match_id",
+        "fixture_id",
+    )
+
+    for key in direct_keys:
+        value = prediction.get(key)
+
+        if value is not None:
+            return str(value)
+
+    for key in ("fixture", "match"):
+        nested = prediction.get(key)
+
+        if isinstance(nested, dict):
+            for id_key in ("id", "matchId", "fixtureId"):
+                value = nested.get(id_key)
+
+                if value is not None:
+                    return str(value)
 
     return None
 
 
-# ============================================================
-# EXTRACAO DAS PROBABILIDADES
-# ============================================================
-
-def extract_probability_values(data):
+def probability_from_value(value):
     """
-    Percorre a resposta da API e procura probabilidades.
-    Aceita valores decimais 0-1 ou percentagens 0-100.
+    As probabilidades da GOAL API são normalmente devolvidas
+    entre 0.00 e 1.00.
+    Também aceita valores percentuais.
     """
 
-    found = []
+    number = safe_float(value)
 
-    def walk(obj, path="", context=""):
-        if isinstance(obj, dict):
+    if number is None:
+        return None
 
-            local_context = " ".join([
-                context,
-                str(obj.get("market", "")),
-                str(obj.get("type", "")),
-                str(obj.get("name", "")),
-                str(obj.get("label", "")),
-                str(obj.get("outcome", "")),
-                str(obj.get("selection", ""))
-            ])
+    if number < 0:
+        return None
 
-            for key, value in obj.items():
-                new_path = f"{path} {key}"
+    if number <= 1:
+        number *= 100
 
-                if key.lower() in (
-                    "probability",
-                    "prob",
-                    "percentage",
-                    "percent",
-                    "probabilitypercentage"
-                ):
-                    p = probability(value)
+    if number > 100:
+        return None
 
-                    market = market_from_path(
-                        new_path + " " + local_context
-                    )
+    return number
 
-                    if p is not None and market:
-                        found.append({
-                            "market": market,
-                            "probability": p
-                        })
 
-                elif isinstance(value, (dict, list)):
-                    walk(
-                        value,
-                        new_path,
-                        local_context
-                    )
+def market_label(path):
+    """
+    Converte os nomes dos campos da API em mercados legíveis.
+    """
 
-                elif isinstance(value, (int, float, str)):
-                    # Tambem suporta campos como homeWin: 0.65.
-                    p = probability(value)
+    key = normalize(path)
 
-                    market = market_from_path(
-                        new_path + " " + local_context
-                    )
+    # Dupla hipótese
+    if "doublechance" in key or "double_chance" in key:
+        if "home" in key and "draw" in key:
+            return "1X"
+        if "away" in key and "draw" in key:
+            return "X2"
+        if "home" in key and "away" in key:
+            return "12"
 
-                    if p is not None and market:
-                        found.append({
-                            "market": market,
-                            "probability": p
-                        })
+    # Ambas marcam
+    if (
+        "bothteamstoscore" in key
+        or "both_teams_to_score" in key
+        or "btts" in key
+        or "both teams" in key
+    ):
+        if any(x in key for x in ("no", "false", "under")):
+            return "Ambas marcam - NÃO"
 
-        elif isinstance(obj, list):
-            for index, item in enumerate(obj):
-                walk(
-                    item,
-                    f"{path} {index}",
-                    context
+        if any(x in key for x in ("yes", "true", "over")):
+            return "Ambas marcam - SIM"
+
+        return "Ambas marcam"
+
+    # Over / Under
+    if "over" in key or "under" in key or "overunder" in key:
+        line_match = re.search(r"(\d+(?:\.\d+)?)", key)
+
+        line = line_match.group(1) if line_match else ""
+
+        if "under" in key:
+            return f"Menos de {line} golos".strip()
+
+        return f"Mais de {line} golos".strip()
+
+    # Resultado final
+    if "homewin" in key or "home_win" in key:
+        return "Vitória da equipa da casa (1)"
+
+    if "awaywin" in key or "away_win" in key:
+        return "Vitória da equipa visitante (2)"
+
+    if "draw" in key or "tie" in key:
+        return "Empate (X)"
+
+    if "1x2" in key:
+        return "Resultado 1X2"
+
+    # Handicap asiático
+    if "asianhandicap" in key or "asian_handicap" in key:
+        return "Handicap asiático"
+
+    # Não utilizar campos genéricos sem identificação de mercado.
+    return None
+
+
+def extract_probability_candidates(obj, path=""):
+    """
+    Percorre recursivamente os dados das previsões.
+    Só aceita campos com indicação de mercado.
+    """
+
+    candidates = []
+
+    if isinstance(obj, dict):
+        for key, value in obj.items():
+            new_path = f"{path}.{key}" if path else str(key)
+
+            if isinstance(value, (dict, list)):
+                candidates.extend(
+                    extract_probability_candidates(value, new_path)
                 )
+                continue
 
-    walk(data)
+            probability = probability_from_value(value)
 
-    # Eliminar duplicados e conservar maior probabilidade.
+            if probability is None:
+                continue
+
+            label = market_label(new_path)
+
+            if not label:
+                continue
+
+            candidates.append({
+                "market": label,
+                "probability": probability,
+                "source": new_path,
+            })
+
+    elif isinstance(obj, list):
+        for index, value in enumerate(obj):
+            candidates.extend(
+                extract_probability_candidates(
+                    value,
+                    f"{path}.{index}",
+                )
+            )
+
+    return candidates
+
+
+def get_best_prediction(prediction):
+    candidates = extract_probability_candidates(prediction)
+
+    if not candidates:
+        return None
+
+    # Evita duplicar o mesmo mercado com o mesmo valor.
     unique = {}
 
-    for item in found:
-        market = item["market"]
+    for candidate in candidates:
+        key = (
+            candidate["market"],
+            round(candidate["probability"], 2),
+        )
 
-        if (
-            market not in unique
-            or item["probability"] > unique[market]["probability"]
-        ):
-            unique[market] = item
+        unique[key] = candidate
 
-    return list(unique.values())
+    candidates = list(unique.values())
 
-
-def best_market(prediction_data):
-    candidates = extract_probability_values(
-        prediction_data
+    candidates.sort(
+        key=lambda item: item["probability"],
+        reverse=True,
     )
+
+    best = candidates[0]
+
+    if best["probability"] < MIN_PROBABILITY:
+        return None
+
+    return best
+
+
+# ============================================================
+# ASSOCIAÇÃO JOGOS / PREVISÕES
+# ============================================================
+
+def build_prediction_index(predictions):
+    index = {}
+
+    for prediction in predictions:
+        if not isinstance(prediction, dict):
+            continue
+
+        fixture_id = get_prediction_fixture_id(prediction)
+
+        if not fixture_id:
+            continue
+
+        index.setdefault(fixture_id, []).append(prediction)
+
+    return index
+
+
+def analyse_fixture(fixture, prediction_index):
+    fixture_id = get_fixture_id(fixture)
+
+    if not fixture_id:
+        return None
+
+    if not is_not_started(fixture):
+        return None
+
+    fixture_predictions = prediction_index.get(fixture_id, [])
+
+    if not fixture_predictions:
+        return None
+
+    candidates = []
+
+    for prediction in fixture_predictions:
+        best = get_best_prediction(prediction)
+
+        if best:
+            candidates.append(best)
 
     if not candidates:
         return None
 
     candidates.sort(
-        key=lambda x: x["probability"],
-        reverse=True
+        key=lambda item: item["probability"],
+        reverse=True,
     )
 
-    return candidates[0]
+    best = candidates[0]
+
+    return {
+        "fixture_id": fixture_id,
+        "home": get_team_name(fixture, "home"),
+        "away": get_team_name(fixture, "away"),
+        "league": get_league_name(fixture),
+        "market": best["market"],
+        "probability": best["probability"],
+        "kickoff": (
+            fixture.get("kickoffUtc")
+            or fixture.get("kickoff")
+            or fixture.get("date")
+            or fixture.get("matchTime")
+            or "Hora não disponível"
+        ),
+    }
 
 
 # ============================================================
-# ASSOCIACAO PREVISAO / JOGO
+# FORMATAÇÃO TELEGRAM
 # ============================================================
 
-def prediction_fixture_id(prediction):
-    return str(
-        get_value(
-            prediction,
-            "matchId",
-            "match_id",
-            "fixtureId",
-            "fixture_id",
-            "id"
-        ) or ""
-    )
-
-
-def get_global_predictions():
-    try:
-        raw = api_get(
-            "/predictions",
-            {
-                "limit": 1000,
-                "offset": 0
-            }
-        )
-
-        return get_list(api_data(raw))
-
-    except BudgetExceeded:
-        raise
-
-    except Exception as e:
-        print("Aviso: previsoes globais indisponiveis:", e)
-        return []
-
-
-def get_fixture_prediction(fid):
-    try:
-        raw = api_get(
-            f"/fixtures/{fid}/predictions"
-        )
-
-        return api_data(raw)
-
-    except BudgetExceeded:
-        raise
-
-    except Exception as e:
-        print(
-            "Sem previsao individual:",
-            fid,
-            str(e)[:150]
-        )
-
-        return None
-
-
-# ============================================================
-# MENSAGEM TELEGRAM
-# ============================================================
-
-def build_message(match, data, position):
-    kickoff = kickoff_datetime(match)
-
-    local_time = (
-        kickoff.astimezone(TIMEZONE).strftime("%H:%M")
-        if kickoff else "N/D"
-    )
-
-    probability_value = data["probability"]
-
-    if probability_value >= 80:
-        confidence = "MUITO ELEVADA"
-    elif probability_value >= 70:
-        confidence = "ELEVADA"
-    else:
-        confidence = "MODERADA"
+def format_signal(signal, number):
+    probability = signal["probability"]
 
     return (
-        f"🟢 <b>ALL GREEN PRE-LIVE</b>\n\n"
-        f"⚽ <b>{match_title(match)}</b>\n"
-        f"🏆 {escape(league_name(match))}\n"
-        f"📅 {today_local()}\n"
-        f"⏰ Inicio: <b>{local_time} (Portugal)</b>\n\n"
-        f"🎯 <b>MERCADO SELECIONADO</b>\n"
-        f"{escape(data['market'])}\n\n"
-        f"📊 Probabilidade estimada: "
-        f"<b>{probability_value:.1f}%</b>\n"
-        f"📈 Nivel: <b>{confidence}</b>\n"
-        f"🏅 Selecao: <b>#{position}</b>\n\n"
-        f"🤖 Fonte: GOAL API - previsao pre-live\n"
-        f"⚠️ Probabilidade do modelo, nao garantia "
-        f"de resultado.\n"
-        f"⚠️ Confirmar mercado e cotacao antes "
-        f"de qualquer decisao."
+        f"<b>{number}. {html.escape(signal['home'])} "
+        f"vs {html.escape(signal['away'])}</b>\n"
+        f"🏆 {html.escape(signal['league'])}\n"
+        f"🎯 Mercado: <b>{html.escape(signal['market'])}</b>\n"
+        f"📊 Probabilidade: <b>{probability:.1f}%</b>\n"
+        f"🆔 Jogo: <code>{html.escape(signal['fixture_id'])}</code>"
     )
 
 
-# ============================================================
-# REGISTO E ENVIO
-# ============================================================
+def format_telegram_message(day, signals, total_fixtures):
+    now = datetime.now(TIMEZONE).strftime("%H:%M")
 
-def register_signal(match, data, state, position):
-    fid = fixture_id(match)
+    lines = [
+        "🟢 <b>ALL GREEN PRE-LIVE</b>",
+        "",
+        f"📅 Data: <b>{day}</b>",
+        f"🕒 Análise: {now}",
+        "",
+        f"⚽ Jogos analisados: <b>{total_fixtures}</b>",
+        f"🎯 Probabilidade mínima: <b>{MIN_PROBABILITY:.0f}%</b>",
+        "📌 Uma entrada por jogo",
+        "🔒 Apenas jogos por iniciar",
+        "",
+    ]
 
-    if not fid:
-        return False
+    if not signals:
+        lines.extend([
+            "ℹ️ <b>Não foram encontradas entradas.</b>",
+            "",
+            "Nenhum jogo reuniu os critérios definidos "
+            "ou não existem previsões disponíveis para os jogos de hoje.",
+        ])
 
-    day = today_local()
+        return "\n".join(lines)
 
-    sent_today = state["sent"].setdefault(day, [])
-
-    if fid in sent_today:
-        print("Jogo ja enviado:", fid)
-        return False
-
-    message = build_message(
-        match,
-        data,
-        position
+    lines.append(
+        f"✅ <b>{len(signals)} entradas encontradas</b>"
     )
+    lines.append("")
 
-    send_telegram(message)
+    for index, signal in enumerate(signals, start=1):
+        lines.append(format_signal(signal, index))
+        lines.append("")
 
-    sent_today.append(fid)
+    lines.extend([
+        "━━━━━━━━━━━━━━━━━━",
+        "ℹ️ Sinais baseados nas previsões disponibilizadas pela GOAL API.",
+        "⚠️ Probabilidades não garantem resultados.",
+        "🚫 Apostas automáticas desativadas.",
+    ])
 
-    state["history"].append({
-        "date": day,
-        "fixture_id": fid,
-        "home": team_name(match, "home"),
-        "away": team_name(match, "away"),
-        "market": data["market"],
-        "probability": data["probability"],
-        "sent_at": timestamp()
-    })
-
-    state["history"] = state["history"][-2000:]
-
-    save_state(state)
-
-    print(
-        "ENTRADA ENVIADA:",
-        team_name(match, "home"),
-        "-",
-        team_name(match, "away"),
-        "|",
-        data["market"],
-        "|",
-        data["probability"]
-    )
-
-    return True
-
-
-# ============================================================
-# ANALISE PRE-LIVE
-# ============================================================
-
-def analyse_fixtures(fixtures, state):
-    global_predictions = get_global_predictions()
-
-    predictions_by_id = {}
-
-    for prediction in global_predictions:
-        if not isinstance(prediction, dict):
-            continue
-
-        fid = prediction_fixture_id(prediction)
-
-        if fid:
-            predictions_by_id[fid] = prediction
-
-    eligible = []
-
-    for match in fixtures:
-        if not isinstance(match, dict):
-            continue
-
-        fid = fixture_id(match)
-
-        if not fid:
-            continue
-
-        if not is_today_local(match):
-            continue
-
-        if not is_not_started(match):
-            continue
-
-        if fid in state["sent"].get(today_local(), []):
-            continue
-
-        eligible.append(match)
-
-    print("Jogos agendados para hoje:", len(fixtures))
-    print("Jogos ainda por iniciar:", len(eligible))
-    print("Previsoes globais recebidas:", len(global_predictions))
-
-    selected = []
-
-    for index, match in enumerate(eligible):
-        fid = fixture_id(match)
-
-        try:
-            prediction = predictions_by_id.get(fid)
-
-            # Fallback: consultar previsao individual.
-            if prediction is None:
-                prediction = get_fixture_prediction(fid)
-
-            if prediction is None:
-                print(
-                    "Sem previsao:",
-                    team_name(match, "home"),
-                    "-",
-                    team_name(match, "away")
-                )
-                continue
-
-            best = best_market(prediction)
-
-            if not best:
-                print(
-                    "Nao foi possivel interpretar mercados:",
-                    fid
-                )
-                continue
-
-            if best["probability"] < MIN_PROBABILITY:
-                print(
-                    "Abaixo do minimo:",
-                    fid,
-                    best["probability"]
-                )
-                continue
-
-            selected.append({
-                "match": match,
-                "data": best
-            })
-
-        except BudgetExceeded:
-            print("Protecao de quota ativada.")
-            break
-
-        except Exception as e:
-            print(
-                "Erro na analise:",
-                fid,
-                str(e)[:200]
-            )
-
-    # Ordenar do maior para o menor grau de confianca.
-    selected.sort(
-        key=lambda x: x["data"]["probability"],
-        reverse=True
-    )
-
-    print("-" * 60)
-    print("Sinais elegiveis:", len(selected))
-
-    sent_count = 0
-
-    for position, item in enumerate(selected, start=1):
-        try:
-            if register_signal(
-                item["match"],
-                item["data"],
-                state,
-                position
-            ):
-                sent_count += 1
-
-        except Exception as e:
-            print(
-                "Erro no envio Telegram:",
-                str(e)[:200]
-            )
-
-    return len(eligible), len(selected), sent_count
-
-
-# ============================================================
-# RESUMO FINAL
-# ============================================================
-
-def send_daily_summary(eligible, analysed, sent):
-    message = (
-        f"📊 <b>RESUMO ALL GREEN PRE-LIVE</b>\n\n"
-        f"📅 Data: <b>{today_local()}</b>\n"
-        f"⚽ Jogos ainda por iniciar: <b>{eligible}</b>\n"
-        f"🔎 Jogos com previsao valida: <b>{analysed}</b>\n"
-        f"🟢 Entradas enviadas: <b>{sent}</b>\n"
-        f"📈 Probabilidade minima: <b>"
-        f"{MIN_PROBABILITY:.0f}%</b>\n\n"
-        f"⚠️ Os jogos sem previsao ou abaixo "
-        f"do minimo foram excluidos.\n"
-        f"Sem apostas automaticas."
-    )
-
-    send_telegram(message)
+    return "\n".join(lines)
 
 
 # ============================================================
@@ -1011,98 +924,169 @@ def send_daily_summary(eligible, analysed, sent):
 # ============================================================
 
 def run_cycle():
-    global API_COUNTER, API_CACHE
+    global API_REQUESTS
 
-    API_COUNTER = 0
-    API_CACHE = {}
+    API_REQUESTS = 0
 
-    state = load_state()
+    now = datetime.now(TIMEZONE)
+    day = now.strftime("%Y-%m-%d")
 
-    day = today_local()
+    log("")
+    log("============================================================")
+    log("                 ALL GREEN PRE-LIVE")
+    log("============================================================")
+    log(f"Data Portugal: {day}")
+    log(f"Probabilidade mínima: {MIN_PROBABILITY}%")
+    log("Uma entrada por jogo: SIM")
+    log("Mercados: TODOS OS DISPONÍVEIS NAS PREVISÕES")
+    log("Análise: APENAS JOGOS NÃO INICIADOS")
+    log("Odds automáticas: DESATIVADAS")
+    log("Apostas automáticas: DESATIVADAS")
+    log("Destino: UM ÚNICO CHAT TELEGRAM")
+    log("Limite por página: 100")
+    log("============================================================")
+    log("")
 
-    print("\n" + "=" * 60)
-    print("             ALL GREEN PRE-LIVE")
-    print("=" * 60)
-
-    print("Data Portugal:", day)
-    print("Probabilidade minima:", MIN_PROBABILITY, "%")
-    print("Uma entrada por jogo:", ONE_SIGNAL_PER_MATCH)
-    print("Mercados: TODOS OS DISPONIVEIS NAS PREVISOES")
-    print("Analise: APENAS JOGOS NAO INICIADOS")
-    print("Odds automaticas: DESATIVADAS")
-    print("Apostas automaticas: DESATIVADAS")
-
-    # Obter jogos da data atual.
-    raw = api_get(
-        f"/fixtures/date/{day}",
-        {
-            "limit": MAX_FIXTURES,
-            "offset": 0
-        }
-    )
-
-    fixtures = get_list(api_data(raw))
-
-    print("Jogos recebidos:", len(fixtures))
-
-    eligible, analysed, sent = analyse_fixtures(
-        fixtures,
-        state
-    )
-
-    # Limpar memoria antiga.
-    state["sent"] = {
-        date: ids
-        for date, ids in state["sent"].items()
-        if date >= day
-    }
-
-    save_state(state)
-
-    # Resumo Telegram.
-    try:
-        send_daily_summary(
-            eligible,
-            analysed,
-            sent
-        )
-    except Exception as e:
-        print("Erro no resumo Telegram:", e)
-
-    print("-" * 60)
-    print("Jogos por iniciar:", eligible)
-    print("Sinais elegiveis:", analysed)
-    print("Entradas enviadas:", sent)
-    print("Pedidos API:", API_COUNTER)
-    print("=" * 60)
-
-
-# ============================================================
-# INICIO
-# ============================================================
-
-def main():
     if not API_KEY:
-        raise Exception("FOOTBALL_API_KEY em falta.")
+        raise RuntimeError(
+            "Falta FOOTBALL_API_KEY ou GOAL_API_KEY nos Secrets."
+        )
 
-    if not BOT_TOKEN:
-        raise Exception("TELEGRAM_BOT_TOKEN em falta.")
+    if not TELEGRAM_TOKEN:
+        raise RuntimeError(
+            "Falta TELEGRAM_BOT_TOKEN nos Secrets."
+        )
 
     if not CHAT_ID:
-        raise Exception("ID Telegram em falta.")
+        raise RuntimeError(
+            "Falta o ID do chat Telegram."
+        )
 
-    print("ALL GREEN PRE-LIVE - INICIADO")
+    # 1. Obter jogos
+    fixtures = get_fixtures_for_today(day)
 
+    # 2. Filtrar jogos ainda não iniciados
+    upcoming = [
+        fixture for fixture in fixtures
+        if isinstance(fixture, dict) and is_not_started(fixture)
+    ]
+
+    log(f"Jogos ainda não iniciados: {len(upcoming)}")
+
+    # 3. Obter previsões
+    predictions = get_global_predictions()
+
+    # 4. Criar índice de previsões por jogo
+    prediction_index = build_prediction_index(predictions)
+
+    log(
+        f"Jogos com previsões associadas: "
+        f"{len(prediction_index)}"
+    )
+
+    # 5. Analisar jogos
+    signals = []
+
+    for fixture in upcoming:
+        if API_REQUESTS >= MAX_API_REQUESTS:
+            log("Limite de pedidos atingido durante a análise.")
+            break
+
+        signal = analyse_fixture(
+            fixture,
+            prediction_index,
+        )
+
+        if signal:
+            signals.append(signal)
+
+    # 6. Uma entrada por jogo, maior probabilidade primeiro
+    signals.sort(
+        key=lambda item: item["probability"],
+        reverse=True,
+    )
+
+    # 7. Histórico para evitar duplicações
+    state = load_state()
+
+    if state.get("date") != day:
+        state = {
+            "date": day,
+            "sent": [],
+        }
+
+    sent_ids = set(state.get("sent", []))
+
+    new_signals = [
+        signal for signal in signals
+        if signal["fixture_id"] not in sent_ids
+    ]
+
+    log("")
+    log("=============== RESULTADO ===============")
+    log(f"Jogos recebidos: {len(fixtures)}")
+    log(f"Jogos por iniciar: {len(upcoming)}")
+    log(f"Previsões recebidas: {len(predictions)}")
+    log(f"Sinais elegíveis: {len(signals)}")
+    log(f"Novos sinais: {len(new_signals)}")
+    log(f"Pedidos API utilizados: {API_REQUESTS}")
+    log("=========================================")
+    log("")
+
+    # 8. Enviar apenas novos sinais.
+    # Se não existirem novos sinais, não envia mensagem repetida.
+    if new_signals:
+        message = format_telegram_message(
+            day,
+            new_signals,
+            len(upcoming),
+        )
+
+        if telegram_send(message):
+            for signal in new_signals:
+                sent_ids.add(signal["fixture_id"])
+
+            state["sent"] = sorted(sent_ids)
+            save_state(state)
+
+            log("Sinais enviados com sucesso para o Telegram.")
+
+    else:
+        log("Não existem novos sinais para enviar.")
+
+        # Guarda a data mesmo quando não há sinais.
+        state["sent"] = sorted(sent_ids)
+        save_state(state)
+
+    log("")
+    log("ALL GREEN PRE-LIVE - CICLO CONCLUÍDO")
+    log("")
+
+
+# ============================================================
+# EXECUÇÃO
+# ============================================================
+
+if __name__ == "__main__":
     try:
         run_cycle()
 
-    except BudgetExceeded as e:
-        print("QUOTA API ATINGIDA:", e)
+    except requests.exceptions.HTTPError as error:
+        log("")
+        log("ERRO HTTP NA GOAL API:")
+        log(str(error))
+        log("Verifica o STATUS e a RESPOSTA apresentados acima.")
 
-    except Exception as e:
-        print("ERRO GERAL:", e)
         raise
 
+    except requests.exceptions.RequestException as error:
+        log("")
+        log("ERRO DE LIGAÇÃO:")
+        log(str(error))
+        raise
 
-if __name__ == "__main__":
-    main()
+    except Exception as error:
+        log("")
+        log("ERRO GERAL:")
+        log(str(error))
+        raise
