@@ -1,4 +1,3 @@
-
 import os
 import re
 import json
@@ -11,13 +10,20 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 # ============================================================
-# ALL GREEN DUO V2 - PRE-LIVE + LIVE CANTOS
+# ALL GREEN DUO V3 - PRE-LIVE + LIVE CANTOS
 #
 # MOTOR 1: PRE-LIVE TOP 10
 # MOTOR 2: LIVE - MAIS 0.5 CANTOS
 #
 # 1.ª PARTE: 38-43
 # 2.ª PARTE: 80-87
+#
+# MELHORIAS V3:
+# - Cantos LIVE validados individualmente por equipa
+# - Cache de estatisticas indisponiveis durante 10 minutos
+# - Erros API nao ficam presos no cache de indisponibilidade
+# - Frequencia PRE-LIVE equilibrada entre casa e fora
+# - Ranking com frequencia, amostra e equilibrio
 #
 # Odds: DESATIVADAS
 # Apostas automaticas: DESATIVADAS
@@ -45,40 +51,67 @@ GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
 GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main").strip()
 
+# ============================================================
 # PRE-LIVE
+# ============================================================
+
 MIN_PROBABILITY = 65.0
 MAX_SIGNALS = 10
+
 HISTORY_LIMIT = 30
 SAMPLE_SIZE = 10
 MIN_SAMPLE = 5
 CACHE_HOURS = 24
 
+# ============================================================
 # API
+# ============================================================
+
 MAX_API_REQUESTS = 55
 MAX_LIVE_FIXTURES = 100
 
-# Cache temporaria de jogos sem estatisticas
+# Cache de jogos sem estatisticas
 NO_STATS_CACHE_MINUTES = 10
 
 TELEGRAM_MAX_LENGTH = 3500
 
+# ============================================================
 # JANELAS LIVE
+# ============================================================
+
 FIRST_HALF_MINUTE = 38
 FIRST_HALF_MAX_MINUTE = 43
+
 SECOND_HALF_MINUTE = 80
 SECOND_HALF_MAX_MINUTE = 87
 
-# CRITERIOS 1.ª PARTE
+# ============================================================
+# CRITERIOS LIVE - 1.ª PARTE
+# ============================================================
+
 FIRST_HALF_MIN_CORNERS = 3
 FIRST_HALF_MIN_SHOTS = 8
 FIRST_HALF_MIN_ON_TARGET = 2
 FIRST_HALF_MIN_DANGEROUS = 20
 
-# CRITERIOS 2.ª PARTE
+# Cantos minimos de cada equipa
+FIRST_HALF_MIN_TEAM_CORNERS = 1
+
+# ============================================================
+# CRITERIOS LIVE - 2.ª PARTE
+# ============================================================
+
 SECOND_HALF_MIN_CORNERS = 2
 SECOND_HALF_MIN_SHOTS = 12
 SECOND_HALF_MIN_ON_TARGET = 3
 SECOND_HALF_MIN_DANGEROUS = 35
+
+# Cantos minimos de cada equipa
+SECOND_HALF_MIN_TEAM_CORNERS = 1
+
+# ============================================================
+# ESTADO
+# ============================================================
 
 STATE_FILE = "all_green_duo_state.json"
 
@@ -91,10 +124,11 @@ ANALYSIS_LIMIT_REACHED = False
 LISBON = ZoneInfo("Europe/Lisbon")
 
 session = requests.Session()
+
 session.headers.update({
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",
-    "User-Agent": "ALL-GREEN-DUO/7.0"
+    "User-Agent": "ALL-GREEN-DUO/8.0"
 })
 
 
@@ -121,6 +155,7 @@ def safe_int(value):
         ):
             if value.get(key) is not None:
                 return safe_int(value[key])
+
         return None
 
     try:
@@ -128,6 +163,7 @@ def safe_int(value):
             return int(value)
 
         match = re.search(r"-?\d+", str(value))
+
         if match:
             return int(match.group(0))
 
@@ -155,6 +191,7 @@ def extract_list(response):
 
         if isinstance(value, dict):
             result = extract_list(value)
+
             if result:
                 return result
 
@@ -163,6 +200,7 @@ def extract_list(response):
 
 def get_team_object(match, side):
     value = match.get(f"{side}Team")
+
     return value if isinstance(value, dict) else {}
 
 
@@ -231,6 +269,7 @@ def get_score(match):
     if isinstance(score, dict):
         if home is None:
             home = safe_int(score.get("home"))
+
         if away is None:
             away = safe_int(score.get("away"))
 
@@ -271,7 +310,9 @@ def is_not_started(match):
         or ""
     ).upper()
 
-    period = str(match.get("matchPeriod") or "").upper()
+    period = str(
+        match.get("matchPeriod") or ""
+    ).upper()
 
     excluded = (
         "FINISHED", "FULL_TIME", "FT", "AET", "PEN",
@@ -396,6 +437,7 @@ def load_state():
                 state.setdefault("sent", [])
                 state.setdefault("history_cache", {})
                 state.setdefault("unavailable_stats", {})
+
                 return state
 
         except Exception as error:
@@ -449,7 +491,7 @@ def save_github_state(state):
         )
 
         payload = {
-            "message": "Atualizar memoria ALL GREEN DUO V2",
+            "message": "Atualizar memoria ALL GREEN DUO V3",
             "content": base64.b64encode(
                 json.dumps(
                     state,
@@ -476,6 +518,7 @@ def save_github_state(state):
 
         if result.status_code in (200, 201):
             print("Memoria GitHub atualizada.")
+
         else:
             print(
                 "Erro GitHub:",
@@ -500,6 +543,7 @@ def get_team_history(team_id, state):
     if isinstance(cached, dict):
         if now - cached.get("timestamp", 0) < CACHE_HOURS * 3600:
             matches = cached.get("matches", [])
+
             if isinstance(matches, list):
                 return matches
 
@@ -530,6 +574,7 @@ def unavailable_stats_key(fixture_id, window):
 
 def stats_temporarily_unavailable(state, fixture_id, window):
     cache = state.setdefault("unavailable_stats", {})
+
     key = unavailable_stats_key(fixture_id, window)
     entry = cache.get(key)
 
@@ -543,6 +588,7 @@ def stats_temporarily_unavailable(state, fixture_id, window):
         return True
 
     cache.pop(key, None)
+
     return False
 
 
@@ -553,6 +599,32 @@ def mark_stats_unavailable(state, fixture_id, window, reason):
         "timestamp": time.time(),
         "reason": str(reason)[:150]
     }
+
+
+def clean_expired_stats_cache(state):
+    cache = state.setdefault("unavailable_stats", {})
+    now = time.time()
+    ttl = NO_STATS_CACHE_MINUTES * 60
+
+    expired = []
+
+    for key, entry in cache.items():
+        if not isinstance(entry, dict):
+            expired.append(key)
+            continue
+
+        timestamp = entry.get("timestamp", 0)
+
+        if now - timestamp >= ttl:
+            expired.append(key)
+
+    for key in expired:
+        cache.pop(key, None)
+
+    if expired:
+        print(
+            f"Cache: {len(expired)} entradas expiradas removidas."
+        )
 
 
 # ============================================================
@@ -644,6 +716,24 @@ def average_probability(first, second):
     return sum(valid) / len(valid)
 
 
+def balanced_frequency(home_values, away_values):
+    """
+    Calcula a frequencia de cada amostra separadamente.
+    Depois atribui o mesmo peso a casa e fora.
+    """
+
+    home_probability = frequency(home_values)
+    away_probability = frequency(away_values)
+
+    if home_probability is None or away_probability is None:
+        return None
+
+    return average_probability(
+        home_probability,
+        away_probability
+    )
+
+
 # ============================================================
 # CANTOS HISTORICOS - LEITURA RIGOROSA
 # ============================================================
@@ -652,14 +742,14 @@ def normalized_name(value):
     text = str(value or "").lower().strip()
     text = text.replace("_", " ").replace("-", " ")
     text = text.replace("%", "")
+
     return re.sub(r"\s+", " ", text)
 
 
 def find_corner_value(match, side):
     """
     Só aceita cantos quando consegue identificar o lado.
-    Não usa um valor genérico de cantos para as duas equipas,
-    evitando duplicar ou atribuir o mesmo valor aos dois lados.
+    Nunca atribui um total generico a ambas as equipas.
     """
 
     direct_keys = (
@@ -673,21 +763,25 @@ def find_corner_value(match, side):
 
     for key in direct_keys:
         value = safe_int(match.get(key))
+
         if value is not None:
             return value
 
-    result = {"home": None, "away": None}
+    result = {
+        "home": None,
+        "away": None
+    }
 
     def walk(obj):
         if isinstance(obj, list):
             for item in obj:
                 walk(item)
+
             return
 
         if not isinstance(obj, dict):
             return
 
-        # Campos explícitos home/away dentro de uma estatística.
         name = normalized_name(
             obj.get("name")
             or obj.get("type")
@@ -701,6 +795,7 @@ def find_corner_value(match, side):
             for field in ("home", "homeValue", "home_value"):
                 if obj.get(field) is not None:
                     value = safe_int(obj[field])
+
                     if value is not None:
                         result["home"] = value
                         break
@@ -708,11 +803,11 @@ def find_corner_value(match, side):
             for field in ("away", "awayValue", "away_value"):
                 if obj.get(field) is not None:
                     value = safe_int(obj[field])
+
                     if value is not None:
                         result["away"] = value
                         break
 
-        # Campos com nomes explicitamente associados ao lado.
         for key, value in obj.items():
             key_name = normalized_name(key)
 
@@ -720,13 +815,14 @@ def find_corner_value(match, side):
                 continue
 
             parsed = safe_int(value)
+
             if parsed is None:
                 continue
 
-            if key_name.startswith("home ") or key_name.startswith("home"):
+            if key_name.startswith("home"):
                 result["home"] = parsed
 
-            elif key_name.startswith("away ") or key_name.startswith("away"):
+            elif key_name.startswith("away"):
                 result["away"] = parsed
 
         for value in obj.values():
@@ -761,36 +857,62 @@ def get_match_corners(match):
 
 def market_probability(home_sample, away_sample):
     markets = {}
-    combined = home_sample + away_sample
 
     if not home_sample or not away_sample:
         return markets
 
-    markets["Mais de 1.5 golos"] = frequency([
-        item["total"] >= 2 for item in combined
-    ])
+    # GOLOS: frequencia calculada separadamente
+    # para cada equipa e depois equilibrada.
 
-    markets["Mais de 2.5 golos"] = frequency([
-        item["total"] >= 3 for item in combined
-    ])
+    markets["Mais de 1.5 golos"] = balanced_frequency(
+        [item["total"] >= 2 for item in home_sample],
+        [item["total"] >= 2 for item in away_sample]
+    )
 
-    markets["Menos de 3.5 golos"] = frequency([
-        item["total"] <= 3 for item in combined
-    ])
+    markets["Mais de 2.5 golos"] = balanced_frequency(
+        [item["total"] >= 3 for item in home_sample],
+        [item["total"] >= 3 for item in away_sample]
+    )
 
-    markets["Ambas marcam - SIM"] = frequency([
-        item["home"] >= 1 and item["away"] >= 1
-        for item in combined
-    ])
+    markets["Menos de 3.5 golos"] = balanced_frequency(
+        [item["total"] <= 3 for item in home_sample],
+        [item["total"] <= 3 for item in away_sample]
+    )
 
-    markets["Ambas marcam - NAO"] = frequency([
-        item["home"] == 0 or item["away"] == 0
-        for item in combined
-    ])
+    # AMBAS MARCAM
+
+    markets["Ambas marcam - SIM"] = balanced_frequency(
+        [
+            item["home"] >= 1 and item["away"] >= 1
+            for item in home_sample
+        ],
+        [
+            item["home"] >= 1 and item["away"] >= 1
+            for item in away_sample
+        ]
+    )
+
+    markets["Ambas marcam - NAO"] = balanced_frequency(
+        [
+            item["home"] == 0 or item["away"] == 0
+            for item in home_sample
+        ],
+        [
+            item["home"] == 0 or item["away"] == 0
+            for item in away_sample
+        ]
+    )
+
+    # RESULTADOS
 
     home_wins = frequency([
         item["home"] > item["away"]
         for item in home_sample
+    ])
+
+    away_wins_as_home = frequency([
+        item["home"] < item["away"]
+        for item in away_sample
     ])
 
     home_draws = frequency([
@@ -798,14 +920,19 @@ def market_probability(home_sample, away_sample):
         for item in home_sample
     ])
 
+    away_draws = frequency([
+        item["away"] == item["home"]
+        for item in away_sample
+    ])
+
     away_wins = frequency([
         item["away"] > item["home"]
         for item in away_sample
     ])
 
-    away_draws = frequency([
-        item["away"] == item["home"]
-        for item in away_sample
+    home_wins_as_away = frequency([
+        item["away"] < item["home"]
+        for item in home_sample
     ])
 
     home_not_lost = frequency([
@@ -820,10 +947,7 @@ def market_probability(home_sample, away_sample):
 
     markets["Vitoria casa"] = average_probability(
         home_wins,
-        frequency([
-            item["away"] < item["home"]
-            for item in away_sample
-        ])
+        away_wins_as_home
     )
 
     markets["Empate"] = average_probability(
@@ -833,10 +957,7 @@ def market_probability(home_sample, away_sample):
 
     markets["Vitoria visitante"] = average_probability(
         away_wins,
-        frequency([
-            item["home"] < item["away"]
-            for item in home_sample
-        ])
+        home_wins_as_away
     )
 
     markets["1X"] = average_probability(
@@ -855,8 +976,10 @@ def market_probability(home_sample, away_sample):
         ])
     )
 
-    # Cantos: só calcula quando existem valores identificados
-    # para ambas as equipas nos jogos incluídos na amostra.
+    # CANTOS
+    # Só calcula quando existem cantos identificados
+    # para ambas as equipas nos jogos da amostra.
+
     home_corners = [
         get_match_corners(item["raw"])
         for item in home_sample
@@ -867,16 +990,31 @@ def market_probability(home_sample, away_sample):
         for item in away_sample
     ]
 
-    corner_values = [
-        value for value in home_corners + away_corners
+    valid_home_corners = [
+        value for value in home_corners
         if value is not None
     ]
 
-    if len(corner_values) >= MIN_SAMPLE:
+    valid_away_corners = [
+        value for value in away_corners
+        if value is not None
+    ]
+
+    if (
+        len(valid_home_corners) >= MIN_SAMPLE
+        and len(valid_away_corners) >= MIN_SAMPLE
+    ):
         for line in (7.5, 8.5, 9.5, 10.5):
-            markets[f"Mais de {line} cantos"] = frequency([
-                value > line for value in corner_values
-            ])
+            markets[f"Mais de {line} cantos"] = balanced_frequency(
+                [
+                    value > line
+                    for value in valid_home_corners
+                ],
+                [
+                    value > line
+                    for value in valid_away_corners
+                ]
+            )
 
     return markets
 
@@ -905,11 +1043,15 @@ def analyse_fixture(fixture, state):
     away_history = get_team_history(away_id, state)
 
     home_sample = select_venue_sample(
-        home_history, home_id, "home"
+        home_history,
+        home_id,
+        "home"
     )
 
     away_sample = select_venue_sample(
-        away_history, away_id, "away"
+        away_history,
+        away_id,
+        "away"
     )
 
     if (
@@ -939,7 +1081,11 @@ def analyse_fixture(fixture, state):
     )
 
     market, probability = eligible[0]
+
     kickoff = kickoff_datetime(fixture)
+
+    home_count = len(home_sample)
+    away_count = len(away_sample)
 
     return {
         "fixture_id": fixture_id,
@@ -951,10 +1097,11 @@ def analyse_fixture(fixture, state):
         ),
         "market": market,
         "probability": round(probability, 1),
-        "home_sample": len(home_sample),
-        "away_sample": len(away_sample),
-        "total_sample": len(home_sample) + len(away_sample),
-        "smallest_sample": min(len(home_sample), len(away_sample))
+        "home_sample": home_count,
+        "away_sample": away_count,
+        "total_sample": home_count + away_count,
+        "smallest_sample": min(home_count, away_count),
+        "sample_balance": abs(home_count - away_count)
     }
 
 
@@ -963,12 +1110,19 @@ def analyse_fixture(fixture, state):
 # ============================================================
 
 def rank_signals(signals):
-    # Primeiro frequência; em igualdade, privilegia a amostra
-    # mais equilibrada e depois o maior total de jogos.
+    """
+    Prioridade:
+    1. Maior frequencia historica
+    2. Maior amostra minima entre casa e fora
+    3. Maior equilibrio entre amostras
+    4. Maior numero total de jogos
+    """
+
     signals.sort(
         key=lambda signal: (
             signal["probability"],
             signal.get("smallest_sample", 0),
+            -signal.get("sample_balance", 99),
             signal.get("total_sample", 0)
         ),
         reverse=True
@@ -1034,6 +1188,7 @@ def get_live_minute(match):
 
     for value in candidates:
         parsed = safe_int(value)
+
         if parsed is not None:
             return parsed
 
@@ -1050,7 +1205,11 @@ def get_live_minute(match):
         if value is None:
             continue
 
-        match_minute = re.match(r"^(\d+)", str(value).strip())
+        match_minute = re.match(
+            r"^(\d+)",
+            str(value).strip()
+        )
+
         if match_minute:
             return int(match_minute.group(1))
 
@@ -1209,13 +1368,11 @@ def unwrap_data(response):
 
 
 def has_explicit_no_statistics(obj):
-    """
-    Procura apenas um indicador explícito hasStatistics=false.
-    Se o campo não existir, não presume que não há estatísticas.
-    """
-
     if isinstance(obj, list):
-        return any(has_explicit_no_statistics(item) for item in obj)
+        return any(
+            has_explicit_no_statistics(item)
+            for item in obj
+        )
 
     if not isinstance(obj, dict):
         return False
@@ -1231,9 +1388,135 @@ def has_explicit_no_statistics(obj):
     return False
 
 
+def extract_team_corner_totals(stat_data):
+    """
+    Procura valores de cantos separados por equipa.
+
+    Aceita estruturas explicitas como:
+    - {"name": "Corners", "home": 2, "away": 3}
+    - {"homeCorners": 2, "awayCorners": 3}
+    - {"home": [{"type": "Corners", "value": 2}],
+       "away": [{"type": "Corners", "value": 3}]}
+
+    Se nao conseguir identificar ambos os lados, devolve None.
+    """
+
+    totals = {
+        "home": [],
+        "away": []
+    }
+
+    def add(side, value):
+        number = stat_number(value)
+
+        if number is not None and number >= 0:
+            totals[side].append(number)
+
+    def walk(obj, inherited_side=None):
+        if isinstance(obj, list):
+            for item in obj:
+                walk(item, inherited_side)
+
+            return
+
+        if not isinstance(obj, dict):
+            return
+
+        # Campos diretos explicitamente associados ao lado.
+        direct_home_keys = (
+            "homeCorners",
+            "homeTeamCorners",
+            "homeCornerKicks",
+            "home_corners",
+            "home_corner_kicks"
+        )
+
+        direct_away_keys = (
+            "awayCorners",
+            "awayTeamCorners",
+            "awayCornerKicks",
+            "away_corners",
+            "away_corner_kicks"
+        )
+
+        for key in direct_home_keys:
+            if obj.get(key) is not None:
+                add("home", obj[key])
+
+        for key in direct_away_keys:
+            if obj.get(key) is not None:
+                add("away", obj[key])
+
+        # Identifica o nome da estatistica.
+        name = (
+            obj.get("type")
+            or obj.get("name")
+            or obj.get("statistic")
+            or obj.get("label")
+            or obj.get("description")
+            or obj.get("key")
+        )
+
+        category = classify_stat_name(name) if name else None
+
+        if category == "corners":
+            home_value = None
+            away_value = None
+
+            for key in ("home", "homeValue", "home_value"):
+                if obj.get(key) is not None:
+                    home_value = obj[key]
+                    break
+
+            for key in ("away", "awayValue", "away_value"):
+                if obj.get(key) is not None:
+                    away_value = obj[key]
+                    break
+
+            if home_value is not None:
+                add("home", home_value)
+
+            if away_value is not None:
+                add("away", away_value)
+
+            # Estatistica organizada por equipa.
+            if inherited_side and home_value is None and away_value is None:
+                for key in (
+                    "value", "total", "count",
+                    "displayValue", "amount"
+                ):
+                    if obj.get(key) is not None:
+                        add(inherited_side, obj[key])
+                        break
+
+        # Percorre os elementos internos mantendo o lado identificado.
+        for key, value in obj.items():
+            key_lower = str(key).lower()
+
+            if key_lower in ("home", "hometeam", "home_team"):
+                walk(value, "home")
+
+            elif key_lower in ("away", "awayteam", "away_team"):
+                walk(value, "away")
+
+            elif isinstance(value, (dict, list)):
+                walk(value, inherited_side)
+
+    walk(stat_data)
+
+    # Se existirem varias leituras duplicadas da mesma estrutura,
+    # utiliza a maior leitura de cada lado, em vez de somar duplicados.
+    home = max(totals["home"]) if totals["home"] else None
+    away = max(totals["away"]) if totals["away"] else None
+
+    return home, away
+
+
 def parse_statistics(stat_data):
     result = {
         "corners": None,
+        "corners_home": None,
+        "corners_away": None,
         "shots_on": None,
         "shots_off": None,
         "shots": None,
@@ -1253,6 +1536,7 @@ def parse_statistics(stat_data):
             return
 
         number = stat_number(value)
+
         if number is not None:
             totals[category].append(number)
 
@@ -1296,6 +1580,7 @@ def parse_statistics(stat_data):
         if isinstance(obj, list):
             for item in obj:
                 walk(item)
+
             return
 
         if not isinstance(obj, dict):
@@ -1344,6 +1629,7 @@ def parse_statistics(stat_data):
 
                 if home is not None and away is not None:
                     category = classify_stat_name(name)
+
                     if category:
                         add_value(category, home + away)
 
@@ -1353,10 +1639,9 @@ def parse_statistics(stat_data):
 
     walk(stat_data)
 
-    # Soma os valores encontrados por equipa/estrutura.
     for category, values in totals.items():
         if values:
-            result[category] = sum(values)
+            result[category] = max(values)
 
     if result["shots"] is None:
         if (
@@ -1366,6 +1651,17 @@ def parse_statistics(stat_data):
             result["shots"] = (
                 result["shots_on"] + result["shots_off"]
             )
+
+    # Cantos individuais por equipa.
+    home_corners, away_corners = extract_team_corner_totals(
+        stat_data
+    )
+
+    result["corners_home"] = home_corners
+    result["corners_away"] = away_corners
+
+    if home_corners is not None and away_corners is not None:
+        result["corners"] = home_corners + away_corners
 
     return result
 
@@ -1405,14 +1701,21 @@ def get_live_statistics(fixture_id, half, state):
         }
     )
 
+    # Erros de API nao sao guardados no cache.
+    # Assim, podem ser novamente consultados no ciclo seguinte.
     if response is None:
         return None
 
     if has_explicit_no_statistics(response):
         print("Goal API indica hasStatistics=false.")
+
         mark_stats_unavailable(
-            state, fixture_id, half, "hasStatistics=false"
+            state,
+            fixture_id,
+            half,
+            "hasStatistics=false"
         )
+
         return None
 
     data = unwrap_data(response)
@@ -1420,24 +1723,28 @@ def get_live_statistics(fixture_id, half, state):
     if not isinstance(data, (dict, list)):
         print("Formato de estatisticas inesperado.")
         print_unknown_statistics(response)
-        mark_stats_unavailable(
-            state, fixture_id, half, "formato inesperado"
-        )
+
+        # Nao guardar formato inesperado no cache.
         return None
 
     stats = parse_statistics(data)
 
-    if (
-        stats["corners"] is None
-        and stats["shots"] is None
-        and stats["shots_on"] is None
-        and stats["dangerous"] is None
-    ):
+    has_any_statistics = any(
+        stats.get(key) is not None
+        for key in (
+            "corners",
+            "shots",
+            "shots_on",
+            "shots_off",
+            "dangerous"
+        )
+    )
+
+    if not has_any_statistics:
         print("Resposta recebida, mas sem estatisticas reconhecidas.")
         print_unknown_statistics(response)
-        mark_stats_unavailable(
-            state, fixture_id, half, "sem estatisticas reconhecidas"
-        )
+
+        # Nao guardar respostas malformadas ou desconhecidas.
         return None
 
     return stats
@@ -1455,29 +1762,63 @@ def evaluate_live_corner(match, statistics, window):
 
     if window == "1H":
         period = "1.ª PARTE"
+
         min_corners = FIRST_HALF_MIN_CORNERS
         min_shots = FIRST_HALF_MIN_SHOTS
         min_target = FIRST_HALF_MIN_ON_TARGET
         min_dangerous = FIRST_HALF_MIN_DANGEROUS
+        min_team_corners = FIRST_HALF_MIN_TEAM_CORNERS
 
     elif window == "2H":
         period = "2.ª PARTE"
+
         min_corners = SECOND_HALF_MIN_CORNERS
         min_shots = SECOND_HALF_MIN_SHOTS
         min_target = SECOND_HALF_MIN_ON_TARGET
         min_dangerous = SECOND_HALF_MIN_DANGEROUS
+        min_team_corners = SECOND_HALF_MIN_TEAM_CORNERS
 
     else:
         return None
 
     corners = statistics.get("corners")
+    corners_home = statistics.get("corners_home")
+    corners_away = statistics.get("corners_away")
+
     shots = statistics.get("shots")
     shots_on = statistics.get("shots_on")
     dangerous = statistics.get("dangerous")
 
-    # Estatisticas essenciais obrigatorias.
+    # Cantos totais obrigatorios.
     if corners is None:
-        print("Sem estatistica de cantos para esta parte.")
+        print("Sem estatistica total de cantos.")
+        return None
+
+    # Nova validacao: cantos separados por equipa.
+    if corners_home is None or corners_away is None:
+        print(
+            "Sem cantos identificados separadamente por equipa. "
+            "Sinal bloqueado por seguranca."
+        )
+        return None
+
+    if corners_home < min_team_corners:
+        print(
+            f"Cantos da equipa da casa insuficientes: "
+            f"{corners_home}."
+        )
+        return None
+
+    if corners_away < min_team_corners:
+        print(
+            f"Cantos da equipa visitante insuficientes: "
+            f"{corners_away}."
+        )
+        return None
+
+    # Confirma que o total corresponde a soma das equipas.
+    if corners != corners_home + corners_away:
+        print("Inconsistencia na soma dos cantos.")
         return None
 
     if shots is None or shots_on is None:
@@ -1493,8 +1834,9 @@ def evaluate_live_corner(match, statistics, window):
     if shots_on < min_target:
         return None
 
-    # Se a API fornece ataques perigosos, aplica o minimo.
-    # Se não fornece, não bloqueia por esse motivo.
+    # Mantem a regra anterior:
+    # se a API fornecer ataques perigosos, aplica o minimo.
+    # Se nao fornecer, nao bloqueia por esse motivo.
     if dangerous is not None and dangerous < min_dangerous:
         return None
 
@@ -1520,6 +1862,8 @@ def evaluate_live_corner(match, statistics, window):
         "window": window,
         "market": "Mais de 0.5 cantos no periodo",
         "corners": corners,
+        "corners_home": corners_home,
+        "corners_away": corners_away,
         "shots": shots,
         "shots_on": shots_on,
         "dangerous": dangerous,
@@ -1552,7 +1896,7 @@ def live_signal_key(signal):
 
 def scan_live_corner_signals(state):
     print("\n" + "=" * 58)
-    print("       ALL GREEN LIVE V2 - MAIS 0.5 CANTOS")
+    print("       ALL GREEN LIVE V3 - MAIS 0.5 CANTOS")
     print("=" * 58)
 
     live_fixtures = get_live_fixtures()
@@ -1561,16 +1905,22 @@ def scan_live_corner_signals(state):
     print(f"Limite de jogos a analisar: {MAX_LIVE_FIXTURES}")
 
     signals = []
+
     checked = 0
     recognized_minutes = 0
     live_matches = 0
+
     first_half_window = 0
     second_half_window = 0
+
     already_sent_count = 0
     cached_no_stats_count = 0
     no_minute_count = 0
 
+    missing_team_corners_count = 0
+
     already_sent = set(state.get("sent", []))
+
     fixtures_to_check = live_fixtures[:MAX_LIVE_FIXTURES]
 
     for fixture in fixtures_to_check:
@@ -1588,6 +1938,7 @@ def scan_live_corner_signals(state):
             continue
 
         live_matches += 1
+
         window = get_live_window(fixture)
 
         if window is None:
@@ -1595,6 +1946,7 @@ def scan_live_corner_signals(state):
 
         if window == "1H":
             first_half_window += 1
+
         elif window == "2H":
             second_half_window += 1
 
@@ -1612,20 +1964,26 @@ def scan_live_corner_signals(state):
             already_sent_count += 1
             continue
 
-        # Evita pedidos repetidos quando já sabemos que não há dados.
+        # Evita pedidos repetidos durante 10 minutos
+        # quando a API confirmou que nao existem estatisticas.
         if stats_temporarily_unavailable(
-            state, fixture_id, window
+            state,
+            fixture_id,
+            window
         ):
             cached_no_stats_count += 1
+
             print(
                 f"\n{get_team_name(fixture, 'home')} - "
                 f"{get_team_name(fixture, 'away')} "
                 f"| Minuto {minute} | {window}"
             )
+
             print(
-                f"Consulta ignorada: sem estatisticas em cache "
+                "Consulta ignorada: sem estatisticas em cache "
                 f"(validade {NO_STATS_CACHE_MINUTES} min)."
             )
+
             continue
 
         print(
@@ -1634,7 +1992,12 @@ def scan_live_corner_signals(state):
             f"| Minuto {minute} | {window}"
         )
 
-        stats = get_live_statistics(fixture_id, window, state)
+        stats = get_live_statistics(
+            fixture_id,
+            window,
+            state
+        )
+
         checked += 1
 
         if stats is None:
@@ -1644,10 +2007,18 @@ def scan_live_corner_signals(state):
         print(
             "Estatisticas:",
             f"Cantos={stats.get('corners')}",
+            f"Cantos casa={stats.get('corners_home')}",
+            f"Cantos fora={stats.get('corners_away')}",
             f"Remates={stats.get('shots')}",
             f"Baliza={stats.get('shots_on')}",
             f"Ataques perigosos={stats.get('dangerous')}"
         )
+
+        if (
+            stats.get("corners_home") is None
+            or stats.get("corners_away") is None
+        ):
+            missing_team_corners_count += 1
 
         signal = evaluate_live_corner(
             fixture,
@@ -1663,7 +2034,9 @@ def scan_live_corner_signals(state):
 
         print(
             f"SINAL LIVE: {signal['period']} | "
-            f"{signal['corners']} cantos"
+            f"Cantos totais={signal['corners']} | "
+            f"Casa={signal['corners_home']} | "
+            f"Fora={signal['corners_away']}"
         )
 
     print("\nRESUMO LIVE:")
@@ -1672,11 +2045,32 @@ def scan_live_corner_signals(state):
     print(f"Jogos com minuto reconhecido: {recognized_minutes}")
     print(f"Jogos sem minuto reconhecido: {no_minute_count}")
     print(f"Jogos identificados como LIVE: {live_matches}")
-    print(f"Jogos na janela 1.ª parte (38-43): {first_half_window}")
-    print(f"Jogos na janela 2.ª parte (80-87): {second_half_window}")
+
+    print(
+        f"Jogos na janela 1.ª parte "
+        f"(38-{FIRST_HALF_MAX_MINUTE}): {first_half_window}"
+    )
+
+    print(
+        f"Jogos na janela 2.ª parte "
+        f"({SECOND_HALF_MINUTE}-{SECOND_HALF_MAX_MINUTE}): "
+        f"{second_half_window}"
+    )
+
     print(f"Jogos ja sinalizados anteriormente: {already_sent_count}")
-    print(f"Jogos ignorados por cache sem estatisticas: {cached_no_stats_count}")
+
+    print(
+        "Jogos ignorados por cache sem estatisticas: "
+        f"{cached_no_stats_count}"
+    )
+
     print(f"Jogos com estatisticas consultadas: {checked}")
+
+    print(
+        "Jogos sem cantos separados por equipa: "
+        f"{missing_team_corners_count}"
+    )
+
     print(f"Sinais encontrados: {len(signals)}")
 
     if len(live_fixtures) > MAX_LIVE_FIXTURES:
@@ -1736,15 +2130,17 @@ def send_live_signals(signals, state):
 
     for signal in signals:
         message = (
-            "<b>🟢 ALL GREEN LIVE V2 - CANTOS</b>\n\n"
+            "<b>🟢 ALL GREEN LIVE V3 - CANTOS</b>\n\n"
             f'<b>{html.escape(signal["home"])} - '
             f'{html.escape(signal["away"])}</b>\n\n'
             f'Periodo: <b>{signal["period"]}</b>\n'
             f'Minuto: <b>{signal["minute"]}</b>\n'
             f'Resultado: <b>{signal["score"]}</b>\n\n'
             f'Mercado: <b>Mais 0.5 cantos no periodo</b>\n'
-            f'Cantos na parte: <b>{signal["corners"]}</b>\n'
-            f'Remates na parte: <b>{signal["shots"]}</b>\n'
+            f'Cantos totais: <b>{signal["corners"]}</b>\n'
+            f'Cantos equipa casa: <b>{signal["corners_home"]}</b>\n'
+            f'Cantos equipa visitante: <b>{signal["corners_away"]}</b>\n'
+            f'Remates: <b>{signal["shots"]}</b>\n'
             f'Remates a baliza: <b>{signal["shots_on"]}</b>\n'
         )
 
@@ -1769,9 +2165,11 @@ def send_live_signals(signals, state):
             return False
 
         sent.add(live_signal_key(signal))
+
         state["sent"] = sorted(sent)
 
         save_state(state)
+
         time.sleep(1)
 
     return True
@@ -1788,9 +2186,10 @@ def build_message_batches(signals, partial):
         entry = format_signal(signal, index)
 
         header = (
-            "<b>ALL GREEN PRE-LIVE V2 - TOP 10</b>\n"
+            "<b>ALL GREEN PRE-LIVE V3 - TOP 10</b>\n"
             f"Data: {portugal_date()}\n"
-            f"Frequencia historica minima: {MIN_PROBABILITY:.0f}%\n\n"
+            f"Frequencia historica minima: "
+            f"{MIN_PROBABILITY:.0f}%\n\n"
         )
 
         footer = (
@@ -1807,6 +2206,7 @@ def build_message_batches(signals, partial):
         if len(candidate) > TELEGRAM_MAX_LENGTH and current:
             batches.append(current)
             current = [entry]
+
         else:
             current.append(entry)
 
@@ -1817,9 +2217,10 @@ def build_message_batches(signals, partial):
 
     for number, batch in enumerate(batches, start=1):
         header = (
-            "<b>ALL GREEN PRE-LIVE V2 - TOP 10</b>\n"
+            "<b>ALL GREEN PRE-LIVE V3 - TOP 10</b>\n"
             f"Data: {portugal_date()}\n"
-            f"Frequencia historica minima: {MIN_PROBABILITY:.0f}%\n"
+            f"Frequencia historica minima: "
+            f"{MIN_PROBABILITY:.0f}%\n"
         )
 
         if len(batches) > 1:
@@ -1890,7 +2291,7 @@ def run_pre_live(state):
     global ANALYSIS_LIMIT_REACHED
 
     print("\n" + "=" * 58)
-    print("          ALL GREEN PRE-LIVE V2 - TOP 10")
+    print("          ALL GREEN PRE-LIVE V3 - TOP 10")
     print("=" * 58)
 
     print(f"Data Portugal: {portugal_date()}")
@@ -1898,9 +2299,13 @@ def run_pre_live(state):
     print(f"Maximo de sinais: {MAX_SIGNALS}")
     print(f"Amostra pretendida: ultimos {SAMPLE_SIZE}")
     print(f"Amostra minima: {MIN_SAMPLE}")
+
     print("Analise: APENAS JOGOS NAO INICIADOS")
     print("Mercados: GOLOS + RESULTADOS + AMBAS MARCAM + CANTOS")
+
+    print("Frequencia: calculo equilibrado casa/fora")
     print("Ranking: frequencia + tamanho/equilibrio da amostra")
+
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
 
@@ -1934,6 +2339,7 @@ def run_pre_live(state):
         )
 
         signal = analyse_fixture(fixture, state)
+
         analysed += 1
 
         if signal:
@@ -1945,6 +2351,7 @@ def run_pre_live(state):
                 f"| Amostra: {signal['home_sample']}+"
                 f"{signal['away_sample']}"
             )
+
         else:
             print("Sem sinal elegivel.")
 
@@ -1961,8 +2368,10 @@ def run_pre_live(state):
     for position, signal in enumerate(ranked, start=1):
         print(
             f"{position}. {signal['home']} - {signal['away']} | "
-            f"{signal['market']} | {signal['probability']:.1f}% | "
-            f"Amostra {signal['home_sample']}+{signal['away_sample']}"
+            f"{signal['market']} | "
+            f"{signal['probability']:.1f}% | "
+            f"Amostra {signal['home_sample']}+"
+            f"{signal['away_sample']}"
         )
 
     send_pre_live_signals(ranked, state)
@@ -1980,7 +2389,7 @@ def run_cycle():
     ANALYSIS_LIMIT_REACHED = False
 
     print("\n" + "=" * 60)
-    print("              ALL GREEN DUO V2")
+    print("              ALL GREEN DUO V3")
     print("=" * 60)
 
     print(
@@ -1990,17 +2399,30 @@ def run_cycle():
 
     print("MOTOR 1: PRE-LIVE TOP 10")
     print("MOTOR 2: LIVE MAIS 0.5 CANTOS")
+
     print("1.ª PARTE: 38-43")
     print("2.ª PARTE: 80-87")
+
     print("Estatisticas LIVE: CONSULTA POR PARTE")
+    print("Cantos LIVE: VALIDACAO INDIVIDUAL POR EQUIPA")
+
     print("Cache de estatisticas indisponiveis: ATIVO")
-    print(f"Validade cache sem estatisticas: {NO_STATS_CACHE_MINUTES} min")
+    print(
+        f"Validade cache sem estatisticas: "
+        f"{NO_STATS_CACHE_MINUTES} min"
+    )
+
     print(f"Jogos LIVE maximos analisados: {MAX_LIVE_FIXTURES}")
+
     print("Cantos historicos: VALIDACAO POR EQUIPA")
+    print("PRE-LIVE: FREQUENCIA EQUILIBRADA CASA/FORA")
     print("Ranking PRE-LIVE: FREQUENCIA + AMOSTRA")
+
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
+
     print(f"Limite API por execucao: {MAX_API_REQUESTS}")
+
     print("=" * 60)
 
     if not validate_configuration():
@@ -2009,13 +2431,20 @@ def run_cycle():
 
     state = load_state()
 
+    clean_expired_stats_cache(state)
+
     # PRIMEIRO: LIVE CANTOS
     live_signals = scan_live_corner_signals(state)
-    send_live_signals(live_signals, state)
+
+    send_live_signals(
+        live_signals,
+        state
+    )
 
     # SEGUNDO: PRE-LIVE TOP 10
     if not ANALYSIS_LIMIT_REACHED:
         run_pre_live(state)
+
     else:
         print(
             "\nPRE-LIVE nao executado: limite API "
@@ -2025,15 +2454,24 @@ def run_cycle():
     save_state(state)
 
     print("\n" + "=" * 60)
-    print("RESUMO FINAL ALL GREEN DUO V2")
+    print("RESUMO FINAL ALL GREEN DUO V3")
     print("=" * 60)
 
-    print(f"Pedidos API: {API_REQUESTS}/{MAX_API_REQUESTS}")
-    print(f"Sinais guardados: {len(state.get('sent', []))}")
+    print(
+        f"Pedidos API: "
+        f"{API_REQUESTS}/{MAX_API_REQUESTS}"
+    )
+
+    print(
+        f"Sinais guardados: "
+        f"{len(state.get('sent', []))}"
+    )
+
     print(
         f"Equipas em cache: "
         f"{len(state.get('history_cache', {}))}"
     )
+
     print(
         f"Jogos em cache sem estatisticas: "
         f"{len(state.get('unavailable_stats', {}))}"
@@ -2043,7 +2481,7 @@ def run_cycle():
         print("AVISO: limite de pedidos API atingido.")
         print("Analise possivelmente parcial.")
 
-    print("\nALL GREEN DUO V2 - CICLO TERMINADO")
+    print("\nALL GREEN DUO V3 - CICLO TERMINADO")
     print("=" * 60)
 
 
