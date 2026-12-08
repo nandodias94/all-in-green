@@ -291,7 +291,7 @@
   },
   "history_cache": {
     "cmr7dlvhp2dn1rx066nviw0ke": {
-      "timestamp": 1796655069.1609294,
+      "timestamp": 1796762194.7909381,
       "matches": [
         {
           "id": "cmwmn4egx6toeod08hxj19nfj",
@@ -310,7 +310,7 @@
           "matchElapsed": null,
           "matchExtra": null,
           "matchPeriod": "FINISHED",
-          "clockUpdatedAt": "2026-12-07T14:01:26.134Z",
+          "clockUpdatedAt": "2026-12-08T20:03:24.061Z",
           "homeTeamId": "cmxa8ssih7y15oy063jfs4bwv",
           "homeTeamName": "Saint Vincent and the Grenadines U20 W",
           "homeTeamScore": "2",
@@ -338,7 +338,7 @@
           "stageName": "Friendly International Women",
           "videosCheckedAt": "2026-12-07T08:00:01.086Z",
           "createdAt": "2026-11-18T21:35:35.209Z",
-          "updatedAt": "2026-12-07T14:01:26.134Z",
+          "updatedAt": "2026-12-08T20:03:24.061Z",
           "league": {
             "id": "cmr77dvhi003srx06tc0rxp21",
             "name": "Friendlies Women",
@@ -17991,12 +17991,76 @@
       ]
     },
     "cmxa8susg7yi7oy06boewg4g1": {
-      "timestamp": 1796655074.5295417,
+      "timestamp": 1796762194.2956996,
       "matches": []
     },
     "cmr7dlvhn2dn0rx0628shs2t0": {
-      "timestamp": 1796655074.6914032,
-      "matches": []
+      "timestamp": 1796762194.5385118,
+      "matches": [
+        {
+          "id": "cmwmn4eh76toiod088hnne4n9",
+          "apiId": "871531",
+          "countryId": "2",
+          "countryName": "intl",
+          "leagueId": "cmr77dvhi003srx06tc0rxp21",
+          "leagueName": "Friendlies Women - Friendly International Women",
+          "leagueYear": "2026",
+          "matchDate": "2026-12-06",
+          "matchTime": "23:30",
+          "kickoffUtc": "2026-12-06T23:30:00.000Z",
+          "matchStatus": "FINISHED",
+          "matchLive": "0",
+          "matchMinute": "Finished",
+          "matchElapsed": null,
+          "matchExtra": null,
+          "matchPeriod": "FINISHED",
+          "clockUpdatedAt": "2026-12-08T20:03:24.104Z",
+          "homeTeamId": "cmxa8st4o7y66oy065xpm4pj4",
+          "homeTeamName": "Grenada U20 W",
+          "homeTeamScore": "3",
+          "homeTeamHalftimeScore": "3",
+          "homeTeamExtraScore": null,
+          "homeTeamPenaltyScore": null,
+          "homeTeamFtScore": "3",
+          "homeTeamSystem": null,
+          "awayTeamId": "cmr7dlvhn2dn0rx0628shs2t0",
+          "awayTeamName": "Dominica U20 W",
+          "awayTeamScore": "1",
+          "awayTeamHalftimeScore": "0",
+          "awayTeamExtraScore": null,
+          "awayTeamPenaltyScore": null,
+          "awayTeamFtScore": "1",
+          "awayTeamSystem": null,
+          "matchRound": null,
+          "matchStadium": null,
+          "matchReferee": null,
+          "teamHomeBadge": null,
+          "teamAwayBadge": null,
+          "leagueLogo": "https://media.goal-api.com/badges/logo_leagues/440_friendlies-women.png",
+          "countryLogo": "https://media.goal-api.com/badges/logo_country/2_intl.png",
+          "fkStageKey": "25263",
+          "stageName": "Friendly International Women",
+          "videosCheckedAt": "2026-12-08T04:00:00.784Z",
+          "createdAt": "2026-11-18T21:35:35.209Z",
+          "updatedAt": "2026-12-08T20:03:24.104Z",
+          "league": {
+            "id": "cmr77dvhi003srx06tc0rxp21",
+            "name": "Friendlies Women",
+            "logo": "https://media.goal-api.com/badges/logo_leagues/440_friendlies-women.png",
+            "popularity": 50
+          },
+          "homeTeam": {
+            "id": "cmxa8st4o7y66oy065xpm4pj4",
+            "name": "Grenada U20 W",
+            "badge": null
+          },
+          "awayTeam": {
+            "id": "cmr7dlvhn2dn0rx0628shs2t0",
+            "name": "Dominica U20 W",
+            "badge": null
+          }
+        }
+      ]
     },
     "cmr7upbvc8vosrx06fxsvkhkk": {
       "timestamp": 1796655074.8554394,
