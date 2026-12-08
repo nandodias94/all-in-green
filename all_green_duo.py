@@ -1,3 +1,4 @@
+
 import os
 import re
 import json
@@ -11,7 +12,23 @@ from zoneinfo import ZoneInfo
 
 # ============================================================
 # ALL GREEN DUO - PRE-LIVE + LIVE CANTOS
-# VERSAO 4.1 - DIAGNOSTICO LIVE
+#
+# MOTOR 1: PRE-LIVE TOP 10
+#   - Golos
+#   - Resultados
+#   - Ambas marcam
+#   - Cantos
+#   - Frequencia historica minima: 65%
+#
+# MOTOR 2: LIVE - MAIS 0.5 CANTOS
+#   - Primeira parte: 38-43
+#   - Segunda parte: 80-87
+#   - Analisa ate 100 jogos LIVE
+#   - Estatisticas consultadas por parte
+#   - Uma entrada por jogo e periodo
+#
+# Odds: DESATIVADAS
+# Apostas automaticas: DESATIVADAS
 # ============================================================
 
 API_BASE = "https://api.goal-api.com/v1"
@@ -47,7 +64,10 @@ CACHE_HOURS = 24
 
 # API
 MAX_API_REQUESTS = 55
-MAX_LIVE_FIXTURES = 30
+
+# ALTERACAO: analisar todos os jogos recebidos,
+# ate ao limite de 100.
+MAX_LIVE_FIXTURES = 100
 
 TELEGRAM_MAX_LENGTH = 3500
 
@@ -79,15 +99,16 @@ session = requests.Session()
 session.headers.update({
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",
-    "User-Agent": "ALL-GREEN-DUO/4.1"
+    "User-Agent": "ALL-GREEN-DUO/5.0"
 })
-
-LISBON = ZoneInfo("Europe/Lisbon")
 
 
 # ============================================================
 # DATA E UTILITARIOS
 # ============================================================
+
+LISBON = ZoneInfo("Europe/Lisbon")
+
 
 def portugal_now():
     return datetime.now(timezone.utc).astimezone(LISBON)
@@ -1085,56 +1106,6 @@ def get_live_window(match):
 
 
 # ============================================================
-# DIAGNOSTICO LIVE
-# ============================================================
-
-def diagnose_live_fixture(fixture, index):
-    clock = fixture.get("clock")
-
-    if isinstance(clock, (dict, list)):
-        clock_raw = json.dumps(
-            clock,
-            ensure_ascii=False
-        )
-    else:
-        clock_raw = str(clock)
-
-    if len(clock_raw) > 400:
-        clock_raw = clock_raw[:400] + "..."
-
-    print(
-        f"\nDIAGNOSTICO JOGO {index}: "
-        f"{get_team_name(fixture, 'home')} - "
-        f"{get_team_name(fixture, 'away')}"
-    )
-
-    print("ID:", get_fixture_id(fixture))
-    print("Minuto interpretado:", get_live_minute(fixture))
-    print("Periodo interpretado:", get_live_period(fixture))
-    print("Estado interpretado:", get_live_status(fixture))
-    print("Janela interpretada:", get_live_window(fixture))
-
-    print(
-        "Campos originais:",
-        json.dumps({
-            "matchElapsed": fixture.get("matchElapsed"),
-            "minute": fixture.get("minute"),
-            "elapsed": fixture.get("elapsed"),
-            "matchMinute": fixture.get("matchMinute"),
-            "matchPeriod": fixture.get("matchPeriod"),
-            "match_period": fixture.get("match_period"),
-            "matchStatus": fixture.get("matchStatus"),
-            "match_status": fixture.get("match_status"),
-            "status": fixture.get("status"),
-            "state": fixture.get("state")
-        }, ensure_ascii=False)
-    )
-
-    print("Clock original:", clock_raw)
-    print("É considerado LIVE:", is_live_match(fixture))
-
-
-# ============================================================
 # LIVE - LEITURA DAS ESTATISTICAS
 # ============================================================
 
@@ -1434,27 +1405,22 @@ def scan_live_corner_signals(state):
     live_fixtures = get_live_fixtures()
 
     print(f"Jogos recebidos em direto: {len(live_fixtures)}")
-
-    # DIAGNOSTICO: mostra os primeiros 30 jogos recebidos.
-    # Nao altera os criterios nem consulta estatisticas adicionais.
-    print("\n========== DIAGNOSTICO DOS JOGOS LIVE ==========")
-
-    for index, fixture in enumerate(
-        live_fixtures[:MAX_LIVE_FIXTURES],
-        start=1
-    ):
-        diagnose_live_fixture(fixture, index)
-
-    print("\n========== FIM DO DIAGNOSTICO LIVE ==========\n")
+    print(f"Limite de jogos a analisar: {MAX_LIVE_FIXTURES}")
 
     signals = []
     checked = 0
     recognized_minutes = 0
-    in_windows = 0
+    live_matches = 0
+    first_half_window = 0
+    second_half_window = 0
+    already_sent_count = 0
+    no_minute_count = 0
 
     already_sent = set(state.get("sent", []))
 
-    for fixture in live_fixtures[:MAX_LIVE_FIXTURES]:
+    fixtures_to_check = live_fixtures[:MAX_LIVE_FIXTURES]
+
+    for fixture in fixtures_to_check:
         if ANALYSIS_LIMIT_REACHED:
             break
 
@@ -1462,14 +1428,23 @@ def scan_live_corner_signals(state):
 
         if minute is not None:
             recognized_minutes += 1
+        else:
+            no_minute_count += 1
 
         if not is_live_match(fixture):
             continue
+
+        live_matches += 1
 
         window = get_live_window(fixture)
 
         if window is None:
             continue
+
+        if window == "1H":
+            first_half_window += 1
+        elif window == "2H":
+            second_half_window += 1
 
         fixture_id = get_fixture_id(fixture)
 
@@ -1482,9 +1457,8 @@ def scan_live_corner_signals(state):
         )
 
         if key in already_sent:
+            already_sent_count += 1
             continue
-
-        in_windows += 1
 
         print(
             f"\n{get_team_name(fixture, 'home')} - "
@@ -1525,11 +1499,22 @@ def scan_live_corner_signals(state):
         )
 
     print("\nRESUMO LIVE:")
-    print(f"Jogos em direto: {len(live_fixtures)}")
-    print(f"Minutos reconhecidos: {recognized_minutes}")
-    print(f"Jogos dentro das janelas: {in_windows}")
+    print(f"Jogos recebidos pela API: {len(live_fixtures)}")
+    print(f"Jogos efetivamente analisados: {len(fixtures_to_check)}")
+    print(f"Jogos com minuto reconhecido: {recognized_minutes}")
+    print(f"Jogos sem minuto reconhecido: {no_minute_count}")
+    print(f"Jogos identificados como LIVE: {live_matches}")
+    print(f"Jogos na janela 1.ª parte (38-43): {first_half_window}")
+    print(f"Jogos na janela 2.ª parte (80-87): {second_half_window}")
+    print(f"Jogos ja sinalizados anteriormente: {already_sent_count}")
     print(f"Jogos com estatisticas consultadas: {checked}")
     print(f"Sinais encontrados: {len(signals)}")
+
+    if len(live_fixtures) > MAX_LIVE_FIXTURES:
+        print(
+            "AVISO: existem mais jogos do que o limite configurado. "
+            "Alguns jogos nao foram analisados."
+        )
 
     return signals
 
@@ -1835,7 +1820,8 @@ def run_cycle():
     print("1.ª PARTE: 38-43")
     print("2.ª PARTE: 80-87")
     print("Estatisticas LIVE: CONSULTA POR PARTE")
-    print("DIAGNOSTICO LIVE: ATIVADO")
+    print(f"Jogos LIVE maximos analisados: {MAX_LIVE_FIXTURES}")
+    print("Diagnostico detalhado: DESATIVADO")
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
     print(f"Limite API por execucao: {MAX_API_REQUESTS}")
@@ -1860,6 +1846,7 @@ def run_cycle():
             "atingido durante a analise LIVE."
         )
 
+    # RESUMO FINAL
     save_state(state)
 
     print("\n" + "=" * 60)
