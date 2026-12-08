@@ -11,7 +11,7 @@ from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 
 # ============================================================
-# ALL GREEN DUO - PRE-LIVE + LIVE CANTOS
+# ALL GREEN DUO V2 - PRE-LIVE + LIVE CANTOS
 #
 # MOTOR 1: PRE-LIVE TOP 10
 # MOTOR 2: LIVE - MAIS 0.5 CANTOS
@@ -57,6 +57,9 @@ CACHE_HOURS = 24
 MAX_API_REQUESTS = 55
 MAX_LIVE_FIXTURES = 100
 
+# Cache temporaria de jogos sem estatisticas
+NO_STATS_CACHE_MINUTES = 10
+
 TELEGRAM_MAX_LENGTH = 3500
 
 # JANELAS LIVE
@@ -79,7 +82,6 @@ SECOND_HALF_MIN_DANGEROUS = 35
 
 STATE_FILE = "all_green_duo_state.json"
 
-# Amostra da resposta LIVE para diagnostico
 PRINT_UNKNOWN_STATISTICS = True
 MAX_DIAGNOSTIC_LENGTH = 10000
 
@@ -92,7 +94,7 @@ session = requests.Session()
 session.headers.update({
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",
-    "User-Agent": "ALL-GREEN-DUO/6.0"
+    "User-Agent": "ALL-GREEN-DUO/7.0"
 })
 
 
@@ -115,7 +117,7 @@ def safe_int(value):
     if isinstance(value, dict):
         for key in (
             "value", "total", "count", "elapsed",
-            "minute", "displayValue"
+            "minute", "displayValue", "amount"
         ):
             if value.get(key) is not None:
                 return safe_int(value[key])
@@ -126,7 +128,6 @@ def safe_int(value):
             return int(value)
 
         match = re.search(r"-?\d+", str(value))
-
         if match:
             return int(match.group(0))
 
@@ -154,7 +155,6 @@ def extract_list(response):
 
         if isinstance(value, dict):
             result = extract_list(value)
-
             if result:
                 return result
 
@@ -163,11 +163,7 @@ def extract_list(response):
 
 def get_team_object(match, side):
     value = match.get(f"{side}Team")
-
-    if isinstance(value, dict):
-        return value
-
-    return {}
+    return value if isinstance(value, dict) else {}
 
 
 def get_team_id(match, side):
@@ -235,7 +231,6 @@ def get_score(match):
     if isinstance(score, dict):
         if home is None:
             home = safe_int(score.get("home"))
-
         if away is None:
             away = safe_int(score.get("away"))
 
@@ -369,13 +364,12 @@ def api_get(endpoint, params=None):
 
         data = response.json()
 
-        if isinstance(data, dict):
-            if data.get("success") is False:
-                print(
-                    "API respondeu com erro:",
-                    data.get("error") or data.get("message")
-                )
-                return None
+        if isinstance(data, dict) and data.get("success") is False:
+            print(
+                "API respondeu com erro:",
+                data.get("error") or data.get("message")
+            )
+            return None
 
         return data
 
@@ -401,6 +395,7 @@ def load_state():
             if isinstance(state, dict):
                 state.setdefault("sent", [])
                 state.setdefault("history_cache", {})
+                state.setdefault("unavailable_stats", {})
                 return state
 
         except Exception as error:
@@ -408,7 +403,8 @@ def load_state():
 
     return {
         "sent": [],
-        "history_cache": {}
+        "history_cache": {},
+        "unavailable_stats": {}
     }
 
 
@@ -453,7 +449,7 @@ def save_github_state(state):
         )
 
         payload = {
-            "message": "Atualizar memoria ALL GREEN DUO",
+            "message": "Atualizar memoria ALL GREEN DUO V2",
             "content": base64.b64encode(
                 json.dumps(
                     state,
@@ -504,7 +500,6 @@ def get_team_history(team_id, state):
     if isinstance(cached, dict):
         if now - cached.get("timestamp", 0) < CACHE_HOURS * 3600:
             matches = cached.get("matches", [])
-
             if isinstance(matches, list):
                 return matches
 
@@ -527,6 +522,37 @@ def get_team_history(team_id, state):
     }
 
     return matches
+
+
+def unavailable_stats_key(fixture_id, window):
+    return f"{fixture_id}_{window}"
+
+
+def stats_temporarily_unavailable(state, fixture_id, window):
+    cache = state.setdefault("unavailable_stats", {})
+    key = unavailable_stats_key(fixture_id, window)
+    entry = cache.get(key)
+
+    if not isinstance(entry, dict):
+        return False
+
+    timestamp = entry.get("timestamp", 0)
+    age = time.time() - timestamp
+
+    if age < NO_STATS_CACHE_MINUTES * 60:
+        return True
+
+    cache.pop(key, None)
+    return False
+
+
+def mark_stats_unavailable(state, fixture_id, window, reason):
+    cache = state.setdefault("unavailable_stats", {})
+
+    cache[unavailable_stats_key(fixture_id, window)] = {
+        "timestamp": time.time(),
+        "reason": str(reason)[:150]
+    }
 
 
 # ============================================================
@@ -619,69 +645,93 @@ def average_probability(first, second):
 
 
 # ============================================================
-# CANTOS HISTORICOS
+# CANTOS HISTORICOS - LEITURA RIGOROSA
 # ============================================================
 
+def normalized_name(value):
+    text = str(value or "").lower().strip()
+    text = text.replace("_", " ").replace("-", " ")
+    text = text.replace("%", "")
+    return re.sub(r"\s+", " ", text)
+
+
 def find_corner_value(match, side):
-    keys = (
+    """
+    Só aceita cantos quando consegue identificar o lado.
+    Não usa um valor genérico de cantos para as duas equipas,
+    evitando duplicar ou atribuir o mesmo valor aos dois lados.
+    """
+
+    direct_keys = (
         f"{side}Corners",
         f"{side}TeamCorners",
         f"{side}CornerKicks",
-        f"{side}TeamCornerKicks"
+        f"{side}TeamCornerKicks",
+        f"{side}_corners",
+        f"{side}_corner_kicks"
     )
 
-    for key in keys:
+    for key in direct_keys:
         value = safe_int(match.get(key))
-
         if value is not None:
             return value
 
+    result = {"home": None, "away": None}
+
     def walk(obj):
-        if isinstance(obj, dict):
-            name = str(
-                obj.get("name")
-                or obj.get("type")
-                or obj.get("statistic")
-                or obj.get("label")
-                or ""
-            ).lower()
-
-            if "corner" in name or "canto" in name:
-                value = safe_int(
-                    obj.get("value")
-                    if obj.get("value") is not None
-                    else obj.get("total")
-                )
-
-                if value is None:
-                    value = safe_int(obj.get("count"))
-
-                if value is not None:
-                    return value
-
-            for key, value in obj.items():
-                key_lower = str(key).lower()
-
-                if "corner" in key_lower or "canto" in key_lower:
-                    if isinstance(value, (int, float, str)):
-                        parsed = safe_int(value)
-
-                        if parsed is not None:
-                            return parsed
-
-                result = walk(value)
-
-                if result is not None:
-                    return result
-
-        elif isinstance(obj, list):
+        if isinstance(obj, list):
             for item in obj:
-                result = walk(item)
+                walk(item)
+            return
 
-                if result is not None:
-                    return result
+        if not isinstance(obj, dict):
+            return
 
-        return None
+        # Campos explícitos home/away dentro de uma estatística.
+        name = normalized_name(
+            obj.get("name")
+            or obj.get("type")
+            or obj.get("statistic")
+            or obj.get("label")
+            or obj.get("description")
+            or ""
+        )
+
+        if "corner" in name or "canto" in name:
+            for field in ("home", "homeValue", "home_value"):
+                if obj.get(field) is not None:
+                    value = safe_int(obj[field])
+                    if value is not None:
+                        result["home"] = value
+                        break
+
+            for field in ("away", "awayValue", "away_value"):
+                if obj.get(field) is not None:
+                    value = safe_int(obj[field])
+                    if value is not None:
+                        result["away"] = value
+                        break
+
+        # Campos com nomes explicitamente associados ao lado.
+        for key, value in obj.items():
+            key_name = normalized_name(key)
+
+            if "corner" not in key_name and "canto" not in key_name:
+                continue
+
+            parsed = safe_int(value)
+            if parsed is None:
+                continue
+
+            if key_name.startswith("home ") or key_name.startswith("home"):
+                result["home"] = parsed
+
+            elif key_name.startswith("away ") or key_name.startswith("away"):
+                result["away"] = parsed
+
+        for value in obj.values():
+            if isinstance(value, (dict, list)):
+                walk(value)
 
     statistics = (
         match.get("statistics")
@@ -690,9 +740,9 @@ def find_corner_value(match, side):
     )
 
     if isinstance(statistics, (dict, list)):
-        return walk(statistics)
+        walk(statistics)
 
-    return None
+    return result.get(side)
 
 
 def get_match_corners(match):
@@ -805,6 +855,8 @@ def market_probability(home_sample, away_sample):
         ])
     )
 
+    # Cantos: só calcula quando existem valores identificados
+    # para ambas as equipas nos jogos incluídos na amostra.
     home_corners = [
         get_match_corners(item["raw"])
         for item in home_sample
@@ -900,7 +952,9 @@ def analyse_fixture(fixture, state):
         "market": market,
         "probability": round(probability, 1),
         "home_sample": len(home_sample),
-        "away_sample": len(away_sample)
+        "away_sample": len(away_sample),
+        "total_sample": len(home_sample) + len(away_sample),
+        "smallest_sample": min(len(home_sample), len(away_sample))
     }
 
 
@@ -909,10 +963,13 @@ def analyse_fixture(fixture, state):
 # ============================================================
 
 def rank_signals(signals):
+    # Primeiro frequência; em igualdade, privilegia a amostra
+    # mais equilibrada e depois o maior total de jogos.
     signals.sort(
         key=lambda signal: (
             signal["probability"],
-            signal["home_sample"] + signal["away_sample"]
+            signal.get("smallest_sample", 0),
+            signal.get("total_sample", 0)
         ),
         reverse=True
     )
@@ -977,7 +1034,6 @@ def get_live_minute(match):
 
     for value in candidates:
         parsed = safe_int(value)
-
         if parsed is not None:
             return parsed
 
@@ -995,7 +1051,6 @@ def get_live_minute(match):
             continue
 
         match_minute = re.match(r"^(\d+)", str(value).strip())
-
         if match_minute:
             return int(match_minute.group(1))
 
@@ -1033,10 +1088,7 @@ def is_live_match(match):
     status = get_live_status(match)
     minute = get_live_minute(match)
 
-    if minute is None:
-        return False
-
-    if minute < 1 or minute > 110:
+    if minute is None or minute < 1 or minute > 110:
         return False
 
     excluded = (
@@ -1054,9 +1106,6 @@ def is_live_match(match):
         "EXTRA_TIME", "PENALTIES", "FINISHED"
     ):
         return False
-
-    if period in ("FIRST_HALF", "SECOND_HALF"):
-        return True
 
     return True
 
@@ -1087,14 +1136,6 @@ def get_live_window(match):
 # LIVE - LEITURA DAS ESTATISTICAS
 # ============================================================
 
-def normalized_name(value):
-    text = str(value or "").lower().strip()
-    text = text.replace("_", " ").replace("-", " ")
-    text = text.replace("%", "")
-    text = re.sub(r"\s+", " ", text)
-    return text
-
-
 def stat_number(value):
     if isinstance(value, dict):
         for key in (
@@ -1110,46 +1151,29 @@ def stat_number(value):
 def classify_stat_name(name):
     name = normalized_name(name)
 
-    # Cantos
-    if (
-        "corner" in name
-        or "corners" in name
-        or "canto" in name
-    ):
+    if "corner" in name or "canto" in name:
         return "corners"
 
-    # Remates a baliza
     if (
         "shots on target" in name
         or "shot on target" in name
         or "shots on goal" in name
         or "shot on goal" in name
-        or "shots on target" in name
-        or "on target" == name
-        or "on goal" == name
-        or "shots on" == name
+        or name in ("on target", "on goal", "shots on")
     ):
         return "shots_on"
 
-    # Remates fora
     if (
         "shots off target" in name
         or "shot off target" in name
         or "shots off goal" in name
-        or "off target" == name
-        or "off goal" == name
+        or name in ("off target", "off goal")
     ):
         return "shots_off"
 
-    # Ataques perigosos
-    if (
-        "dangerous attack" in name
-        or "dangerous attacks" in name
-        or "dangerousattack" in name
-    ):
+    if "dangerous attack" in name or "dangerousattack" in name:
         return "dangerous"
 
-    # Total de remates
     if name in (
         "total shots", "shots", "total attempts",
         "shots total", "total shot attempts",
@@ -1184,16 +1208,30 @@ def unwrap_data(response):
     return current
 
 
-def parse_statistics(stat_data):
+def has_explicit_no_statistics(obj):
     """
-    Leitor flexivel:
-    - Estatisticas em lista de objetos.
-    - Estatisticas em dicionarios.
-    - Valores home/away.
-    - Estatisticas agrupadas por equipa.
-    - Campos com nomes diferentes.
+    Procura apenas um indicador explícito hasStatistics=false.
+    Se o campo não existir, não presume que não há estatísticas.
     """
 
+    if isinstance(obj, list):
+        return any(has_explicit_no_statistics(item) for item in obj)
+
+    if not isinstance(obj, dict):
+        return False
+
+    if obj.get("hasStatistics") is False:
+        return True
+
+    for value in obj.values():
+        if isinstance(value, (dict, list)):
+            if has_explicit_no_statistics(value):
+                return True
+
+    return False
+
+
+def parse_statistics(stat_data):
     result = {
         "corners": None,
         "shots_on": None,
@@ -1215,7 +1253,6 @@ def parse_statistics(stat_data):
             return
 
         number = stat_number(value)
-
         if number is not None:
             totals[category].append(number)
 
@@ -1255,25 +1292,19 @@ def parse_statistics(stat_data):
 
         add_value(category, value)
 
-    def walk(obj, parent_name=""):
+    def walk(obj):
         if isinstance(obj, list):
             for item in obj:
-                walk(item, parent_name)
+                walk(item)
             return
 
         if not isinstance(obj, dict):
-            if parent_name:
-                inspect_named_value(parent_name, obj)
             return
 
-        # Formato: {"Corners": 5, "Total Shots": 12}
         for key, value in obj.items():
-            category = classify_stat_name(key)
-
-            if category is not None:
+            if classify_stat_name(key) is not None:
                 inspect_named_value(key, value)
 
-        # Formato: {"type":"Corners","value":5}
         name = (
             obj.get("type")
             or obj.get("name")
@@ -1313,26 +1344,20 @@ def parse_statistics(stat_data):
 
                 if home is not None and away is not None:
                     category = classify_stat_name(name)
-
                     if category:
                         add_value(category, home + away)
 
-        # Percorrer todas as estruturas internas.
-        # Evita depender de um único nome de campo.
-        for key, value in obj.items():
+        for value in obj.values():
             if isinstance(value, (dict, list)):
-                walk(value, str(key))
+                walk(value)
 
     walk(stat_data)
 
-    # Se as estatisticas aparecerem em duas estruturas
-    # separadas, somamos os valores das equipas.
+    # Soma os valores encontrados por equipa/estrutura.
     for category, values in totals.items():
         if values:
             result[category] = sum(values)
 
-    # Se nao existir total de remates, tenta calcular
-    # atraves dos remates enquadrados e desenquadrados.
     if result["shots"] is None:
         if (
             result["shots_on"] is not None
@@ -1372,7 +1397,7 @@ def print_unknown_statistics(response):
     print("======== FIM DO DIAGNOSTICO API ========\n")
 
 
-def get_live_statistics(fixture_id, half):
+def get_live_statistics(fixture_id, half, state):
     response = api_get(
         f"/fixtures/{fixture_id}/statistics",
         params={
@@ -1383,11 +1408,21 @@ def get_live_statistics(fixture_id, half):
     if response is None:
         return None
 
+    if has_explicit_no_statistics(response):
+        print("Goal API indica hasStatistics=false.")
+        mark_stats_unavailable(
+            state, fixture_id, half, "hasStatistics=false"
+        )
+        return None
+
     data = unwrap_data(response)
 
     if not isinstance(data, (dict, list)):
         print("Formato de estatisticas inesperado.")
         print_unknown_statistics(response)
+        mark_stats_unavailable(
+            state, fixture_id, half, "formato inesperado"
+        )
         return None
 
     stats = parse_statistics(data)
@@ -1400,6 +1435,9 @@ def get_live_statistics(fixture_id, half):
     ):
         print("Resposta recebida, mas sem estatisticas reconhecidas.")
         print_unknown_statistics(response)
+        mark_stats_unavailable(
+            state, fixture_id, half, "sem estatisticas reconhecidas"
+        )
         return None
 
     return stats
@@ -1437,6 +1475,7 @@ def evaluate_live_corner(match, statistics, window):
     shots_on = statistics.get("shots_on")
     dangerous = statistics.get("dangerous")
 
+    # Estatisticas essenciais obrigatorias.
     if corners is None:
         print("Sem estatistica de cantos para esta parte.")
         return None
@@ -1454,6 +1493,8 @@ def evaluate_live_corner(match, statistics, window):
     if shots_on < min_target:
         return None
 
+    # Se a API fornece ataques perigosos, aplica o minimo.
+    # Se não fornece, não bloqueia por esse motivo.
     if dangerous is not None and dangerous < min_dangerous:
         return None
 
@@ -1511,7 +1552,7 @@ def live_signal_key(signal):
 
 def scan_live_corner_signals(state):
     print("\n" + "=" * 58)
-    print("       ALL GREEN LIVE - MAIS 0.5 CANTOS")
+    print("       ALL GREEN LIVE V2 - MAIS 0.5 CANTOS")
     print("=" * 58)
 
     live_fixtures = get_live_fixtures()
@@ -1526,6 +1567,7 @@ def scan_live_corner_signals(state):
     first_half_window = 0
     second_half_window = 0
     already_sent_count = 0
+    cached_no_stats_count = 0
     no_minute_count = 0
 
     already_sent = set(state.get("sent", []))
@@ -1570,13 +1612,29 @@ def scan_live_corner_signals(state):
             already_sent_count += 1
             continue
 
+        # Evita pedidos repetidos quando já sabemos que não há dados.
+        if stats_temporarily_unavailable(
+            state, fixture_id, window
+        ):
+            cached_no_stats_count += 1
+            print(
+                f"\n{get_team_name(fixture, 'home')} - "
+                f"{get_team_name(fixture, 'away')} "
+                f"| Minuto {minute} | {window}"
+            )
+            print(
+                f"Consulta ignorada: sem estatisticas em cache "
+                f"(validade {NO_STATS_CACHE_MINUTES} min)."
+            )
+            continue
+
         print(
             f"\n{get_team_name(fixture, 'home')} - "
             f"{get_team_name(fixture, 'away')} "
             f"| Minuto {minute} | {window}"
         )
 
-        stats = get_live_statistics(fixture_id, window)
+        stats = get_live_statistics(fixture_id, window, state)
         checked += 1
 
         if stats is None:
@@ -1617,6 +1675,7 @@ def scan_live_corner_signals(state):
     print(f"Jogos na janela 1.ª parte (38-43): {first_half_window}")
     print(f"Jogos na janela 2.ª parte (80-87): {second_half_window}")
     print(f"Jogos ja sinalizados anteriormente: {already_sent_count}")
+    print(f"Jogos ignorados por cache sem estatisticas: {cached_no_stats_count}")
     print(f"Jogos com estatisticas consultadas: {checked}")
     print(f"Sinais encontrados: {len(signals)}")
 
@@ -1677,7 +1736,7 @@ def send_live_signals(signals, state):
 
     for signal in signals:
         message = (
-            "<b>🟢 ALL GREEN LIVE - CANTOS</b>\n\n"
+            "<b>🟢 ALL GREEN LIVE V2 - CANTOS</b>\n\n"
             f'<b>{html.escape(signal["home"])} - '
             f'{html.escape(signal["away"])}</b>\n\n'
             f'Periodo: <b>{signal["period"]}</b>\n'
@@ -1729,9 +1788,9 @@ def build_message_batches(signals, partial):
         entry = format_signal(signal, index)
 
         header = (
-            "<b>ALL GREEN PRE-LIVE - TOP 10</b>\n"
+            "<b>ALL GREEN PRE-LIVE V2 - TOP 10</b>\n"
             f"Data: {portugal_date()}\n"
-            f"Probabilidade minima: {MIN_PROBABILITY:.0f}%\n\n"
+            f"Frequencia historica minima: {MIN_PROBABILITY:.0f}%\n\n"
         )
 
         footer = (
@@ -1758,9 +1817,9 @@ def build_message_batches(signals, partial):
 
     for number, batch in enumerate(batches, start=1):
         header = (
-            "<b>ALL GREEN PRE-LIVE - TOP 10</b>\n"
+            "<b>ALL GREEN PRE-LIVE V2 - TOP 10</b>\n"
             f"Data: {portugal_date()}\n"
-            f"Probabilidade minima: {MIN_PROBABILITY:.0f}%\n"
+            f"Frequencia historica minima: {MIN_PROBABILITY:.0f}%\n"
         )
 
         if len(batches) > 1:
@@ -1831,16 +1890,17 @@ def run_pre_live(state):
     global ANALYSIS_LIMIT_REACHED
 
     print("\n" + "=" * 58)
-    print("          ALL GREEN PRE-LIVE - TOP 10")
+    print("          ALL GREEN PRE-LIVE V2 - TOP 10")
     print("=" * 58)
 
     print(f"Data Portugal: {portugal_date()}")
-    print(f"Probabilidade minima: {MIN_PROBABILITY:.1f}%")
+    print(f"Frequencia historica minima: {MIN_PROBABILITY:.1f}%")
     print(f"Maximo de sinais: {MAX_SIGNALS}")
     print(f"Amostra pretendida: ultimos {SAMPLE_SIZE}")
     print(f"Amostra minima: {MIN_SAMPLE}")
     print("Analise: APENAS JOGOS NAO INICIADOS")
     print("Mercados: GOLOS + RESULTADOS + AMBAS MARCAM + CANTOS")
+    print("Ranking: frequencia + tamanho/equilibrio da amostra")
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
 
@@ -1881,7 +1941,9 @@ def run_pre_live(state):
 
             print(
                 f"SINAL: {signal['market']} "
-                f"- {signal['probability']:.1f}%"
+                f"- {signal['probability']:.1f}% "
+                f"| Amostra: {signal['home_sample']}+"
+                f"{signal['away_sample']}"
             )
         else:
             print("Sem sinal elegivel.")
@@ -1899,7 +1961,8 @@ def run_pre_live(state):
     for position, signal in enumerate(ranked, start=1):
         print(
             f"{position}. {signal['home']} - {signal['away']} | "
-            f"{signal['market']} | {signal['probability']:.1f}%"
+            f"{signal['market']} | {signal['probability']:.1f}% | "
+            f"Amostra {signal['home_sample']}+{signal['away_sample']}"
         )
 
     send_pre_live_signals(ranked, state)
@@ -1917,7 +1980,7 @@ def run_cycle():
     ANALYSIS_LIMIT_REACHED = False
 
     print("\n" + "=" * 60)
-    print("              ALL GREEN DUO")
+    print("              ALL GREEN DUO V2")
     print("=" * 60)
 
     print(
@@ -1930,8 +1993,11 @@ def run_cycle():
     print("1.ª PARTE: 38-43")
     print("2.ª PARTE: 80-87")
     print("Estatisticas LIVE: CONSULTA POR PARTE")
+    print("Cache de estatisticas indisponiveis: ATIVO")
+    print(f"Validade cache sem estatisticas: {NO_STATS_CACHE_MINUTES} min")
     print(f"Jogos LIVE maximos analisados: {MAX_LIVE_FIXTURES}")
-    print("Diagnostico da resposta API: ATIVO SE ESTATISTICAS DESCONHECIDAS")
+    print("Cantos historicos: VALIDACAO POR EQUIPA")
+    print("Ranking PRE-LIVE: FREQUENCIA + AMOSTRA")
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
     print(f"Limite API por execucao: {MAX_API_REQUESTS}")
@@ -1959,7 +2025,7 @@ def run_cycle():
     save_state(state)
 
     print("\n" + "=" * 60)
-    print("RESUMO FINAL ALL GREEN DUO")
+    print("RESUMO FINAL ALL GREEN DUO V2")
     print("=" * 60)
 
     print(f"Pedidos API: {API_REQUESTS}/{MAX_API_REQUESTS}")
@@ -1968,12 +2034,16 @@ def run_cycle():
         f"Equipas em cache: "
         f"{len(state.get('history_cache', {}))}"
     )
+    print(
+        f"Jogos em cache sem estatisticas: "
+        f"{len(state.get('unavailable_stats', {}))}"
+    )
 
     if ANALYSIS_LIMIT_REACHED:
         print("AVISO: limite de pedidos API atingido.")
         print("Analise possivelmente parcial.")
 
-    print("\nALL GREEN DUO - CICLO TERMINADO")
+    print("\nALL GREEN DUO V2 - CICLO TERMINADO")
     print("=" * 60)
 
 
