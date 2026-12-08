@@ -1,4 +1,3 @@
-
 import os
 import re
 import json
@@ -12,23 +11,7 @@ from zoneinfo import ZoneInfo
 
 # ============================================================
 # ALL GREEN DUO - PRE-LIVE + LIVE CANTOS
-#
-# MOTOR 1: PRE-LIVE TOP 10
-#   - Golos
-#   - Resultados
-#   - Ambas marcam
-#   - Cantos
-#   - Frequencia historica minima: 65%
-#
-# MOTOR 2: LIVE - MAIS 0.5 CANTOS
-#   - Primeira parte: 38-43
-#   - Segunda parte: 80-87
-#   - Minutos e periodos corrigidos
-#   - Estatisticas consultadas por parte
-#   - Uma entrada por jogo e periodo
-#
-# Odds: DESATIVADAS
-# Apostas automaticas: DESATIVADAS
+# VERSAO 4.1 - DIAGNOSTICO LIVE
 # ============================================================
 
 API_BASE = "https://api.goal-api.com/v1"
@@ -96,16 +79,15 @@ session = requests.Session()
 session.headers.update({
     "Authorization": f"Bearer {API_KEY}",
     "Accept": "application/json",
-    "User-Agent": "ALL-GREEN-DUO/4.0"
+    "User-Agent": "ALL-GREEN-DUO/4.1"
 })
+
+LISBON = ZoneInfo("Europe/Lisbon")
 
 
 # ============================================================
 # DATA E UTILITARIOS
 # ============================================================
-
-LISBON = ZoneInfo("Europe/Lisbon")
-
 
 def portugal_now():
     return datetime.now(timezone.utc).astimezone(LISBON)
@@ -976,11 +958,6 @@ def format_signal(signal, position):
 # ============================================================
 
 def get_live_minute(match):
-    """
-    A Goal API disponibiliza matchElapsed e clock.elapsed.
-    matchMinute pode conter valores como 45+2 ou 90+3.
-    """
-
     candidates = [
         match.get("matchElapsed"),
         match.get("minute"),
@@ -1015,7 +992,6 @@ def get_live_minute(match):
             continue
 
         text = str(value).strip()
-
         match_minute = re.match(r"^(\d+)", text)
 
         if match_minute:
@@ -1083,7 +1059,6 @@ def is_live_match(match):
     if period in ("FIRST_HALF", "SECOND_HALF"):
         return True
 
-    # Compatibilidade com jogos cuja API nao fornece matchPeriod.
     return bool(minute <= 45 or minute >= 46)
 
 
@@ -1107,6 +1082,56 @@ def get_live_window(match):
         return "2H"
 
     return None
+
+
+# ============================================================
+# DIAGNOSTICO LIVE
+# ============================================================
+
+def diagnose_live_fixture(fixture, index):
+    clock = fixture.get("clock")
+
+    if isinstance(clock, (dict, list)):
+        clock_raw = json.dumps(
+            clock,
+            ensure_ascii=False
+        )
+    else:
+        clock_raw = str(clock)
+
+    if len(clock_raw) > 400:
+        clock_raw = clock_raw[:400] + "..."
+
+    print(
+        f"\nDIAGNOSTICO JOGO {index}: "
+        f"{get_team_name(fixture, 'home')} - "
+        f"{get_team_name(fixture, 'away')}"
+    )
+
+    print("ID:", get_fixture_id(fixture))
+    print("Minuto interpretado:", get_live_minute(fixture))
+    print("Periodo interpretado:", get_live_period(fixture))
+    print("Estado interpretado:", get_live_status(fixture))
+    print("Janela interpretada:", get_live_window(fixture))
+
+    print(
+        "Campos originais:",
+        json.dumps({
+            "matchElapsed": fixture.get("matchElapsed"),
+            "minute": fixture.get("minute"),
+            "elapsed": fixture.get("elapsed"),
+            "matchMinute": fixture.get("matchMinute"),
+            "matchPeriod": fixture.get("matchPeriod"),
+            "match_period": fixture.get("match_period"),
+            "matchStatus": fixture.get("matchStatus"),
+            "match_status": fixture.get("match_status"),
+            "status": fixture.get("status"),
+            "state": fixture.get("state")
+        }, ensure_ascii=False)
+    )
+
+    print("Clock original:", clock_raw)
+    print("É considerado LIVE:", is_live_match(fixture))
 
 
 # ============================================================
@@ -1162,7 +1187,6 @@ def parse_stat_name(name, value, result):
         "shots on target" in name
         or "shot on target" in name
         or "shots on goal" in name
-        or "shots on target" == name
         or "on target" == name
     ):
         result["shots_on"] = value
@@ -1209,7 +1233,6 @@ def parse_statistics(stat_data):
         if not isinstance(obj, dict):
             return
 
-        # Formato: {type: "...", value: ...}
         name = (
             obj.get("type")
             or obj.get("name")
@@ -1229,7 +1252,6 @@ def parse_statistics(stat_data):
             elif obj.get("count") is not None:
                 value = stat_number(obj.get("count"))
 
-            # Formato: {type: "...", home: ..., away: ...}
             if value is None:
                 home_value = stat_number(obj.get("home"))
                 away_value = stat_number(obj.get("away"))
@@ -1239,7 +1261,6 @@ def parse_statistics(stat_data):
 
             parse_stat_name(name, value, result)
 
-        # Formato de estatisticas agrupadas por equipa.
         for key, value in obj.items():
             key_normalized = normalized_name(key)
 
@@ -1273,14 +1294,6 @@ def parse_statistics(stat_data):
 
 
 def get_live_statistics(fixture_id, half):
-    """
-    Consulta estatisticas especificas da parte:
-    half=1half ou half=2half.
-
-    A API pode devolver os dados em diferentes niveis
-    dentro do envelope data. O parser percorre a estrutura.
-    """
-
     response = api_get(
         f"/fixtures/{fixture_id}/statistics",
         params={"half": "1half" if half == "1H" else "2half"}
@@ -1296,7 +1309,6 @@ def get_live_statistics(fixture_id, half):
 
     stats = parse_statistics(data)
 
-    # Sem cantos e sem remates nao temos base para avaliar.
     if (
         stats["corners"] is None
         and stats["shots"] is None
@@ -1422,6 +1434,18 @@ def scan_live_corner_signals(state):
     live_fixtures = get_live_fixtures()
 
     print(f"Jogos recebidos em direto: {len(live_fixtures)}")
+
+    # DIAGNOSTICO: mostra os primeiros 30 jogos recebidos.
+    # Nao altera os criterios nem consulta estatisticas adicionais.
+    print("\n========== DIAGNOSTICO DOS JOGOS LIVE ==========")
+
+    for index, fixture in enumerate(
+        live_fixtures[:MAX_LIVE_FIXTURES],
+        start=1
+    ):
+        diagnose_live_fixture(fixture, index)
+
+    print("\n========== FIM DO DIAGNOSTICO LIVE ==========\n")
 
     signals = []
     checked = 0
@@ -1811,6 +1835,7 @@ def run_cycle():
     print("1.ª PARTE: 38-43")
     print("2.ª PARTE: 80-87")
     print("Estatisticas LIVE: CONSULTA POR PARTE")
+    print("DIAGNOSTICO LIVE: ATIVADO")
     print("Odds: DESATIVADAS")
     print("Apostas automaticas: DESATIVADAS")
     print(f"Limite API por execucao: {MAX_API_REQUESTS}")
@@ -1835,7 +1860,6 @@ def run_cycle():
             "atingido durante a analise LIVE."
         )
 
-    # RESUMO FINAL
     save_state(state)
 
     print("\n" + "=" * 60)
