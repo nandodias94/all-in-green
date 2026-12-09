@@ -1690,7 +1690,7 @@ def event_text(event):
     # Nao usa nomes de jogadores (ex.: "Golovin" nao e golo)
     return normalized_name(" ".join(
         str(event.get(key) or "")
-        for key in ("type", "eventType", "detail", "card")
+        for key in ("type", "eventType", "detail", "card", "info")
     ))
 
 
@@ -2672,11 +2672,20 @@ def scan_live(state):
 
             events = get_match_events(fixture_id)
 
-            # Diagnostico: mostra o formato real uma vez por ciclo
-            if events and not sample_shown:
+            # Diagnostico: mostra um evento que nao seja golo
+            other = next(
+                (
+                    e for e in events or []
+                    if isinstance(e, dict)
+                    and normalized_name(e.get("type")) != "goal"
+                ),
+                None
+            )
+
+            if other and not sample_shown:
                 print(
                     "AMOSTRA EVENTO:",
-                    json.dumps(events[:3], ensure_ascii=False)[:600]
+                    json.dumps(other, ensure_ascii=False)[:900]
                 )
                 sample_shown = True
 
