@@ -450920,5 +450920,10 @@
       ]
     }
   },
-  "unavailable_stats": {}
+  "unavailable_stats": {
+    "cmu74jyiap7orqu07f9lr48up": {
+      "timestamp": 1796830467.8233624,
+      "reason": "Sem estatisticas reconhecidas"
+    }
+  }
 }
