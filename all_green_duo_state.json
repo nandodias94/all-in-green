@@ -31,6 +31,7 @@
     "2026-12-09_LIVE_cmu74jyk4p7pbqu07sv7iss76_GOLOS_Mais de 0.5 golos na parte em curso",
     "2026-12-09_LIVE_cmu74jz7fp7wiqu076dav0ptx_GOLOS_Mais de 0.5 golos na parte em curso",
     "2026-12-09_LIVE_cmu74jz7fp7wiqu076dav0ptx_GOLOS_Mais de 0.5 golos no jogo",
+    "2026-12-09_LIVE_cmw4a4sua0injlj070zjpsdzx_GOLOS_Mais de 0.5 golos na parte em curso",
     "2026-12-09_PRE_cmu74j53ooydwqu07pco5luga_Mais de 1.5 golos",
     "2026-12-09_PRE_cmu74j8n4ozddqu07f4b23yo8_Mais de 1.5 golos",
     "2026-12-09_PRE_cmu74jx9ep796qu0715raii5p_Mais de 1.5 golos",
@@ -450906,28 +450907,8 @@
     }
   },
   "unavailable_stats": {
-    "cmu74jyhep7ntqu074gjgtwbr": {
-      "timestamp": 1796826724.3691862,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyyep7txqu07r7rkc9dj": {
-      "timestamp": 1796826735.9455311,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyhip7nxqu07v7nxdq1h": {
-      "timestamp": 1796826736.1416867,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jz6vp7w8qu073elzu910": {
-      "timestamp": 1796826755.3747377,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jy6gp7kiqu07qq3dl2bc": {
-      "timestamp": 1796826755.5719795,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmxd1jc896zsxob07baub9nq0": {
-      "timestamp": 1796826755.776054,
+    "cmu74jyk7p7pdqu07hs4ls68j": {
+      "timestamp": 1796828637.9361339,
       "reason": "Sem estatisticas reconhecidas"
     }
   }
