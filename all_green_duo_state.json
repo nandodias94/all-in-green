@@ -450957,22 +450957,5 @@
       ]
     }
   },
-  "unavailable_stats": {
-    "cmu74jyw1p7stqu07mnvr6vsw": {
-      "timestamp": 1796851510.9670408,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyvzp7srqu07hrwrhfjz": {
-      "timestamp": 1796851511.161773,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyw2p7svqu077aeysiwr": {
-      "timestamp": 1796851511.3777864,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jy4dp7joqu078p1reg0s": {
-      "timestamp": 1796851511.5928187,
-      "reason": "Sem estatisticas reconhecidas"
-    }
-  }
+  "unavailable_stats": {}
 }
