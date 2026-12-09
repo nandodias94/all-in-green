@@ -1,4 +1,3 @@
-
 import os
 import re
 import json
@@ -84,6 +83,9 @@ LISBON = ZoneInfo("Europe/Lisbon")
 MAX_API_REQUESTS = 55
 MAX_LIVE_FIXTURES = 25
 
+# Pedidos guardados para o PRE-LIVE
+PRE_LIVE_RESERVE = 8
+
 TELEGRAM_MAX_LENGTH = 3500
 
 NO_STATS_CACHE_MINUTES = 5
@@ -136,6 +138,10 @@ GOALS_MIN_DANGEROUS = 25
 # Mais 0.5 golos na parte em curso
 GOALS_PERIOD_MIN_SHOTS = 4
 GOALS_PERIOD_MIN_ON_TARGET = 2
+
+# Na 2a parte os remates sao do jogo inteiro: exigir mais
+GOALS_PERIOD_2H_MIN_SHOTS = 12
+GOALS_PERIOD_2H_MIN_ON_TARGET = 4
 
 
 # ============================================================
@@ -1547,6 +1553,14 @@ def parse_statistics(response):
             category = classify_stat(key)
 
             if category:
+                number = safe_int(value)
+
+                if side and number is not None and number >= 0:
+                    sides[side][category] = max(
+                        sides[side].get(category, 0),
+                        number
+                    )
+
                 add(category, value)
 
         for value in obj.values():
@@ -1561,6 +1575,12 @@ def parse_statistics(response):
     for category, values in totals.items():
 
         result[category] = max(values) if values else None
+
+        home = sides["home"].get(category)
+        away = sides["away"].get(category)
+
+        if home is not None and away is not None:
+            result[category] = home + away
 
     if result["shots"] is None:
 
@@ -1656,44 +1676,53 @@ def event_minute(event):
     return None
 
 
-def count_period_goals(events, window):
+def event_text(event):
+
+    # Nao usa nomes de jogadores (ex.: "Golovin" nao e golo)
+    return normalized_name(" ".join(
+        str(event.get(key) or "")
+        for key in ("type", "eventType", "detail", "card")
+    ))
+
+
+def count_period_goals(events, window, total_score):
 
     if not isinstance(events, list):
         return None
 
-    count = 0
+    period_count = 0
+    all_goals = 0
 
     for event in events:
 
         if not isinstance(event, dict):
             continue
 
-        event_type = normalized_name(
-            event.get("type")
-            or event.get("eventType")
-            or event.get("detail")
-            or event.get("name")
-            or ""
-        )
+        text = event_text(event)
 
-        if not any(
-            x in event_type
-            for x in ("goal", "golo", "scored")
-        ):
+        if not re.search(r"\b(goal|golo|scored|goalscored)\b", text):
             continue
+
+        if re.search(r"disallowed|cancel|missed|\bkick\b|\bvar\b", text):
+            continue
+
+        all_goals += 1
 
         minute = event_minute(event)
 
         if minute is None:
-            continue
+            return None
 
-        if window == "1H" and minute <= 45:
-            count += 1
+        if (window == "1H" and minute <= 45) or (
+            window == "2H" and minute > 45
+        ):
+            period_count += 1
 
-        elif window == "2H" and minute > 45:
-            count += 1
+    # Eventos incompletos face ao resultado: nao confiar
+    if all_goals < total_score:
+        return None
 
-    return count
+    return period_count
 
 
 # ============================================================
@@ -1702,63 +1731,41 @@ def count_period_goals(events, window):
 
 def count_cards_from_events(events):
 
-    if not isinstance(events, list):
-        return None
-
     yellow = 0
     red = 0
 
-    for event in events:
+    for event in events or []:
 
         if not isinstance(event, dict):
             continue
 
-        event_type = normalized_name(
-            event.get("type")
-            or event.get("eventType")
-            or event.get("detail")
-            or event.get("name")
-            or ""
-        )
+        text = event_text(event)
 
-        if "yellow" in event_type or "amarelo" in event_type:
-            yellow += 1
-
-        elif (
-            "red" in event_type
-            or "vermelho" in event_type
-        ):
+        if re.search(r"second yellow|yellow ?red", text):
             red += 1
 
-    return {
-        "yellow": yellow,
-        "red": red,
-        "total": yellow + red
-    }
+        elif "yellow" in text or "amarelo" in text:
+            yellow += 1
+
+        elif re.search(r"\bred\b|redcard|vermelho", text):
+            red += 1
+
+    return {"yellow": yellow, "red": red}
 
 
 def get_card_total(stats, events):
 
-    event_cards = count_cards_from_events(events)
-
-    if event_cards is not None:
-
-        return event_cards
-
-    yellow = stats.get("yellow")
-    red = stats.get("red")
-
-    if yellow is None and red is None:
+    # Sem amarelos nas estatisticas nao ha forma segura
+    # de saber se a linha ja foi batida.
+    if stats.get("yellow") is None:
         return None
 
-    yellow = yellow or 0
-    red = red or 0
+    from_events = count_cards_from_events(events)
 
-    return {
-        "yellow": yellow,
-        "red": red,
-        "total": yellow + red
-    }
+    yellow = max(stats["yellow"], from_events["yellow"])
+    red = max(stats.get("red") or 0, from_events["red"])
+
+    return {"yellow": yellow, "red": red, "total": yellow + red}
 
 
 # ============================================================
@@ -1820,30 +1827,42 @@ def evaluate_goals(match, stats, events, window):
     # MERCADO 2 - MAIS 0.5 GOLOS NA PARTE EM CURSO
     # --------------------------------------------------------
 
-    if events is not None:
+    # Com 0-0 na 2a parte e a mesma aposta que o mercado 1
+    same_bet = window == "2H" and total_score == 0
+
+    if window and not same_bet:
 
         period_goals = count_period_goals(
             events,
-            window
+            window,
+            total_score
         )
 
-        if period_goals == 0:
+        if window == "1H":
+            min_shots = GOALS_PERIOD_MIN_SHOTS
+            min_target = GOALS_PERIOD_MIN_ON_TARGET
+            part = "1a"
+        else:
+            min_shots = GOALS_PERIOD_2H_MIN_SHOTS
+            min_target = GOALS_PERIOD_2H_MIN_ON_TARGET
+            part = "2a"
 
-            if (
-                shots is not None
-                and shots_on is not None
-                and shots >= GOALS_PERIOD_MIN_SHOTS
-                and shots_on >= GOALS_PERIOD_MIN_ON_TARGET
-            ):
+        if (
+            period_goals == 0
+            and shots is not None
+            and shots_on is not None
+            and shots >= min_shots
+            and shots_on >= min_target
+        ):
 
-                signals.append({
-                    "market": "Mais de 0.5 golos na parte em curso",
-                    "engine": "GOLOS",
-                    "reason": (
-                        "Sem golos nesta parte e com remates "
-                        "enquadrados suficientes."
-                    )
-                })
+            signals.append({
+                "market": f"Mais de 0.5 golos na {part} parte",
+                "engine": "GOLOS",
+                "reason": (
+                    "Sem golos nesta parte e com remates "
+                    "enquadrados suficientes."
+                )
+            })
 
     return signals
 
@@ -2068,7 +2087,10 @@ def evaluate_corners(match, stats, window):
         return None
 
     return {
-        "market": "Mais de 0.5 cantos no periodo",
+        "market": (
+            "Mais de 0.5 cantos na "
+            f"{'1a' if window == '1H' else '2a'} parte"
+        ),
         "engine": "CANTOS",
         "reason": (
             f"Cantos casa {home_corners}, "
@@ -2270,10 +2292,15 @@ def scan_live(state):
     outside_window = 0
 
     already_sent = 0
+    sample_shown = False
 
     for index, match in enumerate(fixtures, start=1):
 
         if ANALYSIS_LIMIT_REACHED:
+            break
+
+        if API_REQUESTS >= MAX_API_REQUESTS - PRE_LIVE_RESERVE:
+            print("\nLIVE parado: reserva de pedidos para o PRE-LIVE.")
             break
 
         if not is_live_match(match):
@@ -2327,16 +2354,10 @@ def scan_live(state):
 
         window = live_window(match)
 
-        # Primeiro avalia motores que nao necessitam
-        # de consulta adicional aos eventos.
         candidates = []
 
         candidates.extend(
             evaluate_shots(match, stats)
-        )
-
-        candidates.extend(
-            evaluate_cards(match, stats, None)
         )
 
         corner = evaluate_corners(
@@ -2348,64 +2369,40 @@ def scan_live(state):
         if corner:
             candidates.append(corner)
 
-        # Eventos so sao consultados quando:
-        # - existe possibilidade de golo na parte atual;
-        # - existe possibilidade de validar cartoes.
-        need_events = (
+        goals_need_events = (
             GOALS_ENABLED
-            or (
-                CARDS_ENABLED
-                and (
-                    stats.get("yellow") is None
-                    or stats.get("red") is None
-                )
-            )
+            and GOALS_MINUTE_MIN <= minute <= GOALS_MINUTE_MAX
+            and (stats.get("shots_on") or 0) >= GOALS_PERIOD_MIN_ON_TARGET
+        )
+
+        cards_need_events = (
+            CARDS_ENABLED
+            and CARDS_MINUTE_MIN <= minute <= CARDS_MINUTE_MAX
+            and stats.get("yellow") is not None
+            and (stats.get("fouls") or 0) >= CARDS_05_MIN_FOULS
         )
 
         events = None
 
-        if need_events and not ANALYSIS_LIMIT_REACHED:
+        if goals_need_events or cards_need_events:
 
-            home_score, away_score = get_score(match)
+            events = get_match_events(fixture_id)
 
-            if home_score is not None and away_score is not None:
-
-                if (
-                    home_score + away_score == 0
-                    or (
-                        CARDS_ENABLED
-                        and (
-                            stats.get("yellow") is None
-                            or stats.get("red") is None
-                        )
-                    )
-                ):
-
-                    events = get_match_events(fixture_id)
-
-        # Reavalia cartoes com os eventos, se disponiveis.
-        if CARDS_ENABLED and events is not None:
-
-            candidates = [
-                x for x in candidates
-                if x["engine"] != "CARTOES"
-            ]
-
-            candidates.extend(
-                evaluate_cards(match, stats, events)
-            )
-
-        # Avalia golos.
-        if GOALS_ENABLED:
-
-            candidates.extend(
-                evaluate_goals(
-                    match,
-                    stats,
-                    events,
-                    window
+            # Diagnostico: mostra o formato real uma vez por ciclo
+            if events and not sample_shown:
+                print(
+                    "AMOSTRA EVENTO:",
+                    json.dumps(events[:3], ensure_ascii=False)[:600]
                 )
-            )
+                sample_shown = True
+
+        candidates.extend(
+            evaluate_cards(match, stats, events)
+        )
+
+        candidates.extend(
+            evaluate_goals(match, stats, events, window)
+        )
 
         for candidate in candidates:
 
