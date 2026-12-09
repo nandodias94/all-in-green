@@ -86,6 +86,14 @@ MAX_LIVE_FIXTURES = 25
 # Pedidos guardados para o PRE-LIVE
 PRE_LIVE_RESERVE = 8
 
+# Pedidos maximos por ciclo para confirmar GREEN/RED
+SETTLE_MAX_REQUESTS = 8
+
+# Sem resultado ao fim de X dias: fica SEM_DADOS
+SETTLE_MAX_DAYS = 3
+
+MAX_STORED_SIGNALS = 1000
+
 TELEGRAM_MAX_LENGTH = 3500
 
 NO_STATS_CACHE_MINUTES = 5
@@ -1242,6 +1250,7 @@ def run_pre_live(state):
 
         for signal in new_signals:
             sent.add(pre_live_key(signal))
+            record_signal(state, pre_live_key(signal), signal, "PRE")
 
         state["sent"] = sorted(sent)
 
@@ -2253,11 +2262,286 @@ def send_live_signal(signal, state):
 
     sent.add(key)
 
+    record_signal(state, key, signal, signal["engine"])
+
     state["sent"] = sorted(sent)
 
     save_state(state)
 
     return True
+
+
+# ============================================================
+# REGISTO GREEN / RED
+# ============================================================
+
+def record_signal(state, key, signal, engine):
+
+    records = state.setdefault("signals", [])
+
+    if any(r.get("key") == key for r in records):
+        return
+
+    records.append({
+        "key": key,
+        "date": portugal_date(),
+        "fixture_id": str(signal["fixture_id"]),
+        "game": f'{signal["home"]} - {signal["away"]}',
+        "engine": engine,
+        "market": signal["market"],
+        "minute": signal.get("minute"),
+        "score": signal.get("score"),
+        "corners": signal.get("corners"),
+        "result": "PENDENTE"
+    })
+
+    del records[:-MAX_STORED_SIGNALS]
+
+
+def match_status_words(match):
+
+    return {
+        str(match.get(key) or "").upper().strip()
+        for key in ("matchStatus", "status", "state", "matchPeriod")
+    }
+
+
+def over_line(value, market):
+
+    line = float(re.search(r"\d+\.\d+", market).group(0))
+
+    return "GREEN" if value > line else "RED"
+
+
+def judge_score_market(market, home, away):
+
+    total = home + away
+
+    checks = {
+        "Ambas marcam - SIM": home > 0 and away > 0,
+        "Ambas marcam - NAO": home == 0 or away == 0,
+        "Vitoria casa": home > away,
+        "Empate": home == away,
+        "Vitoria visitante": away > home,
+        "1X": home >= away,
+        "X2": away >= home
+    }
+
+    if market in checks:
+        return "GREEN" if checks[market] else "RED"
+
+    if market.startswith("Menos de 3.5 golos"):
+        return "GREEN" if total <= 3 else "RED"
+
+    return over_line(total, market)
+
+
+def settle_record(record, match, get_stats, get_events):
+
+    """Devolve GREEN, RED ou None (ainda sem resposta)."""
+
+    words = match_status_words(match)
+
+    finished = bool(words & {
+        "FINISHED", "FULL_TIME", "FULLTIME", "FT", "AET", "PEN"
+    })
+
+    half_time = bool(words & {"HALF_TIME", "HALFTIME", "HT"})
+
+    market = record["market"]
+    home, away = get_score(match)
+
+    # Mercados da 1a parte
+    if "1a parte" in market:
+
+        if "golos" in market:
+
+            if half_time and home is not None and away is not None:
+                return "GREEN" if home + away > 0 else "RED"
+
+            if finished and home is not None and away is not None:
+
+                goals = count_period_goals(
+                    get_events(), "1H", home + away
+                )
+
+                if goals is not None:
+                    return "GREEN" if goals > 0 else "RED"
+
+        elif half_time and record.get("corners") is not None:
+
+            corners = (get_stats() or {}).get("corners")
+
+            if corners is not None:
+                return "GREEN" if corners > record["corners"] else "RED"
+
+        return None
+
+    if not finished:
+        return None
+
+    if "remates enquadrados" in market:
+
+        value = (get_stats() or {}).get("shots_on")
+
+        return None if value is None else over_line(value, market)
+
+    if "cartoes" in market:
+
+        stats = get_stats() or {}
+
+        if stats.get("yellow") is None:
+            return None
+
+        return over_line(stats["yellow"] + (stats.get("red") or 0), market)
+
+    if "cantos" in market:
+
+        corners = (get_stats() or {}).get("corners")
+
+        if corners is None:
+            return None
+
+        if "2a parte" in market:
+
+            if record.get("corners") is None:
+                return None
+
+            return "GREEN" if corners > record["corners"] else "RED"
+
+        return over_line(corners, market)
+
+    if home is None or away is None:
+        return None
+
+    # Golos na 2a parte: nao havia golos nessa parte no sinal
+    if "2a parte" in market:
+
+        before = sum(int(x) for x in record["score"].split("-"))
+
+        return "GREEN" if home + away > before else "RED"
+
+    return judge_score_market(market, home, away)
+
+
+def results_summary(state):
+
+    table = {}
+
+    for record in state.get("signals", []):
+
+        if record["result"] not in ("GREEN", "RED"):
+            continue
+
+        name = f'{record["engine"]} | {record["market"]}'
+        row = table.setdefault(name, [0, 0])
+        row[0 if record["result"] == "GREEN" else 1] += 1
+
+    lines = []
+
+    for name, (green, red) in sorted(table.items()):
+
+        lines.append(
+            f"{name}: {green} GREEN / {red} RED "
+            f"({100 * green / (green + red):.0f}%)"
+        )
+
+    return "\n".join(lines)
+
+
+def settle_signals(state):
+
+    pending = [
+        r for r in state.setdefault("signals", [])
+        if r["result"] == "PENDENTE"
+    ]
+
+    if not pending:
+        return
+
+    print(f"\nREGISTO: {len(pending)} sinais por confirmar.")
+
+    start = API_REQUESTS
+    cache = {}
+    new_results = []
+    today = portugal_now().date()
+
+    def cached(endpoint):
+
+        if endpoint not in cache:
+
+            if API_REQUESTS - start >= SETTLE_MAX_REQUESTS:
+                return None
+
+            cache[endpoint] = api_get(endpoint)
+
+        return cache[endpoint]
+
+    for record in pending:
+
+        signal_date = datetime.strptime(record["date"], "%Y-%m-%d").date()
+        response = cached(f'/fixtures/date/{record["date"]}')
+
+        match = next(
+            (
+                m for m in extract_list(response)
+                if isinstance(m, dict)
+                and get_fixture_id(m) == record["fixture_id"]
+            ),
+            None
+        )
+
+        base = f'/fixtures/{record["fixture_id"]}'
+
+        def get_stats():
+            data = cached(base + "/statistics")
+            return None if data is None else parse_statistics(data)
+
+        def get_events():
+            data = cached(base + "/events")
+            return None if data is None else extract_list(unwrap_data(data))
+
+        result = None
+
+        if match is not None:
+
+            if match_status_words(match) & {
+                "CANCELLED", "POSTPONED", "ABANDONED"
+            }:
+                result = "SEM_DADOS"
+
+            else:
+                result = settle_record(record, match, get_stats, get_events)
+
+        if result is None and (today - signal_date).days >= SETTLE_MAX_DAYS:
+            result = "SEM_DADOS"
+
+        if result:
+
+            record["result"] = result
+            new_results.append(record)
+            print(f'{result}: {record["game"]} | {record["market"]}')
+
+    if not new_results:
+        print("Ainda sem resultados novos.")
+        return
+
+    icons = {"GREEN": "✅", "RED": "❌", "SEM_DADOS": "➖"}
+
+    message = "<b>📊 RESULTADOS</b>\n\n" + "\n".join(
+        f'{icons[r["result"]]} {html.escape(r["game"])}: '
+        f'{html.escape(r["market"])}'
+        for r in new_results[:25]
+    )
+
+    summary = results_summary(state)
+
+    if summary:
+        message += "\n\n<b>Acumulado</b>\n" + html.escape(summary)
+
+    telegram_send(message[:TELEGRAM_MAX_LENGTH])
+
+    save_state(state)
 
 
 # ============================================================
@@ -2551,6 +2835,9 @@ def run_cycle():
 
     clean_cache(state)
 
+    # Confirmar sinais anteriores
+    settle_signals(state)
+
     # PRIORIDADE 1 - LIVE
     scan_live(state)
 
@@ -2600,6 +2887,9 @@ def run_cycle():
 
         print("AVISO: limite API atingido.")
         print("Analise possivelmente parcial.")
+
+    print("\nACUMULADO GREEN/RED")
+    print(results_summary(state) or "Ainda sem sinais confirmados.")
 
     print("\nALL GREEN DUO V4 - CICLO TERMINADO")
 
