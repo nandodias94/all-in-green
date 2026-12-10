@@ -633277,28 +633277,7 @@
       ]
     }
   },
-  "unavailable_stats": {
-    "cmu74jyy9p7trqu07cvzffow4": {
-      "timestamp": 1796905924.1678078,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyyap7ttqu07zb612e47": {
-      "timestamp": 1796905924.8118596,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmv6gvz01vtovo208r6dzaqf6": {
-      "timestamp": 1796905950.1059976,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmv6gvslhvl1bo208jchzmxtj": {
-      "timestamp": 1796905950.3065374,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyycp7tvqu07bwdty5e1": {
-      "timestamp": 1796906149.442078,
-      "reason": "Sem estatisticas reconhecidas"
-    }
-  },
+  "unavailable_stats": {},
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
