@@ -109,6 +109,7 @@
     "2026-12-09_cmuvsfsuf336mti07ehgm7axw_1X",
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_PRE_cmtksvvwnrd11o607tys27bib_Menos de 3.5 golos",
     "2026-12-10_PRE_cmu74jz9gp7x8qu07x49q98mb_Mais de 1.5 golos",
@@ -623988,6 +623989,18 @@
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 16,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyxxp7tfqu07u34c5mgw",
+      "game": "Lion City Sailors FC - Persib Bandung",
+      "engine": "REMATES",
+      "market": "Mais de 1.5 remates enquadrados",
+      "minute": 45,
+      "score": "1-0",
       "corners": null,
       "result": "PENDENTE"
     }
