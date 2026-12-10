@@ -111,6 +111,7 @@
     "2026-12-10_LIVE_cmu2whgccy8yhob07bs6gbbi5_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74iu8vov3rqu07r7wnnhbo_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmu74iua0ov3xqu07et6byhl0_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-10_LIVE_cmu74iua0ov3xqu07et6byhl0_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74j4nroy8squ07qvk4jxfr_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmu74j4nroy8squ07qvk4jxfr_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_CANTOS_Mais de 0.5 cantos na 1a parte",
@@ -633309,19 +633310,7 @@
   },
   "unavailable_stats": {
     "cmu74kcgjpc72qu07pv2vqdaj": {
-      "timestamp": 1796917238.454694,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmxej4h1waukzs107nde46qz2": {
-      "timestamp": 1796917239.039728,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmv6d7a9omwk4o207knlv36yd": {
-      "timestamp": 1796917246.5442245,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmuwee2jvtj10ti07j76m82o5": {
-      "timestamp": 1796917287.1171236,
+      "timestamp": 1796918411.293267,
       "reason": "Sem estatisticas reconhecidas"
     }
   },
@@ -633936,6 +633925,18 @@
       "minute": 81,
       "score": "3-0",
       "corners": 7,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74iua0ov3xqu07et6byhl0_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74iua0ov3xqu07et6byhl0",
+      "game": "Al Faisaly - Al Khaleej",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 57,
+      "score": "2-0",
+      "corners": null,
       "result": "PENDENTE"
     }
   ]
