@@ -114,6 +114,7 @@
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmu74jyfvp7njqu07wlxr6l9d_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyfvp7njqu07wlxr6l9d_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633305,6 +633306,10 @@
     "cmxej4gz0aukxs1074q7wvrf6": {
       "timestamp": 1796913560.084423,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmu74k9w3pbmtqu07atghoej9": {
+      "timestamp": 1796913589.537778,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -633798,6 +633803,18 @@
       "minute": 80,
       "score": "1-0",
       "corners": 9,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyfvp7njqu07wlxr6l9d_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyfvp7njqu07wlxr6l9d",
+      "game": "Dečić - Arsenal Tivat",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 81,
+      "score": "3-1",
+      "corners": 8,
       "result": "PENDENTE"
     }
   ]
