@@ -128,6 +128,7 @@
     "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-10_LIVE_cmu74k2crp8wpqu070qxnvmif_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633310,6 +633311,10 @@
     "cmxej4h1waukzs107nde46qz2": {
       "timestamp": 1796917239.039728,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmv6d7a9omwk4o207knlv36yd": {
+      "timestamp": 1796917246.5442245,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -633862,6 +633867,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 52,
       "score": "2-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74k2crp8wpqu070qxnvmif_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74k2crp8wpqu070qxnvmif",
+      "game": "FC Jerusalem - Ironi Beit Shemesh",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 53,
+      "score": "1-0",
       "corners": null,
       "result": "PENDENTE"
     }
