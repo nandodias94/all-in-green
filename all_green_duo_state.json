@@ -108,6 +108,7 @@
     "2026-12-09_cmu74jywfp7t9qu07e21qlbya_Mais de 1.5 golos",
     "2026-12-09_cmuvsfsuf336mti07ehgm7axw_1X",
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
+    "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
     "CANTOS",
     "GOLOS",
     "LIMITE_FT"
@@ -450958,5 +450959,18 @@
     }
   },
   "unavailable_stats": {},
-  "signals": []
+  "signals": [
+    {
+      "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-10",
+      "fixture_id": "cmv6c508bgq36o20784q2ykqx",
+      "game": "Alajuelense - Deportivo Saprissa",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 66,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    }
+  ]
 }
