@@ -130,6 +130,7 @@
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_CANTOS_Mais de 0.5 cantos na 1a parte",
+    "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmuwee2jxtj12ti079gs77vl7_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633305,6 +633306,14 @@
     "cmxej4h1waukzs107nde46qz2": {
       "timestamp": 1796915485.9852014,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmv6d7a9omwk4o207knlv36yd": {
+      "timestamp": 1796915502.271542,
+      "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmuwee2jvtj10ti07j76m82o5": {
+      "timestamp": 1796915503.0835037,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -633845,6 +633854,18 @@
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 26,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmulzuxo8aokkpv07z0mt759h",
+      "game": "Chennaiyin - Churchill Brothers",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 52,
+      "score": "2-0",
       "corners": null,
       "result": "PENDENTE"
     }
