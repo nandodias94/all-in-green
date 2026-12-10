@@ -113,6 +113,7 @@
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jyk3p7p9qu074b3rpxeb_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
+    "2026-12-10_LIVE_cmu74jyyap7ttqu07zb612e47_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
@@ -633633,6 +633634,18 @@
       "minute": 84,
       "score": "2-0",
       "corners": 10,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyyap7ttqu07zb612e47_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyyap7ttqu07zb612e47",
+      "game": "Haras El Hodood - Tersana",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 45,
+      "score": "0-0",
+      "corners": null,
       "result": "PENDENTE"
     }
   ]
