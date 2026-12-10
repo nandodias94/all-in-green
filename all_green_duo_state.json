@@ -116,6 +116,7 @@
     "2026-12-10_LIVE_cmv0st432q505o607dpmy26l8_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st433q507o607givprcjv_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st433q507o607givprcjv_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-10_LIVE_cmv0st433q507o607givprcjv_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_PRE_cmtksvvwnrd11o607tys27bib_Menos de 3.5 golos",
     "2026-12-10_PRE_cmu74jz9gp7x8qu07x49q98mb_Mais de 1.5 golos",
@@ -633560,6 +633561,18 @@
       "minute": 42,
       "score": "0-0",
       "corners": 5,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmv0st433q507o607givprcjv_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-10",
+      "fixture_id": "cmv0st433q507o607givprcjv",
+      "game": "Kibera Soccer - Equity Bank",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 42,
+      "score": "0-0",
+      "corners": null,
       "result": "PENDENTE"
     }
   ]
