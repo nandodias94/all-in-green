@@ -115,6 +115,7 @@
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyfvp7njqu07wlxr6l9d_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyk3p7p9qu074b3rpxeb_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-10_LIVE_cmu74jyy3p7tlqu07uknz268c_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633292,7 +633293,12 @@
       ]
     }
   },
-  "unavailable_stats": {},
+  "unavailable_stats": {
+    "cmxej4gz0aukxs1074q7wvrf6": {
+      "timestamp": 1796913135.7282763,
+      "reason": "Sem estatisticas reconhecidas"
+    }
+  },
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -633723,6 +633729,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 74,
       "score": "2-1",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyh6p7nlqu07smv4cavy",
+      "game": "Jezero - Mornar",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 77,
+      "score": "1-0",
       "corners": null,
       "result": "PENDENTE"
     }
