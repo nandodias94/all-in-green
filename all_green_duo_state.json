@@ -128,6 +128,7 @@
     "2026-12-10_LIVE_cmu74jyyap7ttqu07zb612e47_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmu74k01up871qu075ki6xmzk_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74k2crp8wpqu070qxnvmif_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633892,6 +633893,18 @@
       "market": "Mais de 0.5 remates enquadrados",
       "minute": 48,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74k01up871qu075ki6xmzk_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74k01up871qu075ki6xmzk",
+      "game": "Al Golan - Karbala",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 48,
+      "score": "1-2",
       "corners": null,
       "result": "PENDENTE"
     }
