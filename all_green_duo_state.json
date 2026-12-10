@@ -110,6 +110,7 @@
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
+    "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633571,6 +633572,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos no jogo",
       "minute": 42,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74k020p877qu07qtyzq0rq",
+      "game": "Al Mosul - Ghaz Al Shamal",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 43,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
