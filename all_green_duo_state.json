@@ -108,6 +108,7 @@
     "2026-12-09_cmu74jywfp7t9qu07e21qlbya_Mais de 1.5 golos",
     "2026-12-09_cmuvsfsuf336mti07ehgm7axw_1X",
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
+    "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633586,6 +633587,18 @@
       "minute": 43,
       "score": "0-0",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_CANTOS_Mais de 0.5 cantos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jviep6pxqu07guoi3rxf",
+      "game": "Radnički Kragujevac - Partizan",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 1a parte",
+      "minute": 41,
+      "score": "1-1",
+      "corners": 9,
       "result": "PENDENTE"
     }
   ]
