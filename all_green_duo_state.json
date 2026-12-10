@@ -108,6 +108,7 @@
     "2026-12-09_cmu74jywfp7t9qu07e21qlbya_Mais de 1.5 golos",
     "2026-12-09_cmuvsfsuf336mti07ehgm7axw_1X",
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
+    "2026-12-10_LIVE_cmu2whgccy8yhob07bs6gbbi5_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74iu8vov3rqu07r7wnnhbo_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmu74j4nroy8squ07qvk4jxfr_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmu74j4nroy8squ07qvk4jxfr_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633815,6 +633816,18 @@
       "minute": 81,
       "score": "3-1",
       "corners": 8,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu2whgccy8yhob07bs6gbbi5_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu2whgccy8yhob07bs6gbbi5",
+      "game": "Marsa - CS Sfaxien",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 78,
+      "score": "0-1",
+      "corners": null,
       "result": "PENDENTE"
     }
   ]
