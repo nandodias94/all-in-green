@@ -111,6 +111,7 @@
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st432q505o607dpmy26l8_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st433q507o607givprcjv_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633277,7 +633278,12 @@
       ]
     }
   },
-  "unavailable_stats": {},
+  "unavailable_stats": {
+    "cmu74jyy4p7tnqu07et4j7lde": {
+      "timestamp": 1796906549.8569126,
+      "reason": "Sem estatisticas reconhecidas"
+    }
+  },
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -633529,6 +633535,18 @@
       "minute": 47,
       "score": "1-0",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmv0st42yq503o6073tzioedf",
+      "game": "Fortune Sacco - Soy United",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 1a parte",
+      "minute": 40,
+      "score": "0-1",
+      "corners": 4,
       "result": "PENDENTE"
     }
   ]
