@@ -120,6 +120,7 @@
     "2026-12-10_LIVE_cmu74jyfvp7njqu07wlxr6l9d_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmu74jyjyp7p5qu073yfnlnz7_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-10_LIVE_cmu74jyk3p7p9qu074b3rpxeb_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-10_LIVE_cmu74jyy3p7tlqu07uknz268c_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633879,6 +633880,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 53,
       "score": "1-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyjyp7p5qu073yfnlnz7_REMATES_Mais de 0.5 remates enquadrados",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyjyp7p5qu073yfnlnz7",
+      "game": "Khankendi - Cəbrayıl",
+      "engine": "REMATES",
+      "market": "Mais de 0.5 remates enquadrados",
+      "minute": 48,
+      "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
     }
