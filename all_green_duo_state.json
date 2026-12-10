@@ -121,6 +121,7 @@
     "2026-12-10_LIVE_cmu74jyy3p7tlqu07uknz268c_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyyap7ttqu07zb612e47_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jyyap7ttqu07zb612e47_GOLOS_Mais de 0.5 golos no jogo",
+    "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
@@ -633740,6 +633741,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 77,
+      "score": "1-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jz7ep7wgqu07vygrw6sn",
+      "game": "Lugazi - UPDF",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 73,
       "score": "1-0",
       "corners": null,
       "result": "PENDENTE"
