@@ -128,6 +128,7 @@
     "2026-12-10_LIVE_cmv0st433q507o607givprcjv_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st433q507o607givprcjv_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
+    "2026-12-10_LIVE_cmwwuvra4us0vp808pqyemfzz_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_PRE_cmtksvvwnrd11o607tys27bib_Menos de 3.5 golos",
     "2026-12-10_PRE_cmu74jz9gp7x8qu07x49q98mb_Mais de 1.5 golos",
     "2026-12-10_PRE_cmu74jzabp7y4qu07d48c28t5_Menos de 3.5 golos",
@@ -633290,12 +633291,7 @@
       ]
     }
   },
-  "unavailable_stats": {
-    "cmu74jyy4p7tnqu07et4j7lde": {
-      "timestamp": 1796910780.181147,
-      "reason": "Sem estatisticas reconhecidas"
-    }
-  },
+  "unavailable_stats": {},
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -633701,6 +633697,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos no jogo",
       "minute": 59,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmwwuvra4us0vp808pqyemfzz_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-10",
+      "fixture_id": "cmwwuvra4us0vp808pqyemfzz",
+      "game": "Navbahor - Lokomotiv",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 68,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
