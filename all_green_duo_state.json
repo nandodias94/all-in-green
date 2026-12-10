@@ -129,6 +129,7 @@
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_CANTOS_Mais de 0.5 cantos na 1a parte",
+    "2026-12-10_LIVE_cmuwee2jxtj12ti079gs77vl7_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st432q505o607dpmy26l8_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633827,6 +633828,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 78,
       "score": "0-1",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmuwee2jxtj12ti079gs77vl7_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmuwee2jxtj12ti079gs77vl7",
+      "game": "Yarmouk - Ittihad Al-Shorta",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 43,
+      "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
     }
