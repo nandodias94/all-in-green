@@ -132,6 +132,7 @@
     "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jz9sp7xmqu07xio0zwsa_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jz9yp7xsqu0741bgtisp_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-10_LIVE_cmu74jzl2p81iqu0739glnj66_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74k01up871qu075ki6xmzk_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74k2crp8wpqu070qxnvmif_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633987,6 +633988,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 21,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jzl2p81iqu0739glnj66_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jzl2p81iqu0739glnj66",
+      "game": "Celje - Olympiakos Piraeus",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 20,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
