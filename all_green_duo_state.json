@@ -633311,16 +633311,8 @@
     }
   },
   "unavailable_stats": {
-    "cmu74kcgjpc72qu07pv2vqdaj": {
-      "timestamp": 1796918411.293267,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmv6d7a9omwk4o207knlv36yd": {
-      "timestamp": 1796918422.2550774,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmuwee2jvtj10ti07j76m82o5": {
-      "timestamp": 1796918438.2221289,
+    "cmu74jzabp7y4qu07d48c28t5": {
+      "timestamp": 1796925956.4460568,
       "reason": "Sem estatisticas reconhecidas"
     }
   },
