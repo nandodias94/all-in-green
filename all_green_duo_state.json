@@ -108,6 +108,7 @@
     "2026-12-09_cmu74jywfp7t9qu07e21qlbya_Mais de 1.5 golos",
     "2026-12-09_cmuvsfsuf336mti07ehgm7axw_1X",
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
+    "2026-12-10_LIVE_cmu74iu8vov3rqu07r7wnnhbo_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmu74j4nroy8squ07qvk4jxfr_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmu74j4nroy8squ07qvk4jxfr_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_CANTOS_Mais de 0.5 cantos na 1a parte",
@@ -633688,6 +633689,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos no jogo",
       "minute": 62,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74iu8vov3rqu07r7wnnhbo_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74iu8vov3rqu07r7wnnhbo",
+      "game": "Abha - Al Riyadh",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 59,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
