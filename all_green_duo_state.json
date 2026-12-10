@@ -633303,8 +633303,12 @@
     }
   },
   "unavailable_stats": {
+    "cmu74kcgjpc72qu07pv2vqdaj": {
+      "timestamp": 1796917238.454694,
+      "reason": "Sem estatisticas reconhecidas"
+    },
     "cmxej4h1waukzs107nde46qz2": {
-      "timestamp": 1796916194.7564332,
+      "timestamp": 1796917239.039728,
       "reason": "Sem estatisticas reconhecidas"
     }
   },
