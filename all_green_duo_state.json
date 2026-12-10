@@ -115,6 +115,7 @@
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyfvp7njqu07wlxr6l9d_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyk3p7p9qu074b3rpxeb_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
@@ -124,6 +125,7 @@
     "2026-12-10_LIVE_cmu74jz7ep7wgqu07vygrw6sn_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-10_LIVE_cmv0st42yq503o6073tzioedf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmv0st432q505o607dpmy26l8_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633298,6 +633300,10 @@
     "cmv6d7a9omwk4o207knlv36yd": {
       "timestamp": 1796913540.151534,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmxej4gz0aukxs1074q7wvrf6": {
+      "timestamp": 1796913560.084423,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -633755,6 +633761,30 @@
       "minute": 73,
       "score": "1-0",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmulzuxo8aokkpv07z0mt759h_CANTOS_Mais de 0.5 cantos na 1a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmulzuxo8aokkpv07z0mt759h",
+      "game": "Chennaiyin - Churchill Brothers",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 1a parte",
+      "minute": 38,
+      "score": "1-0",
+      "corners": 3,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyh6p7nlqu07smv4cavy_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyh6p7nlqu07smv4cavy",
+      "game": "Jezero - Mornar",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 84,
+      "score": "1-1",
+      "corners": 9,
       "result": "PENDENTE"
     }
   ]
