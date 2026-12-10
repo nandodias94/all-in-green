@@ -109,6 +109,7 @@
     "2026-12-09_cmuvsfsuf336mti07ehgm7axw_1X",
     "2026-12-09_cmvvpi2fbm0izp707p594lmss_Mais de 1.5 golos",
     "2026-12-10_LIVE_cmu2whgccy8yhob07bs6gbbi5_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-10_LIVE_cmu74hcqtodxzqu07zhe0ofmb_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-10_LIVE_cmu74iu8vov3rqu07r7wnnhbo_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-10_LIVE_cmu74iua0ov3xqu07et6byhl0_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74iua0ov3xqu07et6byhl0_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633317,6 +633318,10 @@
     "cmu74jzabp7y4qu07d48c28t5": {
       "timestamp": 1796925956.4460568,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmu74jyv3p7rtqu076sybnb1o": {
+      "timestamp": 1796926016.7244475,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -634000,6 +634005,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 20,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74hcqtodxzqu07zhe0ofmb_REMATES_Mais de 1.5 remates enquadrados",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74hcqtodxzqu07zhe0ofmb",
+      "game": "Zawisza Bydgoszcz - Tychy",
+      "engine": "REMATES",
+      "market": "Mais de 1.5 remates enquadrados",
+      "minute": 49,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
