@@ -115,6 +115,7 @@
     "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyk3p7p9qu074b3rpxeb_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-10_LIVE_cmu74jyxxp7tfqu07u34c5mgw_REMATES_Mais de 1.5 remates enquadrados",
+    "2026-12-10_LIVE_cmu74jyy3p7tlqu07uknz268c_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-10_LIVE_cmu74jyyap7ttqu07zb612e47_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmu74k020p877qu07qtyzq0rq_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-10_LIVE_cmulzuxg2aojipv07svdtqp6z_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -633287,20 +633288,7 @@
       ]
     }
   },
-  "unavailable_stats": {
-    "cmu74k9w3pbmtqu07atghoej9": {
-      "timestamp": 1796908586.8110247,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmxej4gz0aukxs1074q7wvrf6": {
-      "timestamp": 1796908594.4181068,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74jyy4p7tnqu07et4j7lde": {
-      "timestamp": 1796908594.7204452,
-      "reason": "Sem estatisticas reconhecidas"
-    }
-  },
+  "unavailable_stats": {},
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -633671,6 +633659,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 56,
       "score": "1-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-10_LIVE_cmu74jyy3p7tlqu07uknz268c_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-10",
+      "fixture_id": "cmu74jyy3p7tlqu07uknz268c",
+      "game": "Công An Hà Nội - Svay Rieng",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 63,
+      "score": "0-1",
       "corners": null,
       "result": "PENDENTE"
     }
