@@ -166,6 +166,7 @@
     "2026-12-10_PRE_cmwwuvssxusfpp808b0th95vq_Mais de 1.5 golos",
     "2026-12-10_PRE_cmwwuvsszusfrp808yju4oppg_Mais de 1.5 golos",
     "2026-12-10_PRE_cmxd3oov2be7yob07xul1t17w_1X",
+    "2026-12-11_LIVE_cmu74iua7ov45qu0798bhyw07_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_GOLOS_Mais de 0.5 golos no jogo",
@@ -790054,6 +790055,18 @@
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 29,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74iua7ov45qu0798bhyw07_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74iua7ov45qu0798bhyw07",
+      "game": "Al-Qadsiah - Al Fateh",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 60,
+      "score": "1-1",
       "corners": null,
       "result": "PENDENTE"
     }
