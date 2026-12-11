@@ -174,6 +174,7 @@
     "2026-12-11_LIVE_cmu74k00vp85xqu07dr4eff8v_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmu74k015p869qu07unap5s44_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k01wp873qu07ucms3ax6_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-11_LIVE_cmu74k03sp87rqu07gvi2zd6l_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k03up87tqu077sp3vdkx_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k03zp87zqu07k3dxodzy_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmu74k041p881qu079tkkedyw_GOLOS_Mais de 0.5 golos no jogo",
@@ -790132,6 +790133,18 @@
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 27,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k03sp87rqu07gvi2zd6l_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k03sp87rqu07gvi2zd6l",
+      "game": "Maccabi Kiryat Gat - Hapoel Acre",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 72,
+      "score": "1-1",
       "corners": null,
       "result": "PENDENTE"
     }
