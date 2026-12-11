@@ -175,6 +175,7 @@
     "2026-12-11_LIVE_cmu74k015p869qu07unap5s44_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k01wp873qu07ucms3ax6_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmu74k03up87tqu077sp3vdkx_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-11_LIVE_cmu74k03zp87zqu07k3dxodzy_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmu74k041p881qu079tkkedyw_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmu74k21ap8u9qu07qf5m38nw_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21cp8ubqu07ypookbum_CANTOS_Mais de 0.5 cantos na 2a parte",
@@ -790110,6 +790111,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos no jogo",
       "minute": 51,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k03zp87zqu07k3dxodzy_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k03zp87zqu07k3dxodzy",
+      "game": "Kafr Qasim - Hapoel Kfar Shalem",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 53,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
