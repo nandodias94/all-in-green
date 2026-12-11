@@ -175,6 +175,7 @@
     "2026-12-11_LIVE_cmu74k015p869qu07unap5s44_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k01wp873qu07ucms3ax6_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmu74k03up87tqu077sp3vdkx_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-11_LIVE_cmu74k041p881qu079tkkedyw_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmu74k21ap8u9qu07qf5m38nw_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21cp8ubqu07ypookbum_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21ep8udqu07omuk6y12_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -788990,7 +788991,12 @@
       ]
     }
   },
-  "unavailable_stats": {},
+  "unavailable_stats": {
+    "cmu74k0vjp8h7qu07ju6rjci0": {
+      "timestamp": 1796998213.713375,
+      "reason": "Sem estatisticas reconhecidas"
+    }
+  },
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -790093,6 +790099,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 53,
       "score": "3-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k041p881qu079tkkedyw_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k041p881qu079tkkedyw",
+      "game": "Ashdod - Hapoel Afula",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 51,
+      "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
     }
