@@ -788992,12 +788992,7 @@
       ]
     }
   },
-  "unavailable_stats": {
-    "cmu74k0vjp8h7qu07ju6rjci0": {
-      "timestamp": 1796998213.713375,
-      "reason": "Sem estatisticas reconhecidas"
-    }
-  },
+  "unavailable_stats": {},
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
