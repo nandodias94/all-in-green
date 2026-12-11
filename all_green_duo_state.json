@@ -169,6 +169,7 @@
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmu74k21ep8udqu07omuk6y12_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-11_LIVE_cmu74k21tp8utqu07s3fvqzgn_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k21zp8uzqu0758qhkuro_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmwmn397h6hchod089x53rjzf_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_PRE_cmu74k0erp8afqu071v8z9s17_Mais de 1.5 golos",
@@ -789861,6 +789862,18 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 57,
       "score": "1-1",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k21tp8utqu07s3fvqzgn_REMATES_Mais de 1.5 remates enquadrados",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k21tp8utqu07s3fvqzgn",
+      "game": "Sderot - Shimshon Tel Aviv",
+      "engine": "REMATES",
+      "market": "Mais de 1.5 remates enquadrados",
+      "minute": 72,
+      "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
     }
