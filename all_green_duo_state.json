@@ -633338,7 +633338,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "RED"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzc7p7yoqu079dijkz1y_Mais de 1.5 golos",
@@ -633350,7 +633350,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzl4p81kqu074shlc1x5_Mais de 1.5 golos",
@@ -633362,7 +633362,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmwwuvsszusfrp808yju4oppg_Mais de 1.5 golos",
@@ -633374,7 +633374,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzbup7yaqu075lmggdnp_Mais de 1.5 golos",
@@ -633386,7 +633386,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzlfp81oqu07f7ixym78_Mais de 1.5 golos",
@@ -633398,7 +633398,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmwwuvssxusfpp808b0th95vq_Mais de 1.5 golos",
@@ -633410,7 +633410,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmxd3oov2be7yob07xul1t17w_1X",
@@ -633422,7 +633422,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzbwp7ycqu07jj7m6127_Mais de 1.5 golos",
@@ -633434,7 +633434,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "RED"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzc1p7yiqu07pyn93eb1_Mais de 1.5 golos",
@@ -633446,7 +633446,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmtksvvwnrd11o607tys27bib_Menos de 3.5 golos",
@@ -633458,7 +633458,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzabp7y4qu07d48c28t5_Menos de 3.5 golos",
@@ -633470,7 +633470,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jzbqp7y6qu07n8rvv6fi_Menos de 3.5 golos",
@@ -633482,7 +633482,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_PRE_cmu74jz9gp7x8qu07x49q98mb_Mais de 1.5 golos",
@@ -633494,7 +633494,7 @@
       "minute": null,
       "score": null,
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_LIVE_cmu74jviep6pxqu07guoi3rxf_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633974,7 +633974,7 @@
       "minute": 20,
       "score": "0-0",
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_LIVE_cmu74jz9yp7xsqu0741bgtisp_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633986,7 +633986,7 @@
       "minute": 21,
       "score": "0-0",
       "corners": null,
-      "result": "PENDENTE"
+      "result": "RED"
     },
     {
       "key": "2026-12-10_LIVE_cmu74jzl2p81iqu0739glnj66_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -633998,7 +633998,7 @@
       "minute": 20,
       "score": "0-0",
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     },
     {
       "key": "2026-12-10_LIVE_cmu74hcqtodxzqu07zhe0ofmb_REMATES_Mais de 1.5 remates enquadrados",
@@ -634010,7 +634010,7 @@
       "minute": 49,
       "score": "0-0",
       "corners": null,
-      "result": "PENDENTE"
+      "result": "GREEN"
     }
   ]
 }
