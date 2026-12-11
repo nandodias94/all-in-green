@@ -172,6 +172,7 @@
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmu74jznep82cqu07h67xaluk_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k00vp85xqu07dr4eff8v_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-11_LIVE_cmu74k00yp861qu074eappjjb_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k015p869qu07unap5s44_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k01wp873qu07ucms3ax6_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmu74k03sp87rqu07gvi2zd6l_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -187,6 +188,7 @@
     "2026-12-11_LIVE_cmu74k21tp8utqu07s3fvqzgn_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k21zp8uzqu0758qhkuro_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74kdsepcl8qu07m07pscph_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-11_LIVE_cmueuqg3injq5l607muagz0nb_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmv6cty6tklj9o2072ucnhfy6_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmwmn397h6hchod089x53rjzf_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_PRE_cmu74k0erp8afqu071v8z9s17_Mais de 1.5 golos",
@@ -788994,7 +788996,12 @@
       ]
     }
   },
-  "unavailable_stats": {},
+  "unavailable_stats": {
+    "cmu74k0vjp8h7qu07ju6rjci0": {
+      "timestamp": 1796999290.2260177,
+      "reason": "Sem estatisticas reconhecidas"
+    }
+  },
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -790145,6 +790152,30 @@
       "market": "Mais de 0.5 golos na 2a parte",
       "minute": 72,
       "score": "1-1",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k00yp861qu074eappjjb_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k00yp861qu074eappjjb",
+      "game": "Terengganu - Kelantan Red Warrior",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 57,
+      "score": "3-1",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmueuqg3injq5l607muagz0nb_REMATES_Mais de 0.5 remates enquadrados",
+      "date": "2026-12-11",
+      "fixture_id": "cmueuqg3injq5l607muagz0nb",
+      "game": "Awassa Kenema - Mebrat Hayl",
+      "engine": "REMATES",
+      "market": "Mais de 0.5 remates enquadrados",
+      "minute": 65,
+      "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
     }
