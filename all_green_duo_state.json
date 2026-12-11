@@ -758591,15 +758591,11 @@
   },
   "unavailable_stats": {
     "cmu74jzncp82aqu07f9thdz6l": {
-      "timestamp": 1796988293.3716998,
+      "timestamp": 1796988705.0417352,
       "reason": "Sem estatisticas reconhecidas"
     },
     "cmu74k0vnp8hbqu07ngx7xdwa": {
-      "timestamp": 1796988293.5039723,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74k0vrp8hfqu072aq817r0": {
-      "timestamp": 1796988293.9363012,
+      "timestamp": 1796988705.482376,
       "reason": "Sem estatisticas reconhecidas"
     }
   },
