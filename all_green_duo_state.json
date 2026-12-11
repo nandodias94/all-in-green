@@ -172,6 +172,7 @@
     "2026-12-11_LIVE_cmu74k015p869qu07unap5s44_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k21cp8ubqu07ypookbum_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21ep8udqu07omuk6y12_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-11_LIVE_cmu74k21kp8ujqu07p78cd5x4_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21tp8utqu07s3fvqzgn_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k21zp8uzqu0758qhkuro_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmwmn397h6hchod089x53rjzf_CANTOS_Mais de 0.5 cantos na 2a parte",
@@ -789981,6 +789982,18 @@
       "minute": 83,
       "score": "3-1",
       "corners": 6,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k21kp8ujqu07p78cd5x4_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k21kp8ujqu07p78cd5x4",
+      "game": "Ironi Nesher - Hapoel Migdal HaEmek",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 87,
+      "score": "3-1",
+      "corners": 9,
       "result": "PENDENTE"
     }
   ]
