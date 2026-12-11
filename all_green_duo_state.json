@@ -177,6 +177,7 @@
     "2026-12-11_LIVE_cmu74k21ap8u9qu07qf5m38nw_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21cp8ubqu07ypookbum_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21ep8udqu07omuk6y12_GOLOS_Mais de 0.5 golos na 2a parte",
+    "2026-12-11_LIVE_cmu74k21gp8ufqu0780353y1c_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21gp8ufqu0780353y1c_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k21kp8ujqu07p78cd5x4_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21tp8utqu07s3fvqzgn_REMATES_Mais de 1.5 remates enquadrados",
@@ -790068,6 +790069,18 @@
       "minute": 60,
       "score": "1-1",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k21gp8ufqu0780353y1c_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k21gp8ufqu0780353y1c",
+      "game": "Hapoel Umm al-Fahm - Maccabi Neve Sha'anan",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 83,
+      "score": "2-0",
+      "corners": 6,
       "result": "PENDENTE"
     }
   ]
