@@ -171,6 +171,7 @@
     "2026-12-11_LIVE_cmu74jznep82cqu07h67xaluk_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k015p869qu07unap5s44_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmu74k01wp873qu07ucms3ax6_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-11_LIVE_cmu74k21ap8u9qu07qf5m38nw_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21cp8ubqu07ypookbum_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_LIVE_cmu74k21ep8udqu07omuk6y12_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_LIVE_cmu74k21gp8ufqu0780353y1c_GOLOS_Mais de 0.5 golos na 2a parte",
@@ -788999,6 +789000,18 @@
     "cmv6gvyzxvtoro208ujhtolsk": {
       "timestamp": 1796992268.3134003,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmu74k0vrp8hfqu072aq817r0": {
+      "timestamp": 1796992285.4086885,
+      "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmu74k0vnp8hbqu07ngx7xdwa": {
+      "timestamp": 1796992285.5454254,
+      "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmu74jzncp82aqu07f9thdz6l": {
+      "timestamp": 1796992286.3412697,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -790020,6 +790033,18 @@
       "minute": 54,
       "score": "2-0",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k21ap8u9qu07qf5m38nw_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k21ap8u9qu07qf5m38nw",
+      "game": "Hapoel Beit She'an - Ihud Bnei Jat",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 85,
+      "score": "2-2",
+      "corners": 5,
       "result": "PENDENTE"
     }
   ]
