@@ -167,6 +167,7 @@
     "2026-12-10_PRE_cmwwuvsszusfrp808yju4oppg_Mais de 1.5 golos",
     "2026-12-10_PRE_cmxd3oov2be7yob07xul1t17w_1X",
     "2026-12-11_LIVE_cmu74jznap828qu077rivi58d_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-11_LIVE_cmu74k21zp8uzqu0758qhkuro_GOLOS_Mais de 0.5 golos na 2a parte",
     "2026-12-11_PRE_cmu74k0hpp8c5qu07kllvtspk_X2",
     "2026-12-11_PRE_cmu74k0htp8c9qu07y39msbma_Mais de 1.5 golos",
     "2026-12-11_PRE_cmu74k5z9pa70qu078jb8av1x_Mais de 1.5 golos",
@@ -702574,6 +702575,18 @@
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 38,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmu74k21zp8uzqu0758qhkuro_GOLOS_Mais de 0.5 golos na 2a parte",
+      "date": "2026-12-11",
+      "fixture_id": "cmu74k21zp8uzqu0758qhkuro",
+      "game": "Dimona - Holon Yermiyahu",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 2a parte",
+      "minute": 50,
+      "score": "0-1",
       "corners": null,
       "result": "PENDENTE"
     }
