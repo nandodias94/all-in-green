@@ -190,6 +190,7 @@
     "2026-12-11_LIVE_cmu74kdsepcl8qu07m07pscph_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-11_LIVE_cmueuqg3injq5l607muagz0nb_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-11_LIVE_cmv6cty6tklj9o2072ucnhfy6_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-11_LIVE_cmv6cty6tklj9o2072ucnhfy6_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-11_LIVE_cmwmn397h6hchod089x53rjzf_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-11_PRE_cmu74k0erp8afqu071v8z9s17_Mais de 1.5 golos",
     "2026-12-11_PRE_cmu74k0hjp8bzqu07k00iy92t_Mais de 1.5 golos",
@@ -790170,6 +790171,18 @@
       "engine": "REMATES",
       "market": "Mais de 0.5 remates enquadrados",
       "minute": 65,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-11_LIVE_cmv6cty6tklj9o2072ucnhfy6_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-11",
+      "fixture_id": "cmv6cty6tklj9o2072ucnhfy6",
+      "game": "Arda Kardzhali - Hebar 1918",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 45,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
