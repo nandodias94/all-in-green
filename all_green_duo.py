@@ -3,7 +3,7 @@
 Uso:
   python bot_conversao.py            -> analisa os jogos de hoje ainda por comecar
   python bot_conversao.py btts       -> entradas de hoje so num mercado
-                                        (casa, empate, fora, btts, over15)
+                                        (btts, over15)
   (sem argumento, no terminal, pergunta o mercado; no GitHub usa a variavel MERCADO)
   python bot_conversao.py --testar   -> mede o acerto do metodo em jogos passados
 
@@ -19,7 +19,7 @@ from zoneinfo import ZoneInfo
 LIGAS = {"P1": "Portugal", "E0": "Inglaterra", "SP1": "Espanha",
          "I1": "Italia", "D1": "Alemanha", "F1": "Franca"}
 N_JOGOS = 10          # ultimos jogos de cada equipa
-MINIMO = float(os.getenv("MIN_SIGNAL_PROBABILITY") or 55)  # filtro dos sinais (%)
+MINIMO = float(os.getenv("MIN_SIGNAL_PROBABILITY") or 55)  # usado apenas no --testar (%)
 BASE = "https://www.football-data.co.uk"
 
 
@@ -107,16 +107,10 @@ def mercados(c, f):
 
 
 def relatorio(liga, casa, fora, hora, c, f):
-    """Devolve a mensagem, ou None se nenhum mercado passar o filtro."""
-    todos = mercados(c, f)[3:]  # so "ambas marcam" e "mais de 1.5 golos"
-    sinais = [f"{nome} {p:.0f}%" for nome, p in todos if p >= MINIMO]
-    if not sinais:
-        return None
     linhas = [f"{LIGAS[liga]} | {hora or 'hora por confirmar'}", f"{casa} vs {fora}",
               f"Conversao: {casa} {c['conv']:.0f}% ({nivel(c['conv'])}), "
-              f"{fora} {f['conv']:.0f}% ({nivel(f['conv'])})", ""]
-    linhas += [f"{nome}: {p:.0f}%" for nome, p in todos]
-    linhas += ["", f"SINAIS (>= {MINIMO:.0f}%): " + " | ".join(sinais)]
+              f"{fora} {f['conv']:.0f}% ({nivel(f['conv'])})"]
+    linhas += [f"{nome}: {p:.0f}%" for nome, p in mercados(c, f)[3:]]  # ambas marcam, +1.5
     return "\n".join(linhas)
 
 
@@ -183,14 +177,14 @@ def guardar_estado(estado):
         print(f"Aviso: estado nao guardado no GitHub ({e})")
 
 
-CHAVES = {"casa": 0, "empate": 1, "fora": 2, "btts": 3, "over15": 4}
+CHAVES = {"btts": 3, "over15": 4}
 
 
 def escolher_mercado():
     args = [a.lower() for a in sys.argv[1:]]
     escolha = args[0] if args else env("MERCADO").lower()
     if not escolha and sys.stdin.isatty():
-        escolha = input("Mercado (casa, empate, fora, btts, over15; Enter = btts + over15): ").strip().lower()
+        escolha = input("Mercado (btts, over15; Enter = os dois): ").strip().lower()
     if escolha in ("", "todos"):
         return None
     if escolha not in CHAVES:
@@ -222,10 +216,9 @@ def entradas(indice):
     nome = nomes[indice]
     for liga, casa, fora, hora, c, f in jogos_de_hoje():
         prob = mercados(c, f)[indice][1]
-        if prob >= MINIMO:
-            lista.append((prob, f"{hora} {casa} vs {fora} ({LIGAS[liga]}): {prob:.0f}%"))
+        lista.append((prob, f"{hora} {casa} vs {fora} ({LIGAS[liga]}): {prob:.0f}%"))
     linhas = [t for _, t in sorted(lista, reverse=True)][:30]
-    corpo = "\n".join(linhas) or f"Sem entradas hoje com {MINIMO:.0f}% ou mais."
+    corpo = "\n".join(linhas) or "Sem jogos por comecar hoje."
     texto = f"Entradas de hoje: {nome}\n\n{corpo}"
     if env("TELEGRAM_BOT_TOKEN") and destinos():
         enviar(texto)
@@ -243,15 +236,14 @@ def analisar():
         chave = f"{hoje}:{liga}:{casa}-{fora}"
         if chave in estado:
             continue
-        mensagem = relatorio(liga, casa, fora, hora, c, f)
-        if mensagem and enviar(mensagem):
+        if enviar(relatorio(liga, casa, fora, hora, c, f)):
             estado[chave] = str(hoje)
             total += 1
     guardar_estado(dict(list(estado.items())[-1000:]))
     print(f"Jogos analisados: {vistos} | enviados: {total}")
     if not total:
         enviar(f"Bot a funcionar. Jogos de hoje por comecar: {vistos}. "
-               f"Nenhum sinal novo com {MINIMO:.0f}% ou mais.")
+               f"Nenhum jogo novo para enviar.")
 
 
 def testar():
