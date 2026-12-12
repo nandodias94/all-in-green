@@ -237,8 +237,9 @@ def analisar():
     if not env("TELEGRAM_BOT_TOKEN") or not destinos():
         sys.exit("Faltam TELEGRAM_BOT_TOKEN e um TELEGRAM_CHAT_ID.")
     hoje = datetime.now(ZoneInfo("Europe/Lisbon")).date()
-    estado, total = ler_estado(), 0
+    estado, total, vistos = ler_estado(), 0, 0
     for liga, casa, fora, hora, c, f in jogos_de_hoje():
+        vistos += 1
         chave = f"{hoje}:{liga}:{casa}-{fora}"
         if chave in estado:
             continue
@@ -247,7 +248,10 @@ def analisar():
             estado[chave] = str(hoje)
             total += 1
     guardar_estado(dict(list(estado.items())[-1000:]))
-    print(f"Jogos enviados: {total}")
+    print(f"Jogos analisados: {vistos} | enviados: {total}")
+    if not total:
+        enviar(f"Bot a funcionar. Jogos de hoje por comecar: {vistos}. "
+               f"Nenhum sinal novo com {MINIMO:.0f}% ou mais.")
 
 
 def testar():
