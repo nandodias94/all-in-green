@@ -210,6 +210,7 @@
     "2026-12-11_PRE_cmwmn397l6hcjod087n6880ky_1X",
     "2026-12-11_PRE_cmwmn397n6hclod08ekw6fjei_Mais de 1.5 golos",
     "2026-12-12_LIVE_cmu74k0t3p8g1qu073lubsc7l_GOLOS_Mais de 0.5 golos no jogo",
+    "2026-12-12_LIVE_cmu74k0tap8g9qu07mukspbts_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-12_LIVE_cmu74k0tpp8gpqu070t0fr22m_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_PRE_cmu74k5w3pa5squ07j6207cmz_Mais de 1.5 golos",
@@ -964015,6 +964016,18 @@
       "minute": 22,
       "score": "0-0",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k0tap8g9qu07mukspbts_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k0tap8g9qu07mukspbts",
+      "game": "Melbourne Victory - Newcastle Jets FC",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 86,
+      "score": "2-1",
+      "corners": 10,
       "result": "PENDENTE"
     }
   ]
