@@ -1,7 +1,7 @@
 """Bot de analise: taxa de conversao e probabilidades (sem odds).
 
 Uso:
-  python bot_conversao.py            -> analisa os proximos jogos
+  python bot_conversao.py            -> analisa os jogos de hoje ainda por comecar
   python bot_conversao.py --testar   -> mede o acerto do metodo em jogos passados
 
 Telegram: TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID_NANDO / TELEGRAM_CHAT_ID_CHAT /
@@ -10,12 +10,13 @@ Estado (evita repetidos): STATE_FILE; no GitHub tambem GITHUB_TOKEN, GITHUB_REPO
 Dados: football-data.co.uk (gratuito, sem key).
 """
 import base64, csv, io, json, os, sys, urllib.error, urllib.parse, urllib.request
-from datetime import date, datetime, timedelta
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 
 LIGAS = {"P1": "Portugal", "E0": "Inglaterra", "SP1": "Espanha",
          "I1": "Italia", "D1": "Alemanha", "F1": "Franca"}
 N_JOGOS = 10          # ultimos jogos de cada equipa
-DIAS = 7              # analisar jogos dos proximos N dias
+MINIMO = float(os.getenv("MIN_SIGNAL_PROBABILITY") or 55)  # filtro dos sinais (%)
 BASE = "https://www.football-data.co.uk"
 
 
@@ -68,17 +69,21 @@ def forma(jogos, equipa, antes_de):
     ult = [j for j in jogos if j["data"] < antes_de and equipa in (j["casa"], j["fora"])][-N_JOGOS:]
     if len(ult) < N_JOGOS:
         return None
-    v = e = d = golos = remates = 0
+    v = e = d = golos = remates = marca = sofre = mais15 = 0
     for j in ult:
         em_casa = j["casa"] == equipa
         marcados, sofridos = (j["gc"], j["gf"]) if em_casa else (j["gf"], j["gc"])
         golos += marcados
+        marca += marcados > 0
+        sofre += sofridos > 0
+        mais15 += marcados + sofridos >= 2
         remates += j["rc"] if em_casa else j["rf"]
         v += marcados > sofridos
         e += marcados == sofridos
         d += marcados < sofridos
     n = len(ult)
     return {"v": 100 * v / n, "e": 100 * e / n, "d": 100 * d / n,
+            "marca": marca / n, "sofre": sofre / n, "mais15": 100 * mais15 / n,
             "conv": 100 * golos / remates if remates else 0}
 
 
@@ -91,12 +96,25 @@ def probabilidades(c, f):
     return (c["v"] + f["d"]) / 2, (c["e"] + f["e"]) / 2, (f["v"] + c["d"]) / 2
 
 
-def relatorio(liga, casa, fora, data, c, f):
+def mercados(c, f):
     p1, px, p2 = probabilidades(c, f)
-    return (f"{LIGAS[liga]} | {data:%d/%m}\n{casa} vs {fora}\n"
-            f"Conversao: {casa} {c['conv']:.0f}% ({nivel(c['conv'])}), "
-            f"{fora} {f['conv']:.0f}% ({nivel(f['conv'])})\n"
-            f"Casa {p1:.0f}% | Empate {px:.0f}% | Fora {p2:.0f}%")
+    ambas = 100 * ((c["marca"] + f["sofre"]) / 2) * ((f["marca"] + c["sofre"]) / 2)
+    return [("Vitoria casa", p1), ("Empate", px), ("Vitoria fora", p2),
+            ("Ambas marcam", ambas), ("Mais de 1.5 golos", (c["mais15"] + f["mais15"]) / 2)]
+
+
+def relatorio(liga, casa, fora, hora, c, f):
+    """Devolve a mensagem, ou None se nenhum mercado passar o filtro."""
+    todos = mercados(c, f)
+    sinais = [f"{nome} {p:.0f}%" for nome, p in todos if p >= MINIMO]
+    if not sinais:
+        return None
+    linhas = [f"{LIGAS[liga]} | {hora or 'hora por confirmar'}", f"{casa} vs {fora}",
+              f"Conversao: {casa} {c['conv']:.0f}% ({nivel(c['conv'])}), "
+              f"{fora} {f['conv']:.0f}% ({nivel(f['conv'])})", ""]
+    linhas += [f"{nome}: {p:.0f}%" for nome, p in todos]
+    linhas += ["", f"SINAIS (>= {MINIMO:.0f}%): " + " | ".join(sinais)]
+    return "\n".join(linhas)
 
 
 def env(nome):
@@ -166,11 +184,13 @@ def analisar():
     if not env("TELEGRAM_BOT_TOKEN") or not destinos():
         sys.exit("Faltam TELEGRAM_BOT_TOKEN e um TELEGRAM_CHAT_ID.")
     proximos = descarregar(f"{BASE}/fixtures.csv")
-    hoje = date.today()
+    agora = datetime.now(ZoneInfo("Europe/Lisbon"))
+    hoje = agora.date()
     cache, estado, total = {}, ler_estado(), 0
     for p in proximos:
         liga, data = p.get("Div"), ler_data(p.get("Date"))
-        if liga not in LIGAS or not data or not hoje <= data <= hoje + timedelta(days=DIAS):
+        hora = (p.get("Time") or "").strip()  # hora do Reino Unido = hora de Portugal
+        if liga not in LIGAS or data != hoje or (hora and hora <= f"{agora:%H:%M}"):
             continue
         casa, fora = p["HomeTeam"], p["AwayTeam"]
         chave = f"{data}:{liga}:{casa}-{fora}"
@@ -179,7 +199,10 @@ def analisar():
         if liga not in cache:
             cache[liga] = carregar_liga(liga)
         c, f = forma(cache[liga], casa, data), forma(cache[liga], fora, data)
-        if c and f and enviar(relatorio(liga, casa, fora, data, c, f)):
+        if not (c and f):
+            continue
+        mensagem = relatorio(liga, casa, fora, hora, c, f)
+        if mensagem and enviar(mensagem):
             estado[chave] = str(hoje)
             total += 1
     guardar_estado(dict(list(estado.items())[-1000:]))
