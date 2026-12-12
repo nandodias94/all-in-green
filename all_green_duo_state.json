@@ -224,6 +224,7 @@
     "2026-12-12_LIVE_cmu74kde3pch4qu079azo1e59_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74kde3pch4qu079azo1e59_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_LIVE_cmu74keaxpcqzqu07v5v4cmcd_REMATES_Mais de 0.5 remates enquadrados",
+    "2026-12-12_LIVE_cmx6uy5xklzlhoy06r1ole0vr_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_PRE_cmu74k5w3pa5squ07j6207cmz_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5wfpa62qu07ab5axhdo_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5z6pa6yqu07g4k4c5ut_Mais de 1.5 golos",
@@ -962562,6 +962563,10 @@
     "cmu74k1aap8m8qu07rulqg5ac": {
       "timestamp": 1797078430.3804817,
       "reason": "Sem estatisticas reconhecidas"
+    },
+    "cmu74k1a5p8m2qu077ws2h5uz": {
+      "timestamp": 1797078450.0736008,
+      "reason": "Sem estatisticas reconhecidas"
     }
   },
   "signals": [
@@ -964133,6 +964138,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 27,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmx6uy5xklzlhoy06r1ole0vr_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-12",
+      "fixture_id": "cmx6uy5xklzlhoy06r1ole0vr",
+      "game": "Ballkani - Llapi",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 26,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
