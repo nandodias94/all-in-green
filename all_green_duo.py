@@ -2,6 +2,9 @@
 
 Uso:
   python bot_conversao.py            -> analisa os jogos de hoje ainda por comecar
+  python bot_conversao.py btts       -> entradas de hoje so num mercado
+                                        (casa, empate, fora, btts, over15)
+  (sem argumento, no terminal, pergunta o mercado; no GitHub usa a variavel MERCADO)
   python bot_conversao.py --testar   -> mede o acerto do metodo em jogos passados
 
 Telegram: TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID_NANDO / TELEGRAM_CHAT_ID_CHAT /
@@ -180,26 +183,64 @@ def guardar_estado(estado):
         print(f"Aviso: estado nao guardado no GitHub ({e})")
 
 
-def analisar():
-    if not env("TELEGRAM_BOT_TOKEN") or not destinos():
-        sys.exit("Faltam TELEGRAM_BOT_TOKEN e um TELEGRAM_CHAT_ID.")
-    proximos = descarregar(f"{BASE}/fixtures.csv")
+CHAVES = {"casa": 0, "empate": 1, "fora": 2, "btts": 3, "over15": 4}
+
+
+def escolher_mercado():
+    args = [a.lower() for a in sys.argv[1:]]
+    escolha = args[0] if args else env("MERCADO").lower()
+    if not escolha and sys.stdin.isatty():
+        escolha = input("Mercado (casa, empate, fora, btts, over15; Enter = todos): ").strip().lower()
+    if escolha in ("", "todos"):
+        return None
+    if escolha not in CHAVES:
+        sys.exit(f"Mercado desconhecido: {escolha}. Usa: {', '.join(CHAVES)} ou todos.")
+    return CHAVES[escolha]
+
+
+def jogos_de_hoje():
+    """Jogos de hoje ainda por comecar, com a forma das duas equipas."""
     agora = datetime.now(ZoneInfo("Europe/Lisbon"))
-    hoje = agora.date()
-    cache, estado, total = {}, ler_estado(), 0
-    for p in proximos:
+    cache = {}
+    for p in descarregar(f"{BASE}/fixtures.csv"):
         liga, data = p.get("Div"), ler_data(p.get("Date"))
         hora = (p.get("Time") or "").strip()  # hora do Reino Unido = hora de Portugal
-        if liga not in LIGAS or data != hoje or (hora and hora <= f"{agora:%H:%M}"):
-            continue
-        casa, fora = p["HomeTeam"], p["AwayTeam"]
-        chave = f"{data}:{liga}:{casa}-{fora}"
-        if chave in estado:
+        if liga not in LIGAS or data != agora.date() or (hora and hora <= f"{agora:%H:%M}"):
             continue
         if liga not in cache:
             cache[liga] = carregar_liga(liga)
+        casa, fora = p["HomeTeam"], p["AwayTeam"]
         c, f = forma(cache[liga], casa, data), forma(cache[liga], fora, data)
-        if not (c and f):
+        if c and f:
+            yield liga, casa, fora, hora, c, f
+
+
+def entradas(indice):
+    """Uma unica mensagem com as entradas de hoje num mercado."""
+    lista = []
+    nomes = ["Vitoria casa", "Empate", "Vitoria fora", "Ambas marcam", "Mais de 1.5 golos"]
+    nome = nomes[indice]
+    for liga, casa, fora, hora, c, f in jogos_de_hoje():
+        prob = mercados(c, f)[indice][1]
+        if prob >= MINIMO:
+            lista.append((prob, f"{hora} {casa} vs {fora} ({LIGAS[liga]}): {prob:.0f}%"))
+    linhas = [t for _, t in sorted(lista, reverse=True)][:30]
+    corpo = "\n".join(linhas) or f"Sem entradas hoje com {MINIMO:.0f}% ou mais."
+    texto = f"Entradas de hoje: {nome}\n\n{corpo}"
+    if env("TELEGRAM_BOT_TOKEN") and destinos():
+        enviar(texto)
+    else:
+        print(texto)
+
+
+def analisar():
+    if not env("TELEGRAM_BOT_TOKEN") or not destinos():
+        sys.exit("Faltam TELEGRAM_BOT_TOKEN e um TELEGRAM_CHAT_ID.")
+    hoje = datetime.now(ZoneInfo("Europe/Lisbon")).date()
+    estado, total = ler_estado(), 0
+    for liga, casa, fora, hora, c, f in jogos_de_hoje():
+        chave = f"{hoje}:{liga}:{casa}-{fora}"
+        if chave in estado:
             continue
         mensagem = relatorio(liga, casa, fora, hora, c, f)
         if mensagem and enviar(mensagem):
@@ -244,4 +285,8 @@ def testar():
 
 
 if __name__ == "__main__":
-    testar() if "--testar" in sys.argv else analisar()
+    if "--testar" in sys.argv:
+        testar()
+    else:
+        mercado = escolher_mercado()
+        analisar() if mercado is None else entradas(mercado)
