@@ -217,6 +217,7 @@
     "2026-12-12_LIVE_cmu74k0tpp8gpqu070t0fr22m_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-12_LIVE_cmu74k16xp8k0qu070qa8fley_REMATES_Mais de 1.5 remates enquadrados",
     "2026-12-12_LIVE_cmu74k2wyp939qu072yz5adt8_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74keaxpcqzqu07v5v4cmcd_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-12_PRE_cmu74k5w3pa5squ07j6207cmz_Mais de 1.5 golos",
@@ -962546,36 +962547,8 @@
     }
   },
   "unavailable_stats": {
-    "cmu74k0vyp8hnqu07ip7ijbj3": {
-      "timestamp": 1797072298.6763256,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmuhpmoeg86kwnq079k6ns8fu": {
-      "timestamp": 1797072298.8228533,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74k0wbp8hzqu07uqhzwb57": {
-      "timestamp": 1797072298.9609942,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74k0w6p8hvqu07p38ifuut": {
-      "timestamp": 1797072299.099291,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74k0w9p8hxqu07wgn4f65u": {
-      "timestamp": 1797072309.3698747,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74k0w2p8hrqu07dlghv5uh": {
-      "timestamp": 1797072309.7855926,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmu74k19pp8lmqu0707re0mle": {
-      "timestamp": 1797072309.9113162,
-      "reason": "Sem estatisticas reconhecidas"
-    },
-    "cmxh1494icxeqs1075p7lmbgn": {
-      "timestamp": 1797072310.0479887,
+    "cmu74keb5pcr5qu07asmdghr9": {
+      "timestamp": 1797075238.1938398,
       "reason": "Sem estatisticas reconhecidas"
     }
   },
@@ -964089,6 +964062,18 @@
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 17,
       "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k16xp8k0qu070qa8fley_REMATES_Mais de 1.5 remates enquadrados",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k16xp8k0qu070qa8fley",
+      "game": "Phnom Penh Crown FC - Visakha",
+      "engine": "REMATES",
+      "market": "Mais de 1.5 remates enquadrados",
+      "minute": 33,
+      "score": "0-1",
       "corners": null,
       "result": "PENDENTE"
     }
