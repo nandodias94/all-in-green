@@ -211,6 +211,7 @@ def analisar():
 
 def testar():
     total = certos = casa_ganha = 0
+    stats = {}  # mercado -> [sinais, sinais certos, vezes que aconteceu]
     for liga in LIGAS:
         jogos = carregar_liga(liga)
         for j in jogos:
@@ -222,10 +223,22 @@ def testar():
             total += 1
             certos += p.index(max(p)) == real
             casa_ganha += real == 0
+            aconteceu = [real == 0, real == 1, real == 2,
+                         j["gc"] > 0 and j["gf"] > 0, j["gc"] + j["gf"] >= 2]
+            for (nome, prob), sim in zip(mercados(c, f), aconteceu):
+                t = stats.setdefault(nome, [0, 0, 0])
+                t[2] += sim
+                if prob >= MINIMO:
+                    t[0] += 1
+                    t[1] += sim
     if total:
         print(f"Jogos testados: {total}")
         print(f"Acerto do metodo: {100 * certos / total:.1f}%")
         print(f"Apostar sempre na equipa da casa: {100 * casa_ganha / total:.1f}%")
+        print(f"\nSinais >= {MINIMO:.0f}% por mercado (acerto do sinal | frequencia em todos os jogos):")
+        for nome, (sinais, certo, geral) in stats.items():
+            acerto = f"{100 * certo / sinais:.1f}%" if sinais else "-"
+            print(f"{nome}: {sinais} sinais, {acerto} | {100 * geral / total:.1f}%")
     else:
         print("Sem dados suficientes para testar.")
 
