@@ -108,7 +108,7 @@ def mercados(c, f):
 
 def relatorio(liga, casa, fora, hora, c, f):
     """Devolve a mensagem, ou None se nenhum mercado passar o filtro."""
-    todos = mercados(c, f)
+    todos = mercados(c, f)[3:]  # so "ambas marcam" e "mais de 1.5 golos"
     sinais = [f"{nome} {p:.0f}%" for nome, p in todos if p >= MINIMO]
     if not sinais:
         return None
@@ -190,7 +190,7 @@ def escolher_mercado():
     args = [a.lower() for a in sys.argv[1:]]
     escolha = args[0] if args else env("MERCADO").lower()
     if not escolha and sys.stdin.isatty():
-        escolha = input("Mercado (casa, empate, fora, btts, over15; Enter = todos): ").strip().lower()
+        escolha = input("Mercado (casa, empate, fora, btts, over15; Enter = btts + over15): ").strip().lower()
     if escolha in ("", "todos"):
         return None
     if escolha not in CHAVES:
