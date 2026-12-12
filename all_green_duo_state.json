@@ -218,6 +218,7 @@
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k16xp8k0qu070qa8fley_REMATES_Mais de 1.5 remates enquadrados",
+    "2026-12-12_LIVE_cmu74k19rp8loqu07ysek53cf_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k2t9p91lqu07btwbc25j_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k2wyp939qu072yz5adt8_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74kde3pch4qu079azo1e59_GOLOS_Mais de 0.5 golos na 1a parte",
@@ -964120,6 +964121,18 @@
       "engine": "GOLOS",
       "market": "Mais de 0.5 golos na 1a parte",
       "minute": 22,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k19rp8loqu07ysek53cf_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k19rp8loqu07ysek53cf",
+      "game": "Port - Ratchaburi",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 27,
       "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
