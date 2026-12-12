@@ -209,6 +209,7 @@
     "2026-12-11_PRE_cmwlfds1xlg6iod083t1x7gt8_Mais de 1.5 golos",
     "2026-12-11_PRE_cmwmn397l6hcjod087n6880ky_1X",
     "2026-12-11_PRE_cmwmn397n6hclod08ekw6fjei_Mais de 1.5 golos",
+    "2026-12-12_LIVE_cmu74k01np86tqu07u6u00okg_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k0t3p8g1qu073lubsc7l_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_LIVE_cmu74k0tap8g9qu07mukspbts_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-12_LIVE_cmu74k0top8gnqu07haod20nb_CANTOS_Mais de 0.5 cantos na 2a parte",
@@ -217,6 +218,7 @@
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k2wyp939qu072yz5adt8_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-12_LIVE_cmu74keaxpcqzqu07v5v4cmcd_REMATES_Mais de 0.5 remates enquadrados",
     "2026-12-12_PRE_cmu74k5w3pa5squ07j6207cmz_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5wfpa62qu07ab5axhdo_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5z6pa6yqu07g4k4c5ut_Mais de 1.5 golos",
@@ -964064,6 +964066,30 @@
       "minute": 87,
       "score": "1-2",
       "corners": 7,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74keaxpcqzqu07v5v4cmcd_REMATES_Mais de 0.5 remates enquadrados",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74keaxpcqzqu07v5v4cmcd",
+      "game": "Sivasspor - Fatih Karagümrük",
+      "engine": "REMATES",
+      "market": "Mais de 0.5 remates enquadrados",
+      "minute": 17,
+      "score": "0-0",
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k01np86tqu07u6u00okg_GOLOS_Mais de 0.5 golos na 1a parte",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k01np86tqu07u6u00okg",
+      "game": "Sardarapat - Shirak",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos na 1a parte",
+      "minute": 17,
+      "score": "0-0",
+      "corners": null,
       "result": "PENDENTE"
     }
   ]
