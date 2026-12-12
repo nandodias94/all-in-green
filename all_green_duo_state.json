@@ -209,6 +209,7 @@
     "2026-12-11_PRE_cmwlfds1xlg6iod083t1x7gt8_Mais de 1.5 golos",
     "2026-12-11_PRE_cmwmn397l6hcjod087n6880ky_1X",
     "2026-12-11_PRE_cmwmn397n6hclod08ekw6fjei_Mais de 1.5 golos",
+    "2026-12-12_LIVE_cmu74k0t3p8g1qu073lubsc7l_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_PRE_cmu74k5w3pa5squ07j6207cmz_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5wfpa62qu07ab5axhdo_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5z6pa6yqu07g4k4c5ut_Mais de 1.5 golos",
@@ -875360,7 +875361,12 @@
       ]
     }
   },
-  "unavailable_stats": {},
+  "unavailable_stats": {
+    "cmu74k0t9p8g7qu07zasiuxep": {
+      "timestamp": 1797068422.4530804,
+      "reason": "Sem estatisticas reconhecidas"
+    }
+  },
   "signals": [
     {
       "key": "2026-12-10_LIVE_cmv6c508bgq36o20784q2ykqx_GOLOS_Mais de 0.5 golos no jogo",
@@ -876691,6 +876697,18 @@
       "market": "Mais de 1.5 golos",
       "minute": null,
       "score": null,
+      "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k0t3p8g1qu073lubsc7l_GOLOS_Mais de 0.5 golos no jogo",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k0t3p8g1qu073lubsc7l",
+      "game": "Madura United - Adhyaksa",
+      "engine": "GOLOS",
+      "market": "Mais de 0.5 golos no jogo",
+      "minute": 52,
+      "score": "0-0",
       "corners": null,
       "result": "PENDENTE"
     }
