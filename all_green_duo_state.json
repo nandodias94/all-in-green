@@ -211,6 +211,7 @@
     "2026-12-11_PRE_cmwmn397n6hclod08ekw6fjei_Mais de 1.5 golos",
     "2026-12-12_LIVE_cmu74k0t3p8g1qu073lubsc7l_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_LIVE_cmu74k0tap8g9qu07mukspbts_CANTOS_Mais de 0.5 cantos na 2a parte",
+    "2026-12-12_LIVE_cmu74k0top8gnqu07haod20nb_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-12_LIVE_cmu74k0tpp8gpqu070t0fr22m_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_LIVE_cmu74k0tpp8gpqu070t0fr22m_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_CANTOS_Mais de 0.5 cantos na 1a parte",
@@ -964051,6 +964052,18 @@
       "minute": 43,
       "score": "0-0",
       "corners": null,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k0top8gnqu07haod20nb_CANTOS_Mais de 0.5 cantos na 2a parte",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k0top8gnqu07haod20nb",
+      "game": "Metaloglobus - CF Gloria Bistriţa",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 2a parte",
+      "minute": 87,
+      "score": "1-2",
+      "corners": 7,
       "result": "PENDENTE"
     }
   ]
