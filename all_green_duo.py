@@ -1,26 +1,25 @@
-"""Bot de analise: taxa de conversao e probabilidades (sem odds).
+"""Bot de golos: +1.5, +2.5 e ambas marcam nos jogos de hoje.
 
-Uso:
-  python bot_conversao.py            -> analisa os jogos de hoje ainda por comecar
-  python bot_conversao.py btts       -> entradas de hoje so num mercado
-                                        (btts, over15)
-  (sem argumento, no terminal, pergunta o mercado; no GitHub usa a variavel MERCADO)
-  python bot_conversao.py --testar   -> mede o acerto do metodo em jogos passados
+  python bot_golos.py            -> jogos de hoje ainda por comecar
+  python bot_golos.py --testar   -> mede o modelo em jogos passados
 
-Telegram: TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID_NANDO / TELEGRAM_CHAT_ID_CHAT /
-TELEGRAM_CHAT_ID (opcional: TELEGRAM_CHAT_ID_EXTRA, separados por virgulas).
-Estado (evita repetidos): STATE_FILE; no GitHub tambem GITHUB_TOKEN, GITHUB_REPOSITORY, GITHUB_BRANCH.
-Dados: football-data.co.uk (gratuito, sem key).
+Modelo: forca de ataque e defesa (casa e fora separados) face a media da liga,
+jogos recentes pesam mais, golos esperados -> probabilidades (Poisson).
+Dados: football-data.co.uk (gratuito, sem chave).
+Telegram: TELEGRAM_BOT_TOKEN e TELEGRAM_CHAT_ID_NANDO / _CHAT / TELEGRAM_CHAT_ID
+(opcional: TELEGRAM_CHAT_ID_EXTRA). Sem estas variaveis so mostra no ecra.
 """
-import base64, csv, io, json, os, sys, urllib.error, urllib.parse, urllib.request
+import csv, io, math, os, sys, urllib.parse, urllib.request
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
 LIGAS = {"P1": "Portugal", "E0": "Inglaterra", "SP1": "Espanha",
          "I1": "Italia", "D1": "Alemanha", "F1": "Franca"}
-N_JOGOS = 10          # ultimos jogos de cada equipa
-MINIMO = float(os.getenv("MIN_SIGNAL_PROBABILITY") or 55)  # usado apenas no --testar (%)
 BASE = "https://www.football-data.co.uk"
+MEIA_VIDA = 180   # dias ate um jogo passar a valer metade
+PRUDENCIA = 10    # puxa equipas com poucos jogos para a media
+MIN_JOGOS = 5     # jogos em casa (ou fora) necessarios
+MERCADOS = ["+1.5 golos", "+2.5 golos", "Ambas marcam"]
 
 
 def descarregar(url):
@@ -43,246 +42,146 @@ def ler_data(s):
     return None
 
 
-def epocas():
+def carregar_liga(liga):
     hoje = date.today()
     ano = hoje.year if hoje.month >= 7 else hoje.year - 1
-    return [f"{a % 100:02d}{(a + 1) % 100:02d}" for a in (ano - 1, ano)]
-
-
-def carregar_liga(liga):
     jogos = []
-    for ep in epocas():
+    for a in (ano - 1, ano):
         try:
-            linhas = descarregar(f"{BASE}/mmz4281/{ep}/{liga}.csv")
-        except Exception as e:
-            print(f"Aviso: {liga} {ep} indisponivel ({e})")
+            linhas = descarregar(f"{BASE}/mmz4281/{a % 100:02d}{(a + 1) % 100:02d}/{liga}.csv")
+        except OSError as e:
+            print(f"Aviso: dados de {LIGAS[liga]} indisponiveis ({e})")
             continue
         for l in linhas:
             try:
-                jogos.append({
-                    "data": ler_data(l["Date"]), "casa": l["HomeTeam"], "fora": l["AwayTeam"],
-                    "gc": int(l["FTHG"]), "gf": int(l["FTAG"]),
-                    "rc": int(l["HST"]), "rf": int(l["AST"])})
+                d = ler_data(l["Date"])
+                if d:
+                    jogos.append((d, l["HomeTeam"], l["AwayTeam"], int(l["FTHG"]), int(l["FTAG"])))
             except (KeyError, ValueError, TypeError):
-                continue  # linha sem dados completos
-    return sorted((j for j in jogos if j["data"]), key=lambda j: j["data"])
+                continue
+    return sorted(jogos)
 
 
-def forma(jogos, equipa, antes_de):
-    ult = [j for j in jogos if j["data"] < antes_de and equipa in (j["casa"], j["fora"])][-N_JOGOS:]
-    if len(ult) < N_JOGOS:
+def golos_esperados(jogos, casa, fora, dia):
+    """Devolve (golos esperados casa, golos esperados fora) ou None."""
+    total = golos_c = golos_f = 0.0
+    c = [0.0, 0.0, 0.0, 0]  # peso, marcados, sofridos, numero (equipa da casa, em casa)
+    f = [0.0, 0.0, 0.0, 0]  # o mesmo para a equipa de fora, fora
+    for d, h, a, gh, ga in jogos:
+        if d >= dia:
+            break
+        p = 0.5 ** ((dia - d).days / MEIA_VIDA)
+        total += p
+        golos_c += p * gh
+        golos_f += p * ga
+        for equipa, t, m, s in ((h == casa, c, gh, ga), (a == fora, f, ga, gh)):
+            if equipa:
+                t[0] += p
+                t[1] += p * m
+                t[2] += p * s
+                t[3] += 1
+    if c[3] < MIN_JOGOS or f[3] < MIN_JOGOS or not golos_c or not golos_f:
         return None
-    v = e = d = golos = remates = marca = sofre = mais15 = 0
-    for j in ult:
-        em_casa = j["casa"] == equipa
-        marcados, sofridos = (j["gc"], j["gf"]) if em_casa else (j["gf"], j["gc"])
-        golos += marcados
-        marca += marcados > 0
-        sofre += sofridos > 0
-        mais15 += marcados + sofridos >= 2
-        remates += j["rc"] if em_casa else j["rf"]
-        v += marcados > sofridos
-        e += marcados == sofridos
-        d += marcados < sofridos
-    n = len(ult)
-    return {"v": 100 * v / n, "e": 100 * e / n, "d": 100 * d / n,
-            "marca": marca / n, "sofre": sofre / n, "mais15": 100 * mais15 / n,
-            "conv": 100 * golos / remates if remates else 0}
+    media_c, media_f = golos_c / total, golos_f / total
+
+    def forca(soma, peso, media):
+        return (soma + PRUDENCIA * media) / ((peso + PRUDENCIA) * media)
+
+    lc = media_c * forca(c[1], c[0], media_c) * forca(f[2], f[0], media_c)
+    lf = media_f * forca(f[1], f[0], media_f) * forca(c[2], c[0], media_f)
+    return lc, lf
 
 
-def nivel(c):
-    return "excelente" if c > 30 else "bom" if c >= 20 else "medio" if c >= 10 else "fraco"
+def probabilidades(lc, lf):
+    """[+1.5, +2.5, ambas marcam] entre 0 e 1."""
+    t = lc + lf
+    ate1 = math.exp(-t) * (1 + t)
+    ate2 = ate1 + math.exp(-t) * t * t / 2
+    return [1 - ate1, 1 - ate2, (1 - math.exp(-lc)) * (1 - math.exp(-lf))]
 
 
-def probabilidades(c, f):
-    """Formula do video: (casa, empate, fora) em %."""
-    return (c["v"] + f["d"]) / 2, (c["e"] + f["e"]) / 2, (f["v"] + c["d"]) / 2
-
-
-def mercados(c, f):
-    p1, px, p2 = probabilidades(c, f)
-    ambas = 100 * ((c["marca"] + f["sofre"]) / 2) * ((f["marca"] + c["sofre"]) / 2)
-    return [("Vitoria casa", p1), ("Empate", px), ("Vitoria fora", p2),
-            ("Ambas marcam", ambas), ("Mais de 1.5 golos", (c["mais15"] + f["mais15"]) / 2)]
-
-
-def relatorio(liga, casa, fora, hora, c, f):
-    linhas = [f"{LIGAS[liga]} | {hora or 'hora por confirmar'}", f"{casa} vs {fora}",
-              f"Conversao: {casa} {c['conv']:.0f}% ({nivel(c['conv'])}), "
-              f"{fora} {f['conv']:.0f}% ({nivel(f['conv'])})"]
-    linhas += [f"{nome}: {p:.0f}%" for nome, p in mercados(c, f)[3:]]  # ambas marcam, +1.5
-    return "\n".join(linhas)
+def resultado(gh, ga):
+    return [gh + ga >= 2, gh + ga >= 3, gh > 0 and ga > 0]
 
 
 def env(nome):
     return (os.getenv(nome) or "").strip().strip('"').strip("'")
 
 
-def destinos():
-    principal = env("TELEGRAM_CHAT_ID_NANDO") or env("TELEGRAM_CHAT_ID_CHAT") or env("TELEGRAM_CHAT_ID")
-    extra = [x.strip() for x in env("TELEGRAM_CHAT_ID_EXTRA").split(",")]
-    return list(dict.fromkeys(x for x in [principal] + extra if x))
-
-
 def enviar(texto):
-    """Envia para todos os chats. Devolve True so se todos receberem."""
-    print(texto, end="\n\n")
-    ok = True
-    for chat in destinos():
-        dados = urllib.parse.urlencode({"chat_id": chat, "text": texto}).encode()
-        try:
-            urllib.request.urlopen(
-                f"https://api.telegram.org/bot{env('TELEGRAM_BOT_TOKEN')}/sendMessage", dados, timeout=30)
-        except OSError as e:
-            print(f"Erro Telegram: {e}")
-            ok = False
-    return ok
-
-
-def ficheiro_estado():
-    return env("STATE_FILE") or "bot_conversao_state.json"
-
-
-def ler_estado():
-    try:
-        with open(ficheiro_estado(), encoding="utf-8") as f:
-            return json.load(f)
-    except (OSError, ValueError):
-        return {}
-
-
-def guardar_estado(estado):
-    texto = json.dumps(estado, ensure_ascii=False, indent=2)
-    with open(ficheiro_estado(), "w", encoding="utf-8") as f:
-        f.write(texto)
-    token, repo = env("GITHUB_TOKEN"), env("GITHUB_REPOSITORY")
-    if not token or not repo:
+    print(texto)
+    token = env("TELEGRAM_BOT_TOKEN")
+    principal = env("TELEGRAM_CHAT_ID_NANDO") or env("TELEGRAM_CHAT_ID_CHAT") or env("TELEGRAM_CHAT_ID")
+    chats = [x.strip() for x in [principal] + env("TELEGRAM_CHAT_ID_EXTRA").split(",") if x.strip()]
+    if not token or not chats:
+        print("\n(Telegram nao configurado: nada foi enviado.)")
         return
-    ramo = env("GITHUB_BRANCH") or "main"
-    url = f"https://api.github.com/repos/{repo}/contents/{ficheiro_estado()}"
-    cab = {"Authorization": f"Bearer {token}", "Accept": "application/vnd.github+json"}
-    corpo = {"message": "Atualiza estado do bot", "branch": ramo,
-             "content": base64.b64encode(texto.encode()).decode()}
-    try:
-        try:
-            pedido = urllib.request.Request(f"{url}?ref={urllib.parse.quote(ramo)}", headers=cab)
-            with urllib.request.urlopen(pedido, timeout=20) as r:
-                corpo["sha"] = json.load(r)["sha"]
-        except urllib.error.HTTPError as e:
-            if e.code != 404:
-                raise
-        pedido = urllib.request.Request(url, json.dumps(corpo).encode(), cab, method="PUT")
-        urllib.request.urlopen(pedido, timeout=20)
-    except OSError as e:
-        print(f"Aviso: estado nao guardado no GitHub ({e})")
+    partes, atual = [], ""
+    for bloco in texto.split("\n\n"):  # o Telegram limita cada mensagem a 4096 caracteres
+        if atual and len(atual) + len(bloco) > 3800:
+            partes.append(atual)
+            atual = ""
+        atual += bloco + "\n\n"
+    partes.append(atual)
+    for chat in dict.fromkeys(chats):
+        for parte in partes:
+            dados = urllib.parse.urlencode({"chat_id": chat, "text": parte}).encode()
+            try:
+                urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", dados, timeout=30)
+            except OSError as e:
+                print(f"Erro Telegram: {e}")
 
 
-CHAVES = {"btts": 3, "over15": 4}
-
-
-def escolher_mercado():
-    args = [a.lower() for a in sys.argv[1:]]
-    escolha = args[0] if args else env("MERCADO").lower()
-    if not escolha and sys.stdin.isatty():
-        escolha = input("Mercado (btts, over15; Enter = os dois): ").strip().lower()
-    if escolha in ("", "todos"):
-        return None
-    if escolha not in CHAVES:
-        sys.exit(f"Mercado desconhecido: {escolha}. Usa: {', '.join(CHAVES)} ou todos.")
-    return CHAVES[escolha]
-
-
-def jogos_de_hoje():
-    """Jogos de hoje ainda por comecar, com a forma das duas equipas."""
+def hoje_bot():
     agora = datetime.now(ZoneInfo("Europe/Lisbon"))
-    cache = {}
+    cache, lista = {}, []
     for p in descarregar(f"{BASE}/fixtures.csv"):
-        liga, data = p.get("Div"), ler_data(p.get("Date"))
+        liga, dia = p.get("Div"), ler_data(p.get("Date"))
         hora = (p.get("Time") or "").strip()  # hora do Reino Unido = hora de Portugal
-        if liga not in LIGAS or data != agora.date() or (hora and hora <= f"{agora:%H:%M}"):
+        if liga not in LIGAS or dia != agora.date() or (hora and hora <= f"{agora:%H:%M}"):
             continue
         if liga not in cache:
             cache[liga] = carregar_liga(liga)
-        casa, fora = p["HomeTeam"], p["AwayTeam"]
-        c, f = forma(cache[liga], casa, data), forma(cache[liga], fora, data)
-        if c and f:
-            yield liga, casa, fora, hora, c, f
-
-
-def entradas(indice):
-    """Uma unica mensagem com as entradas de hoje num mercado."""
-    lista = []
-    nomes = ["Vitoria casa", "Empate", "Vitoria fora", "Ambas marcam", "Mais de 1.5 golos"]
-    nome = nomes[indice]
-    for liga, casa, fora, hora, c, f in jogos_de_hoje():
-        prob = mercados(c, f)[indice][1]
-        lista.append((prob, f"{hora} {casa} vs {fora} ({LIGAS[liga]}): {prob:.0f}%"))
-    linhas = [t for _, t in sorted(lista, reverse=True)][:30]
-    corpo = "\n".join(linhas) or "Sem jogos por comecar hoje."
-    texto = f"Entradas de hoje: {nome}\n\n{corpo}"
-    if env("TELEGRAM_BOT_TOKEN") and destinos():
-        enviar(texto)
-    else:
-        print(texto)
-
-
-def analisar():
-    if not env("TELEGRAM_BOT_TOKEN") or not destinos():
-        sys.exit("Faltam TELEGRAM_BOT_TOKEN e um TELEGRAM_CHAT_ID.")
-    hoje = datetime.now(ZoneInfo("Europe/Lisbon")).date()
-    estado, total, vistos = ler_estado(), 0, 0
-    for liga, casa, fora, hora, c, f in jogos_de_hoje():
-        vistos += 1
-        chave = f"{hoje}:{liga}:{casa}-{fora}"
-        if chave in estado:
+        jogos = cache[liga]
+        esperados = golos_esperados(jogos, p["HomeTeam"], p["AwayTeam"], dia)
+        if not esperados:
             continue
-        if enviar(relatorio(liga, casa, fora, hora, c, f)):
-            estado[chave] = str(hoje)
-            total += 1
-    guardar_estado(dict(list(estado.items())[-1000:]))
-    print(f"Jogos analisados: {vistos} | enviados: {total}")
-    if not total:
-        enviar(f"Bot a funcionar. Jogos de hoje por comecar: {vistos}. "
-               f"Nenhum jogo novo para enviar.")
+        passados = [resultado(j[3], j[4]) for j in jogos]
+        linhas = [f"{hora} {p['HomeTeam']} vs {p['AwayTeam']} ({LIGAS[liga]})",
+                  f"Golos esperados: {sum(esperados):.2f}"]
+        for i, prob in enumerate(probabilidades(*esperados)):
+            media = sum(r[i] for r in passados) / len(passados)
+            linhas.append(f"{MERCADOS[i]}: {100 * prob:.0f}% (liga {100 * media:.0f}%)")
+        lista.append((sum(esperados), "\n".join(linhas)))
+    if lista:
+        enviar("BOT DE GOLOS - hoje, do jogo com mais golos esperados para o com menos\n\n"
+               + "\n\n".join(t for _, t in sorted(lista, reverse=True)))
+    else:
+        enviar("BOT DE GOLOS: sem jogos por comecar hoje com dados suficientes.")
 
 
 def testar():
-    total = certos = casa_ganha = 0
-    stats = {}  # mercado -> [sinais, sinais certos, vezes que aconteceu]
+    previsoes = []  # (probabilidades, o que aconteceu)
     for liga in LIGAS:
         jogos = carregar_liga(liga)
-        for j in jogos:
-            c, f = forma(jogos, j["casa"], j["data"]), forma(jogos, j["fora"], j["data"])
-            if not (c and f):
-                continue
-            p = probabilidades(c, f)
-            real = 0 if j["gc"] > j["gf"] else 1 if j["gc"] == j["gf"] else 2
-            total += 1
-            certos += p.index(max(p)) == real
-            casa_ganha += real == 0
-            aconteceu = [real == 0, real == 1, real == 2,
-                         j["gc"] > 0 and j["gf"] > 0, j["gc"] + j["gf"] >= 2]
-            for (nome, prob), sim in zip(mercados(c, f), aconteceu):
-                t = stats.setdefault(nome, [0, 0, 0])
-                t[2] += sim
-                if prob >= MINIMO:
-                    t[0] += 1
-                    t[1] += sim
-    if total:
-        print(f"Jogos testados: {total}")
-        print(f"Acerto do metodo: {100 * certos / total:.1f}%")
-        print(f"Apostar sempre na equipa da casa: {100 * casa_ganha / total:.1f}%")
-        print(f"\nSinais >= {MINIMO:.0f}% por mercado (acerto do sinal | frequencia em todos os jogos):")
-        for nome, (sinais, certo, geral) in stats.items():
-            acerto = f"{100 * certo / sinais:.1f}%" if sinais else "-"
-            print(f"{nome}: {sinais} sinais, {acerto} | {100 * geral / total:.1f}%")
-    else:
+        for d, casa, fora, gh, ga in jogos:
+            esperados = golos_esperados(jogos, casa, fora, d)  # so usa jogos anteriores
+            if esperados:
+                previsoes.append((probabilidades(*esperados), resultado(gh, ga)))
+    if len(previsoes) < 50:
         print("Sem dados suficientes para testar.")
+        return
+    n = len(previsoes) // 5
+    print(f"Jogos testados: {len(previsoes)}\n")
+    for i, nome in enumerate(MERCADOS):
+        ordem = sorted(previsoes, key=lambda x: x[0][i], reverse=True)
+        topo = ordem[:n]
+        previsto = 100 * sum(x[0][i] for x in topo) / n
+        real = 100 * sum(x[1][i] for x in topo) / n
+        geral = 100 * sum(x[1][i] for x in previsoes) / len(previsoes)
+        print(f"{nome}: nos {n} jogos mais fortes previa {previsto:.1f}%, "
+              f"aconteceu {real:.1f}% (todos os jogos: {geral:.1f}%)")
 
 
 if __name__ == "__main__":
-    if "--testar" in sys.argv:
-        testar()
-    else:
-        mercado = escolher_mercado()
-        analisar() if mercado is None else entradas(mercado)
+    testar() if "--testar" in sys.argv else hoje_bot()
