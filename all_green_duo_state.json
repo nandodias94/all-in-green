@@ -212,6 +212,7 @@
     "2026-12-12_LIVE_cmu74k0t3p8g1qu073lubsc7l_GOLOS_Mais de 0.5 golos no jogo",
     "2026-12-12_LIVE_cmu74k0tap8g9qu07mukspbts_CANTOS_Mais de 0.5 cantos na 2a parte",
     "2026-12-12_LIVE_cmu74k0tpp8gpqu070t0fr22m_GOLOS_Mais de 0.5 golos na 1a parte",
+    "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_CANTOS_Mais de 0.5 cantos na 1a parte",
     "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_GOLOS_Mais de 0.5 golos na 1a parte",
     "2026-12-12_PRE_cmu74k5w3pa5squ07j6207cmz_Mais de 1.5 golos",
     "2026-12-12_PRE_cmu74k5wfpa62qu07ab5axhdo_Mais de 1.5 golos",
@@ -963979,6 +963980,18 @@
       "minute": 86,
       "score": "2-1",
       "corners": 10,
+      "result": "PENDENTE"
+    },
+    {
+      "key": "2026-12-12_LIVE_cmu74k14zp8joqu071jgjj59z_CANTOS_Mais de 0.5 cantos na 1a parte",
+      "date": "2026-12-12",
+      "fixture_id": "cmu74k14zp8joqu071jgjj59z",
+      "game": "Kastamonuspor - Güzide Gebzespor",
+      "engine": "CANTOS",
+      "market": "Mais de 0.5 cantos na 1a parte",
+      "minute": 42,
+      "score": "0-1",
+      "corners": 7,
       "result": "PENDENTE"
     }
   ]
