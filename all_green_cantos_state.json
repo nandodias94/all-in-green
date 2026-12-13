@@ -53,36 +53,42 @@
       "phase": "1H",
       "minute": 38,
       "sent_at": "2026-12-13T11:41:43.236085+00:00"
+    },
+    "cmu74k6lwpalrqu07ijfrt0nz:1H": {
+      "fixture_id": "cmu74k6lwpalrqu07ijfrt0nz",
+      "phase": "1H",
+      "minute": 33,
+      "sent_at": "2026-12-13T11:50:19.891718+00:00"
     }
   },
   "snapshots": {
     "cmulzvyzdbgo4pv07igevtem0:1H": {
-      "corners": 0,
-      "shots": 0,
-      "target": 0,
-      "dangerous": 8,
-      "updated_at": "2026-12-13T11:41:12.193302+00:00"
+      "corners": 3,
+      "shots": 4,
+      "target": 2,
+      "dangerous": 22,
+      "updated_at": "2026-12-13T11:50:16.297578+00:00"
     },
     "cmu74k8k5pbaqqu07e5p6zjbz:1H": {
-      "corners": 1,
-      "shots": 2,
-      "target": 1,
-      "dangerous": 18,
-      "updated_at": "2026-12-13T11:41:12.431114+00:00"
+      "corners": 2,
+      "shots": 4,
+      "target": 2,
+      "dangerous": 36,
+      "updated_at": "2026-12-13T11:50:15.350600+00:00"
     },
     "cmu74k8k2pbaoqu07z7kdjl90:1H": {
       "corners": 0,
       "shots": 2,
       "target": 1,
-      "dangerous": 3,
-      "updated_at": "2026-12-13T11:41:13.003517+00:00"
+      "dangerous": 7,
+      "updated_at": "2026-12-13T11:50:16.049704+00:00"
     },
     "cmu74keubpcxgqu07yht100at:1H": {
-      "corners": 0,
-      "shots": 4,
+      "corners": 1,
+      "shots": 5,
       "target": 1,
-      "dangerous": 14,
-      "updated_at": "2026-12-13T11:41:13.826154+00:00"
+      "dangerous": 28,
+      "updated_at": "2026-12-13T11:50:17.323389+00:00"
     },
     "cmu74k8jzpbamqu07ffowoy10:1H": {
       "corners": 2,
@@ -251,7 +257,28 @@
       "target": 2,
       "dangerous": 25,
       "updated_at": "2026-12-13T11:41:45.161598+00:00"
+    },
+    "cmu74kf96pd26qu07p4w5eo4f:1H": {
+      "corners": 3,
+      "shots": 3,
+      "target": 1,
+      "dangerous": 9,
+      "updated_at": "2026-12-13T11:50:13.880544+00:00"
+    },
+    "cmu74k2trp91vqu079n3wvnhh:1H": {
+      "corners": 5,
+      "shots": 0,
+      "target": 0,
+      "dangerous": 0,
+      "updated_at": "2026-12-13T11:50:14.496262+00:00"
+    },
+    "cmu74keu2pcxcqu07pxnj3eo7:1H": {
+      "corners": 1,
+      "shots": 6,
+      "target": 1,
+      "dangerous": 30,
+      "updated_at": "2026-12-13T11:50:15.579635+00:00"
     }
   },
-  "updated_at": "2026-12-13T11:41:45.402570+00:00"
+  "updated_at": "2026-12-13T11:50:19.891737+00:00"
 }
