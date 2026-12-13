@@ -125,6 +125,12 @@
       "phase": "1H",
       "minute": 34,
       "sent_at": "2026-12-13T12:34:11.861512+00:00"
+    },
+    "cmu74k92rpbebqu07oa9g4lv8:1H": {
+      "fixture_id": "cmu74k92rpbebqu07oa9g4lv8",
+      "phase": "1H",
+      "minute": 34,
+      "sent_at": "2026-12-13T12:34:15.281470+00:00"
     }
   },
   "snapshots": {
@@ -360,18 +366,18 @@
       "updated_at": "2026-12-13T12:34:06.870101+00:00"
     },
     "cmu74k01mp86rqu07nhtsrubi:1H": {
-      "corners": 0,
-      "shots": 2,
-      "target": 2,
-      "dangerous": 12,
-      "updated_at": "2026-12-13T12:18:59.818899+00:00"
+      "corners": 2,
+      "shots": 4,
+      "target": 3,
+      "dangerous": 26,
+      "updated_at": "2026-12-13T12:34:13.841486+00:00"
     },
     "cmx6uydpzm1vuoy063bvq7u6s:1H": {
       "corners": 1,
-      "shots": 3,
-      "target": 1,
-      "dangerous": 30,
-      "updated_at": "2026-12-13T12:19:00.446732+00:00"
+      "shots": 4,
+      "target": 2,
+      "dangerous": 59,
+      "updated_at": "2026-12-13T12:34:13.468220+00:00"
     },
     "cmu74k92fpbe3qu07tpjubs7v:1H": {
       "corners": 6,
@@ -381,18 +387,18 @@
       "updated_at": "2026-12-13T12:34:10.649529+00:00"
     },
     "cmu74kdsvpclequ07ipsazsr6:1H": {
-      "corners": 4,
-      "shots": 5,
-      "target": 2,
-      "dangerous": 23,
-      "updated_at": "2026-12-13T12:19:01.015748+00:00"
+      "corners": 6,
+      "shots": 6,
+      "target": 3,
+      "dangerous": 39,
+      "updated_at": "2026-12-13T12:34:13.302222+00:00"
     },
     "cmu74kcv4pcb5qu07aqyetvxq:1H": {
-      "corners": 3,
-      "shots": 2,
-      "target": 1,
-      "dangerous": 16,
-      "updated_at": "2026-12-13T12:19:01.195130+00:00"
+      "corners": 4,
+      "shots": 4,
+      "target": 2,
+      "dangerous": 31,
+      "updated_at": "2026-12-13T12:34:14.156043+00:00"
     },
     "cmu74kbjgpbz9qu07oeu4pdqj:1H": {
       "corners": 2,
@@ -416,11 +422,11 @@
       "updated_at": "2026-12-13T12:34:10.495772+00:00"
     },
     "cmu74k92jpbe5qu07ma2cgq29:1H": {
-      "corners": 2,
-      "shots": 5,
-      "target": 3,
-      "dangerous": 11,
-      "updated_at": "2026-12-13T12:19:02.710555+00:00"
+      "corners": 6,
+      "shots": 12,
+      "target": 4,
+      "dangerous": 34,
+      "updated_at": "2026-12-13T12:34:13.147480+00:00"
     },
     "cmu74k92ppbe9qu07bt1ot2rq:1H": {
       "corners": 4,
@@ -458,11 +464,11 @@
       "updated_at": "2026-12-13T12:19:03.801898+00:00"
     },
     "cmu74k923pbdvqu07axr4w0wu:1H": {
-      "corners": 2,
-      "shots": 3,
+      "corners": 5,
+      "shots": 6,
       "target": 1,
-      "dangerous": 14,
-      "updated_at": "2026-12-13T12:19:03.975322+00:00"
+      "dangerous": 21,
+      "updated_at": "2026-12-13T12:34:14.761655+00:00"
     },
     "cmxegzla56vvbs107anu67qir:1H": {
       "corners": 3,
@@ -472,25 +478,25 @@
       "updated_at": "2026-12-13T12:19:04.371913+00:00"
     },
     "cmu74k91vpbdrqu073hok06s7:1H": {
-      "corners": 0,
-      "shots": 2,
-      "target": 2,
-      "dangerous": 10,
-      "updated_at": "2026-12-13T12:19:04.792574+00:00"
+      "corners": 2,
+      "shots": 6,
+      "target": 4,
+      "dangerous": 25,
+      "updated_at": "2026-12-13T12:34:14.620560+00:00"
     },
     "cmu74kdu5pclqqu07rthlb7hc:1H": {
-      "corners": 0,
-      "shots": 3,
+      "corners": 1,
+      "shots": 5,
       "target": 1,
-      "dangerous": 12,
-      "updated_at": "2026-12-13T12:19:04.961945+00:00"
+      "dangerous": 31,
+      "updated_at": "2026-12-13T12:34:14.317348+00:00"
     },
     "cmu74k9xbpbn9qu071pj9kqjg:1H": {
-      "corners": 0,
-      "shots": 2,
-      "target": 0,
-      "dangerous": 22,
-      "updated_at": "2026-12-13T12:19:05.132851+00:00"
+      "corners": 1,
+      "shots": 8,
+      "target": 3,
+      "dangerous": 39,
+      "updated_at": "2026-12-13T12:34:14.004931+00:00"
     },
     "cmu74k91tpbdpqu076tq3slyv:1H": {
       "corners": 3,
@@ -619,5 +625,5 @@
       "updated_at": "2026-12-13T12:19:21.234129+00:00"
     }
   },
-  "updated_at": "2026-12-13T12:34:11.861533+00:00"
+  "updated_at": "2026-12-13T12:34:15.281491+00:00"
 }
