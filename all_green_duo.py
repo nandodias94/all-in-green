@@ -1,27 +1,20 @@
 
 import os
-import json
-import logging
 import requests
 
-API_BASE = "https://api.goal-api.com/v1"
-API_KEY = (
+API = "https://api.goal-api.com/v1"
+KEY = (
     os.getenv("GOAL_API_KEY")
     or os.getenv("FOOTBALL_API_KEY")
     or os.getenv("API_KEY")
     or ""
 ).strip()
 
-logging.basicConfig(
-    level=logging.INFO,
-    format="%(asctime)s | %(levelname)s | %(message)s"
-)
-
-def get(endpoint):
+def get(path):
     r = requests.get(
-        API_BASE + endpoint,
+        API + path,
         headers={
-            "Authorization": f"Bearer {API_KEY}",
+            "Authorization": f"Bearer {KEY}",
             "Accept": "application/json"
         },
         timeout=25
@@ -30,78 +23,40 @@ def get(endpoint):
     return r.json()
 
 def executar():
-    if not API_KEY:
-        raise RuntimeError("GOAL_API_KEY não configurada.")
+    jogos = get("/fixtures/live").get("data", [])
 
-    print("ALL GREEN - DIAGNOSTICO DE ESTATISTICAS")
-
-    resposta = get("/fixtures/live")
-    data = resposta.get("data", [])
-
-    if isinstance(data, dict):
-        jogos = next(
-            (data[k] for k in ("fixtures", "matches", "items", "results")
-             if isinstance(data.get(k), list)),
-            []
-        )
-    else:
-        jogos = data if isinstance(data, list) else []
-
-    print("Jogos LIVE:", len(jogos))
-
-    consultados = 0
+    if isinstance(jogos, dict):
+        jogos = jogos.get("fixtures", [])
 
     for jogo in jogos:
-        if not isinstance(jogo, dict):
-            continue
-
-        fid = jogo.get("id") or jogo.get("fixtureId") or jogo.get("matchId")
+        fid = jogo.get("id") or jogo.get("fixtureId")
         if not fid:
             continue
 
-        casa = jogo.get("homeTeamName", "Casa")
-        fora = jogo.get("awayTeamName", "Fora")
+        resposta = get(f"/fixtures/{fid}/statistics")
+        dados = resposta.get("data", {})
+        match = dados.get("match", {})
 
-        try:
-            stats = get(f"/fixtures/{fid}/statistics")
-            consultados += 1
+        if dados.get("hasStatistics") is not True:
+            continue
 
-            dados = stats.get("data", {})
-            disponivel = (
-                isinstance(dados, dict)
-                and dados.get("hasStatistics") is True
-            )
+        print("\nJOGO:", fid)
 
-            print(
-                f"Jogo {consultados}: {casa} - {fora} | "
-                f"Estatísticas: {'SIM' if disponivel else 'NÃO'}"
-            )
+        for periodo in ("fullTime", "firstHalf", "secondHalf"):
+            lista = match.get(periodo, [])
 
-            if disponivel:
-                print("\nESTATISTICAS ENCONTRADAS")
-                print("ID:", fid)
+            print(f"\n{periodo}:")
 
-                amostra = json.dumps(
-                    stats,
-                    ensure_ascii=False,
-                    indent=2
+            for item in lista:
+                print(
+                    item.get("type"),
+                    "| Casa:", item.get("home"),
+                    "| Fora:", item.get("away")
                 )
-                print(amostra[:1500])
-                print("\nDIAGNOSTICO CONCLUIDO")
-                return
 
-            if consultados >= 5:
-                break
+        return
 
-        except Exception as erro:
-            print("Erro no jogo", fid, ":", str(erro)[:200])
-
-            consultados += 1
-            if consultados >= 5:
-                break
-
-    print("\nNão foram encontradas estatísticas disponíveis.")
-    print("Jogos consultados:", consultados)
+    print("Não foram encontradas estatísticas.")
 
 if __name__ == "__main__":
     executar()
