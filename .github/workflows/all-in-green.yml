@@ -3,9 +3,7 @@ name: ALL GREEN CANTOS V2
 
 on:
   schedule:
-    # Executar de 5 em 5 minutos
     - cron: "*/5 * * * *"
-
   workflow_dispatch:
 
 permissions:
@@ -30,7 +28,6 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-          cache: pip
 
       - name: Instalar dependências
         run: |
@@ -41,12 +38,9 @@ jobs:
         env:
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
           FOOTBALL_API_KEY: ${{ secrets.FOOTBALL_API_KEY }}
-
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID_NANDO: ${{ secrets.TELEGRAM_CHAT_ID_NANDO }}
-
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_BRANCH: ${{ github.ref_name }}
-
+          GITHUB_BRANCH: main
         run: python all_green_duo.py
