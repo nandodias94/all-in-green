@@ -661,7 +661,14 @@
       "target": 7,
       "dangerous": 71,
       "updated_at": "2026-12-13T12:34:24.818911+00:00"
+    },
+    "cmu74k8jppbagqu070ry0x9ke:2H": {
+      "corners": 9,
+      "shots": 21,
+      "target": 8,
+      "dangerous": 67,
+      "updated_at": "2026-12-13T12:34:26.868789+00:00"
     }
   },
-  "updated_at": "2026-12-13T12:34:25.600675+00:00"
+  "updated_at": "2026-12-13T12:34:27.659680+00:00"
 }
