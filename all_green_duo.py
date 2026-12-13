@@ -12,6 +12,7 @@ from zoneinfo import ZoneInfo
 
 # ============================================================
 # ALL GREEN CANTOS V3
+# JANELAS EXCLUSIVAS: 30-34 E 75-79
 # ESTATISTICAS REAIS: GOAL API
 # ============================================================
 
@@ -42,9 +43,11 @@ MAX_LIVE_FIXTURES = 100
 MAX_STATS_REQUESTS = 55
 TIMEOUT = 25
 
-H1_START, H1_END = 10, 40
-H2_START, H2_END = 55, 85
+# JANELAS DE ENTRADA
+H1_START, H1_END = 30, 34
+H2_START, H2_END = 75, 79
 
+# CRITERIOS PRIMEIRA PARTE
 H1_CORNERS = 3
 H1_TEAM_CORNERS = 2
 H1_SHOTS = 7
@@ -52,6 +55,7 @@ H1_TARGET = 2
 H1_TEAM_SHOTS = 3
 H1_TEAM_TARGET = 1
 
+# CRITERIOS SEGUNDA PARTE
 H2_CORNERS = 5
 H2_TEAM_CORNERS = 3
 H2_SHOTS = 10
@@ -59,6 +63,7 @@ H2_TARGET = 3
 H2_TEAM_SHOTS = 4
 H2_TEAM_TARGET = 2
 
+# PRESSAO RECENTE
 DELTA_SHOTS = 1
 DELTA_CORNERS = 1
 DELTA_DANGEROUS = 4
@@ -366,6 +371,7 @@ def obter_periodo_minuto(jogo):
         return None, None
 
     minuto = numero(jogo.get("matchElapsed"))
+
     if minuto is None:
         minuto = numero(jogo.get("matchMinute"))
 
@@ -379,8 +385,6 @@ def obter_periodo_minuto(jogo):
 
 # ============================================================
 # PARSER REAL GOAL API
-# Estrutura confirmada:
-# data.match.fullTime = [{type, home, away}, ...]
 # ============================================================
 
 def ler_estatisticas(resposta):
@@ -391,6 +395,7 @@ def ler_estatisticas(resposta):
         return None
 
     dados = resposta.get("data", {})
+
     if not isinstance(dados, dict):
         return None
 
@@ -398,10 +403,12 @@ def ler_estatisticas(resposta):
         return None
 
     match = dados.get("match", {})
+
     if not isinstance(match, dict):
         return None
 
     linhas = match.get("fullTime", [])
+
     if not isinstance(linhas, list) or not linhas:
         return None
 
@@ -456,7 +463,7 @@ def ler_estatisticas(resposta):
 
 
 # ============================================================
-# PRESSÃO E ANÁLISE
+# PRESSAO E ANALISE
 # ============================================================
 
 def totais(stats):
@@ -566,6 +573,7 @@ def criar_alerta(jogo, stats, fase, minuto):
         mercado = "MAIS 0.5 CANTOS ATÉ AO FINAL"
 
     perigosos = ""
+
     if h["dangerous"] is not None and a["dangerous"] is not None:
         perigosos = (
             f"\n🔥 Ataques perigosos: {t['dangerous']}"
@@ -594,7 +602,7 @@ def criar_alerta(jogo, stats, fase, minuto):
 
 
 # ============================================================
-# EXECUÇÃO
+# EXECUCAO
 # ============================================================
 
 def executar():
@@ -605,9 +613,9 @@ def executar():
     print("=" * 58)
     print("Data Portugal:", inicio.strftime("%d/%m/%Y %H:%M:%S"))
     print("Mercado: CANTOS LIVE")
-    print("1.ª parte: 10-40 minutos")
-    print("2.ª parte: 55-85 minutos")
-    print("Estatísticas: GOAL API fullTime")
+    print("1.ª parte: 30-34 minutos")
+    print("2.ª parte: 75-79 minutos")
+    print("Estatisticas: GOAL API fullTime")
     print("Remates: On Target + Off Target")
     print("Telegram: ALL GREEN NANDO")
     print("=" * 58)
@@ -634,17 +642,21 @@ def executar():
             continue
 
         fid = fixture_id(jogo)
+
         if not fid:
             continue
 
         fase, minuto = obter_periodo_minuto(jogo)
 
+        # FILTRO EXCLUSIVO DAS JANELAS
         if fase == "1H":
-            if not H1_START <= minuto <= H1_END:
+            if minuto is None or not H1_START <= minuto <= H1_END:
                 continue
+
         elif fase == "2H":
-            if not H2_START <= minuto <= H2_END:
+            if minuto is None or not H2_START <= minuto <= H2_END:
                 continue
+
         else:
             continue
 
@@ -662,13 +674,14 @@ def executar():
             resposta_stats = api_get(
                 f"/fixtures/{fid}/statistics"
             )
+
             consultas += 1
 
             stats = ler_estatisticas(resposta_stats)
 
             if stats is None:
                 log.info(
-                    "Sem estatísticas utilizáveis: %s | %s",
+                    "Sem estatisticas utilizaveis: %s | %s",
                     fid, fase
                 )
                 ignorados += 1
@@ -697,13 +710,13 @@ def executar():
                         "SINAL ENVIADO: %s | %s",
                         fid, fase
                     )
+
             else:
                 log.info(
                     "Sem sinal: %s | %s | minuto %s",
                     fid, fase, minuto
                 )
 
-            # Atualizar snapshot após analisar.
             snapshots[chave] = {
                 **atual,
                 "updated_at": agora_iso()
@@ -719,7 +732,7 @@ def executar():
     print("=" * 58)
     print("Jogos LIVE:", len(jogos))
     print("Jogos nas janelas:", janelas)
-    print("Consultas estatísticas:", consultas)
+    print("Consultas estatisticas:", consultas)
     print("Alertas enviados:", alertas)
     print("Jogos ignorados:", ignorados)
     print("Fim:", agora().strftime("%H:%M:%S"))
