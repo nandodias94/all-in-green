@@ -7,14 +7,12 @@ import base64
 import logging
 import requests
 
-from datetime import datetime
+from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
-from urllib.parse import quote
 
 # ============================================================
-# ALL GREEN CANTOS V1
-#
-# BOT INDEPENDENTE - EXCLUSIVAMENTE CANTOS LIVE
+# ALL GREEN CANTOS V2
+# BOT EXCLUSIVO DE CANTOS LIVE
 #
 # FONTE: GOAL API
 # TELEGRAM: ALL GREEN NANDO
@@ -23,7 +21,8 @@ from urllib.parse import quote
 # 1.ª PARTE: 10' A 40'
 # 2.ª PARTE: 55' A 85'
 #
-# PERMITE UM ALERTA EM CADA PARTE DO MESMO JOGO
+# UM ALERTA INDEPENDENTE POR CADA PARTE
+# TODAS AS LIGAS DISPONÍVEIS
 # ============================================================
 
 # ---------------- CONFIGURAÇÃO ----------------
@@ -42,64 +41,69 @@ TELEGRAM_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN", "").strip()
 TELEGRAM_CHAT = (
     os.getenv("TELEGRAM_CHAT_ID_NANDO")
     or os.getenv("TELEGRAM_CHAT_ID")
+    or os.getenv("TELEGRAM_CHAT_ID_CHAT")
     or ""
 ).strip()
 
 GITHUB_TOKEN = os.getenv("GITHUB_TOKEN", "").strip()
 GITHUB_REPOSITORY = os.getenv("GITHUB_REPOSITORY", "").strip()
-GITHUB_BRANCH = os.getenv("GITHUB_BRANCH", "main").strip()
+
+GITHUB_BRANCH = (
+    os.getenv("GITHUB_BRANCH")
+    or os.getenv("GITHUB_REF_NAME")
+    or "main"
+).strip()
 
 STATE_FILE = "all_green_cantos_state.json"
 
-TIMEZONE = ZoneInfo("Europe/Lisbon")
+TZ = ZoneInfo("Europe/Lisbon")
 
-# Intervalo recomendado entre execuções do GitHub Actions.
-# Cada execução consulta os jogos LIVE uma vez.
-MAX_STATS_REQUESTS = 55
 MAX_LIVE_FIXTURES = 100
-
-MAX_RETRIES = 4
+MAX_STATS_REQUESTS = 55
 REQUEST_TIMEOUT = 25
+MAX_RETRIES = 3
 
-# ---------------- JANELAS LIVE ----------------
+# ---------------- JANELAS ----------------
 
-FIRST_HALF_MIN = 10
-FIRST_HALF_MAX = 40
+H1_MINUTE_START = 10
+H1_MINUTE_END = 40
 
-SECOND_HALF_MIN = 55
-SECOND_HALF_MAX = 85
+H2_MINUTE_START = 55
+H2_MINUTE_END = 85
 
 # ---------------- CRITÉRIOS 1.ª PARTE ----------------
 
-H1_MIN_CORNERS = 3
-H1_MIN_TEAM_CORNERS = 2
-H1_MIN_SHOTS = 7
-H1_MIN_ON_TARGET = 2
-H1_MIN_DANGEROUS = 20
+H1_CORNERS = 3
+H1_TEAM_CORNERS = 2
+H1_SHOTS = 7
+H1_TARGET = 2
 
-# Pressão individual de uma equipa
 H1_TEAM_SHOTS = 3
-H1_TEAM_ON_TARGET = 1
-H1_TEAM_DANGEROUS = 12
+H1_TEAM_TARGET = 1
 
 # ---------------- CRITÉRIOS 2.ª PARTE ----------------
 
-H2_MIN_CORNERS = 5
-H2_MIN_TEAM_CORNERS = 3
-H2_MIN_SHOTS = 10
-H2_MIN_ON_TARGET = 3
-H2_MIN_DANGEROUS = 30
+H2_CORNERS = 5
+H2_TEAM_CORNERS = 3
+H2_SHOTS = 10
+H2_TARGET = 3
 
 H2_TEAM_SHOTS = 4
-H2_TEAM_ON_TARGET = 2
-H2_TEAM_DANGEROUS = 18
+H2_TEAM_TARGET = 2
 
-# Pressão recente entre duas consultas
-MIN_DELTA_DANGEROUS = 5
-MIN_DELTA_SHOTS = 2
-MIN_DELTA_CORNERS = 1
+# ---------------- PRESSÃO RECENTE ----------------
 
-# ---------------- LOG ----------------
+DELTA_SHOTS = 1
+DELTA_CORNERS = 1
+DELTA_DANGEROUS = 4
+
+# Se ataques perigosos estiverem disponíveis,
+# podem reforçar a avaliação da pressão.
+USE_DANGEROUS_AS_BONUS = True
+
+# ---------------- HISTÓRICO ----------------
+
+STATE_RETENTION_DAYS = 5
 
 logging.basicConfig(
     level=logging.INFO,
@@ -110,71 +114,70 @@ log = logging.getLogger("ALL_GREEN_CANTOS")
 
 
 # ============================================================
-# FUNÇÕES GERAIS
+# TEMPO
 # ============================================================
 
-def agora_pt():
-    return datetime.now(TIMEZONE)
+def agora():
+    return datetime.now(TZ)
 
 
-def numero(valor):
-    if valor is None:
+def agora_iso():
+    return agora().isoformat()
+
+
+def parse_data(valor):
+    try:
+        return datetime.fromisoformat(
+            str(valor).replace("Z", "+00:00")
+        )
+    except Exception:
         return None
 
-    if isinstance(valor, bool):
-        return None
 
-    if isinstance(valor, (int, float)):
-        return int(valor)
+# ============================================================
+# HTTP
+# ============================================================
 
-    if isinstance(valor, str):
-        valor = valor.strip().replace(",", ".")
+def request_json(url, headers=None, params=None,
+                 method="GET", payload=None,
+                 retry=True):
 
-        if not valor or valor in ("-", "N/A", "null"):
-            return None
+    tentativas = MAX_RETRIES if retry else 1
 
-        match = re.search(r"-?\d+(?:\.\d+)?", valor)
-
-        if match:
-            return int(float(match.group()))
-
-    return None
-
-
-def normalizar(texto):
-    return re.sub(
-        r"[^a-z0-9]",
-        "",
-        str(texto).lower()
-    )
-
-
-def requisicao(url, params=None, headers=None, metodo="GET",
-               payload=None):
-
-    for tentativa in range(MAX_RETRIES):
+    for tentativa in range(tentativas):
 
         try:
-            if metodo == "PUT":
-                resposta = requests.put(
-                    url,
-                    params=params,
-                    headers=headers,
-                    json=payload,
-                    timeout=REQUEST_TIMEOUT
-                )
-            else:
-                resposta = requests.get(
-                    url,
-                    params=params,
-                    headers=headers,
-                    timeout=REQUEST_TIMEOUT
-                )
 
-            if resposta.status_code in (429, 500, 502, 503, 504):
-                espera = min(5 * (tentativa + 1), 30)
+            resposta = requests.request(
+                method=method,
+                url=url,
+                headers=headers,
+                params=params,
+                json=payload,
+                timeout=REQUEST_TIMEOUT
+            )
+
+            # Um 404 do ficheiro de estado GitHub significa
+            # simplesmente que o ficheiro ainda não existe.
+            if resposta.status_code == 404:
+                return {
+                    "__http_status": 404,
+                    "__error": resposta.text[:300]
+                }
+
+            if resposta.status_code == 429:
+                espera = min(20 * (tentativa + 1), 60)
                 log.warning(
-                    "HTTP %s. Nova tentativa em %ss",
+                    "Limite API atingido. Espera %ss",
+                    espera
+                )
+                time.sleep(espera)
+                continue
+
+            if resposta.status_code in (500, 502, 503, 504):
+                espera = 5 * (tentativa + 1)
+                log.warning(
+                    "Erro servidor HTTP %s. Espera %ss",
                     resposta.status_code,
                     espera
                 )
@@ -189,24 +192,25 @@ def requisicao(url, params=None, headers=None, metodo="GET",
             return resposta.json()
 
         except requests.RequestException as erro:
+
             log.warning(
-                "Erro de ligação (%s/%s): %s",
+                "Erro HTTP (%s/%s): %s",
                 tentativa + 1,
-                MAX_RETRIES,
+                tentativas,
                 erro
             )
 
-            if tentativa + 1 < MAX_RETRIES:
+            if tentativa + 1 < tentativas:
                 time.sleep(3 * (tentativa + 1))
 
-        except ValueError as erro:
-            log.error("Resposta JSON inválida: %s", erro)
+        except ValueError:
+            log.error("Resposta JSON inválida.")
             return {}
 
     return {}
 
 
-def api_get(endpoint, params=None):
+def api_get(endpoint):
 
     if not API_KEY:
         raise RuntimeError("GOAL_API_KEY não configurada.")
@@ -216,18 +220,29 @@ def api_get(endpoint, params=None):
         "Accept": "application/json"
     }
 
-    return requisicao(
+    resultado = request_json(
         API_BASE + endpoint,
-        params=params,
         headers=headers
     )
 
+    if resultado.get("__http_status"):
+        log.error(
+            "API HTTP %s em %s",
+            resultado["__http_status"],
+            endpoint
+        )
+
+    if resultado.get("success") is False:
+        log.error("Erro API: %s", resultado.get("error"))
+
+    return resultado
+
 
 # ============================================================
-# ESTADO PERSISTENTE
+# GITHUB - ESTADO PERSISTENTE
 # ============================================================
 
-def estado_vazio():
+def estado_novo():
     return {
         "sent": {},
         "snapshots": {},
@@ -235,35 +250,53 @@ def estado_vazio():
     }
 
 
+def github_url():
+
+    if not GITHUB_REPOSITORY:
+        return None
+
+    return (
+        "https://api.github.com/repos/"
+        f"{GITHUB_REPOSITORY}/contents/"
+        f"{STATE_FILE}"
+    )
+
+
+def github_headers():
+
+    return {
+        "Authorization": f"Bearer {GITHUB_TOKEN}",
+        "Accept": "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28"
+    }
+
+
 def carregar_estado():
 
-    estado = estado_vazio()
+    estado = estado_novo()
 
-    # Primeiro tenta recuperar o estado do GitHub.
     if GITHUB_TOKEN and GITHUB_REPOSITORY:
 
-        url = (
-            "https://api.github.com/repos/"
-            f"{GITHUB_REPOSITORY}/contents/"
-            f"{STATE_FILE}"
-        )
-
-        headers = {
-            "Authorization": f"Bearer {GITHUB_TOKEN}",
-            "Accept": "application/vnd.github+json"
-        }
-
-        resposta = requisicao(
-            url,
+        resultado = request_json(
+            github_url(),
+            headers=github_headers(),
             params={"ref": GITHUB_BRANCH},
-            headers=headers
+            retry=False
         )
 
-        if resposta.get("content"):
+        if resultado.get("__http_status") == 404:
+
+            log.info(
+                "Estado ainda não existe no GitHub. "
+                "Será criado automaticamente."
+            )
+
+        elif resultado.get("content"):
 
             try:
+
                 conteudo = base64.b64decode(
-                    resposta["content"]
+                    resultado["content"]
                 ).decode("utf-8")
 
                 dados = json.loads(conteudo)
@@ -276,15 +309,13 @@ def carregar_estado():
                 return estado
 
             except Exception as erro:
-                log.warning(
-                    "Não foi possível ler o estado remoto: %s",
-                    erro
-                )
+                log.warning("Erro ao ler estado GitHub: %s", erro)
 
-    # Recuperação local, caso exista.
-    if os.path.exists(STATE_FILE):
+    # Recuperação local
+    if os.path.isfile(STATE_FILE):
 
         try:
+
             with open(STATE_FILE, "r", encoding="utf-8") as f:
                 dados = json.load(f)
 
@@ -294,16 +325,54 @@ def carregar_estado():
             log.info("Estado local recuperado.")
 
         except Exception as erro:
-            log.warning("Erro ao ler estado local: %s", erro)
+            log.warning("Erro estado local: %s", erro)
 
     return estado
 
 
+def limpar_estado(estado):
+
+    limite = agora() - timedelta(days=STATE_RETENTION_DAYS)
+
+    for secao in ("sent", "snapshots"):
+
+        dados = estado.setdefault(secao, {})
+
+        for chave in list(dados.keys()):
+
+            registo = dados[chave]
+
+            if not isinstance(registo, dict):
+                continue
+
+            data = parse_data(
+                registo.get("updated_at")
+                or registo.get("sent_at")
+            )
+
+            if data and data < limite:
+                del dados[chave]
+
+    # Limites de segurança de tamanho
+    if len(estado["sent"]) > 2000:
+        estado["sent"] = dict(
+            list(estado["sent"].items())[-1500:]
+        )
+
+    if len(estado["snapshots"]) > 1000:
+        estado["snapshots"] = dict(
+            list(estado["snapshots"].items())[-700:]
+        )
+
+
 def guardar_estado(estado):
 
-    estado["updated_at"] = agora_pt().isoformat()
+    estado["updated_at"] = agora_iso()
+
+    limpar_estado(estado)
 
     try:
+
         with open(STATE_FILE, "w", encoding="utf-8") as f:
             json.dump(
                 estado,
@@ -313,28 +382,22 @@ def guardar_estado(estado):
             )
 
     except Exception as erro:
-        log.error("Erro ao guardar estado local: %s", erro)
+        log.error("Erro a guardar estado local: %s", erro)
 
     if not GITHUB_TOKEN or not GITHUB_REPOSITORY:
-        log.warning("GitHub sem configuração: estado apenas local.")
+
+        log.warning(
+            "GitHub não configurado. "
+            "Estado guardado apenas localmente."
+        )
         return False
 
-    url = (
-        "https://api.github.com/repos/"
-        f"{GITHUB_REPOSITORY}/contents/"
-        f"{STATE_FILE}"
-    )
-
-    headers = {
-        "Authorization": f"Bearer {GITHUB_TOKEN}",
-        "Accept": "application/vnd.github+json"
-    }
-
-    # Obter SHA da versão atual.
-    atual = requisicao(
-        url,
+    # Obter SHA se o ficheiro já existir
+    atual = request_json(
+        github_url(),
+        headers=github_headers(),
         params={"ref": GITHUB_BRANCH},
-        headers=headers
+        retry=False
     )
 
     sha = atual.get("sha")
@@ -348,7 +411,7 @@ def guardar_estado(estado):
     ).decode("ascii")
 
     dados = {
-        "message": "Atualizar estado ALL GREEN CANTOS",
+        "message": "Atualizar ALL GREEN CANTOS V2",
         "content": conteudo,
         "branch": GITHUB_BRANCH
     }
@@ -356,18 +419,23 @@ def guardar_estado(estado):
     if sha:
         dados["sha"] = sha
 
-    resultado = requisicao(
-        url,
-        headers=headers,
-        metodo="PUT",
-        payload=dados
+    resultado = request_json(
+        github_url(),
+        headers=github_headers(),
+        method="PUT",
+        payload=dados,
+        retry=False
     )
 
     if resultado.get("content"):
         log.info("Estado guardado no GitHub.")
         return True
 
-    log.error("Não foi possível guardar o estado no GitHub.")
+    log.error(
+        "Erro ao guardar estado GitHub: %s",
+        resultado
+    )
+
     return False
 
 
@@ -375,265 +443,353 @@ def guardar_estado(estado):
 # TELEGRAM
 # ============================================================
 
-def enviar_telegram(mensagem):
+def enviar_telegram(texto):
 
-    print("\n" + mensagem + "\n")
+    print("\n" + texto + "\n")
 
     if not TELEGRAM_TOKEN or not TELEGRAM_CHAT:
-        log.warning("Telegram não configurado.")
+
+        log.error("Telegram não configurado.")
         return False
 
     url = (
-        f"https://api.telegram.org/bot"
+        "https://api.telegram.org/bot"
         f"{TELEGRAM_TOKEN}/sendMessage"
     )
 
-    resposta = requisicao(
+    resultado = request_json(
         url,
-        params={
+        method="POST",
+        payload={
             "chat_id": TELEGRAM_CHAT,
-            "text": mensagem
+            "text": texto,
+            "disable_web_page_preview": True
         }
     )
 
-    if resposta.get("ok"):
-        log.info("Alerta enviado para ALL GREEN NANDO.")
+    if resultado.get("ok"):
+        log.info("Alerta enviado ao ALL GREEN NANDO.")
         return True
 
-    log.error("Falha no envio Telegram: %s", resposta)
+    log.error("Falha Telegram: %s", resultado)
+
     return False
 
 
 # ============================================================
-# LEITURA DAS ESTATÍSTICAS
+# NORMALIZAÇÃO DE ESTATÍSTICAS
 # ============================================================
 
-ALIASES = {
+def normalizar(valor):
+
+    return re.sub(
+        r"[^a-z0-9]",
+        "",
+        str(valor).lower()
+    )
+
+
+def numero(valor):
+
+    if valor is None or isinstance(valor, bool):
+        return None
+
+    if isinstance(valor, (int, float)):
+        return int(float(valor))
+
+    if isinstance(valor, str):
+
+        valor = valor.strip().replace(",", ".")
+
+        if not valor or valor in ("-", "N/A", "null"):
+            return None
+
+        match = re.search(r"-?\d+(?:\.\d+)?", valor)
+
+        if match:
+            return int(float(match.group()))
+
+    return None
+
+
+STAT_MAP = {
     "corners": {
-        "cornerkicks", "corners", "corner"
+        "6",
+        "corner",
+        "corners",
+        "cornerkicks",
+        "totalcorners",
+        "cornerkick"
     },
+
     "shots": {
-        "totalshots", "shots", "totalshot"
+        "3",
+        "shots",
+        "totalshots",
+        "totalshot"
     },
+
     "target": {
-        "shotsongoal", "shotontarget",
-        "shotsontarget", "ontarget"
+        "4",
+        "shotsongoal",
+        "shotson",
+        "shotsontarget",
+        "shotontarget",
+        "ontarget",
+        "shotsongoal"
     },
+
     "dangerous": {
-        "dangerousattacks", "dangerousattack"
+        "102",
+        "dangerousattacks",
+        "dangerousattack"
     }
 }
 
 
-def obter_dados(data):
+def tipo_estatistica(obj):
 
-    if isinstance(data, dict):
-        return data.get("data", data)
+    if not isinstance(obj, dict):
+        return None
 
-    return data
+    for chave in (
+        "statType",
+        "stat_type",
+        "type",
+        "name",
+        "label",
+        "statName",
+        "key"
+    ):
+
+        if chave in obj:
+
+            valor = normalizar(obj[chave])
+
+            for categoria, aliases in STAT_MAP.items():
+
+                if valor in aliases:
+                    return categoria
+
+    return None
 
 
-def procurar_valor(obj, aliases):
+def valores_lados(obj):
 
-    if isinstance(obj, dict):
+    if not isinstance(obj, dict):
+        return None, None
 
-        # Campos diretos.
+    home_keys = (
+        "homeValue",
+        "home_value",
+        "home",
+        "homeTeamValue",
+        "homeTotal",
+        "home_value_total"
+    )
+
+    away_keys = (
+        "awayValue",
+        "away_value",
+        "away",
+        "awayTeamValue",
+        "awayTotal",
+        "away_value_total"
+    )
+
+    home = None
+    away = None
+
+    for chave in home_keys:
+
+        if chave in obj:
+            home = numero(obj[chave])
+
+            if home is not None:
+                break
+
+            if isinstance(obj[chave], dict):
+                home = numero(
+                    obj[chave].get("value")
+                    or obj[chave].get("total")
+                )
+
+                if home is not None:
+                    break
+
+    for chave in away_keys:
+
+        if chave in obj:
+            away = numero(obj[chave])
+
+            if away is not None:
+                break
+
+            if isinstance(obj[chave], dict):
+                away = numero(
+                    obj[chave].get("value")
+                    or obj[chave].get("total")
+                )
+
+                if away is not None:
+                    break
+
+    return home, away
+
+
+def extrair_stats_linha(obj, encontrados):
+
+    if isinstance(obj, list):
+
+        for item in obj:
+            extrair_stats_linha(item, encontrados)
+
+        return
+
+    if not isinstance(obj, dict):
+        return
+
+    categoria = tipo_estatistica(obj)
+
+    if categoria:
+
+        home, away = valores_lados(obj)
+
+        if home is not None and away is not None:
+
+            encontrados[categoria] = {
+                "home": home,
+                "away": away
+            }
+
+    # Estruturas com estatísticas individuais por equipa
+    for lado, aliases in (
+        ("home", {"home", "hometeam", "homestats", "homestatistics"}),
+        ("away", {"away", "awayteam", "awaystats", "awaystatistics"})
+    ):
+
         for chave, valor in obj.items():
 
             if normalizar(chave) in aliases:
 
-                if isinstance(valor, (int, float, str)):
-                    n = numero(valor)
-
-                    if n is not None:
-                        return n
-
                 if isinstance(valor, dict):
-                    for k in ("value", "total", "count"):
-                        if k in valor:
-                            n = numero(valor[k])
-                            if n is not None:
-                                return n
+                    extrair_stats_equipa(
+                        valor,
+                        lado,
+                        encontrados
+                    )
 
-        # Formato: {"type": "Corner Kicks", "value": 4}
-        etiqueta = None
+    for chave, valor in obj.items():
 
-        for chave in ("type", "name", "stat", "label", "key"):
-            if chave in obj:
-                etiqueta = normalizar(obj[chave])
-                break
+        if isinstance(valor, (dict, list)):
+            extrair_stats_linha(valor, encontrados)
 
-        if etiqueta in aliases:
 
-            for chave in (
-                "value", "total", "count",
-                "home", "away", "homeValue", "awayValue"
-            ):
+def extrair_stats_equipa(obj, lado, encontrados):
 
-                if chave in obj:
-                    valor = obj[chave]
-
-                    if isinstance(valor, (int, float, str)):
-                        n = numero(valor)
-                        if n is not None:
-                            return n
-
-        for valor in obj.values():
-
-            resultado = procurar_valor(valor, aliases)
-
-            if resultado is not None:
-                return resultado
-
-    elif isinstance(obj, list):
+    if isinstance(obj, list):
 
         for item in obj:
+            extrair_stats_equipa(item, lado, encontrados)
 
-            resultado = procurar_valor(item, aliases)
+        return
 
-            if resultado is not None:
-                return resultado
+    if not isinstance(obj, dict):
+        return
 
-    return None
+    categoria = tipo_estatistica(obj)
 
+    if categoria:
 
-def procurar_equipa(data, aliases, lado):
+        valor = None
 
-    if not isinstance(data, dict):
-        return None
+        for chave in ("value", "total", "count", "statValue"):
 
-    nomes = (
-        ("home", "homeTeam", "homeStats",
-         "homeStatistics", "homeTeamStatistics")
-        if lado == "home"
-        else
-        ("away", "awayTeam", "awayStats",
-         "awayStatistics", "awayTeamStatistics")
-    )
+            if chave in obj:
+                valor = numero(obj[chave])
 
-    for chave, valor in data.items():
-
-        if normalizar(chave) in {
-            normalizar(x) for x in nomes
-        }:
-
-            resultado = procurar_valor(valor, aliases)
-
-            if resultado is not None:
-                return resultado
-
-    return None
-
-
-def extrair_estatistica(data, tipo, lado):
-
-    aliases = ALIASES[tipo]
-
-    resultado = procurar_equipa(data, aliases, lado)
-
-    if resultado is not None:
-        return resultado
-
-    # Suporte a formatos de estatísticas com linhas:
-    # {"type": "Corners", "home": 3, "away": 2}
-    def procurar_linhas(obj):
-
-        if isinstance(obj, dict):
-
-            etiqueta = None
-
-            for chave in ("type", "name", "stat", "label", "key"):
-                if chave in obj:
-                    etiqueta = normalizar(obj[chave])
+                if valor is not None:
                     break
 
-            if etiqueta in aliases:
+        if valor is not None:
 
-                chaves = (
-                    ("home", "homeValue", "homeTeam", "homeTotal")
-                    if lado == "home"
-                    else
-                    ("away", "awayValue", "awayTeam", "awayTotal")
-                )
+            encontrados.setdefault(
+                categoria,
+                {"home": None, "away": None}
+            )
 
-                for chave in chaves:
+            encontrados[categoria][lado] = valor
 
-                    if chave in obj:
-                        n = numero(obj[chave])
+    for valor in obj.values():
 
-                        if n is not None:
-                            return n
+        if isinstance(valor, (dict, list)):
+            extrair_stats_equipa(
+                valor,
+                lado,
+                encontrados
+            )
 
-                        if isinstance(obj[chave], dict):
-                            n = procurar_valor(
-                                obj[chave],
-                                {"value", "total", "count"}
-                            )
 
-                            if n is not None:
-                                return n
+def ler_estatisticas(resposta):
 
-            for valor in obj.values():
-                n = procurar_linhas(valor)
-                if n is not None:
-                    return n
-
-        elif isinstance(obj, list):
-
-            for item in obj:
-                n = procurar_linhas(item)
-                if n is not None:
-                    return n
-
+    if not isinstance(resposta, dict):
         return None
 
-    return procurar_linhas(data)
+    if resposta.get("success") is False:
+        return None
 
+    data = resposta.get("data", resposta)
 
-def ler_estatisticas(data):
+    encontrados = {}
 
-    data = obter_dados(data)
+    extrair_stats_linha(data, encontrados)
+
+    # Aceitar respostas que devolvam diretamente os campos
+    # homeStats / awayStats, homeTeam / awayTeam, etc.
+    obrigatorias = ("corners", "shots", "target")
+
+    for categoria in obrigatorias:
+
+        registo = encontrados.get(categoria)
+
+        if not registo:
+            return None
+
+        if (
+            registo.get("home") is None
+            or registo.get("away") is None
+        ):
+            return None
 
     resultado = {}
 
     for lado in ("home", "away"):
 
         resultado[lado] = {
-            "corners": extrair_estatistica(
-                data, "corners", lado
-            ),
-            "shots": extrair_estatistica(
-                data, "shots", lado
-            ),
-            "target": extrair_estatistica(
-                data, "target", lado
-            ),
-            "dangerous": extrair_estatistica(
-                data, "dangerous", lado
-            )
+            "corners": encontrados["corners"][lado],
+            "shots": encontrados["shots"][lado],
+            "target": encontrados["target"][lado],
+            "dangerous": None
         }
 
-    # Só aceitar dados completos.
-    for lado in ("home", "away"):
-
-        if any(
-            resultado[lado][campo] is None
-            for campo in (
-                "corners", "shots", "target", "dangerous"
+        if encontrados.get("dangerous"):
+            resultado[lado]["dangerous"] = (
+                encontrados["dangerous"].get(lado)
             )
-        ):
-            return None
 
     return resultado
 
 
 # ============================================================
-# JOGOS LIVE E RELÓGIO
+# JOGOS LIVE
 # ============================================================
 
-def lista_jogos(data):
+def lista_jogos(resposta):
 
-    data = obter_dados(data)
+    if not isinstance(resposta, dict):
+        return []
+
+    data = resposta.get("data", [])
 
     if isinstance(data, list):
         return data
@@ -647,25 +803,7 @@ def lista_jogos(data):
     return []
 
 
-def nome_equipa(jogo, lado):
-
-    equipa = jogo.get(
-        "homeTeam" if lado == "home" else "awayTeam"
-    )
-
-    if isinstance(equipa, dict):
-        return (
-            equipa.get("name")
-            or equipa.get("shortName")
-            or "Desconhecido"
-        )
-
-    chave = "homeTeamName" if lado == "home" else "awayTeamName"
-
-    return jogo.get(chave) or str(equipa or "Desconhecido")
-
-
-def obter_id(jogo):
+def fixture_id(jogo):
 
     return (
         jogo.get("id")
@@ -674,12 +812,29 @@ def obter_id(jogo):
     )
 
 
-def obter_liga(jogo):
+def equipa_nome(jogo, lado):
+
+    if lado == "home":
+
+        return (
+            jogo.get("homeTeamName")
+            or jogo.get("home_team_name")
+            or "Casa"
+        )
+
+    return (
+        jogo.get("awayTeamName")
+        or jogo.get("away_team_name")
+        or "Fora"
+    )
+
+
+def liga_nome(jogo):
 
     liga = jogo.get("league")
 
     if isinstance(liga, dict):
-        return liga.get("name") or "Competição desconhecida"
+        return liga.get("name", "Desconhecida")
 
     return (
         jogo.get("leagueName")
@@ -688,55 +843,48 @@ def obter_liga(jogo):
     )
 
 
-def obter_minuto_periodo(jogo):
+def obter_periodo_minuto(jogo):
+
+    periodo = normalizar(
+        jogo.get("matchPeriod")
+        or jogo.get("period")
+        or ""
+    )
 
     clock = jogo.get("clock") or {}
 
-    if not isinstance(clock, dict):
-        clock = {}
+    if isinstance(clock, dict):
 
-    periodo = (
-        jogo.get("matchPeriod")
-        or clock.get("period")
-        or ""
-    )
+        if not periodo:
+            periodo = normalizar(clock.get("period", ""))
 
-    periodo = normalizar(periodo)
-
-    minuto = (
-        numero(jogo.get("matchElapsed"))
-        if jogo.get("matchElapsed") is not None
-        else numero(clock.get("elapsed"))
-    )
-
-    if minuto is None:
-        minuto = numero(jogo.get("matchMinute"))
-
-    if minuto is None:
-        minuto = numero(clock.get("minute"))
-
-    status = normalizar(
-        jogo.get("matchStatus")
-        or jogo.get("status")
-        or ""
-    )
-
-    if not periodo:
-
-        if status in ("1h", "firsthalf", "live1h"):
-            periodo = "firsthalf"
-
-        elif status in ("2h", "secondhalf", "live2h"):
-            periodo = "secondhalf"
-
-    if periodo in ("firsthalf", "1h"):
+    if periodo in (
+        "firsthalf",
+        "1h",
+        "firstperiod"
+    ):
         fase = "1H"
 
-    elif periodo in ("secondhalf", "2h"):
+    elif periodo in (
+        "secondhalf",
+        "2h",
+        "secondperiod"
+    ):
         fase = "2H"
 
     else:
         return None, None
+
+    minuto = numero(jogo.get("matchElapsed"))
+
+    if minuto is None:
+        minuto = numero(jogo.get("matchMinute"))
+
+    if minuto is None and isinstance(clock, dict):
+        minuto = numero(clock.get("elapsed"))
+
+    if minuto is None:
+        minuto = numero(clock.get("minute"))
 
     if minuto is None:
         return None, None
@@ -745,37 +893,38 @@ def obter_minuto_periodo(jogo):
 
 
 # ============================================================
-# PRESSÃO RECENTE
+# CÁLCULO DE PRESSÃO
 # ============================================================
 
-def calcular_totais(stats):
+def totais(stats):
 
-    home = stats["home"]
-    away = stats["away"]
+    h = stats["home"]
+    a = stats["away"]
 
     return {
-        "corners": home["corners"] + away["corners"],
-        "shots": home["shots"] + away["shots"],
-        "target": home["target"] + away["target"],
-        "dangerous": home["dangerous"] + away["dangerous"]
+        "corners": h["corners"] + a["corners"],
+        "shots": h["shots"] + a["shots"],
+        "target": h["target"] + a["target"],
+        "dangerous": (
+            (h["dangerous"] or 0)
+            + (a["dangerous"] or 0)
+        )
     }
 
 
-def pressao_individual(stats, fase):
+def equipa_em_pressao(stats, fase):
 
     if fase == "1H":
 
-        min_corners = H1_MIN_TEAM_CORNERS
+        min_corners = H1_TEAM_CORNERS
         min_shots = H1_TEAM_SHOTS
-        min_target = H1_TEAM_ON_TARGET
-        min_dangerous = H1_TEAM_DANGEROUS
+        min_target = H1_TEAM_TARGET
 
     else:
 
-        min_corners = H2_MIN_TEAM_CORNERS
+        min_corners = H2_TEAM_CORNERS
         min_shots = H2_TEAM_SHOTS
-        min_target = H2_TEAM_ON_TARGET
-        min_dangerous = H2_TEAM_DANGEROUS
+        min_target = H2_TEAM_TARGET
 
     for lado in ("home", "away"):
 
@@ -785,167 +934,184 @@ def pressao_individual(stats, fase):
             equipa["corners"] >= min_corners
             and equipa["shots"] >= min_shots
             and equipa["target"] >= min_target
-            and equipa["dangerous"] >= min_dangerous
         ):
             return True
 
     return False
 
 
-def pressao_recente(stats, anterior):
+def pressao_recente(atual, anterior):
 
     if not anterior:
-        return None
+        return True
 
-    atual = calcular_totais(stats)
+    novo = totais(atual)
 
     try:
-        diferencas = {
-            campo: max(0, atual[campo] - anterior[campo])
-            for campo in atual
-        }
-    except (TypeError, KeyError):
-        return None
 
-    return (
-        diferencas["dangerous"] >= MIN_DELTA_DANGEROUS
-        or diferencas["shots"] >= MIN_DELTA_SHOTS
-        or diferencas["corners"] >= MIN_DELTA_CORNERS
-    )
+        delta_cantos = (
+            novo["corners"] - anterior["corners"]
+        )
+
+        delta_remates = (
+            novo["shots"] - anterior["shots"]
+        )
+
+        delta_perigosos = (
+            novo["dangerous"] - anterior["dangerous"]
+        )
+
+    except (KeyError, TypeError):
+        return True
+
+    if delta_cantos >= DELTA_CORNERS:
+        return True
+
+    if delta_remates >= DELTA_SHOTS:
+        return True
+
+    if (
+        USE_DANGEROUS_AS_BONUS
+        and delta_perigosos >= DELTA_DANGEROUS
+    ):
+        return True
+
+    return False
 
 
 # ============================================================
-# MOTOR DE SINAIS
+# MOTOR DE DECISÃO
 # ============================================================
 
-def analisar_sinal(stats, fase, snapshot_anterior):
+def analisar(stats, fase, anterior):
 
-    totais = calcular_totais(stats)
+    t = totais(stats)
 
     if fase == "1H":
 
-        minimo_cantos = H1_MIN_CORNERS
-        minimo_equipa = H1_MIN_TEAM_CORNERS
-        minimo_remates = H1_MIN_SHOTS
-        minimo_enquadrados = H1_MIN_ON_TARGET
-        minimo_perigosos = H1_MIN_DANGEROUS
+        minimo_cantos = H1_CORNERS
+        minimo_remates = H1_SHOTS
+        minimo_enquadrados = H1_TARGET
 
     else:
 
-        minimo_cantos = H2_MIN_CORNERS
-        minimo_equipa = H2_MIN_TEAM_CORNERS
-        minimo_remates = H2_MIN_SHOTS
-        minimo_enquadrados = H2_MIN_ON_TARGET
-        minimo_perigosos = H2_MIN_DANGEROUS
+        minimo_cantos = H2_CORNERS
+        minimo_remates = H2_SHOTS
+        minimo_enquadrados = H2_TARGET
 
-    if totais["corners"] < minimo_cantos:
+    # Cantos acumulados no jogo
+    if t["corners"] < minimo_cantos:
         return False
 
-    if max(
-        stats["home"]["corners"],
-        stats["away"]["corners"]
-    ) < minimo_equipa:
+    if t["shots"] < minimo_remates:
         return False
 
-    if totais["shots"] < minimo_remates:
+    if t["target"] < minimo_enquadrados:
         return False
 
-    if totais["target"] < minimo_enquadrados:
+    # Uma equipa tem de demonstrar pressão ofensiva
+    if not equipa_em_pressao(stats, fase):
         return False
 
-    if totais["dangerous"] < minimo_perigosos:
+    # Confirmar atividade entre consultas
+    if not pressao_recente(stats, anterior):
         return False
-
-    if not pressao_individual(stats, fase):
-        return False
-
-    # Quando já existe uma observação anterior, exigir
-    # confirmação de pressão entre consultas.
-    recente = pressao_recente(stats, snapshot_anterior)
-
-    if recente is False:
-        return False
-
-    # Na primeira observação, a pressão individual e os
-    # restantes critérios funcionam como confirmação inicial.
 
     return True
 
 
 # ============================================================
-# FORMATAÇÃO DO ALERTA
+# ALERTA
 # ============================================================
 
 def criar_alerta(jogo, stats, fase, minuto):
 
-    home = nome_equipa(jogo, "home")
-    away = nome_equipa(jogo, "away")
+    casa = equipa_nome(jogo, "home")
+    fora = equipa_nome(jogo, "away")
 
-    liga = obter_liga(jogo)
+    liga = liga_nome(jogo)
 
     h = stats["home"]
     a = stats["away"]
 
-    totais = calcular_totais(stats)
+    t = totais(stats)
 
     if fase == "1H":
-        periodo = "1.ª PARTE"
+
+        nome_periodo = "PRIMEIRA PARTE"
         mercado = "MAIS 0.5 CANTOS ATÉ AO INTERVALO"
+
     else:
-        periodo = "2.ª PARTE"
+
+        nome_periodo = "SEGUNDA PARTE"
         mercado = "MAIS 0.5 CANTOS ATÉ AO FINAL"
 
+    perigosos = ""
+
+    if (
+        h["dangerous"] is not None
+        and a["dangerous"] is not None
+    ):
+
+        perigosos = (
+            f"\n🔥 Ataques perigosos: "
+            f"{h['dangerous'] + a['dangerous']}"
+            f"\n   {casa}: {h['dangerous']}"
+            f" | {fora}: {a['dangerous']}\n"
+        )
+
     return (
-        "🟢 ALL GREEN CANTOS V1\n"
+        "🟢 ALL GREEN CANTOS V2\n"
         "━━━━━━━━━━━━━━━━━━━━\n\n"
         f"🏆 {liga}\n"
-        f"⚽ {home} vs {away}\n"
+        f"⚽ {casa} vs {fora}\n"
         f"⏱️ Minuto: {minuto}'\n"
-        f"📍 {periodo}\n\n"
+        f"📍 {nome_periodo}\n\n"
         "📊 ESTATÍSTICAS LIVE\n\n"
-        f"🚩 Cantos: {totais['corners']}\n"
-        f"   {home}: {h['corners']} | "
-        f"{away}: {a['corners']}\n\n"
-        f"🎯 Remates: {totais['shots']}\n"
-        f"   {home}: {h['shots']} | "
-        f"{away}: {a['shots']}\n\n"
-        f"🥅 Remates enquadrados: {totais['target']}\n"
-        f"   {home}: {h['target']} | "
-        f"{away}: {a['target']}\n\n"
-        f"🔥 Ataques perigosos: {totais['dangerous']}\n"
-        f"   {home}: {h['dangerous']} | "
-        f"{away}: {a['dangerous']}\n\n"
+        f"🚩 Cantos: {t['corners']}\n"
+        f"   {casa}: {h['corners']}"
+        f" | {fora}: {a['corners']}\n\n"
+        f"🎯 Remates: {t['shots']}\n"
+        f"   {casa}: {h['shots']}"
+        f" | {fora}: {a['shots']}\n\n"
+        f"🥅 Remates enquadrados: {t['target']}\n"
+        f"   {casa}: {h['target']}"
+        f" | {fora}: {a['target']}\n"
+        f"{perigosos}\n"
         "━━━━━━━━━━━━━━━━━━━━\n"
         f"✅ ENTRADA: {mercado}\n"
         "━━━━━━━━━━━━━━━━━━━━\n"
-        "ALL GREEN | BOT EXCLUSIVO DE CANTOS"
+        "ALL GREEN | EXCLUSIVO CANTOS"
     )
 
 
 # ============================================================
-# PROCESSAMENTO DOS JOGOS
+# PROCESSAMENTO
 # ============================================================
 
-def executar_bot():
+def executar():
 
-    inicio = agora_pt()
+    inicio = agora()
 
     print("\n")
-    print("=" * 58)
-    print("              ALL GREEN CANTOS V1")
-    print("=" * 58)
-
+    print("=" * 60)
+    print("             ALL GREEN CANTOS V2")
+    print("=" * 60)
     print("Data Portugal:", inicio.strftime("%d/%m/%Y %H:%M:%S"))
     print("Competições: TODAS AS DISPONÍVEIS")
-    print("Mercado: EXCLUSIVAMENTE CANTOS")
+    print("Mercado: CANTOS LIVE")
     print("1.ª parte: 10-40 minutos")
     print("2.ª parte: 55-85 minutos")
     print("Telegram: ALL GREEN NANDO")
-    print("=" * 58)
+    print("Estatísticas: CANTOS + REMATES + ENQUADRADOS")
+    print("Pressão recente: ATIVA")
+    print("=" * 60)
 
     if not API_KEY:
-        log.error("GOAL_API_KEY não configurada.")
-        return
+        raise RuntimeError("GOAL_API_KEY não configurada.")
+
+    if not TELEGRAM_TOKEN or not TELEGRAM_CHAT:
+        log.warning("Telegram não está configurado.")
 
     estado = carregar_estado()
 
@@ -956,96 +1122,101 @@ def executar_bot():
         resposta = api_get("/fixtures/live")
 
     except Exception as erro:
-        log.error("Erro ao consultar jogos LIVE: %s", erro)
+        log.exception("Erro ao consultar jogos LIVE: %s", erro)
         return
 
     jogos = lista_jogos(resposta)
 
     if not jogos:
-        log.info("Não existem jogos LIVE disponíveis.")
+
+        log.info("Sem jogos LIVE.")
         guardar_estado(estado)
         return
 
     log.info("Jogos LIVE encontrados: %s", len(jogos))
 
-    processados = 0
+    consultas = 0
     alertas = 0
     ignorados = 0
+    janelas = 0
 
     for jogo in jogos[:MAX_LIVE_FIXTURES]:
 
-        fixture_id = obter_id(jogo)
+        fid = fixture_id(jogo)
 
-        if not fixture_id:
+        if not fid:
             ignorados += 1
             continue
 
-        fase, minuto = obter_minuto_periodo(jogo)
+        fase, minuto = obter_periodo_minuto(jogo)
 
-        if fase is None or minuto is None:
-            ignorados += 1
+        if fase is None:
             continue
 
         if fase == "1H":
 
-            if not (FIRST_HALF_MIN <= minuto <= FIRST_HALF_MAX):
+            if not (
+                H1_MINUTE_START <= minuto <= H1_MINUTE_END
+            ):
                 continue
 
-            inicio_fase = "1H"
+        elif fase == "2H":
+
+            if not (
+                H2_MINUTE_START <= minuto <= H2_MINUTE_END
+            ):
+                continue
 
         else:
-
-            if not (SECOND_HALF_MIN <= minuto <= SECOND_HALF_MAX):
-                continue
-
-            inicio_fase = "2H"
-
-        # Chave separada por período:
-        # permite 1 alerta na primeira parte e outro na segunda.
-        chave = f"{fixture_id}:{inicio_fase}"
-
-        if sent.get(chave):
             continue
 
-        if processados >= MAX_STATS_REQUESTS:
-            log.warning("Limite de consultas estatísticas atingido.")
+        janelas += 1
+
+        # Chave independente por parte.
+        chave = f"{fid}:{fase}"
+
+        if chave in sent:
+            continue
+
+        if consultas >= MAX_STATS_REQUESTS:
+
+            log.warning(
+                "Limite de consultas estatísticas atingido."
+            )
             break
 
         try:
+
             resposta_stats = api_get(
-                f"/fixtures/{fixture_id}/statistics",
-                params={
-                    "half": (
-                        "1half" if fase == "1H" else "2half"
-                    )
-                }
+                f"/fixtures/{fid}/statistics"
             )
 
-            processados += 1
+            consultas += 1
 
             stats = ler_estatisticas(resposta_stats)
 
             if stats is None:
-                log.info(
-                    "Estatísticas incompletas: %s",
-                    fixture_id
+
+                log.warning(
+                    "Estatísticas não reconhecidas: %s",
+                    fid
                 )
+
                 ignorados += 1
                 continue
 
-            snapshot_atual = calcular_totais(stats)
+            atual = totais(stats)
 
-            snapshot_anterior = snapshots.get(chave)
+            anterior = snapshots.get(chave)
 
-            # Atualizar sempre a observação para comparar
-            # com a próxima execução.
-            snapshots[chave] = snapshot_atual
+            # Atualizar snapshot mesmo quando não há sinal.
+            snapshots[chave] = {
+                **atual,
+                "updated_at": agora_iso()
+            }
 
-            if analisar_sinal(
-                stats,
-                fase,
-                snapshot_anterior
-            ):
+            # O motor recebe apenas os valores estatísticos.
+            if analisar(stats, fase, anterior):
 
                 mensagem = criar_alerta(
                     jogo,
@@ -1054,53 +1225,58 @@ def executar_bot():
                     minuto
                 )
 
-                if enviar_telegram(mensagem):
+                enviado = enviar_telegram(mensagem)
+
+                if enviado:
 
                     sent[chave] = {
-                        "fixture_id": str(fixture_id),
+                        "fixture_id": str(fid),
                         "phase": fase,
                         "minute": minuto,
-                        "sent_at": agora_pt().isoformat()
+                        "sent_at": agora_iso()
                     }
 
                     alertas += 1
 
-                    # Guardar imediatamente após cada alerta.
+                    # Persistir imediatamente após o alerta.
                     guardar_estado(estado)
 
                     log.info(
-                        "ALERTA ENVIADO: %s | %s",
-                        fixture_id,
+                        "SINAL ENVIADO: %s | %s",
+                        fid,
                         fase
                     )
 
             else:
+
                 log.info(
-                    "Sem sinal: %s | %s | minuto %s",
-                    fixture_id,
+                    "Sem sinal: %s | %s | %s'",
+                    fid,
                     fase,
                     minuto
                 )
 
         except Exception as erro:
+
             log.exception(
                 "Erro no jogo %s: %s",
-                fixture_id,
+                fid,
                 erro
             )
 
     guardar_estado(estado)
 
     print("\n")
-    print("=" * 58)
-    print("RESUMO ALL GREEN CANTOS V1")
-    print("=" * 58)
+    print("=" * 60)
+    print("RESUMO ALL GREEN CANTOS V2")
+    print("=" * 60)
     print("Jogos LIVE:", len(jogos))
-    print("Consultas estatísticas:", processados)
+    print("Jogos nas janelas:", janelas)
+    print("Consultas estatísticas:", consultas)
     print("Alertas enviados:", alertas)
     print("Jogos ignorados:", ignorados)
-    print("Fim:", agora_pt().strftime("%H:%M:%S"))
-    print("=" * 58)
+    print("Fim:", agora().strftime("%H:%M:%S"))
+    print("=" * 60)
 
 
 # ============================================================
@@ -1110,11 +1286,11 @@ def executar_bot():
 if __name__ == "__main__":
 
     try:
-        executar_bot()
+        executar()
 
     except KeyboardInterrupt:
-        print("Execução interrompida.")
+        log.warning("Execução interrompida.")
 
-    except Exception as erro:
-        log.exception("Erro geral do bot: %s", erro)
+    except Exception:
+        log.exception("Erro geral do ALL GREEN CANTOS V2")
         raise
