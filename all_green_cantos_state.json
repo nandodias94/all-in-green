@@ -41,6 +41,12 @@
       "phase": "1H",
       "minute": 35,
       "sent_at": "2026-12-13T11:41:37.641834+00:00"
+    },
+    "cmu74k5uipa5iqu07d8xtvey8:1H": {
+      "fixture_id": "cmu74k5uipa5iqu07d8xtvey8",
+      "phase": "1H",
+      "minute": 38,
+      "sent_at": "2026-12-13T11:41:40.298658+00:00"
     }
   },
   "snapshots": {
@@ -204,7 +210,14 @@
       "target": 2,
       "dangerous": 45,
       "updated_at": "2026-12-13T11:41:36.345698+00:00"
+    },
+    "cmu74k5d7p9x0qu07fc9z4a3a:1H": {
+      "corners": 6,
+      "shots": 10,
+      "target": 4,
+      "dangerous": 66,
+      "updated_at": "2026-12-13T11:41:39.124362+00:00"
     }
   },
-  "updated_at": "2026-12-13T11:41:37.641856+00:00"
+  "updated_at": "2026-12-13T11:41:40.298679+00:00"
 }
