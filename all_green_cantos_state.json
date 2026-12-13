@@ -119,6 +119,12 @@
       "phase": "1H",
       "minute": 34,
       "sent_at": "2026-12-13T12:34:08.573898+00:00"
+    },
+    "cmu74k92jpbe5qu07ma2cgq29:1H": {
+      "fixture_id": "cmu74k92jpbe5qu07ma2cgq29",
+      "phase": "1H",
+      "minute": 34,
+      "sent_at": "2026-12-13T12:34:11.861512+00:00"
     }
   },
   "snapshots": {
@@ -368,11 +374,11 @@
       "updated_at": "2026-12-13T12:19:00.446732+00:00"
     },
     "cmu74k92fpbe3qu07tpjubs7v:1H": {
-      "corners": 3,
-      "shots": 4,
-      "target": 2,
-      "dangerous": 30,
-      "updated_at": "2026-12-13T12:19:00.826760+00:00"
+      "corners": 6,
+      "shots": 5,
+      "target": 3,
+      "dangerous": 49,
+      "updated_at": "2026-12-13T12:34:10.649529+00:00"
     },
     "cmu74kdsvpclequ07ipsazsr6:1H": {
       "corners": 4,
@@ -389,25 +395,25 @@
       "updated_at": "2026-12-13T12:19:01.195130+00:00"
     },
     "cmu74kbjgpbz9qu07oeu4pdqj:1H": {
-      "corners": 0,
-      "shots": 6,
-      "target": 3,
-      "dangerous": 18,
-      "updated_at": "2026-12-13T12:19:01.391476+00:00"
+      "corners": 2,
+      "shots": 13,
+      "target": 4,
+      "dangerous": 30,
+      "updated_at": "2026-12-13T12:34:11.166959+00:00"
     },
     "cmu74k92tpbedqu072mp7uy62:1H": {
-      "corners": 2,
-      "shots": 2,
-      "target": 2,
-      "dangerous": 19,
-      "updated_at": "2026-12-13T12:19:01.857616+00:00"
+      "corners": 7,
+      "shots": 9,
+      "target": 5,
+      "dangerous": 41,
+      "updated_at": "2026-12-13T12:34:09.952810+00:00"
     },
     "cmu74ke8ypcqhqu07d4m50e9y:1H": {
-      "corners": 1,
-      "shots": 3,
-      "target": 1,
-      "dangerous": 21,
-      "updated_at": "2026-12-13T12:19:02.267316+00:00"
+      "corners": 2,
+      "shots": 7,
+      "target": 2,
+      "dangerous": 46,
+      "updated_at": "2026-12-13T12:34:10.495772+00:00"
     },
     "cmu74k92jpbe5qu07ma2cgq29:1H": {
       "corners": 2,
@@ -417,18 +423,18 @@
       "updated_at": "2026-12-13T12:19:02.710555+00:00"
     },
     "cmu74k92ppbe9qu07bt1ot2rq:1H": {
-      "corners": 3,
-      "shots": 1,
-      "target": 0,
-      "dangerous": 22,
-      "updated_at": "2026-12-13T12:19:03.099006+00:00"
+      "corners": 4,
+      "shots": 4,
+      "target": 1,
+      "dangerous": 46,
+      "updated_at": "2026-12-13T12:34:11.025916+00:00"
     },
     "cmu74k61epa7mqu07b5a4m6w4:1H": {
-      "corners": 1,
-      "shots": 0,
-      "target": 0,
-      "dangerous": 7,
-      "updated_at": "2026-12-13T12:19:03.271711+00:00"
+      "corners": 3,
+      "shots": 1,
+      "target": 1,
+      "dangerous": 18,
+      "updated_at": "2026-12-13T12:34:10.104241+00:00"
     },
     "cmxegzlac6vvhs107ntj6badu:1H": {
       "corners": 3,
@@ -613,5 +619,5 @@
       "updated_at": "2026-12-13T12:19:21.234129+00:00"
     }
   },
-  "updated_at": "2026-12-13T12:34:08.573920+00:00"
+  "updated_at": "2026-12-13T12:34:11.861533+00:00"
 }
