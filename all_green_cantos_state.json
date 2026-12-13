@@ -585,7 +585,21 @@
       "target": 5,
       "dangerous": 78,
       "updated_at": "2026-12-13T12:19:18.905762+00:00"
+    },
+    "cmu74k5cdp9wcqu07vdu0a943:2H": {
+      "corners": 5,
+      "shots": 18,
+      "target": 5,
+      "dangerous": 71,
+      "updated_at": "2026-12-13T12:19:20.976305+00:00"
+    },
+    "cmu74kchepc7qqu07hzq38egf:2H": {
+      "corners": 4,
+      "shots": 10,
+      "target": 4,
+      "dangerous": 76,
+      "updated_at": "2026-12-13T12:19:21.234129+00:00"
     }
   },
-  "updated_at": "2026-12-13T12:19:19.556953+00:00"
+  "updated_at": "2026-12-13T12:19:21.234197+00:00"
 }
