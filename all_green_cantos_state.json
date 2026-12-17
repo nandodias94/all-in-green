@@ -668,7 +668,14 @@
       "target": 8,
       "dangerous": 67,
       "updated_at": "2026-12-13T12:34:26.868789+00:00"
+    },
+    "cmv6chafxim3wo2070w1kduxk:1H": {
+      "corners": 0,
+      "shots": 11,
+      "target": 7,
+      "dangerous": 29,
+      "updated_at": "2026-12-17T08:36:18.430551+00:00"
     }
   },
-  "updated_at": "2026-12-17T02:20:17.961022+00:00"
+  "updated_at": "2026-12-17T08:36:19.017955+00:00"
 }
