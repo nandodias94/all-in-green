@@ -31,6 +31,13 @@
       "market": "+1.0",
       "minute": 66,
       "sent_at": "2026-12-20T17:22:23.812067+00:00"
+    },
+    "cmu75jjxb49mkkm08c3r92qms:2H:+0.5": {
+      "fixture_id": "cmu75jjxb49mkkm08c3r92qms",
+      "phase": "2H",
+      "market": "+0.5",
+      "minute": 77,
+      "sent_at": "2026-12-20T17:22:27.888026+00:00"
     }
   },
   "snapshots": {
@@ -77,11 +84,11 @@
       "updated_at": "2026-12-20T17:10:02.617827+00:00"
     },
     "cmu75jjyn49mukm08qfup3lwb:1H": {
-      "corners": 1,
+      "corners": 2,
       "shots": 2,
       "target": 0,
-      "dangerous": 27,
-      "updated_at": "2026-12-20T17:17:59.361616+00:00"
+      "dangerous": 38,
+      "updated_at": "2026-12-20T17:22:25.960168+00:00"
     },
     "cmw2upn63266jlj07017bt8ip:2H": {
       "corners": 4,
@@ -124,7 +131,35 @@
       "target": 1,
       "dangerous": 12,
       "updated_at": "2026-12-20T17:22:21.129585+00:00"
+    },
+    "cmu75jkcw49qhkm08vxnhvw7n:2H": {
+      "corners": 11,
+      "shots": 14,
+      "target": 4,
+      "dangerous": 105,
+      "updated_at": "2026-12-20T17:22:24.956908+00:00"
+    },
+    "cmvua35sf1v2up707lln1yirb:2H": {
+      "corners": 6,
+      "shots": 9,
+      "target": 4,
+      "dangerous": 89,
+      "updated_at": "2026-12-20T17:22:25.210323+00:00"
+    },
+    "cmxoj7l1vqr4vs107ate2lb2d:2H": {
+      "corners": 0,
+      "shots": 13,
+      "target": 4,
+      "dangerous": 52,
+      "updated_at": "2026-12-20T17:22:25.462785+00:00"
+    },
+    "cmu75jkap49pdkm081g6pj1zm:2H": {
+      "corners": 4,
+      "shots": 7,
+      "target": 6,
+      "dangerous": 59,
+      "updated_at": "2026-12-20T17:22:26.425743+00:00"
     }
   },
-  "updated_at": "2026-12-20T17:22:23.812085+00:00"
+  "updated_at": "2026-12-20T17:22:27.888043+00:00"
 }
