@@ -469,11 +469,11 @@
       "updated_at": "2026-12-20T17:31:27.691814+00:00"
     },
     "cmvua35rv1v2cp70760wzkix9:2H": {
-      "corners": 3,
-      "shots": 30,
-      "target": 8,
-      "dangerous": 100,
-      "updated_at": "2026-12-20T17:31:27.928774+00:00"
+      "corners": 7,
+      "shots": 37,
+      "target": 9,
+      "dangerous": 121,
+      "updated_at": "2026-12-20T17:46:36.537933+00:00"
     },
     "cmwr55bov5ye6od08r0nc6iyg:2H": {
       "corners": 4,
@@ -546,5 +546,5 @@
       "updated_at": "2026-12-20T17:46:25.882635+00:00"
     }
   },
-  "updated_at": "2026-12-20T17:46:35.218355+00:00"
+  "updated_at": "2026-12-20T17:46:36.538028+00:00"
 }
