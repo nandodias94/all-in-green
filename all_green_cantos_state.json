@@ -395,6 +395,13 @@
       "market": "+1.5",
       "minute": 81,
       "sent_at": "2026-12-20T18:13:17.992322+00:00"
+    },
+    "cmx5fiuc0e0vdmp07lt025mpu:2H:+0.5": {
+      "fixture_id": "cmx5fiuc0e0vdmp07lt025mpu",
+      "phase": "2H",
+      "market": "+0.5",
+      "minute": 84,
+      "sent_at": "2026-12-20T18:13:20.380378+00:00"
     }
   },
   "snapshots": {
@@ -768,7 +775,21 @@
       "target": 8,
       "dangerous": 111,
       "updated_at": "2026-12-20T18:13:13.250484+00:00"
+    },
+    "cmx5fiue9e0whmp074cod97uv:2H": {
+      "corners": 9,
+      "shots": 28,
+      "target": 16,
+      "dangerous": 101,
+      "updated_at": "2026-12-20T18:13:19.475187+00:00"
+    },
+    "cmx5fiucme0vxmp07iwjpftkk:2H": {
+      "corners": 9,
+      "shots": 16,
+      "target": 1,
+      "dangerous": 106,
+      "updated_at": "2026-12-20T18:13:19.720197+00:00"
     }
   },
-  "updated_at": "2026-12-20T18:13:17.992337+00:00"
+  "updated_at": "2026-12-20T18:13:20.380387+00:00"
 }
