@@ -101,6 +101,13 @@
       "market": "+0.5",
       "minute": 71,
       "sent_at": "2026-12-20T17:31:18.280334+00:00"
+    },
+    "cmxr17fqxbzlgmw07chm7zsex:2H:+1.0": {
+      "fixture_id": "cmxr17fqxbzlgmw07chm7zsex",
+      "phase": "2H",
+      "market": "+1.0",
+      "minute": 71,
+      "sent_at": "2026-12-20T17:31:20.035821+00:00"
     }
   },
   "snapshots": {
@@ -294,5 +301,5 @@
       "updated_at": "2026-12-20T17:31:17.371695+00:00"
     }
   },
-  "updated_at": "2026-12-20T17:31:18.280356+00:00"
+  "updated_at": "2026-12-20T17:31:20.035844+00:00"
 }
