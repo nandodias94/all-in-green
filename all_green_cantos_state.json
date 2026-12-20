@@ -542,6 +542,13 @@
       "market": "+0.5",
       "minute": 72,
       "sent_at": "2026-12-20T18:14:33.526067+00:00"
+    },
+    "cmxpymxyyxak3s107ve8zmcrl:2H:+1.0": {
+      "fixture_id": "cmxpymxyyxak3s107ve8zmcrl",
+      "phase": "2H",
+      "market": "+1.0",
+      "minute": 72,
+      "sent_at": "2026-12-20T18:14:40.006419+00:00"
     }
   },
   "snapshots": {
@@ -1001,5 +1008,5 @@
       "updated_at": "2026-12-20T18:14:32.881106+00:00"
     }
   },
-  "updated_at": "2026-12-20T18:14:33.526081+00:00"
+  "updated_at": "2026-12-20T18:14:40.006436+00:00"
 }
