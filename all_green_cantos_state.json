@@ -1027,7 +1027,14 @@
       "target": 4,
       "dangerous": 88,
       "updated_at": "2026-12-20T18:14:41.514661+00:00"
+    },
+    "cmx5fiucbe0vnmp07pn0afw6g:2H": {
+      "corners": 8,
+      "shots": 16,
+      "target": 7,
+      "dangerous": 67,
+      "updated_at": "2026-12-20T18:14:49.242927+00:00"
     }
   },
-  "updated_at": "2026-12-20T18:14:47.599518+00:00"
+  "updated_at": "2026-12-20T18:14:49.242987+00:00"
 }
