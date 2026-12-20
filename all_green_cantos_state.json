@@ -167,6 +167,12 @@
       "phase": "1H",
       "minute": 30,
       "sent_at": "2026-12-20T13:14:38.220585+00:00"
+    },
+    "cmu75jktc49vykm08ibthysq7:2H": {
+      "fixture_id": "cmu75jktc49vykm08ibthysq7",
+      "phase": "2H",
+      "minute": 77,
+      "sent_at": "2026-12-20T17:10:06.661592+00:00"
     }
   },
   "snapshots": {
@@ -708,7 +714,35 @@
       "target": 3,
       "dangerous": 50,
       "updated_at": "2026-12-20T13:14:40.146438+00:00"
+    },
+    "cmxpymxyyxak3s107ve8zmcrl:1H": {
+      "corners": 2,
+      "shots": 5,
+      "target": 3,
+      "dangerous": 41,
+      "updated_at": "2026-12-20T17:10:01.983568+00:00"
+    },
+    "cmxpymq45x9y4s1074n6fvxss:1H": {
+      "corners": 1,
+      "shots": 9,
+      "target": 4,
+      "dangerous": 36,
+      "updated_at": "2026-12-20T17:10:02.617827+00:00"
+    },
+    "cmu75jjyn49mukm08qfup3lwb:1H": {
+      "corners": 1,
+      "shots": 2,
+      "target": 0,
+      "dangerous": 27,
+      "updated_at": "2026-12-20T17:10:03.448571+00:00"
+    },
+    "cmw2upn63266jlj07017bt8ip:2H": {
+      "corners": 4,
+      "shots": 5,
+      "target": 3,
+      "dangerous": 125,
+      "updated_at": "2026-12-20T17:10:05.819482+00:00"
     }
   },
-  "updated_at": "2026-12-20T13:14:40.146517+00:00"
+  "updated_at": "2026-12-20T17:10:06.661612+00:00"
 }
