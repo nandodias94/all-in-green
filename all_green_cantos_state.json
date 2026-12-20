@@ -339,6 +339,13 @@
       "market": "+1.0",
       "minute": 84,
       "sent_at": "2026-12-20T18:13:01.365023+00:00"
+    },
+    "cmxpymq45x9y4s1074n6fvxss:2H:+0.5": {
+      "fixture_id": "cmxpymq45x9y4s1074n6fvxss",
+      "phase": "2H",
+      "market": "+0.5",
+      "minute": 76,
+      "sent_at": "2026-12-20T18:13:03.525474+00:00"
     }
   },
   "snapshots": {
@@ -684,7 +691,14 @@
       "target": 4,
       "dangerous": 181,
       "updated_at": "2026-12-20T18:12:58.867934+00:00"
+    },
+    "cmu75jkbc49q1km08jk3x6q34:2H": {
+      "corners": 6,
+      "shots": 19,
+      "target": 7,
+      "dangerous": 108,
+      "updated_at": "2026-12-20T18:13:02.876102+00:00"
     }
   },
-  "updated_at": "2026-12-20T18:13:01.365042+00:00"
+  "updated_at": "2026-12-20T18:13:03.525495+00:00"
 }
