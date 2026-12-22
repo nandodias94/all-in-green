@@ -717,6 +717,13 @@
       "market": "+0.5",
       "minute": 27,
       "sent_at": "2026-12-22T15:28:57.389644+00:00"
+    },
+    "cmu75jnad4an4km0832w37iiv:1H:+0.5": {
+      "fixture_id": "cmu75jnad4an4km0832w37iiv",
+      "phase": "1H",
+      "market": "+0.5",
+      "minute": 29,
+      "sent_at": "2026-12-22T15:28:59.920059+00:00"
     }
   },
   "snapshots": {
@@ -1349,7 +1356,14 @@
       "target": 0,
       "dangerous": 22,
       "updated_at": "2026-12-22T15:28:56.812520+00:00"
+    },
+    "cmu75jmzz4al1km08y9cadqcy:1H": {
+      "corners": 4,
+      "shots": 8,
+      "target": 2,
+      "dangerous": 26,
+      "updated_at": "2026-12-22T15:28:59.119406+00:00"
     }
   },
-  "updated_at": "2026-12-22T15:28:57.389666+00:00"
+  "updated_at": "2026-12-22T15:28:59.920083+00:00"
 }
