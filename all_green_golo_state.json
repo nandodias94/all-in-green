@@ -33,6 +33,18 @@
    "fator": 1.15,
    "resultado": null,
    "em": "2026-12-23T16:41:26.878729+00:00"
+  },
+  "cmw2upqsv27a6lj077r0g8p6o": {
+   "mercado": "golos",
+   "jogo": "Majestic vs ASFA-Yennenga",
+   "minuto": 62,
+   "golos": 0,
+   "cantos": 9,
+   "prob": 0.729,
+   "odd_min": 1.45,
+   "fator": 1.23,
+   "resultado": null,
+   "em": "2026-12-23T16:50:35.129829+00:00"
   }
  },
  "snapshots": {
@@ -95,16 +107,52 @@
   },
   "cmu75jndg4aoqkm0812crpy56": {
    "corners": 3,
-   "dangerous": 67,
+   "dangerous": 71,
    "target": 9,
-   "shots": 20,
-   "em": "2026-12-23T16:41:28.776967+00:00",
+   "shots": 21,
+   "em": "2026-12-23T16:44:32.715559+00:00",
    "golos": 6,
+   "quente": false
+  },
+  "cmv6ddx1vodx0o207pj5ugrcu": {
+   "corners": 3,
+   "dangerous": 90,
+   "target": 3,
+   "shots": 9,
+   "em": "2026-12-23T16:47:33.997360+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmw2upqsw27a8lj07xtfxtjvv": {
+   "corners": 6,
+   "dangerous": 71,
+   "target": 5,
+   "shots": 13,
+   "em": "2026-12-23T16:47:34.174191+00:00",
+   "golos": 3,
+   "quente": false
+  },
+  "cmw2upqsv27a6lj077r0g8p6o": {
+   "corners": 8,
+   "dangerous": 112,
+   "target": 8,
+   "shots": 19,
+   "em": "2026-12-23T16:47:33.593015+00:00",
+   "golos": 0,
+   "quente": true
+  },
+  "cmw2upqss27a4lj0718rhkvb3": {
+   "corners": 6,
+   "dangerous": 95,
+   "target": 4,
+   "shots": 15,
+   "em": "2026-12-23T16:47:33.767459+00:00",
+   "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 92
+  "n": 104
  }
 }
