@@ -148,6 +148,18 @@
    "resultado": "RED",
    "em": "2026-12-23T19:37:03.369182+00:00",
    "verificado": "2026-12-23T19:58:14.313344+00:00"
+  },
+  "cmu75joxh4b5ykm08vajvaah8": {
+   "mercado": "golos",
+   "jogo": "Stranraer vs Annan Athletic",
+   "minuto": 59,
+   "golos": 6,
+   "cantos": 8,
+   "prob": 0.756,
+   "odd_min": 1.4,
+   "fator": 1.22,
+   "resultado": null,
+   "em": "2026-12-23T21:01:35.075147+00:00"
   }
  },
  "snapshots": {
@@ -442,6 +454,6 @@
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 342
+  "n": 344
  }
 }
