@@ -57,8 +57,9 @@
    "prob": 0.788,
    "odd_min": 1.34,
    "fator": 1.18,
-   "resultado": null,
-   "em": "2026-12-23T17:02:47.293944+00:00"
+   "resultado": "RED",
+   "em": "2026-12-23T17:02:47.293944+00:00",
+   "verificado": "2026-12-23T17:27:05.381655+00:00"
   },
   "cmw2upqss27a4lj0718rhkvb3:cantos": {
    "mercado": "cantos",
@@ -81,7 +82,7 @@
    "prob": 0.511,
    "odd_min": 2.07,
    "fator": 1.14,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-23T17:11:54.973628+00:00"
   },
   "cmunfkl8d4sjcqq07oh6a2bpa": {
@@ -93,7 +94,7 @@
    "prob": 0.556,
    "odd_min": 1.91,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-23T17:14:59.931478+00:00"
   }
  },
@@ -202,16 +203,64 @@
   },
   "cmunfkl8d4sjcqq07oh6a2bpa": {
    "corners": 8,
-   "dangerous": 60,
-   "target": 8,
-   "shots": 20,
-   "em": "2026-12-23T17:11:57.271186+00:00",
+   "dangerous": 66,
+   "target": 10,
+   "shots": 27,
+   "em": "2026-12-23T17:18:02.157646+00:00",
+   "golos": 3,
+   "quente": false
+  },
+  "cmu74ejfbnhsaqu07di9i3yw0": {
+   "em": "2026-12-23T17:27:07.567084+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmxrbxbezfgvqmw07p0vl5qai": {
+   "corners": 5,
+   "dangerous": 69,
+   "target": 5,
+   "shots": 7,
+   "em": "2026-12-23T17:24:05.008288+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmxckpz7dsjewoy0681bjar79": {
+   "corners": 2,
+   "dangerous": 64,
+   "target": 10,
+   "shots": 22,
+   "em": "2026-12-23T17:27:06.690855+00:00",
+   "golos": 4,
+   "quente": true
+  },
+  "cmxx3u13oxam9m407hpv29m23": {
+   "corners": 7,
+   "dangerous": 46,
+   "target": 6,
+   "shots": 18,
+   "em": "2026-12-23T17:24:05.179311+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmwbfc6ghti81s1075gl4khoq": {
+   "corners": 10,
+   "dangerous": 94,
+   "target": 4,
+   "shots": 24,
+   "em": "2026-12-23T17:27:07.412175+00:00",
+   "golos": 3,
+   "quente": false
+  },
+  "cmxpd8wnde5a8s107w6jztqay": {
+   "em": "2026-12-23T17:27:06.892622+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 149
+  "n": 171
  }
 }
