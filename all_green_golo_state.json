@@ -19,8 +19,9 @@
    "prob": 0.76,
    "odd_min": 1.4,
    "fator": 1.23,
-   "resultado": null,
-   "em": "2026-12-23T16:23:13.951581+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-23T16:23:13.951581+00:00",
+   "verificado": "2026-12-23T16:59:43.453694+00:00"
   },
   "cmx8aesc5fk2coy06jerlotnt:cantos": {
    "mercado": "cantos",
@@ -31,8 +32,9 @@
    "prob": 0.598,
    "odd_min": 1.77,
    "fator": 1.15,
-   "resultado": null,
-   "em": "2026-12-23T16:41:26.878729+00:00"
+   "resultado": "RED",
+   "em": "2026-12-23T16:41:26.878729+00:00",
+   "verificado": "2026-12-23T17:02:45.538942+00:00"
   },
   "cmw2upqsv27a6lj077r0g8p6o": {
    "mercado": "golos",
@@ -45,6 +47,18 @@
    "fator": 1.23,
    "resultado": "GREEN",
    "em": "2026-12-23T16:50:35.129829+00:00"
+  },
+  "cmw2upqsv27a6lj077r0g8p6o:cantos": {
+   "mercado": "cantos",
+   "jogo": "Majestic vs ASFA-Yennenga",
+   "minuto": 75,
+   "golos": 1,
+   "cantos": 10,
+   "prob": 0.788,
+   "odd_min": 1.34,
+   "fator": 1.18,
+   "resultado": null,
+   "em": "2026-12-23T17:02:47.293944+00:00"
   }
  },
  "snapshots": {
@@ -116,10 +130,10 @@
   },
   "cmv6ddx1vodx0o207pj5ugrcu": {
    "corners": 3,
-   "dangerous": 106,
+   "dangerous": 109,
    "target": 3,
    "shots": 11,
-   "em": "2026-12-23T16:56:41.103406+00:00",
+   "em": "2026-12-23T16:59:45.319294+00:00",
    "golos": 0,
    "quente": false
   },
@@ -133,20 +147,20 @@
    "quente": false
   },
   "cmw2upqsv27a6lj077r0g8p6o": {
-   "corners": 9,
-   "dangerous": 120,
+   "corners": 10,
+   "dangerous": 125,
    "target": 9,
    "shots": 22,
-   "em": "2026-12-23T16:50:36.331835+00:00",
-   "golos": 0,
+   "em": "2026-12-23T16:59:44.370827+00:00",
+   "golos": 1,
    "quente": true
   },
   "cmw2upqss27a4lj0718rhkvb3": {
    "corners": 7,
-   "dangerous": 114,
+   "dangerous": 116,
    "target": 5,
    "shots": 17,
-   "em": "2026-12-23T16:56:40.931218+00:00",
+   "em": "2026-12-23T16:59:44.959300+00:00",
    "golos": 2,
    "quente": false
   },
@@ -155,13 +169,13 @@
    "dangerous": 53,
    "target": 6,
    "shots": 17,
-   "em": "2026-12-23T16:56:40.483664+00:00",
+   "em": "2026-12-23T16:59:44.785292+00:00",
    "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 117
+  "n": 127
  }
 }
