@@ -135,6 +135,18 @@
    "fator": 1.13,
    "resultado": null,
    "em": "2026-12-23T19:24:54.107938+00:00"
+  },
+  "cmu75jkrl49vgkm08oxwe12op:cantos": {
+   "mercado": "cantos",
+   "jogo": "Portimonense vs Lusitânia Lourosa",
+   "minuto": 79,
+   "golos": 1,
+   "cantos": 18,
+   "prob": 0.72,
+   "odd_min": 1.47,
+   "fator": 1.27,
+   "resultado": null,
+   "em": "2026-12-23T19:37:03.369182+00:00"
   }
  },
  "snapshots": {
@@ -328,62 +340,62 @@
    "quente": false
   },
   "cmxpd8x4ze5c3s1071ag7j6dc": {
-   "corners": 3,
-   "dangerous": 62,
+   "corners": 4,
+   "dangerous": 65,
    "target": 5,
    "shots": 7,
-   "em": "2026-12-23T19:24:56.058948+00:00",
+   "em": "2026-12-23T19:31:00.749902+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu74jp2up4o0qu07s802nc9x": {
-   "corners": 7,
-   "dangerous": 52,
-   "target": 5,
-   "shots": 18,
-   "em": "2026-12-23T19:24:56.478822+00:00",
+   "corners": 8,
+   "dangerous": 58,
+   "target": 6,
+   "shots": 19,
+   "em": "2026-12-23T19:31:00.991618+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jkrl49vgkm08oxwe12op": {
    "corners": 17,
-   "dangerous": 92,
+   "dangerous": 97,
    "target": 8,
-   "shots": 20,
-   "em": "2026-12-23T19:27:57.282079+00:00",
+   "shots": 23,
+   "em": "2026-12-23T19:34:01.335318+00:00",
    "golos": 1,
    "quente": true
   },
   "cmu75jne14apckm08r877rk4a": {
    "corners": 8,
-   "dangerous": 68,
+   "dangerous": 76,
    "target": 2,
-   "shots": 9,
-   "em": "2026-12-23T19:27:58.078727+00:00",
+   "shots": 11,
+   "em": "2026-12-23T19:34:01.912459+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jne34apekm08v2tdiqb0": {
    "corners": 7,
-   "dangerous": 49,
-   "target": 5,
-   "shots": 17,
-   "em": "2026-12-23T19:27:58.313136+00:00",
+   "dangerous": 57,
+   "target": 6,
+   "shots": 21,
+   "em": "2026-12-23T19:34:02.339052+00:00",
    "golos": 1,
    "quente": false
   },
   "cmxsgnbni508mmw07n9j89wne": {
    "corners": 2,
-   "dangerous": 56,
+   "dangerous": 59,
    "target": 9,
-   "shots": 15,
-   "em": "2026-12-23T19:27:57.713083+00:00",
+   "shots": 16,
+   "em": "2026-12-23T19:34:01.736885+00:00",
    "golos": 1,
-   "quente": true
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 276
+  "n": 288
  }
 }
