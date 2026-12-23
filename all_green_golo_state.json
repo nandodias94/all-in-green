@@ -59,6 +59,18 @@
    "fator": 1.18,
    "resultado": null,
    "em": "2026-12-23T17:02:47.293944+00:00"
+  },
+  "cmw2upqss27a4lj0718rhkvb3:cantos": {
+   "mercado": "cantos",
+   "jogo": "ASFB vs Maya",
+   "minuto": 75,
+   "golos": 3,
+   "cantos": 8,
+   "prob": 0.763,
+   "odd_min": 1.39,
+   "fator": 1.12,
+   "resultado": null,
+   "em": "2026-12-23T17:08:52.009739+00:00"
   }
  },
  "snapshots": {
@@ -129,53 +141,53 @@
    "quente": false
   },
   "cmv6ddx1vodx0o207pj5ugrcu": {
-   "corners": 3,
-   "dangerous": 109,
-   "target": 3,
-   "shots": 11,
-   "em": "2026-12-23T16:59:45.319294+00:00",
-   "golos": 0,
+   "corners": 4,
+   "dangerous": 119,
+   "target": 5,
+   "shots": 13,
+   "em": "2026-12-23T17:05:50.292966+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmw2upqsw27a8lj07xtfxtjvv": {
-   "corners": 6,
-   "dangerous": 82,
+   "corners": 8,
+   "dangerous": 93,
    "target": 5,
-   "shots": 13,
-   "em": "2026-12-23T16:56:41.282069+00:00",
+   "shots": 16,
+   "em": "2026-12-23T17:05:50.858539+00:00",
    "golos": 3,
    "quente": false
   },
   "cmw2upqsv27a6lj077r0g8p6o": {
    "corners": 10,
-   "dangerous": 125,
+   "dangerous": 133,
    "target": 9,
-   "shots": 22,
-   "em": "2026-12-23T16:59:44.370827+00:00",
+   "shots": 23,
+   "em": "2026-12-23T17:02:48.746328+00:00",
    "golos": 1,
    "quente": true
   },
   "cmw2upqss27a4lj0718rhkvb3": {
-   "corners": 7,
-   "dangerous": 116,
-   "target": 5,
-   "shots": 17,
-   "em": "2026-12-23T16:59:44.959300+00:00",
-   "golos": 2,
-   "quente": false
+   "corners": 8,
+   "dangerous": 128,
+   "target": 7,
+   "shots": 19,
+   "em": "2026-12-23T17:05:50.067303+00:00",
+   "golos": 3,
+   "quente": true
   },
   "cmunfkl8d4sjcqq07oh6a2bpa": {
    "corners": 8,
-   "dangerous": 53,
-   "target": 6,
-   "shots": 17,
-   "em": "2026-12-23T16:59:44.785292+00:00",
-   "golos": 2,
+   "dangerous": 60,
+   "target": 7,
+   "shots": 18,
+   "em": "2026-12-23T17:05:51.144839+00:00",
+   "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 127
+  "n": 137
  }
 }
