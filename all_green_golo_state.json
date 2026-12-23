@@ -71,6 +71,18 @@
    "fator": 1.12,
    "resultado": null,
    "em": "2026-12-23T17:08:52.009739+00:00"
+  },
+  "cmw2upqss27a4lj0718rhkvb3": {
+   "mercado": "golos",
+   "jogo": "ASFB vs Maya",
+   "minuto": 75,
+   "golos": 3,
+   "cantos": 8,
+   "prob": 0.511,
+   "odd_min": 2.07,
+   "fator": 1.14,
+   "resultado": null,
+   "em": "2026-12-23T17:11:54.973628+00:00"
   }
  },
  "snapshots": {
@@ -142,19 +154,19 @@
   },
   "cmv6ddx1vodx0o207pj5ugrcu": {
    "corners": 4,
-   "dangerous": 119,
+   "dangerous": 121,
    "target": 5,
    "shots": 13,
-   "em": "2026-12-23T17:05:50.292966+00:00",
+   "em": "2026-12-23T17:08:53.420495+00:00",
    "golos": 1,
    "quente": false
   },
   "cmw2upqsw27a8lj07xtfxtjvv": {
    "corners": 8,
-   "dangerous": 93,
+   "dangerous": 95,
    "target": 5,
    "shots": 16,
-   "em": "2026-12-23T17:05:50.858539+00:00",
+   "em": "2026-12-23T17:08:53.584169+00:00",
    "golos": 3,
    "quente": false
   },
@@ -169,25 +181,25 @@
   },
   "cmw2upqss27a4lj0718rhkvb3": {
    "corners": 8,
-   "dangerous": 128,
-   "target": 7,
-   "shots": 19,
-   "em": "2026-12-23T17:05:50.067303+00:00",
+   "dangerous": 135,
+   "target": 8,
+   "shots": 20,
+   "em": "2026-12-23T17:08:53.194675+00:00",
    "golos": 3,
    "quente": true
   },
   "cmunfkl8d4sjcqq07oh6a2bpa": {
    "corners": 8,
    "dangerous": 60,
-   "target": 7,
-   "shots": 18,
-   "em": "2026-12-23T17:05:51.144839+00:00",
-   "golos": 3,
+   "target": 8,
+   "shots": 19,
+   "em": "2026-12-23T17:08:53.816944+00:00",
+   "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 137
+  "n": 142
  }
 }
