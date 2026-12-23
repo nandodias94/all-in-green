@@ -7,7 +7,7 @@
    "prob": 0.696,
    "odd_min": 1.52,
    "fator": 1.16,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-23T15:20:21.844276+00:00"
   }
  },
@@ -19,17 +19,32 @@
    "corners": 0
   },
   "cmuwr60fv5ftxti07vr3g43bl": {
-   "corners": 2,
-   "dangerous": 67,
-   "target": 11,
-   "shots": 20,
-   "em": "2026-12-23T15:20:17.068747+00:00",
+   "corners": 4,
+   "dangerous": 82,
+   "target": 12,
+   "shots": 25,
+   "em": "2026-12-23T15:40:56.113957+00:00",
    "golos": 5,
-   "quente": true
+   "quente": false
+  },
+  "cmv6cql6rk1hko207ydyag779": {
+   "em": "2026-12-23T15:56:00.540846+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jbkg471gkm085aw8lbth": {
+   "corners": 2,
+   "dangerous": 63,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-23T15:56:00.366549+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 19
+  "n": 32
  }
 }
