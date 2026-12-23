@@ -160,6 +160,18 @@
    "fator": 1.22,
    "resultado": null,
    "em": "2026-12-23T21:01:35.075147+00:00"
+  },
+  "cmu75joxh4b5ykm08vajvaah8:cantos": {
+   "mercado": "cantos",
+   "jogo": "Stranraer vs Annan Athletic",
+   "minuto": 81,
+   "golos": 6,
+   "cantos": 11,
+   "prob": 0.577,
+   "odd_min": 1.84,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-23T21:22:47.679791+00:00"
   }
  },
  "snapshots": {
@@ -416,53 +428,71 @@
    "quente": false
   },
   "cmu75jne94apkkm08tq3ble67": {
-   "corners": 8,
-   "dangerous": 68,
+   "corners": 9,
+   "dangerous": 71,
    "target": 3,
    "shots": 9,
-   "em": "2026-12-23T21:13:42.554334+00:00",
+   "em": "2026-12-23T21:19:46.291229+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jnfn4apmkm08lht84dpn": {
    "corners": 11,
-   "dangerous": 64,
+   "dangerous": 67,
    "target": 3,
    "shots": 16,
-   "em": "2026-12-23T21:13:42.814208+00:00",
+   "em": "2026-12-23T21:19:46.455817+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75joxh4b5ykm08vajvaah8": {
-   "corners": 9,
-   "dangerous": 70,
+   "corners": 10,
+   "dangerous": 73,
    "target": 11,
-   "shots": 22,
-   "em": "2026-12-23T21:13:42.357797+00:00",
+   "shots": 23,
+   "em": "2026-12-23T21:19:45.961797+00:00",
    "golos": 6,
    "quente": true
   },
   "cmu75jne74apikm08fzcpwtd9": {
    "corners": 7,
-   "dangerous": 67,
+   "dangerous": 72,
    "target": 4,
    "shots": 16,
-   "em": "2026-12-23T21:10:41.684145+00:00",
+   "em": "2026-12-23T21:16:45.412867+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75joxb4b5skm08ieda8hiy": {
    "corners": 6,
-   "dangerous": 41,
-   "target": 7,
-   "shots": 14,
-   "em": "2026-12-23T21:13:42.125007+00:00",
+   "dangerous": 43,
+   "target": 8,
+   "shots": 15,
+   "em": "2026-12-23T21:16:45.573752+00:00",
    "golos": 4,
+   "quente": false
+  },
+  "cmxsticlmb3kfmw07v0565mns": {
+   "corners": 5,
+   "dangerous": 30,
+   "target": 1,
+   "shots": 5,
+   "em": "2026-12-23T21:16:45.046473+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmxpd8x7pe5c7s107s4aoei9n": {
+   "corners": 3,
+   "dangerous": 52,
+   "target": 5,
+   "shots": 12,
+   "em": "2026-12-23T21:19:46.121289+00:00",
+   "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 366
+  "n": 378
  }
 }
