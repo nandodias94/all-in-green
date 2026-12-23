@@ -83,6 +83,18 @@
    "fator": 1.14,
    "resultado": null,
    "em": "2026-12-23T17:11:54.973628+00:00"
+  },
+  "cmunfkl8d4sjcqq07oh6a2bpa": {
+   "mercado": "golos",
+   "jogo": "Ajman vs Al Wasl",
+   "minuto": 72,
+   "golos": 2,
+   "cantos": 8,
+   "prob": 0.556,
+   "odd_min": 1.91,
+   "fator": 1.12,
+   "resultado": null,
+   "em": "2026-12-23T17:14:59.931478+00:00"
   }
  },
  "snapshots": {
@@ -154,19 +166,19 @@
   },
   "cmv6ddx1vodx0o207pj5ugrcu": {
    "corners": 4,
-   "dangerous": 126,
+   "dangerous": 132,
    "target": 5,
    "shots": 13,
-   "em": "2026-12-23T17:11:56.472550+00:00",
+   "em": "2026-12-23T17:14:59.216358+00:00",
    "golos": 1,
    "quente": false
   },
   "cmw2upqsw27a8lj07xtfxtjvv": {
    "corners": 8,
-   "dangerous": 97,
+   "dangerous": 102,
    "target": 5,
    "shots": 16,
-   "em": "2026-12-23T17:11:56.868556+00:00",
+   "em": "2026-12-23T17:14:59.380864+00:00",
    "golos": 3,
    "quente": false
   },
@@ -200,6 +212,6 @@
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 145
+  "n": 149
  }
 }
