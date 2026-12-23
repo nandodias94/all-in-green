@@ -808,6 +808,13 @@
       "market": "+0.5",
       "minute": 73,
       "sent_at": "2026-12-23T14:25:16.492207+00:00"
+    },
+    "cmunfkjjj4rdhqq07l3g3oukr:2H:+1.0": {
+      "fixture_id": "cmunfkjjj4rdhqq07l3g3oukr",
+      "phase": "2H",
+      "market": "+1.0",
+      "minute": 73,
+      "sent_at": "2026-12-23T14:25:18.541217+00:00"
     }
   },
   "snapshots": {
@@ -1568,5 +1575,5 @@
       "updated_at": "2026-12-23T14:25:15.837894+00:00"
     }
   },
-  "updated_at": "2026-12-23T14:25:16.492230+00:00"
+  "updated_at": "2026-12-23T14:25:18.541241+00:00"
 }
