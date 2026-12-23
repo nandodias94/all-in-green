@@ -1,5 +1,7 @@
 """
-ALL GREEN GOLO V2 - ao vivo, mercado "mais 1 golo" (Over golos atuais + 0.5)
+ALL GREEN GOLO V2 - ao vivo, dois mercados:
+  GOLOS:  Over golos atuais + 0.5  (55'-80')
+  CANTOS: Over cantos atuais + 1.5 (70'-83')
 
 Estratégia
   1. Janela 55'-80', diferença no marcador <= 2.
@@ -50,6 +52,12 @@ DIF_GOLOS_MAX = 2
 PROB_MIN, PROB_MAX = 0.40, 0.82
 FATOR_MIN = 1.10          # pressão pelo menos 10% acima da média
 MARGEM = 0.06             # valor exigido acima da odd justa
+
+# Mercado de cantos (mais 1.5)
+CANTOS_INI, CANTOS_FIM = 70, 83
+CANTOS_PROB_MIN, CANTOS_PROB_MAX = 0.45, 0.82
+CANTOS_MEDIA = 10.0
+PESOS_CANTOS = {"corners": 0.40, "dangerous": 0.30, "shots": 0.30}
 
 # Modelo
 GOLOS_MEDIA = 2.7
@@ -233,9 +241,9 @@ def ler_estatisticas(resposta):
 
 
 # ---------------------------------------------------------------- Modelo
-def fator_pressao(t, minuto):
+def fator_pressao(t, minuto, pesos=PESOS):
     soma = peso = 0.0
-    for k, w in PESOS.items():
+    for k, w in pesos.items():
         if k in t:
             esperado = MEDIA_90[k] * minuto / 90
             soma += w * t[k] / esperado
@@ -253,6 +261,13 @@ def prob_mais_um_golo(t, minuto):
     return 1 - math.exp(-GOLOS_MEDIA * restante * fator), fator
 
 
+def prob_mais_dois_cantos(t, minuto):
+    restante = 0.53 * max(90 - minuto, 0) / 45 + 0.07
+    fator = fator_pressao(t, minuto, PESOS_CANTOS)
+    lam = CANTOS_MEDIA * restante * fator
+    return 1 - math.exp(-lam) * (1 + lam), fator
+
+
 def pressao_recente(atual, anterior):
     if not anterior:
         return False
@@ -266,23 +281,26 @@ def pressao_recente(atual, anterior):
 
 
 # ---------------------------------------------------------------- Sinais
-def liquidar(estado, fid, s, total, final):
-    if total is not None and total >= s["golos"] + 1:
-        s["resultado"] = "GREEN"
-    elif final:
-        s["resultado"] = "RED"
-    else:
-        return
+def linha(s):
+    if s.get("mercado") == "cantos":
+        return f"Over {s['cantos'] + 1.5} cantos"
+    return f"Over {s['golos'] + 0.5} golos"
+
+
+def fechar(estado, s, resultado):
+    s["resultado"] = resultado
+    icone = "✅" if resultado == "GREEN" else "❌"
     enviar_telegram(
-        f"{'✅ GREEN' if s['resultado'] == 'GREEN' else '❌ RED'}\n"
-        f"{s['jogo']}\nOver {s['golos'] + 0.5} (sinal aos {s['minuto']}')\n\n"
-        + relatorio(estado))
+        f"{icone} {resultado}\n{s['jogo']}\n"
+        f"{linha(s)} (sinal aos {s['minuto']}')\n\n" + relatorio(estado))
 
 
 def verificar_pendentes(estado, ao_vivo):
-    for fid, s in estado["sinais"].items():
+    for chave, s in estado["sinais"].items():
         if s["resultado"]:
             continue
+        fid = chave.split(":")[0]
+        cantos = s.get("mercado") == "cantos"
         j = ao_vivo.get(fid)
         if j is None:
             idade = agora() - datetime.fromisoformat(s["em"])
@@ -295,42 +313,80 @@ def verificar_pendentes(estado, ao_vivo):
             j = api_get(estado, f"/fixtures/{fid}").get("data")
             if not isinstance(j, dict):
                 continue
-        m = marcador(j)
         st = estado_jogo(j)
         if st in FINAIS_PROLONGAMENTO:
-            s["resultado"] = "VERIFICAR"  # golos no prolongamento não contam
+            s["resultado"] = "VERIFICAR"  # o prolongamento não conta
             continue
-        liquidar(estado, fid, s, sum(m) if m else None, st in FINAIS)
+        final = st in FINAIS
+        if cantos:
+            # só no fim, para não gastar pedidos durante o jogo
+            if not final:
+                continue
+            t = ler_estatisticas(
+                api_get(estado, f"/fixtures/{fid}/statistics"))
+            if t:
+                fechar(estado, s, "GREEN"
+                       if t["corners"] >= s["cantos"] + 2 else "RED")
+        else:
+            m = marcador(j)
+            if m and sum(m) >= s["golos"] + 1:
+                fechar(estado, s, "GREEN")
+            elif m and final:
+                fechar(estado, s, "RED")
 
 
 def relatorio(estado):
-    fechados = [s for s in estado["sinais"].values()
-                if s["resultado"] in ("GREEN", "RED")]
-    if not fechados:
-        return "Ainda sem sinais liquidados."
-    n = len(fechados)
-    greens = sum(s["resultado"] == "GREEN" for s in fechados)
-    necessario = sum(1 / s["odd_min"] for s in fechados) / n
-    lucro = sum(s["odd_min"] - 1 if s["resultado"] == "GREEN" else -1
-                for s in fechados)
-    return (f"📈 {greens}/{n} greens ({greens / n:.0%})\n"
+    blocos = []
+    for mercado in ("golos", "cantos"):
+        fechados = [s for s in estado["sinais"].values()
+                    if s.get("mercado", "golos") == mercado
+                    and s["resultado"] in ("GREEN", "RED")]
+        if not fechados:
+            continue
+        n = len(fechados)
+        greens = sum(s["resultado"] == "GREEN" for s in fechados)
+        necessario = sum(1 / s["odd_min"] for s in fechados) / n
+        lucro = sum(s["odd_min"] - 1 if s["resultado"] == "GREEN" else -1
+                    for s in fechados)
+        blocos.append(
+            f"📈 {mercado.upper()}: {greens}/{n} greens ({greens / n:.0%})\n"
             f"Necessário para não perder: {necessario:.0%}\n"
             f"Saldo teórico (1u à odd mínima): {lucro:+.2f}u")
+    return "\n\n".join(blocos) or "Ainda sem sinais liquidados."
 
 
-def alerta(j, t, minuto, golos, p, fator):
+def alerta(j, t, minuto, golos, p, fator, mercado):
     h, a = golos
+    if mercado == "cantos":
+        titulo = "🚩 ALL GREEN CANTOS"
+        entrada = f"OVER {t['corners'] + 1.5} CANTOS"
+        aviso = "⛔ Abaixo disso, ou se já houve canto: não entrar."
+    else:
+        titulo = "🟢 ALL GREEN GOLO V2"
+        entrada = f"OVER {h + a + 0.5} GOLOS"
+        aviso = "⛔ Abaixo disso, ou se já houve golo: não entrar."
     return (
-        "🟢 ALL GREEN GOLO V2\n"
+        f"{titulo}\n"
         f"⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
         f"🏆 {(j.get('league') or {}).get('name', '')}\n"
         f"⏱️ {minuto}' ({agora():%H:%M:%S})\n\n"
         f"Remates {t['shots']} | À baliza {t['target']} | "
         f"Cantos {t['corners']}\n"
         f"Pressão: {fator:.2f}x | Probabilidade estimada: {p:.0%}\n\n"
-        f"✅ OVER {h + a + 0.5} GOLOS (90 min)\n"
+        f"✅ {entrada} (90 min)\n"
         f"💰 ODD MÍNIMA: {(1 + MARGEM) / p:.2f}\n"
-        "⛔ Abaixo disso, ou se já houve golo: não entrar.")
+        f"{aviso}")
+
+
+def mercados_abertos(estado, fid, minuto, golos):
+    abertos = []
+    if (fid not in estado["sinais"] and MIN_INI <= minuto <= MIN_FIM
+            and abs(golos[0] - golos[1]) <= DIF_GOLOS_MAX):
+        abertos.append("golos")
+    if (f"{fid}:cantos" not in estado["sinais"]
+            and CANTOS_INI <= minuto <= CANTOS_FIM):
+        abertos.append("cantos")
+    return abertos
 
 
 def ciclo(estado):
@@ -344,10 +400,9 @@ def ciclo(estado):
     candidatos = []
     for fid, j in ao_vivo.items():
         minuto, golos = minuto_jogo(j), marcador(j)
-        if (fid not in estado["sinais"] and golos and minuto is not None
-                and MIN_INI <= minuto <= MIN_FIM
-                and abs(golos[0] - golos[1]) <= DIF_GOLOS_MAX
-                and estado_jogo(j) not in PARADOS):
+        if not golos or minuto is None or estado_jogo(j) in PARADOS:
+            continue
+        if mercados_abertos(estado, fid, minuto, golos):
             candidatos.append((fid, j, minuto, golos))
 
     snaps = estado["snapshots"]
@@ -368,25 +423,47 @@ def ciclo(estado):
         t = ler_estatisticas(api_get(estado, f"/fixtures/{fid}/statistics"))
         anterior = snaps.get(fid)
         if t is None:
+            log.info("%s vs %s | sem estatísticas",
+                     nome(j, "home"), nome(j, "away"))
             snaps[fid] = {"em": agora().isoformat(), "quente": False,
                           "shots": 0, "corners": 0}
             continue
-        p, fator = prob_mais_um_golo(t, minuto)
+        # após um golo, a pressão anterior deixa de contar
         recente = bool(anterior and anterior.get("shots")
                        and anterior.get("golos") == sum(golos)
                        and pressao_recente(t, anterior))
+        quente = False
+        for mercado in mercados_abertos(estado, fid, minuto, golos):
+            if mercado == "golos":
+                p, fator = prob_mais_um_golo(t, minuto)
+                pmin, pmax, chave = PROB_MIN, PROB_MAX, fid
+            else:
+                p, fator = prob_mais_dois_cantos(t, minuto)
+                pmin, pmax = CANTOS_PROB_MIN, CANTOS_PROB_MAX
+                chave = f"{fid}:cantos"
+            quente = quente or fator >= FATOR_MIN - 0.05
+            motivo = ("sem pressão recente" if not recente
+                      else "pressão baixa" if fator < FATOR_MIN
+                      else "probabilidade fora do intervalo"
+                      if not pmin <= p <= pmax else None)
+            if motivo:
+                log.info("%s vs %s | %s | %s' | %s (%.2fx, %.0f%%)",
+                         nome(j, "home"), nome(j, "away"), mercado, minuto,
+                         motivo, fator, p * 100)
+                continue
+            if enviar_telegram(
+                    alerta(j, t, minuto, golos, p, fator, mercado)):
+                estado["sinais"][chave] = {
+                    "mercado": mercado,
+                    "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
+                    "minuto": minuto, "golos": sum(golos),
+                    "cantos": t["corners"], "prob": round(p, 3),
+                    "odd_min": round((1 + MARGEM) / p, 2),
+                    "fator": round(fator, 2), "resultado": None,
+                    "em": agora().isoformat()}
+                guardar_estado(estado)
         snaps[fid] = {**t, "em": agora().isoformat(), "golos": sum(golos),
-                      "quente": fator >= FATOR_MIN - 0.05}
-        if not (recente and fator >= FATOR_MIN and PROB_MIN <= p <= PROB_MAX):
-            continue
-        if enviar_telegram(alerta(j, t, minuto, golos, p, fator)):
-            estado["sinais"][fid] = {
-                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
-                "minuto": minuto, "golos": sum(golos), "prob": round(p, 3),
-                "odd_min": round((1 + MARGEM) / p, 2),
-                "fator": round(fator, 2), "resultado": None,
-                "em": agora().isoformat()}
-            guardar_estado(estado)
+                      "quente": quente}
 
 
 def limpar(estado):
