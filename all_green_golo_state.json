@@ -70,8 +70,9 @@
    "prob": 0.763,
    "odd_min": 1.39,
    "fator": 1.12,
-   "resultado": null,
-   "em": "2026-12-23T17:08:52.009739+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-23T17:08:52.009739+00:00",
+   "verificado": "2026-12-23T17:30:09.318127+00:00"
   },
   "cmw2upqss27a4lj0718rhkvb3": {
    "mercado": "golos",
@@ -96,6 +97,18 @@
    "fator": 1.12,
    "resultado": "GREEN",
    "em": "2026-12-23T17:14:59.931478+00:00"
+  },
+  "cmxckpz7dsjewoy0681bjar79": {
+   "mercado": "golos",
+   "jogo": "Alanyaspor vs 1461 Trabzon FK",
+   "minuto": 73,
+   "golos": 5,
+   "cantos": 2,
+   "prob": 0.551,
+   "odd_min": 1.92,
+   "fator": 1.15,
+   "resultado": null,
+   "em": "2026-12-23T17:33:11.996664+00:00"
   }
  },
  "snapshots": {
@@ -218,28 +231,28 @@
   },
   "cmxrbxbezfgvqmw07p0vl5qai": {
    "corners": 5,
-   "dangerous": 69,
+   "dangerous": 80,
    "target": 5,
    "shots": 7,
-   "em": "2026-12-23T17:24:05.008288+00:00",
+   "em": "2026-12-23T17:30:10.654985+00:00",
    "golos": 2,
    "quente": false
   },
   "cmxckpz7dsjewoy0681bjar79": {
    "corners": 2,
-   "dangerous": 64,
-   "target": 10,
-   "shots": 22,
-   "em": "2026-12-23T17:27:06.690855+00:00",
-   "golos": 4,
+   "dangerous": 71,
+   "target": 11,
+   "shots": 23,
+   "em": "2026-12-23T17:30:10.489396+00:00",
+   "golos": 5,
    "quente": true
   },
   "cmxx3u13oxam9m407hpv29m23": {
-   "corners": 7,
-   "dangerous": 46,
+   "corners": 8,
+   "dangerous": 50,
    "target": 6,
-   "shots": 18,
-   "em": "2026-12-23T17:24:05.179311+00:00",
+   "shots": 20,
+   "em": "2026-12-23T17:30:10.829583+00:00",
    "golos": 2,
    "quente": false
   },
@@ -253,14 +266,17 @@
    "quente": false
   },
   "cmxpd8wnde5a8s107w6jztqay": {
-   "em": "2026-12-23T17:27:06.892622+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
+   "corners": 9,
+   "dangerous": 77,
+   "target": 6,
+   "shots": 12,
+   "em": "2026-12-23T17:30:11.018054+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 171
+  "n": 180
  }
 }
