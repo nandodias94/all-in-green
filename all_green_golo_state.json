@@ -298,17 +298,26 @@
    "quente": false
   },
   "cmu75jne04apakm08jl4fx9pq": {
+   "corners": 7,
+   "dangerous": 66,
+   "target": 6,
+   "shots": 18,
+   "em": "2026-12-23T19:09:46.952453+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmuwr58i952udti07onmxrp6v": {
    "corners": 6,
-   "dangerous": 57,
-   "target": 4,
-   "shots": 14,
-   "em": "2026-12-23T18:57:42.393276+00:00",
-   "golos": 1,
+   "dangerous": 80,
+   "target": 17,
+   "shots": 28,
+   "em": "2026-12-23T19:12:47.616861+00:00",
+   "golos": 7,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 239
+  "n": 252
  }
 }
