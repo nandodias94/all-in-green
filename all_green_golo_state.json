@@ -287,10 +287,19 @@
    "em": "2026-12-23T17:48:23.494571+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmx8aesc9fk2goy066kwui7t0": {
+   "corners": 3,
+   "dangerous": 62,
+   "target": 6,
+   "shots": 11,
+   "em": "2026-12-23T18:21:32.616365+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-23",
-  "n": 213
+  "n": 219
  }
 }
