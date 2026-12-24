@@ -238,18 +238,23 @@
    "em": "2026-12-24T17:17:06.904612+00:00",
    "periodo": "2P",
    "linha_canto": 17.0
+  },
+  "cmv6ddwtuodw4o207npasnoa9:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Comoé vs RCK",
+   "minuto": 86,
+   "golos": 3,
+   "cantos": 5,
+   "prob": 0.313,
+   "odd_min": 2.22,
+   "fator": 0.97,
+   "resultado": null,
+   "em": "2026-12-24T17:19:40.577127+00:00",
+   "periodo": "2P",
+   "linha_canto": 6.0
   }
  },
  "snapshots": {
-  "cmunfkl8d4sjcqq07oh6a2bpa": {
-   "corners": 8,
-   "dangerous": 66,
-   "target": 10,
-   "shots": 27,
-   "em": "2026-12-23T17:18:02.157646+00:00",
-   "golos": 3,
-   "quente": false
-  },
   "cmu74ejfbnhsaqu07di9i3yw0": {
    "em": "2026-12-23T17:42:20.392711+00:00",
    "quente": false,
@@ -695,11 +700,11 @@
    "quente": false
   },
   "cmv6ddx21odx2o207gcoy3dc0": {
-   "corners": 11,
-   "dangerous": 104,
-   "target": 1,
-   "shots": 8,
-   "em": "2026-12-24T16:50:28.177099+00:00",
+   "corners": 16,
+   "dangerous": 150,
+   "target": 6,
+   "shots": 15,
+   "em": "2026-12-24T17:17:08.191951+00:00",
    "golos": 0,
    "quente": false
   },
@@ -731,11 +736,11 @@
    "quente": true
   },
   "cmunfkujd4zmxqq07ck5b7mco": {
-   "corners": 8,
-   "dangerous": 49,
-   "target": 4,
-   "shots": 15,
-   "em": "2026-12-24T16:56:33.191773+00:00",
+   "corners": 15,
+   "dangerous": 72,
+   "target": 6,
+   "shots": 22,
+   "em": "2026-12-24T17:17:09.347592+00:00",
    "golos": 3,
    "quente": false
   },
@@ -747,10 +752,31 @@
    "em": "2026-12-24T16:56:33.785611+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmxrbx18pffstmw07vz4uyj0n": {
+   "em": "2026-12-24T17:17:08.602299+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmxrbwt5mfey0mw07vljz6rku": {
+   "corners": 6,
+   "dangerous": 63,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-24T17:17:09.005123+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmuwr65bl5i1lti07y9vo4pb5": {
+   "em": "2026-12-24T17:17:09.178342+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 566
+  "n": 572
  }
 }
