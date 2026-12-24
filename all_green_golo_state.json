@@ -227,42 +227,6 @@
   }
  },
  "snapshots": {
-  "cmx8aesc6fk2eoy06fy74e4mk": {
-   "corners": 7,
-   "dangerous": 111,
-   "target": 7,
-   "shots": 22,
-   "em": "2026-12-23T16:41:29.291296+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmx8aesc5fk2coy06jerlotnt": {
-   "corners": 11,
-   "dangerous": 115,
-   "target": 9,
-   "shots": 25,
-   "em": "2026-12-23T16:41:28.172318+00:00",
-   "golos": 0,
-   "quente": true
-  },
-  "cmu74jlb4p3f8qu078k9cb8nc": {
-   "corners": 12,
-   "dangerous": 102,
-   "target": 5,
-   "shots": 11,
-   "em": "2026-12-23T16:41:29.929378+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jndg4aoqkm0812crpy56": {
-   "corners": 3,
-   "dangerous": 71,
-   "target": 9,
-   "shots": 21,
-   "em": "2026-12-23T16:44:32.715559+00:00",
-   "golos": 6,
-   "quente": false
-  },
   "cmv6ddx1vodx0o207pj5ugrcu": {
    "corners": 4,
    "dangerous": 132,
@@ -735,17 +699,80 @@
    "corners": 0
   },
   "cmv6delrcoiyjo207p7yu64wd": {
+   "corners": 6,
+   "dangerous": 34,
+   "target": 3,
+   "shots": 8,
+   "em": "2026-12-24T16:50:28.445253+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jnri4athkm08eqfjthck": {
+   "corners": 3,
+   "dangerous": 74,
+   "target": 3,
+   "shots": 9,
+   "em": "2026-12-24T16:53:31.098196+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmv6ddx21odx2o207gcoy3dc0": {
+   "corners": 11,
+   "dangerous": 104,
+   "target": 1,
+   "shots": 8,
+   "em": "2026-12-24T16:50:28.177099+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmv6ddwtuodw4o207npasnoa9": {
+   "corners": 4,
+   "dangerous": 73,
+   "target": 3,
+   "shots": 18,
+   "em": "2026-12-24T16:53:30.459339+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jnro4atnkm08hwiu1l9p": {
    "corners": 5,
-   "dangerous": 30,
-   "target": 2,
-   "shots": 6,
-   "em": "2026-12-24T16:41:21.668246+00:00",
+   "dangerous": 139,
+   "target": 9,
+   "shots": 13,
+   "em": "2026-12-24T16:56:32.350976+00:00",
+   "golos": 0,
+   "quente": true
+  },
+  "cmv6delraoiyho207so9knty3": {
+   "corners": 5,
+   "dangerous": 98,
+   "target": 8,
+   "shots": 10,
+   "em": "2026-12-24T16:56:32.594173+00:00",
    "golos": 1,
+   "quente": true
+  },
+  "cmunfkujd4zmxqq07ck5b7mco": {
+   "corners": 8,
+   "dangerous": 49,
+   "target": 4,
+   "shots": 15,
+   "em": "2026-12-24T16:56:33.191773+00:00",
+   "golos": 3,
+   "quente": false
+  },
+  "cmu75jnp64asfkm087isx23c2": {
+   "corners": 2,
+   "dangerous": 49,
+   "target": 3,
+   "shots": 11,
+   "em": "2026-12-24T16:56:33.785611+00:00",
+   "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 543
+  "n": 564
  }
 }
