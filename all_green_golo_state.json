@@ -211,6 +211,18 @@
    "fator": 1.16,
    "resultado": null,
    "em": "2026-12-24T15:34:45.705793+00:00"
+  },
+  "cmu75jo5l4axmkm08s25gydt1:cantos": {
+   "mercado": "cantos",
+   "jogo": "Hapoel Ramat HaSharon vs Hapoel Hadera",
+   "minuto": 75,
+   "golos": 1,
+   "cantos": 11,
+   "prob": 0.755,
+   "odd_min": 1.4,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-24T15:34:48.596657+00:00"
   }
  },
  "snapshots": {
@@ -723,16 +735,16 @@
   },
   "cmuwr58id52uhti07ih4s7s8l": {
    "corners": 6,
-   "dangerous": 63,
-   "target": 10,
-   "shots": 21,
-   "em": "2026-12-24T15:31:43.777763+00:00",
+   "dangerous": 65,
+   "target": 11,
+   "shots": 23,
+   "em": "2026-12-24T15:34:47.558320+00:00",
    "golos": 0,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 492
+  "n": 493
  }
 }
