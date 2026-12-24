@@ -234,10 +234,11 @@
    "prob": 0.457,
    "odd_min": 1.6,
    "fator": 1.2,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-24T17:17:06.904612+00:00",
    "periodo": "2P",
-   "linha_canto": 17.0
+   "linha_canto": 17.0,
+   "verificado": "2026-12-24T17:37:33.751232+00:00"
   },
   "cmv6ddwtuodw4o207npasnoa9:cantos2P": {
    "mercado": "cantos",
@@ -308,6 +309,20 @@
    "em": "2026-12-24T17:27:26.507397+00:00",
    "periodo": "2P",
    "linha_canto": 16.0
+  },
+  "cmvvpiyukmarqp707vjvj7j7e:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Maccabi Kiryat Malachi vs Ironi Tiberias",
+   "minuto": 37,
+   "golos": 1,
+   "cantos": 3,
+   "prob": 0.412,
+   "odd_min": 1.74,
+   "fator": 1.06,
+   "resultado": null,
+   "em": "2026-12-24T17:37:35.147293+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0
   }
  },
  "snapshots": {
@@ -343,15 +358,6 @@
    "em": "2026-12-23T17:42:19.591333+00:00",
    "golos": 3,
    "quente": false
-  },
-  "cmwbfc6ghti81s1075gl4khoq": {
-   "corners": 11,
-   "dangerous": 109,
-   "target": 6,
-   "shots": 30,
-   "em": "2026-12-23T17:36:16.864213+00:00",
-   "golos": 3,
-   "quente": true
   },
   "cmxpd8wnde5a8s107w6jztqay": {
    "corners": 10,
@@ -810,17 +816,17 @@
    "quente": false
   },
   "cmxrbx18pffstmw07vz4uyj0n": {
-   "em": "2026-12-24T17:32:30.478647+00:00",
+   "em": "2026-12-24T17:35:03.320271+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmxrbwt5mfey0mw07vljz6rku": {
-   "corners": 9,
-   "dangerous": 80,
+   "corners": 10,
+   "dangerous": 83,
    "target": 7,
-   "shots": 20,
-   "em": "2026-12-24T17:32:30.698392+00:00",
+   "shots": 21,
+   "em": "2026-12-24T17:35:03.498164+00:00",
    "golos": 2,
    "quente": false
   },
@@ -842,6 +848,6 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 602
+  "n": 609
  }
 }
