@@ -186,6 +186,18 @@
    "fator": 1.12,
    "resultado": "GREEN",
    "em": "2026-12-24T02:50:00.886225+00:00"
+  },
+  "cmxn81w749muls107j3iq1s7a:cantos": {
+   "mercado": "cantos",
+   "jogo": "Alajuelense vs Cartaginés",
+   "minuto": 82,
+   "golos": 1,
+   "cantos": 10,
+   "prob": 0.542,
+   "odd_min": 1.96,
+   "fator": 1.11,
+   "resultado": null,
+   "em": "2026-12-24T03:53:45.553201+00:00"
   }
  },
  "snapshots": {
@@ -521,16 +533,16 @@
   },
   "cmxn81w749muls107j3iq1s7a": {
    "corners": 10,
-   "dangerous": 102,
+   "dangerous": 105,
    "target": 7,
-   "shots": 22,
-   "em": "2026-12-24T03:47:22.505476+00:00",
+   "shots": 23,
+   "em": "2026-12-24T03:50:44.147208+00:00",
    "golos": 1,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 88
+  "n": 94
  }
 }
