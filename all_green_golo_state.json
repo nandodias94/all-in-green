@@ -399,6 +399,20 @@
    "em": "2026-12-24T18:10:31.996048+00:00",
    "periodo": "1P",
    "linha_canto": 4.0
+  },
+  "cmvvpiyukmarqp707vjvj7j7e:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Maccabi Kiryat Malachi vs Ironi Tiberias",
+   "minuto": 86,
+   "golos": 4,
+   "cantos": 4,
+   "prob": 0.308,
+   "odd_min": 2.26,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-24T18:43:48.629252+00:00",
+   "periodo": "2P",
+   "linha_canto": 5.0
   }
  },
  "snapshots": {
@@ -881,46 +895,46 @@
   },
   "cmvvpiyukmarqp707vjvj7j7e": {
    "corners": 3,
-   "dangerous": 101,
+   "dangerous": 108,
    "target": 6,
    "shots": 18,
-   "em": "2026-12-24T18:31:10.311996+00:00",
+   "em": "2026-12-24T18:36:14.198873+00:00",
    "golos": 4,
    "quente": false
   },
   "cmvvpiyubmarip707w3h8dwu1": {
    "corners": 6,
-   "dangerous": 77,
+   "dangerous": 84,
    "target": 7,
    "shots": 17,
-   "em": "2026-12-24T18:33:42.037236+00:00",
-   "golos": 6,
+   "em": "2026-12-24T18:43:47.544155+00:00",
+   "golos": 7,
    "quente": false
   },
   "cmvvpiyttmar4p7075xzzufjf": {
    "corners": 9,
-   "dangerous": 66,
-   "target": 8,
-   "shots": 18,
-   "em": "2026-12-24T18:33:41.160523+00:00",
-   "golos": 2,
+   "dangerous": 72,
+   "target": 10,
+   "shots": 21,
+   "em": "2026-12-24T18:43:47.743572+00:00",
+   "golos": 3,
    "quente": false
   },
   "cmvvpiytxmar6p707p9kr7ail": {
    "corners": 7,
-   "dangerous": 91,
-   "target": 7,
-   "shots": 23,
-   "em": "2026-12-24T18:33:40.988677+00:00",
+   "dangerous": 95,
+   "target": 8,
+   "shots": 24,
+   "em": "2026-12-24T18:38:45.585608+00:00",
    "golos": 2,
    "quente": false
   },
   "cmvvpiyuhmarop707tnd16s4f": {
-   "corners": 5,
-   "dangerous": 114,
+   "corners": 6,
+   "dangerous": 123,
    "target": 4,
-   "shots": 24,
-   "em": "2026-12-24T18:33:41.605094+00:00",
+   "shots": 25,
+   "em": "2026-12-24T18:38:45.940892+00:00",
    "golos": 1,
    "quente": false
   },
@@ -959,10 +973,37 @@
    "em": "2026-12-24T18:10:33.359531+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jnpa4asjkm085wms9d4r": {
+   "corners": 1,
+   "dangerous": 23,
+   "target": 2,
+   "shots": 6,
+   "em": "2026-12-24T18:38:45.169418+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jnp84ashkm086jgkyhm2": {
+   "corners": 1,
+   "dangerous": 30,
+   "target": 7,
+   "shots": 14,
+   "em": "2026-12-24T18:41:16.308898+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jo5h4axikm088z57cbyx": {
+   "corners": 5,
+   "dangerous": 35,
+   "target": 7,
+   "shots": 8,
+   "em": "2026-12-24T18:43:47.354648+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 702
+  "n": 721
  }
 }
