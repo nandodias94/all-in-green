@@ -199,6 +199,18 @@
    "resultado": "RED",
    "em": "2026-12-24T03:53:45.553201+00:00",
    "verificado": "2026-12-24T04:14:51.175697+00:00"
+  },
+  "cmuwr58id52uhti07ih4s7s8l": {
+   "mercado": "golos",
+   "jogo": "Göztepe vs Çorum",
+   "minuto": 70,
+   "golos": 0,
+   "cantos": 6,
+   "prob": 0.601,
+   "odd_min": 1.76,
+   "fator": 1.16,
+   "resultado": null,
+   "em": "2026-12-24T15:34:45.705793+00:00"
   }
  },
  "snapshots": {
@@ -702,25 +714,25 @@
   },
   "cmu75jo5l4axmkm08s25gydt1": {
    "corners": 8,
-   "dangerous": 48,
+   "dangerous": 57,
    "target": 6,
-   "shots": 24,
-   "em": "2026-12-24T15:25:39.135834+00:00",
+   "shots": 25,
+   "em": "2026-12-24T15:31:44.376143+00:00",
    "golos": 1,
-   "quente": false
+   "quente": true
   },
   "cmuwr58id52uhti07ih4s7s8l": {
    "corners": 6,
-   "dangerous": 54,
+   "dangerous": 63,
    "target": 10,
-   "shots": 20,
-   "em": "2026-12-24T15:25:38.526124+00:00",
+   "shots": 21,
+   "em": "2026-12-24T15:31:43.777763+00:00",
    "golos": 0,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 484
+  "n": 492
  }
 }
