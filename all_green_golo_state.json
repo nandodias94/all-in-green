@@ -437,31 +437,28 @@
    "prob": 0.303,
    "odd_min": 2.29,
    "fator": 1.05,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-24T18:46:23.538265+00:00",
    "periodo": "2P",
-   "linha_canto": 7.0
+   "linha_canto": 7.0,
+   "verificado": "2026-12-24T19:06:38.198017+00:00"
+  },
+  "cmu75jndr4ap2km08o6w9yx4x:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Dinamo City vs Tirana",
+   "minuto": 86,
+   "golos": 1,
+   "cantos": 5,
+   "prob": 0.281,
+   "odd_min": 2.47,
+   "fator": 0.89,
+   "resultado": null,
+   "em": "2026-12-24T19:16:42.138861+00:00",
+   "periodo": "2P",
+   "linha_canto": 6.0
   }
  },
  "snapshots": {
-  "cmu75jne04apakm08jl4fx9pq": {
-   "corners": 7,
-   "dangerous": 66,
-   "target": 6,
-   "shots": 18,
-   "em": "2026-12-23T19:09:46.952453+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmuwr58i952udti07onmxrp6v": {
-   "corners": 6,
-   "dangerous": 80,
-   "target": 17,
-   "shots": 28,
-   "em": "2026-12-23T19:12:47.616861+00:00",
-   "golos": 7,
-   "quente": false
-  },
   "cmxpd8x4ze5c3s1071ag7j6dc": {
    "corners": 5,
    "dangerous": 76,
@@ -967,30 +964,30 @@
    "quente": false
   },
   "cmuwr58i352u7ti07ael5mds1": {
-   "corners": 3,
-   "dangerous": 67,
-   "target": 7,
-   "shots": 22,
-   "em": "2026-12-24T18:59:03.324435+00:00",
-   "golos": 2,
+   "corners": 4,
+   "dangerous": 79,
+   "target": 8,
+   "shots": 25,
+   "em": "2026-12-24T19:14:11.134307+00:00",
+   "golos": 3,
    "quente": false
   },
   "cmu75jndr4ap2km08o6w9yx4x": {
    "corners": 5,
-   "dangerous": 80,
+   "dangerous": 86,
    "target": 1,
-   "shots": 12,
-   "em": "2026-12-24T19:04:06.477436+00:00",
+   "shots": 13,
+   "em": "2026-12-24T19:09:10.561384+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jndy4ap8km088yuihltz": {
-   "corners": 6,
-   "dangerous": 70,
+   "corners": 7,
+   "dangerous": 80,
    "target": 6,
-   "shots": 15,
-   "em": "2026-12-24T19:04:06.263673+00:00",
-   "golos": 3,
+   "shots": 18,
+   "em": "2026-12-24T19:09:10.132485+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmu75jnpa4asjkm085wms9d4r": {
@@ -1032,6 +1029,6 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 760
+  "n": 773
  }
 }
