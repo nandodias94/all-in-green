@@ -518,10 +518,19 @@
    "em": "2026-12-24T02:50:02.418217+00:00",
    "golos": 2,
    "quente": true
+  },
+  "cmxn81w749muls107j3iq1s7a": {
+   "corners": 9,
+   "dangerous": 87,
+   "target": 6,
+   "shots": 19,
+   "em": "2026-12-24T03:35:17.224160+00:00",
+   "golos": 0,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 71
+  "n": 80
  }
 }
