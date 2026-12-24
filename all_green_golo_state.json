@@ -576,16 +576,16 @@
   },
   "cmu75jnfp4apokm08wjfireok": {
    "corners": 8,
-   "dangerous": 74,
+   "dangerous": 87,
    "target": 6,
-   "shots": 16,
-   "em": "2026-12-24T12:23:47.545568+00:00",
+   "shots": 20,
+   "em": "2026-12-24T12:38:53.974599+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 297
+  "n": 307
  }
 }
