@@ -546,10 +546,19 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jndi4aoskm08foco9wrt": {
+   "corners": 3,
+   "dangerous": 0,
+   "target": 1,
+   "shots": 1,
+   "em": "2026-12-24T11:16:55.391243+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 248
+  "n": 256
  }
 }
