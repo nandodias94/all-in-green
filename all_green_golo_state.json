@@ -427,18 +427,23 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0
+  },
+  "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Maccabi Yavne vs Maccabi Herzliya",
+   "minuto": 87,
+   "golos": 1,
+   "cantos": 6,
+   "prob": 0.303,
+   "odd_min": 2.29,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2026-12-24T18:46:23.538265+00:00",
+   "periodo": "2P",
+   "linha_canto": 7.0
   }
  },
  "snapshots": {
-  "cmx8aesc9fk2goy066kwui7t0": {
-   "corners": 6,
-   "dangerous": 79,
-   "target": 9,
-   "shots": 15,
-   "em": "2026-12-23T18:45:39.625911+00:00",
-   "golos": 4,
-   "quente": false
-  },
   "cmu75jne04apakm08jl4fx9pq": {
    "corners": 7,
    "dangerous": 66,
@@ -935,11 +940,11 @@
    "quente": false
   },
   "cmvvpiytxmar6p707p9kr7ail": {
-   "corners": 7,
-   "dangerous": 95,
+   "corners": 8,
+   "dangerous": 101,
    "target": 8,
    "shots": 24,
-   "em": "2026-12-24T18:38:45.585608+00:00",
+   "em": "2026-12-24T18:43:52.090971+00:00",
    "golos": 2,
    "quente": false
   },
@@ -962,13 +967,13 @@
    "quente": false
   },
   "cmuwr58i352u7ti07ael5mds1": {
-   "corners": 0,
-   "dangerous": 36,
-   "target": 3,
-   "shots": 10,
-   "em": "2026-12-24T18:07:58.598521+00:00",
-   "golos": 1,
-   "quente": false
+   "corners": 2,
+   "dangerous": 53,
+   "target": 7,
+   "shots": 18,
+   "em": "2026-12-24T18:43:52.269754+00:00",
+   "golos": 2,
+   "quente": true
   },
   "cmu75jndr4ap2km08o6w9yx4x": {
    "corners": 1,
@@ -1014,10 +1019,19 @@
    "em": "2026-12-24T18:43:47.354648+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmxpfo4jajr1ds107tp9p35aw": {
+   "corners": 4,
+   "dangerous": 37,
+   "target": 7,
+   "shots": 10,
+   "em": "2026-12-24T18:46:22.667197+00:00",
+   "golos": 3,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 722
+  "n": 726
  }
 }
