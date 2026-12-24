@@ -14,6 +14,10 @@ Cantos asiáticos
   - Aos 37' conta só a 1.ª parte; aos 85' contam os 90 minutos.
   - Filtro: média de pelo menos 1 ataque perigoso por minuto (duas equipas).
   - Linha +1.0: 2 ou mais cantos = green, 1 = devolvida, 0 = red.
+  - Observa o jogo antes da janela (28'-33' e 76'-81') e só entra se o
+    ritmo de ataques perigosos se mantiver desde essa leitura.
+  - Diferença no marcador <= 1.
+  - Aposta fixa de 1% da banca. Nunca aumentar para recuperar um red.
 
 Os coeficientes do modelo são estimativas iniciais, NÃO calibradas.
 Usar em papel até haver pelo menos 200 sinais liquidados.
@@ -63,6 +67,12 @@ MARGEM = 0.06             # valor exigido acima da odd justa
 CANTOS_JANELAS = {"1P": (37, 39), "2P": (85, 87)}
 CANTOS_LINHA = 1.0        # linha = cantos atuais + este valor (1.0 ou 0.5)
 ATAQUES_MIN = 1.0         # ataques perigosos por minuto (soma das duas equipas)
+# leitura prévia, para medir a pressão recente
+CANTOS_OBS = {"1P": (28, 33), "2P": (76, 81)}
+OBS_POR_CICLO = 4         # limita o gasto de pedidos da API
+ATAQUES_OBS_MIN = 0.90    # ritmo mínimo já na observação
+ATAQUES_RECENTES_MIN = 1.0  # ataques perigosos/min desde a observação
+CANTOS_DIF_MAX = 1        # empate ou 1 golo: há quem precise de atacar
 CANTOS_MEDIA = 10.0
 PESOS_CANTOS = {"corners": 0.40, "dangerous": 0.30, "shots": 0.30}
 
@@ -412,6 +422,29 @@ def relatorio(estado):
     return "\n\n".join(blocos) or "Ainda sem sinais liquidados."
 
 
+def analise(estado):
+    """Resultados dos cantos por grupo, para cortar o que não funciona."""
+    grupos = {}
+    for s in estado["sinais"].values():
+        if ("ritmo_recente" not in s
+                or s["resultado"] not in ("GREEN", "RED", "DEVOLVIDA")):
+            continue
+        for g in (f"janela {s['periodo']}",
+                  f"diferença de golos {s['dif']}",
+                  "ritmo recente " + ("1.3 ou mais"
+                                      if s["ritmo_recente"] >= 1.3
+                                      else "1.0 a 1.3")):
+            grupos.setdefault(g, []).append(s)
+    linhas = []
+    for g, lista in sorted(grupos.items()):
+        c = [s["resultado"] for s in lista]
+        saldo = sum(s["odd_min"] - 1 if s["resultado"] == "GREEN"
+                    else -1 if s["resultado"] == "RED" else 0 for s in lista)
+        linhas.append(f"{g}: {c.count('GREEN')}G {c.count('RED')}R "
+                      f"{c.count('DEVOLVIDA')}D | {saldo:+.2f}u")
+    return "\n".join(linhas)
+
+
 def odd_minima(p, devolve=0.0):
     # a parte devolvida recupera a aposta, por isso baixa a odd necessária
     return (1 + MARGEM - devolve) / p
@@ -446,6 +479,62 @@ def alerta(j, t, minuto, golos, p, fator, mercado, periodo=None, devolve=0.0):
         f"✅ {entrada}\n"
         f"💰 ODD MÍNIMA: {odd_minima(p, devolve):.2f}\n"
         f"{aviso}")
+
+
+def ritmo_recente(t, minuto, obs):
+    """Ataques perigosos por minuto desde a observação (ou None)."""
+    if not obs or "dangerous" not in t:
+        return None
+    passados = minuto - obs["minuto"]
+    if not 4 <= passados <= 12:
+        return None
+    return (t["dangerous"] - obs["dangerous"]) / passados
+
+
+def motivo_cantos(t, minuto, golos, obs):
+    if "dangerous" not in t:
+        return "sem dados de ataques perigosos"
+    if abs(golos[0] - golos[1]) > CANTOS_DIF_MAX:
+        return "marcador desequilibrado"
+    if t["dangerous"] / minuto < ATAQUES_MIN:
+        return "poucos ataques perigosos"
+    ritmo = ritmo_recente(t, minuto, obs)
+    if ritmo is None:
+        return "sem leitura anterior"
+    if ritmo < ATAQUES_RECENTES_MIN:
+        return "pressão recente baixa"
+    return None
+
+
+def periodo_obs(minuto):
+    for periodo, (ini, fim) in CANTOS_OBS.items():
+        if ini <= minuto <= fim:
+            return periodo
+    return None
+
+
+def observar(estado, ao_vivo):
+    """Uma leitura por jogo antes de cada janela de cantos."""
+    obs = estado.setdefault("obs", {})
+    feitas = 0
+    for fid, j in ao_vivo.items():
+        minuto, golos = minuto_jogo(j), marcador(j)
+        if not golos or minuto is None or estado_jogo(j) in PARADOS:
+            continue
+        periodo = periodo_obs(minuto)
+        chave = f"{fid}:{periodo}"
+        if (not periodo or chave in obs
+                or abs(golos[0] - golos[1]) > CANTOS_DIF_MAX):
+            continue
+        if feitas >= OBS_POR_CICLO:
+            break
+        feitas += 1
+        t = ler_estatisticas(api_get(estado, f"/fixtures/{fid}/statistics"))
+        bom = bool(t and "dangerous" in t
+                   and t["dangerous"] / minuto >= ATAQUES_OBS_MIN)
+        obs[chave] = {"em": agora().isoformat(), "minuto": minuto,
+                      "dangerous": t.get("dangerous", 0) if t else 0,
+                      "bom": bom}
 
 
 def periodo_cantos(minuto):
@@ -487,6 +576,12 @@ def ciclo(estado):
             continue
         abertos = mercados_abertos(estado, fid, minuto, golos)
         if "cantos" in abertos:
+            # só gasta um pedido se a observação foi boa e o marcador serve
+            o = estado.get("obs", {}).get(f"{fid}:{periodo_cantos(minuto)}")
+            if not (o and o["bom"]
+                    and abs(golos[0] - golos[1]) <= CANTOS_DIF_MAX):
+                abertos.remove("cantos")
+        if "cantos" in abertos:
             cantos.append((fid, j, minuto, golos))
         elif abertos:
             candidatos.append((fid, j, minuto, golos))
@@ -507,6 +602,8 @@ def ciclo(estado):
     log.info("Live: %s | cantos: %s | golos: %s | pedidos hoje: %s",
              len(ao_vivo), len(cantos), len(candidatos),
              estado["uso"].get("n"))
+
+    observar(estado, ao_vivo)
 
     # as janelas de cantos são curtas: esses jogos são todos analisados
     for fid, j, minuto, golos in cantos + candidatos[:STATS_POR_CICLO]:
@@ -535,10 +632,8 @@ def ciclo(estado):
             else:
                 periodo = periodo_cantos(minuto)
                 p, devolve, fator = probs_canto_asiatico(t, minuto, periodo)
-                motivo = ("sem dados de ataques perigosos"
-                          if "dangerous" not in t
-                          else "poucos ataques perigosos"
-                          if t["dangerous"] / minuto < ATAQUES_MIN else None)
+                obs = estado.get("obs", {}).get(f"{fid}:{periodo}")
+                motivo = motivo_cantos(t, minuto, golos, obs)
             if motivo:
                 log.info("%s vs %s | %s | %s' | %s (%.2fx, %.0f%%)",
                          nome(j, "home"), nome(j, "away"), mercado, minuto,
@@ -557,6 +652,9 @@ def ciclo(estado):
                 if mercado == "cantos":
                     sinal["periodo"] = periodo
                     sinal["linha_canto"] = t["corners"] + CANTOS_LINHA
+                    sinal["dif"] = abs(golos[0] - golos[1])
+                    sinal["ritmo_recente"] = round(
+                        ritmo_recente(t, minuto, obs), 2)
                 estado["sinais"][chave_sinal(fid, mercado, minuto)] = sinal
                 guardar_estado(estado)
         snaps[fid] = {**t, "em": agora().isoformat(), "golos": sum(golos),
@@ -567,6 +665,8 @@ def limpar(estado):
     limite = (agora() - timedelta(days=1)).isoformat()
     estado["snapshots"] = {k: v for k, v in estado["snapshots"].items()
                            if v["em"] > limite}
+    estado["obs"] = {k: v for k, v in estado.get("obs", {}).items()
+                     if v["em"] > limite}
     # os sinais ficam todos: são o histórico para calibrar
 
 
@@ -574,6 +674,7 @@ def main():
     estado = carregar_estado()
     if "--relatorio" in sys.argv:
         print(relatorio(estado))
+        print(analise(estado))
         return
     if not API_KEY:
         raise SystemExit("GOAL_API_KEY não configurada.")
