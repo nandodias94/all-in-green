@@ -385,6 +385,20 @@
    "em": "2026-12-24T18:10:29.729434+00:00",
    "periodo": "1P",
    "linha_canto": 2.0
+  },
+  "cmu75jndy4ap8km088yuihltz:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Teuta Durrës vs Egnatia Rrogozhinë",
+   "minuto": 39,
+   "golos": 0,
+   "cantos": 3,
+   "prob": 0.281,
+   "odd_min": 2.47,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-24T18:10:31.996048+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0
   }
  },
  "snapshots": {
@@ -927,10 +941,19 @@
    "em": "2026-12-24T18:07:58.598521+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jndr4ap2km08o6w9yx4x": {
+   "corners": 1,
+   "dangerous": 40,
+   "target": 0,
+   "shots": 6,
+   "em": "2026-12-24T18:10:31.290371+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 652
+  "n": 653
  }
 }
