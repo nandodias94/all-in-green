@@ -294,6 +294,20 @@
    "em": "2026-12-24T17:22:21.669923+00:00",
    "periodo": "2P",
    "linha_canto": 9.0
+  },
+  "cmunfkujd4zmxqq07ck5b7mco:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Sharjah vs Al Ain",
+   "minuto": 87,
+   "golos": 3,
+   "cantos": 15,
+   "prob": 0.334,
+   "odd_min": 2.09,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-24T17:27:26.507397+00:00",
+   "periodo": "2P",
+   "linha_canto": 16.0
   }
  },
  "snapshots": {
@@ -760,13 +774,13 @@
    "quente": false
   },
   "cmu75jnro4atnkm08hwiu1l9p": {
-   "corners": 5,
-   "dangerous": 139,
-   "target": 9,
-   "shots": 13,
-   "em": "2026-12-24T16:56:32.350976+00:00",
-   "golos": 0,
-   "quente": true
+   "corners": 8,
+   "dangerous": 196,
+   "target": 15,
+   "shots": 22,
+   "em": "2026-12-24T17:22:23.201189+00:00",
+   "golos": 2,
+   "quente": false
   },
   "cmv6delraoiyho207so9knty3": {
    "corners": 6,
@@ -796,38 +810,38 @@
    "quente": false
   },
   "cmxrbx18pffstmw07vz4uyj0n": {
-   "em": "2026-12-24T17:19:47.568717+00:00",
+   "em": "2026-12-24T17:24:54.880987+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmxrbwt5mfey0mw07vljz6rku": {
-   "corners": 7,
-   "dangerous": 66,
-   "target": 5,
-   "shots": 16,
-   "em": "2026-12-24T17:19:47.988748+00:00",
+   "corners": 8,
+   "dangerous": 74,
+   "target": 6,
+   "shots": 19,
+   "em": "2026-12-24T17:24:55.046415+00:00",
    "golos": 2,
    "quente": false
   },
   "cmuwr65bl5i1lti07y9vo4pb5": {
-   "em": "2026-12-24T17:19:48.159144+00:00",
+   "em": "2026-12-24T17:24:55.432749+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmx157t14y1fyp808my5jkats": {
    "corners": 6,
-   "dangerous": 31,
+   "dangerous": 32,
    "target": 2,
    "shots": 7,
-   "em": "2026-12-24T17:22:18.897757+00:00",
+   "em": "2026-12-24T17:24:54.654587+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 581
+  "n": 591
  }
 }
