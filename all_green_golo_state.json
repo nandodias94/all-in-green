@@ -324,7 +324,7 @@
    "prob": 0.412,
    "odd_min": 1.74,
    "fator": 1.06,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-24T17:37:35.147293+00:00",
    "periodo": "1P",
    "linha_canto": 4.0
@@ -338,7 +338,7 @@
    "prob": 0.427,
    "odd_min": 1.69,
    "fator": 1.09,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-24T17:37:37.805030+00:00",
    "periodo": "1P",
    "linha_canto": 7.0
@@ -352,7 +352,7 @@
    "prob": 0.4,
    "odd_min": 1.78,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-24T17:40:12.162684+00:00",
    "periodo": "1P",
    "linha_canto": 5.0
@@ -373,15 +373,6 @@
   }
  },
  "snapshots": {
-  "cmxpd8wnde5a8s107w6jztqay": {
-   "corners": 10,
-   "dangerous": 93,
-   "target": 9,
-   "shots": 15,
-   "em": "2026-12-23T17:48:23.494571+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmx8aesc9fk2goy066kwui7t0": {
    "corners": 6,
    "dangerous": 79,
@@ -852,11 +843,11 @@
   },
   "cmx157t14y1fyp808my5jkats": {
    "corners": 6,
-   "dangerous": 32,
-   "target": 2,
-   "shots": 7,
-   "em": "2026-12-24T17:24:54.654587+00:00",
-   "golos": 0,
+   "dangerous": 47,
+   "target": 5,
+   "shots": 14,
+   "em": "2026-12-24T18:02:54.296146+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmvvpiyukmarqp707vjvj7j7e": {
@@ -907,6 +898,6 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 631
+  "n": 642
  }
 }
