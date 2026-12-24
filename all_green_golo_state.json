@@ -735,17 +735,17 @@
    "quente": false
   },
   "cmx157t15y1g0p808175egvtt": {
-   "corners": 3,
-   "dangerous": 40,
-   "target": 7,
-   "shots": 13,
-   "em": "2026-12-24T15:56:00.255223+00:00",
+   "corners": 4,
+   "dangerous": 51,
+   "target": 8,
+   "shots": 14,
+   "em": "2026-12-24T16:08:06.714784+00:00",
    "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 513
+  "n": 522
  }
 }
