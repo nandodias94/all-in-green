@@ -221,20 +221,12 @@
    "prob": 0.755,
    "odd_min": 1.4,
    "fator": 1.1,
-   "resultado": null,
-   "em": "2026-12-24T15:34:48.596657+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-24T15:34:48.596657+00:00",
+   "verificado": "2026-12-24T15:55:58.664137+00:00"
   }
  },
  "snapshots": {
-  "cmuwr60fv5ftxti07vr3g43bl": {
-   "corners": 4,
-   "dangerous": 82,
-   "target": 12,
-   "shots": 25,
-   "em": "2026-12-23T15:40:56.113957+00:00",
-   "golos": 5,
-   "quente": false
-  },
   "cmv6cql6rk1hko207ydyag779": {
    "em": "2026-12-23T16:14:10.019125+00:00",
    "quente": false,
@@ -734,26 +726,26 @@
    "quente": true
   },
   "cmuwr58id52uhti07ih4s7s8l": {
-   "corners": 7,
-   "dangerous": 68,
+   "corners": 8,
+   "dangerous": 75,
    "target": 12,
    "shots": 25,
-   "em": "2026-12-24T15:40:52.530449+00:00",
+   "em": "2026-12-24T15:46:56.590707+00:00",
    "golos": 0,
    "quente": false
   },
   "cmx157t15y1g0p808175egvtt": {
    "corners": 3,
-   "dangerous": 30,
+   "dangerous": 40,
    "target": 7,
-   "shots": 11,
-   "em": "2026-12-24T15:40:52.287539+00:00",
+   "shots": 13,
+   "em": "2026-12-24T15:56:00.255223+00:00",
    "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 499
+  "n": 513
  }
 }
