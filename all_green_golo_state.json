@@ -279,10 +279,11 @@
    "prob": 0.299,
    "odd_min": 2.32,
    "fator": 0.93,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-24T17:22:19.808871+00:00",
    "periodo": "2P",
-   "linha_canto": 7.0
+   "linha_canto": 7.0,
+   "verificado": "2026-12-24T17:42:43.942322+00:00"
   },
   "cmu75jnro4atnkm08hwiu1l9p:cantos2P": {
    "mercado": "cantos",
@@ -293,10 +294,11 @@
    "prob": 0.395,
    "odd_min": 1.8,
    "fator": 1.16,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-24T17:22:21.669923+00:00",
    "periodo": "2P",
-   "linha_canto": 9.0
+   "linha_canto": 9.0,
+   "verificado": "2026-12-24T17:42:44.613857+00:00"
   },
   "cmunfkujd4zmxqq07ck5b7mco:cantos2P": {
    "mercado": "cantos",
@@ -353,33 +355,23 @@
    "em": "2026-12-24T17:40:12.162684+00:00",
    "periodo": "1P",
    "linha_canto": 5.0
+  },
+  "cmxrbwt5mfey0mw07vljz6rku:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Bakaridjan vs CS Bamako",
+   "minuto": 85,
+   "golos": 2,
+   "cantos": 10,
+   "prob": 0.399,
+   "odd_min": 1.79,
+   "fator": 1.07,
+   "resultado": null,
+   "em": "2026-12-24T17:45:16.226975+00:00",
+   "periodo": "2P",
+   "linha_canto": 11.0
   }
  },
  "snapshots": {
-  "cmu74ejfbnhsaqu07di9i3yw0": {
-   "em": "2026-12-23T17:42:20.392711+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmxrbxbezfgvqmw07p0vl5qai": {
-   "corners": 5,
-   "dangerous": 91,
-   "target": 5,
-   "shots": 10,
-   "em": "2026-12-23T17:42:20.810996+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmxx3u13oxam9m407hpv29m23": {
-   "corners": 9,
-   "dangerous": 57,
-   "target": 9,
-   "shots": 24,
-   "em": "2026-12-23T17:42:19.591333+00:00",
-   "golos": 3,
-   "quente": false
-  },
   "cmxpd8wnde5a8s107w6jztqay": {
    "corners": 10,
    "dangerous": 93,
@@ -901,10 +893,19 @@
    "em": "2026-12-24T17:37:39.155335+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmvvpiyuhmarop707tnd16s4f": {
+   "corners": 4,
+   "dangerous": 65,
+   "target": 2,
+   "shots": 13,
+   "em": "2026-12-24T17:40:13.494120+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 620
+  "n": 627
  }
 }
