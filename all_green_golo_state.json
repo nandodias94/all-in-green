@@ -470,6 +470,18 @@
    "em": "2026-12-24T19:19:15.490266+00:00",
    "periodo": "2P",
    "linha_canto": 9.0
+  },
+  "cmu75jnp84ashkm086jgkyhm2": {
+   "mercado": "golos",
+   "jogo": "Ceramica Cleopatra vs Al Ahly",
+   "minuto": 59,
+   "golos": 3,
+   "cantos": 3,
+   "prob": 0.748,
+   "odd_min": 1.42,
+   "fator": 1.19,
+   "resultado": null,
+   "em": "2026-12-24T19:21:49.094539+00:00"
   }
  },
  "snapshots": {
@@ -1043,6 +1055,6 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 776
+  "n": 778
  }
 }
