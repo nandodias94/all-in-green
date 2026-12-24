@@ -252,6 +252,20 @@
    "em": "2026-12-24T17:19:40.577127+00:00",
    "periodo": "2P",
    "linha_canto": 6.0
+  },
+  "cmu75jnri4athkm08eqfjthck:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Al Talaba vs Erbil",
+   "minuto": 87,
+   "golos": 0,
+   "cantos": 5,
+   "prob": 0.244,
+   "odd_min": 2.84,
+   "fator": 0.9,
+   "resultado": null,
+   "em": "2026-12-24T17:19:45.983465+00:00",
+   "periodo": "2P",
+   "linha_canto": 6.0
   }
  },
  "snapshots": {
@@ -709,12 +723,12 @@
    "quente": false
   },
   "cmv6ddwtuodw4o207npasnoa9": {
-   "corners": 4,
-   "dangerous": 73,
-   "target": 3,
-   "shots": 18,
-   "em": "2026-12-24T16:53:30.459339+00:00",
-   "golos": 2,
+   "corners": 5,
+   "dangerous": 97,
+   "target": 4,
+   "shots": 24,
+   "em": "2026-12-24T17:19:41.857443+00:00",
+   "golos": 3,
    "quente": false
   },
   "cmu75jnro4atnkm08hwiu1l9p": {
@@ -777,6 +791,6 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 572
+  "n": 573
  }
 }
