@@ -224,45 +224,23 @@
    "resultado": "GREEN",
    "em": "2026-12-24T15:34:48.596657+00:00",
    "verificado": "2026-12-24T15:55:58.664137+00:00"
+  },
+  "cmv6ddx21odx2o207gcoy3dc0:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Vitesse vs Salitas",
+   "minuto": 85,
+   "golos": 0,
+   "cantos": 16,
+   "prob": 0.457,
+   "odd_min": 1.6,
+   "fator": 1.2,
+   "resultado": null,
+   "em": "2026-12-24T17:17:06.904612+00:00",
+   "periodo": "2P",
+   "linha_canto": 17.0
   }
  },
  "snapshots": {
-  "cmv6ddx1vodx0o207pj5ugrcu": {
-   "corners": 4,
-   "dangerous": 132,
-   "target": 5,
-   "shots": 13,
-   "em": "2026-12-23T17:14:59.216358+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmw2upqsw27a8lj07xtfxtjvv": {
-   "corners": 8,
-   "dangerous": 102,
-   "target": 5,
-   "shots": 16,
-   "em": "2026-12-23T17:14:59.380864+00:00",
-   "golos": 3,
-   "quente": false
-  },
-  "cmw2upqsv27a6lj077r0g8p6o": {
-   "corners": 10,
-   "dangerous": 133,
-   "target": 9,
-   "shots": 23,
-   "em": "2026-12-23T17:02:48.746328+00:00",
-   "golos": 1,
-   "quente": true
-  },
-  "cmw2upqss27a4lj0718rhkvb3": {
-   "corners": 8,
-   "dangerous": 137,
-   "target": 9,
-   "shots": 22,
-   "em": "2026-12-23T17:11:56.293804+00:00",
-   "golos": 3,
-   "quente": true
-  },
   "cmunfkl8d4sjcqq07oh6a2bpa": {
    "corners": 8,
    "dangerous": 66,
@@ -773,6 +751,6 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 564
+  "n": 566
  }
 }
