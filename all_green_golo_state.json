@@ -729,14 +729,23 @@
    "quente": false
   },
   "cmv6crfesk6qso207e9n8gb0i": {
-   "em": "2026-12-24T16:26:15.090606+00:00",
+   "em": "2026-12-24T16:41:21.923674+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmv6delrcoiyjo207p7yu64wd": {
+   "corners": 5,
+   "dangerous": 30,
+   "target": 2,
+   "shots": 6,
+   "em": "2026-12-24T16:41:21.668246+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 532
+  "n": 543
  }
 }
