@@ -1,4 +1,4 @@
-name: All Green Golo V2
+name: All Green Golo V3
 
 on:
   schedule:
@@ -23,7 +23,7 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install requests
-      - run: python all_green_golo_v2.py
+      - run: python all_green_golo_v3.py
         env:
           DURACAO_MIN: "345"
           GOAL_API_KEY: ${{ secrets.GOAL_API_KEY }}
