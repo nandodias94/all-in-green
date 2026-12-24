@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-24T20:38:23.843554+00:00"
+   "verificado": "2026-12-24T20:55:14.657557+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-24T20:39:09.180369+00:00"
+   "verificado": "2026-12-24T20:55:59.980592+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -458,7 +458,7 @@
    "em": "2026-12-24T19:16:42.138861+00:00",
    "periodo": "2P",
    "linha_canto": 6.0,
-   "verificado": "2026-12-24T20:29:35.856255+00:00"
+   "verificado": "2026-12-24T20:46:27.653409+00:00"
   },
   "cmu75jndy4ap8km088yuihltz:cantos2P": {
    "mercado": "cantos",
@@ -473,7 +473,7 @@
    "em": "2026-12-24T19:19:15.490266+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-24T20:30:21.200548+00:00"
+   "verificado": "2026-12-24T20:47:12.988661+00:00"
   },
   "cmu75jnp84ashkm086jgkyhm2": {
    "mercado": "golos",
@@ -486,7 +486,7 @@
    "fator": 1.19,
    "resultado": null,
    "em": "2026-12-24T19:21:49.094539+00:00",
-   "verificado": "2026-12-24T20:34:22.421778+00:00"
+   "verificado": "2026-12-24T20:51:13.733433+00:00"
   }
  },
  "snapshots": {
@@ -1006,7 +1006,7 @@
  },
  "uso": {
   "dia": "2026-12-24",
-  "n": 817
+  "n": 826
  },
  "obs": {}
 }
