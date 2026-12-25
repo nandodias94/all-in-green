@@ -503,6 +503,18 @@
    "linha_canto": 4.0,
    "dif": 1,
    "ritmo_recente": 1.9
+  },
+  "cmu75jo5d4axekm08rsw18w2k": {
+   "mercado": "golos",
+   "jogo": "Hapoel Marmorek vs FC Jerusalem",
+   "minuto": 62,
+   "golos": 2,
+   "cantos": 12,
+   "prob": 0.734,
+   "odd_min": 1.44,
+   "fator": 1.25,
+   "resultado": null,
+   "em": "2026-12-25T11:24:49.570348+00:00"
   }
  },
  "snapshots": {
@@ -927,36 +939,45 @@
    "quente": false
   },
   "cmu75jo5j4axkkm08o5mzfrc2": {
-   "corners": 4,
-   "dangerous": 52,
-   "target": 11,
-   "shots": 22,
-   "em": "2026-12-25T11:19:43.236710+00:00",
-   "golos": 3,
+   "corners": 5,
+   "dangerous": 55,
+   "target": 12,
+   "shots": 23,
+   "em": "2026-12-25T11:24:48.720016+00:00",
+   "golos": 4,
    "quente": true
   },
   "cmu75jndp4ap0km08efz3ju0h": {
    "corners": 6,
-   "dangerous": 60,
+   "dangerous": 63,
    "target": 7,
-   "shots": 19,
-   "em": "2026-12-25T11:19:43.872279+00:00",
+   "shots": 20,
+   "em": "2026-12-25T11:22:17.545419+00:00",
    "golos": 2,
    "quente": true
   },
   "cmu75jo5d4axekm08rsw18w2k": {
-   "corners": 11,
-   "dangerous": 49,
+   "corners": 12,
+   "dangerous": 52,
    "target": 10,
    "shots": 18,
-   "em": "2026-12-25T11:19:43.422611+00:00",
+   "em": "2026-12-25T11:22:17.085337+00:00",
    "golos": 2,
    "quente": true
+  },
+  "cmu75jo5p4axqkm08imlll8rm": {
+   "corners": 3,
+   "dangerous": 62,
+   "target": 2,
+   "shots": 8,
+   "em": "2026-12-25T11:22:16.596891+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 92
+  "n": 98
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
