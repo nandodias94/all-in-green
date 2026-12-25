@@ -1015,6 +1015,22 @@
    "linha_canto": 10.0,
    "dif": 0,
    "ritmo_recente": 1.5
+  },
+  "cmxu2iph0j0cmnv072izlubol:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "CA Batna vs CR Béni Thour",
+   "minuto": 86,
+   "golos": 3,
+   "cantos": 8,
+   "prob": 0.348,
+   "odd_min": 2.01,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2026-12-25T15:47:14.537394+00:00",
+   "periodo": "2P",
+   "linha_canto": 9.0,
+   "dif": 1,
+   "ritmo_recente": 1.5
   }
  },
  "snapshots": {
@@ -1623,10 +1639,10 @@
   },
   "cmxu2ipr0j0dsnv07h2mwybmi": {
    "corners": 9,
-   "dangerous": 108,
-   "target": 7,
-   "shots": 16,
-   "em": "2026-12-25T15:37:00.076101+00:00",
+   "dangerous": 121,
+   "target": 8,
+   "shots": 20,
+   "em": "2026-12-25T15:47:13.960411+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1711,7 +1727,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 651
+  "n": 652
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
