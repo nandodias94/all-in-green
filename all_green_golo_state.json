@@ -868,6 +868,22 @@
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.43
+  },
+  "cmxu2ipu5j0ebnv07ht9y5cda:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "JSM Skikda vs MO Constantine",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 2,
+   "prob": 0.362,
+   "odd_min": 1.94,
+   "fator": 1.03,
+   "resultado": null,
+   "em": "2026-12-25T14:38:27.381848+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 1,
+   "ritmo_recente": 2.71
   }
  },
  "snapshots": {
@@ -1467,11 +1483,29 @@
    "em": "2026-12-25T14:38:24.175603+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmxu2ipubj0ednv07la9eycn1": {
+   "corners": 2,
+   "dangerous": 38,
+   "target": 4,
+   "shots": 8,
+   "em": "2026-12-25T14:38:26.307913+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmwbfc6jsti9vs107s5uvip6u": {
+   "corners": 0,
+   "dangerous": 36,
+   "target": 2,
+   "shots": 5,
+   "em": "2026-12-25T14:38:26.790757+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 498
+  "n": 500
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
