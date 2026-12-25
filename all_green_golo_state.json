@@ -796,6 +796,18 @@
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.4
+  },
+  "cmuxfdjay5mrdp407qji1o8nm": {
+   "mercado": "golos",
+   "jogo": "Al Arabi vs Forte Virtus",
+   "minuto": 61,
+   "golos": 3,
+   "cantos": 6,
+   "prob": 0.754,
+   "odd_min": 1.41,
+   "fator": 1.29,
+   "resultado": null,
+   "em": "2026-12-25T14:12:51.146261+00:00"
   }
  },
  "snapshots": {
@@ -1425,11 +1437,20 @@
    "em": "2026-12-25T14:05:10.974944+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jnrk4atjkm08y3uiprct": {
+   "corners": 2,
+   "dangerous": 52,
+   "target": 0,
+   "shots": 9,
+   "em": "2026-12-25T14:12:50.567181+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 428
+  "n": 429
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
