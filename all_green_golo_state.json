@@ -884,6 +884,22 @@
    "linha_canto": 3.0,
    "dif": 1,
    "ritmo_recente": 2.71
+  },
+  "cmxu2ipu0j0e8nv076iqtcbv9:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Sidi Benali vs RC Kouba",
+   "minuto": 37,
+   "golos": 0,
+   "cantos": 0,
+   "prob": 0.35,
+   "odd_min": 2.0,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-25T14:41:01.108673+00:00",
+   "periodo": "1P",
+   "linha_canto": 1.0,
+   "dif": 0,
+   "ritmo_recente": 1.25
   }
  },
  "snapshots": {
@@ -1414,7 +1430,7 @@
    "dangerous": 99,
    "target": 7,
    "shots": 15,
-   "em": "2026-12-25T14:35:50.646721+00:00",
+   "em": "2026-12-25T14:38:29.488482+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1468,10 +1484,10 @@
   },
   "cmu75jg7b48m8km08l5gsv9gz": {
    "corners": 7,
-   "dangerous": 64,
+   "dangerous": 66,
    "target": 1,
-   "shots": 9,
-   "em": "2026-12-25T14:35:50.424407+00:00",
+   "shots": 10,
+   "em": "2026-12-25T14:38:29.288969+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1501,11 +1517,29 @@
    "em": "2026-12-25T14:38:26.790757+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmxu2ipu5j0ebnv07ht9y5cda": {
+   "corners": 2,
+   "dangerous": 74,
+   "target": 3,
+   "shots": 9,
+   "em": "2026-12-25T14:38:28.858510+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmxu2iptij0e2nv07849ayr2u": {
+   "corners": 1,
+   "dangerous": 36,
+   "target": 2,
+   "shots": 6,
+   "em": "2026-12-25T14:38:29.074224+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 500
+  "n": 507
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1914,6 +1948,18 @@
    "em": "2026-12-25T14:38:21.387366+00:00",
    "minuto": 29,
    "dangerous": 25,
+   "bom": false
+  },
+  "cmu75jg7p48mikm08ielxdgb5:2P": {
+   "em": "2026-12-25T14:41:00.208378+00:00",
+   "minuto": 77,
+   "dangerous": 103,
+   "bom": true
+  },
+  "cmu75jg7b48m8km08l5gsv9gz:2P": {
+   "em": "2026-12-25T14:41:00.412775+00:00",
+   "minuto": 77,
+   "dangerous": 68,
    "bom": false
   }
  }
