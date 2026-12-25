@@ -515,6 +515,18 @@
    "fator": 1.25,
    "resultado": null,
    "em": "2026-12-25T11:24:49.570348+00:00"
+  },
+  "cmu75jndp4ap0km08efz3ju0h": {
+   "mercado": "golos",
+   "jogo": "Zaqatala vs Şahdağ",
+   "minuto": 66,
+   "golos": 2,
+   "cantos": 6,
+   "prob": 0.649,
+   "odd_min": 1.63,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-25T11:24:51.533316+00:00"
   }
  },
  "snapshots": {
@@ -958,10 +970,10 @@
   },
   "cmu75jo5d4axekm08rsw18w2k": {
    "corners": 12,
-   "dangerous": 52,
-   "target": 10,
-   "shots": 18,
-   "em": "2026-12-25T11:22:17.085337+00:00",
+   "dangerous": 54,
+   "target": 11,
+   "shots": 21,
+   "em": "2026-12-25T11:24:50.864905+00:00",
    "golos": 2,
    "quente": true
   },
@@ -977,7 +989,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 98
+  "n": 99
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
