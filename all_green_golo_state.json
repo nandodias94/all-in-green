@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-25T17:52:24.724272+00:00"
+   "verificado": "2026-12-25T18:07:29.170968+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-25T17:52:24.991345+00:00"
+   "verificado": "2026-12-25T18:07:29.408962+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -1690,7 +1690,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 731
+  "n": 739
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
