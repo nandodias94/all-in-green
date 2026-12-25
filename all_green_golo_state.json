@@ -1068,6 +1068,22 @@
    "dif": 0,
    "ritmo_recente": 2.57,
    "verificado": "2026-12-25T16:12:37.681624+00:00"
+  },
+  "cmxfflodrud24s107j0saa5zn:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Al Nasr vs Fanja",
+   "minuto": 37,
+   "golos": 0,
+   "cantos": 4,
+   "prob": 0.371,
+   "odd_min": 1.9,
+   "fator": 0.97,
+   "resultado": null,
+   "em": "2026-12-25T16:22:46.013607+00:00",
+   "periodo": "1P",
+   "linha_canto": 5.0,
+   "dif": 0,
+   "ritmo_recente": 1.0
   }
  },
  "snapshots": {
@@ -1755,7 +1771,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 701
+  "n": 703
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
