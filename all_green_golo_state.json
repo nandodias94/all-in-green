@@ -543,6 +543,22 @@
    "linha_canto": 7.0,
    "dif": 0,
    "ritmo_recente": 1.86
+  },
+  "cmu75jnpi4asrkm08t8tx2vn1:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Chainat Hornbill vs Police Tero",
+   "minuto": 38,
+   "golos": 0,
+   "cantos": 4,
+   "prob": 0.368,
+   "odd_min": 1.92,
+   "fator": 1.04,
+   "resultado": null,
+   "em": "2026-12-25T12:38:26.538470+00:00",
+   "periodo": "1P",
+   "linha_canto": 5.0,
+   "dif": 0,
+   "ritmo_recente": 1.4
   }
  },
  "snapshots": {
@@ -967,29 +983,29 @@
    "quente": true
   },
   "cmu75jo5p4axqkm08imlll8rm": {
-   "corners": 5,
-   "dangerous": 141,
+   "corners": 6,
+   "dangerous": 154,
    "target": 5,
-   "shots": 17,
-   "em": "2026-12-25T12:25:43.063169+00:00",
+   "shots": 18,
+   "em": "2026-12-25T12:33:22.927271+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jo594axakm08rvyxkg9i": {
    "corners": 10,
-   "dangerous": 71,
-   "target": 8,
-   "shots": 18,
-   "em": "2026-12-25T12:30:47.571552+00:00",
+   "dangerous": 76,
+   "target": 9,
+   "shots": 19,
+   "em": "2026-12-25T12:35:55.017972+00:00",
    "golos": 2,
    "quente": true
   },
   "cmu75jnrg4atfkm084r8j5osp": {
    "corners": 6,
-   "dangerous": 74,
+   "dangerous": 79,
    "target": 3,
    "shots": 7,
-   "em": "2026-12-25T12:30:47.953005+00:00",
+   "em": "2026-12-25T12:35:55.382265+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1012,7 +1028,7 @@
    "quente": false
   },
   "cmu75jo504ax0km08ot189nck": {
-   "em": "2026-12-25T12:30:47.762952+00:00",
+   "em": "2026-12-25T12:35:55.206924+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1020,7 +1036,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 215
+  "n": 227
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1154,6 +1170,24 @@
    "minuto": 31,
    "dangerous": 38,
    "bom": true
+  },
+  "cmu75jnrg4atfkm084r8j5osp:2P": {
+   "em": "2026-12-25T12:35:54.180538+00:00",
+   "minuto": 78,
+   "dangerous": 79,
+   "bom": true
+  },
+  "cmu75jo594axakm08rvyxkg9i:2P": {
+   "em": "2026-12-25T12:35:54.638892+00:00",
+   "minuto": 77,
+   "dangerous": 76,
+   "bom": true
+  },
+  "cmu75jo504ax0km08ot189nck:2P": {
+   "em": "2026-12-25T12:35:54.826558+00:00",
+   "minuto": 76,
+   "dangerous": 0,
+   "bom": false
   }
  }
 }
