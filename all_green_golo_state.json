@@ -852,6 +852,22 @@
    "linha_canto": 8.0,
    "dif": 0,
    "ritmo_recente": 1.3
+  },
+  "cmxu2ipubj0ednv07la9eycn1:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Teleghma vs IRB Nezla",
+   "minuto": 37,
+   "golos": 0,
+   "cantos": 2,
+   "prob": 0.353,
+   "odd_min": 1.98,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-25T14:38:24.894283+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 0,
+   "ritmo_recente": 1.43
   }
  },
  "snapshots": {
@@ -1442,11 +1458,20 @@
    "em": "2026-12-25T14:35:50.424407+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmxu2ipusj0ejnv071pmotf63": {
+   "corners": 7,
+   "dangerous": 49,
+   "target": 7,
+   "shots": 9,
+   "em": "2026-12-25T14:38:24.175603+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 497
+  "n": 498
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
