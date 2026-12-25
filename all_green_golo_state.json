@@ -935,6 +935,22 @@
    "dif": 1,
    "ritmo_recente": 1.88,
    "verificado": "2026-12-25T15:08:57.500829+00:00"
+  },
+  "cmu75jnre4atdkm08nwhq3vcn:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Al Minaa Basra vs Al Golan",
+   "minuto": 38,
+   "golos": 0,
+   "cantos": 3,
+   "prob": 0.327,
+   "odd_min": 2.13,
+   "fator": 0.95,
+   "resultado": null,
+   "em": "2026-12-25T15:36:52.250611+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0,
+   "dif": 0,
+   "ritmo_recente": 1.5
   }
  },
  "snapshots": {
@@ -1622,7 +1638,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 615
+  "n": 620
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -2080,6 +2096,24 @@
    "minuto": 29,
    "dangerous": 22,
    "bom": false
+  },
+  "cmxu2ipukj0ehnv07fkmp241l:2P": {
+   "em": "2026-12-25T15:36:51.247069+00:00",
+   "minuto": 77,
+   "dangerous": 86,
+   "bom": true
+  },
+  "cmwbfc6jsti9vs107s5uvip6u:2P": {
+   "em": "2026-12-25T15:36:51.432710+00:00",
+   "minuto": 76,
+   "dangerous": 80,
+   "bom": true
+  },
+  "cmxu2ipubj0ednv07la9eycn1:2P": {
+   "em": "2026-12-25T15:36:51.634759+00:00",
+   "minuto": 77,
+   "dangerous": 88,
+   "bom": true
   }
  }
 }
