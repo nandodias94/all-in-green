@@ -967,18 +967,25 @@
    "linha_canto": 1.0,
    "dif": 1,
    "ritmo_recente": 1.38
+  },
+  "cmwr55ewc5zc0od08ydk80ugw:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Al Ittifaq Maqaba vs A'Ali",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 3,
+   "prob": 0.339,
+   "odd_min": 2.06,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-25T15:39:32.353682+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0,
+   "dif": 1,
+   "ritmo_recente": 1.9
   }
  },
  "snapshots": {
-  "cmu75jo5l4axmkm08s25gydt1": {
-   "corners": 11,
-   "dangerous": 60,
-   "target": 8,
-   "shots": 29,
-   "em": "2026-12-24T15:37:51.759278+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmuwr58id52uhti07ih4s7s8l": {
    "corners": 8,
    "dangerous": 75,
@@ -1539,10 +1546,10 @@
   },
   "cmxu2ipusj0ejnv071pmotf63": {
    "corners": 9,
-   "dangerous": 91,
+   "dangerous": 96,
    "target": 10,
    "shots": 16,
-   "em": "2026-12-25T15:34:18.360385+00:00",
+   "em": "2026-12-25T15:36:59.665618+00:00",
    "golos": 2,
    "quente": true
   },
@@ -1592,11 +1599,11 @@
    "quente": false
   },
   "cmxu2ipr0j0dsnv07h2mwybmi": {
-   "corners": 8,
-   "dangerous": 89,
-   "target": 6,
-   "shots": 14,
-   "em": "2026-12-25T15:24:10.654565+00:00",
+   "corners": 9,
+   "dangerous": 108,
+   "target": 7,
+   "shots": 16,
+   "em": "2026-12-25T15:37:00.076101+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1617,20 +1624,20 @@
   },
   "cmxu2iph0j0cmnv072izlubol": {
    "corners": 7,
-   "dangerous": 100,
+   "dangerous": 101,
    "target": 11,
    "shots": 24,
-   "em": "2026-12-25T15:34:18.169591+00:00",
+   "em": "2026-12-25T15:36:59.481152+00:00",
    "golos": 3,
    "quente": true
   },
   "cmxu2iptnj0e4nv070j184jda": {
    "corners": 3,
-   "dangerous": 54,
-   "target": 4,
-   "shots": 11,
-   "em": "2026-12-25T15:19:05.948071+00:00",
-   "golos": 1,
+   "dangerous": 63,
+   "target": 5,
+   "shots": 12,
+   "em": "2026-12-25T15:36:59.867750+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmxu2ipgxj0cknv072b5p39jc": {
@@ -1659,11 +1666,20 @@
    "em": "2026-12-25T15:36:53.707479+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jjwp49m6km08ctre9bi3": {
+   "corners": 0,
+   "dangerous": 57,
+   "target": 4,
+   "shots": 5,
+   "em": "2026-12-25T15:36:59.286200+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 621
+  "n": 631
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -2138,6 +2154,30 @@
    "em": "2026-12-25T15:36:51.634759+00:00",
    "minuto": 77,
    "dangerous": 88,
+   "bom": true
+  },
+  "cmxu2ipr0j0dsnv07h2mwybmi:2P": {
+   "em": "2026-12-25T15:39:30.815584+00:00",
+   "minuto": 77,
+   "dangerous": 109,
+   "bom": true
+  },
+  "cmxu2iptij0e2nv07849ayr2u:2P": {
+   "em": "2026-12-25T15:39:31.258812+00:00",
+   "minuto": 77,
+   "dangerous": 80,
+   "bom": true
+  },
+  "cmxu2ipu0j0e8nv076iqtcbv9:2P": {
+   "em": "2026-12-25T15:39:31.460639+00:00",
+   "minuto": 76,
+   "dangerous": 105,
+   "bom": true
+  },
+  "cmxu2iph0j0cmnv072izlubol:2P": {
+   "em": "2026-12-25T15:39:31.642955+00:00",
+   "minuto": 78,
+   "dangerous": 103,
    "bom": true
   }
  }
