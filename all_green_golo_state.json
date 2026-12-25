@@ -700,27 +700,25 @@
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.6
+  },
+  "cmu75jo4y4awykm089tc6kt0y:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Hapoel Bnei Musmus vs Tzeirey Tamra",
+   "minuto": 86,
+   "golos": 0,
+   "cantos": 6,
+   "prob": 0.295,
+   "odd_min": 2.35,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-25T13:44:46.478144+00:00",
+   "periodo": "2P",
+   "linha_canto": 7.0,
+   "dif": 0,
+   "ritmo_recente": 1.2
   }
  },
  "snapshots": {
-  "cmu75jnfs4apqkm08psfzp8ll": {
-   "corners": 7,
-   "dangerous": 67,
-   "target": 8,
-   "shots": 23,
-   "em": "2026-12-24T13:42:31.779932+00:00",
-   "golos": 4,
-   "quente": false
-  },
-  "cmwbfc6jfti9hs107ne3yr7x9": {
-   "corners": 12,
-   "dangerous": 75,
-   "target": 3,
-   "shots": 21,
-   "em": "2026-12-24T13:42:31.213223+00:00",
-   "golos": 1,
-   "quente": true
-  },
   "cmu75jnof4arxkm08t2s72d2j": {
    "corners": 8,
    "dangerous": 0,
@@ -1146,10 +1144,10 @@
   },
   "cmu75jnpi4asrkm08t8tx2vn1": {
    "corners": 8,
-   "dangerous": 104,
+   "dangerous": 113,
    "target": 7,
-   "shots": 19,
-   "em": "2026-12-25T13:34:35.808996+00:00",
+   "shots": 21,
+   "em": "2026-12-25T13:39:43.181186+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1172,20 +1170,20 @@
    "quente": false
   },
   "cmvvpiyu9margp7079h9eonvc": {
-   "corners": 9,
-   "dangerous": 108,
-   "target": 7,
-   "shots": 12,
-   "em": "2026-12-25T13:32:01.636633+00:00",
-   "golos": 0,
+   "corners": 10,
+   "dangerous": 113,
+   "target": 8,
+   "shots": 13,
+   "em": "2026-12-25T13:39:43.000730+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmv7fnhphsg7jnv06vm5y30n8": {
    "corners": 4,
-   "dangerous": 97,
+   "dangerous": 107,
    "target": 1,
    "shots": 5,
-   "em": "2026-12-25T13:34:36.024190+00:00",
+   "em": "2026-12-25T13:42:14.942831+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1259,7 +1257,7 @@
    "quente": false
   },
   "cmv7fnhpmsg7lnv060bkrhr5k": {
-   "em": "2026-12-25T13:37:07.802148+00:00",
+   "em": "2026-12-25T13:42:14.366962+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1271,7 +1269,7 @@
    "corners": 0
   },
   "cmvvpiyu1marap7072cf1fa9s": {
-   "em": "2026-12-25T13:37:08.195716+00:00",
+   "em": "2026-12-25T13:42:14.562710+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1292,7 +1290,7 @@
    "quente": false
   },
   "cmv7fnhppsg7pnv06xgv5e8ab": {
-   "em": "2026-12-25T13:32:01.447744+00:00",
+   "em": "2026-12-25T13:42:14.759707+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1305,11 +1303,20 @@
    "em": "2026-12-25T13:29:28.627721+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jg7p48mikm08ielxdgb5": {
+   "corners": 2,
+   "dangerous": 49,
+   "target": 4,
+   "shots": 8,
+   "em": "2026-12-25T13:39:42.582283+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 354
+  "n": 366
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1597,6 +1604,12 @@
   "cmvvpiyu1marap7072cf1fa9s:2P": {
    "em": "2026-12-25T13:39:40.419466+00:00",
    "minuto": 77,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmv7fnhppsg7pnv06xgv5e8ab:2P": {
+   "em": "2026-12-25T13:44:45.588946+00:00",
+   "minuto": 76,
    "dangerous": 0,
    "bom": false
   }
