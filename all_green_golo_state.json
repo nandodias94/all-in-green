@@ -575,6 +575,22 @@
    "linha_canto": 5.0,
    "dif": 0,
    "ritmo_recente": 1.0
+  },
+  "cmv7fnhphsg7jnv06vm5y30n8:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Al Ittihad Ahli Aleppo vs Damascus Al-Ahli",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 1,
+   "prob": 0.289,
+   "odd_min": 2.4,
+   "fator": 0.87,
+   "resultado": null,
+   "em": "2026-12-25T12:41:02.256334+00:00",
+   "periodo": "1P",
+   "linha_canto": 2.0,
+   "dif": 1,
+   "ritmo_recente": 1.1
   }
  },
  "snapshots": {
@@ -1012,9 +1028,9 @@
    "dangerous": 76,
    "target": 9,
    "shots": 19,
-   "em": "2026-12-25T12:35:55.017972+00:00",
+   "em": "2026-12-25T12:38:30.878374+00:00",
    "golos": 2,
-   "quente": true
+   "quente": false
   },
   "cmu75jnrg4atfkm084r8j5osp": {
    "corners": 6,
@@ -1044,7 +1060,7 @@
    "quente": false
   },
   "cmu75jo504ax0km08ot189nck": {
-   "em": "2026-12-25T12:35:55.206924+00:00",
+   "em": "2026-12-25T12:38:31.063118+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1075,11 +1091,20 @@
    "em": "2026-12-25T12:38:28.370605+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmvvpiyu9margp7079h9eonvc": {
+   "corners": 4,
+   "dangerous": 44,
+   "target": 3,
+   "shots": 5,
+   "em": "2026-12-25T12:38:30.658219+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 230
+  "n": 234
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
