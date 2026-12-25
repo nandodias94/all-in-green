@@ -748,6 +748,22 @@
    "linha_canto": 11.0,
    "dif": 0,
    "ritmo_recente": 1.67
+  },
+  "cmvvpiyu9margp7079h9eonvc:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Ironi Modi'in vs Hapoel Ramat Gan",
+   "minuto": 87,
+   "golos": 1,
+   "cantos": 10,
+   "prob": 0.293,
+   "odd_min": 2.37,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-25T13:47:23.979023+00:00",
+   "periodo": "2P",
+   "linha_canto": 11.0,
+   "dif": 1,
+   "ritmo_recente": 1.0
   }
  },
  "snapshots": {
@@ -1280,12 +1296,12 @@
    "quente": false
   },
   "cmvvpiytzmar8p707s2mci1xs": {
-   "corners": 8,
-   "dangerous": 87,
-   "target": 4,
-   "shots": 17,
-   "em": "2026-12-25T13:37:07.599645+00:00",
-   "golos": 0,
+   "corners": 10,
+   "dangerous": 102,
+   "target": 8,
+   "shots": 22,
+   "em": "2026-12-25T13:47:23.367517+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmv7fnhpmsg7lnv060bkrhr5k": {
@@ -1348,7 +1364,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 373
+  "n": 374
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
