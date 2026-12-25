@@ -780,6 +780,22 @@
    "fator": 1.26,
    "resultado": null,
    "em": "2026-12-25T14:07:44.511101+00:00"
+  },
+  "cmu75jnrk4atjkm08y3uiprct:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Al Zawra'a vs Al-Karma",
+   "minuto": 38,
+   "golos": 0,
+   "cantos": 2,
+   "prob": 0.337,
+   "odd_min": 2.07,
+   "fator": 0.97,
+   "resultado": null,
+   "em": "2026-12-25T14:12:49.037819+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 0,
+   "ritmo_recente": 1.4
   }
  },
  "snapshots": {
@@ -1276,22 +1292,22 @@
    "corners": 0
   },
   "cmu75jnqy4asxkm08erjm3s4s": {
-   "corners": 6,
-   "dangerous": 66,
+   "corners": 7,
+   "dangerous": 75,
    "target": 5,
    "shots": 11,
-   "em": "2026-12-25T14:00:04.570281+00:00",
+   "em": "2026-12-25T14:07:46.075374+00:00",
    "golos": 3,
    "quente": false
   },
   "cmu75jnr24at1km0879ilh5v8": {
    "corners": 7,
-   "dangerous": 75,
+   "dangerous": 76,
    "target": 8,
    "shots": 20,
-   "em": "2026-12-25T14:07:43.938545+00:00",
+   "em": "2026-12-25T14:10:17.265962+00:00",
    "golos": 2,
-   "quente": true
+   "quente": false
   },
   "cmu75jnr04aszkm08am0bj5yy": {
    "corners": 3,
@@ -1345,11 +1361,11 @@
    "corners": 0
   },
   "cmuxfdjbh5mrvp407ocnanxz0": {
-   "corners": 6,
-   "dangerous": 72,
+   "corners": 7,
+   "dangerous": 75,
    "target": 11,
-   "shots": 20,
-   "em": "2026-12-25T14:05:11.211861+00:00",
+   "shots": 22,
+   "em": "2026-12-25T14:07:45.676472+00:00",
    "golos": 3,
    "quente": true
   },
@@ -1360,13 +1376,13 @@
    "corners": 0
   },
   "cmuxfdjay5mrdp407qji1o8nm": {
-   "corners": 4,
-   "dangerous": 52,
-   "target": 6,
-   "shots": 9,
-   "em": "2026-12-25T13:29:28.627721+00:00",
-   "golos": 2,
-   "quente": false
+   "corners": 6,
+   "dangerous": 84,
+   "target": 12,
+   "shots": 17,
+   "em": "2026-12-25T14:10:17.466109+00:00",
+   "golos": 3,
+   "quente": true
   },
   "cmu75jg7p48mikm08ielxdgb5": {
    "corners": 2,
@@ -1378,17 +1394,17 @@
    "quente": false
   },
   "cmwbfc70ttid3s107f09v5kkx": {
-   "em": "2026-12-25T14:02:36.317157+00:00",
+   "em": "2026-12-25T14:10:17.678325+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmxfflnx0ud0ls1075fp5di8m": {
    "corners": 5,
-   "dangerous": 65,
-   "target": 5,
-   "shots": 15,
-   "em": "2026-12-25T14:02:36.534077+00:00",
+   "dangerous": 79,
+   "target": 6,
+   "shots": 16,
+   "em": "2026-12-25T14:10:17.885407+00:00",
    "golos": 2,
    "quente": false
   },
@@ -1413,7 +1429,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 418
+  "n": 428
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1720,6 +1736,12 @@
    "em": "2026-12-25T14:02:35.921297+00:00",
    "minuto": 28,
    "dangerous": 38,
+   "bom": true
+  },
+  "cmu75jnqy4asxkm08erjm3s4s:2P": {
+   "em": "2026-12-25T14:10:16.783035+00:00",
+   "minuto": 77,
+   "dangerous": 76,
    "bom": true
   }
  }
