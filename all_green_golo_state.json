@@ -999,6 +999,22 @@
    "linha_canto": 9.0,
    "dif": 1,
    "ritmo_recente": 1.12
+  },
+  "cmxu2ipr0j0dsnv07h2mwybmi:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "JS Jijel vs MO Béjaïa",
+   "minuto": 85,
+   "golos": 0,
+   "cantos": 9,
+   "prob": 0.395,
+   "odd_min": 1.8,
+   "fator": 1.06,
+   "resultado": null,
+   "em": "2026-12-25T15:47:12.439992+00:00",
+   "periodo": "2P",
+   "linha_canto": 10.0,
+   "dif": 0,
+   "ritmo_recente": 1.5
   }
  },
  "snapshots": {
@@ -1570,12 +1586,12 @@
    "quente": false
   },
   "cmwbfc6jsti9vs107s5uvip6u": {
-   "corners": 1,
-   "dangerous": 81,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-25T15:39:34.604405+00:00",
-   "golos": 3,
+   "corners": 2,
+   "dangerous": 84,
+   "target": 7,
+   "shots": 16,
+   "em": "2026-12-25T15:47:10.732854+00:00",
+   "golos": 4,
    "quente": false
   },
   "cmxu2ipu5j0ebnv07ht9y5cda": {
@@ -1588,11 +1604,11 @@
    "quente": false
   },
   "cmxu2iptij0e2nv07849ayr2u": {
-   "corners": 5,
-   "dangerous": 80,
-   "target": 8,
-   "shots": 22,
-   "em": "2026-12-25T15:39:34.413527+00:00",
+   "corners": 8,
+   "dangerous": 89,
+   "target": 9,
+   "shots": 24,
+   "em": "2026-12-25T15:47:10.546718+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1695,7 +1711,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 649
+  "n": 651
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
