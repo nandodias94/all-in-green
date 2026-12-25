@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-25T15:34:17.052417+00:00"
+   "verificado": "2026-12-25T15:49:46.953359+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-25T15:34:17.527621+00:00"
+   "verificado": "2026-12-25T15:49:47.218002+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -945,7 +945,7 @@
    "prob": 0.327,
    "odd_min": 2.13,
    "fator": 0.95,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T15:36:52.250611+00:00",
    "periodo": "1P",
    "linha_canto": 4.0,
@@ -961,7 +961,7 @@
    "prob": 0.33,
    "odd_min": 2.12,
    "fator": 0.88,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T15:36:57.672376+00:00",
    "periodo": "1P",
    "linha_canto": 1.0,
@@ -1031,6 +1031,22 @@
    "linha_canto": 9.0,
    "dif": 1,
    "ritmo_recente": 1.5
+  },
+  "cmxu2ipu0j0e8nv076iqtcbv9:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Sidi Benali vs RC Kouba",
+   "minuto": 87,
+   "golos": 1,
+   "cantos": 2,
+   "prob": 0.283,
+   "odd_min": 2.45,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-25T15:49:49.722522+00:00",
+   "periodo": "2P",
+   "linha_canto": 3.0,
+   "dif": 1,
+   "ritmo_recente": 1.0
   }
  },
  "snapshots": {
@@ -1662,13 +1678,13 @@
    "quente": false
   },
   "cmxu2iph0j0cmnv072izlubol": {
-   "corners": 7,
-   "dangerous": 103,
+   "corners": 8,
+   "dangerous": 115,
    "target": 11,
    "shots": 24,
-   "em": "2026-12-25T15:39:34.043161+00:00",
+   "em": "2026-12-25T15:47:15.949383+00:00",
    "golos": 3,
-   "quente": true
+   "quente": false
   },
   "cmxu2iptnj0e4nv070j184jda": {
    "corners": 3,
@@ -1681,19 +1697,19 @@
   },
   "cmxu2ipgxj0cknv072b5p39jc": {
    "corners": 10,
-   "dangerous": 84,
+   "dangerous": 88,
    "target": 5,
-   "shots": 21,
-   "em": "2026-12-25T15:44:37.789464+00:00",
+   "shots": 22,
+   "em": "2026-12-25T15:47:16.331007+00:00",
    "golos": 0,
    "quente": false
   },
   "cmxu2ipudj0efnv072a99lily": {
    "corners": 7,
-   "dangerous": 86,
+   "dangerous": 89,
    "target": 5,
    "shots": 10,
-   "em": "2026-12-25T15:44:37.577670+00:00",
+   "em": "2026-12-25T15:47:16.138839+00:00",
    "golos": 3,
    "quente": false
   },
@@ -1727,7 +1743,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 652
+  "n": 660
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
