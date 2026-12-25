@@ -487,6 +487,22 @@
    "resultado": "GREEN",
    "em": "2026-12-24T19:21:49.094539+00:00",
    "verificado": "2026-12-25T00:12:41.308483+00:00"
+  },
+  "cmu75jo5p4axqkm08imlll8rm:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Holon Yermiyahu vs Ironi Beit Shemesh",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 3,
+   "prob": 0.357,
+   "odd_min": 1.97,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-25T11:22:15.342199+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0,
+   "dif": 1,
+   "ritmo_recente": 1.9
   }
  },
  "snapshots": {
@@ -912,26 +928,35 @@
   },
   "cmu75jo5j4axkkm08o5mzfrc2": {
    "corners": 4,
-   "dangerous": 48,
+   "dangerous": 52,
    "target": 11,
-   "shots": 21,
-   "em": "2026-12-25T11:14:39.318510+00:00",
+   "shots": 22,
+   "em": "2026-12-25T11:19:43.236710+00:00",
    "golos": 3,
    "quente": true
   },
   "cmu75jndp4ap0km08efz3ju0h": {
    "corners": 6,
-   "dangerous": 54,
-   "target": 6,
+   "dangerous": 60,
+   "target": 7,
+   "shots": 19,
+   "em": "2026-12-25T11:19:43.872279+00:00",
+   "golos": 2,
+   "quente": true
+  },
+  "cmu75jo5d4axekm08rsw18w2k": {
+   "corners": 11,
+   "dangerous": 49,
+   "target": 10,
    "shots": 18,
-   "em": "2026-12-25T11:14:39.493517+00:00",
+   "em": "2026-12-25T11:19:43.422611+00:00",
    "golos": 2,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 82
+  "n": 92
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
