@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-25T12:30:45.783795+00:00"
+   "verificado": "2026-12-25T12:46:07.277361+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-25T12:30:46.268265+00:00"
+   "verificado": "2026-12-25T12:46:07.476644+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -610,15 +610,6 @@
   }
  },
  "snapshots": {
-  "cmu75jnfp4apokm08wjfireok": {
-   "corners": 8,
-   "dangerous": 90,
-   "target": 7,
-   "shots": 21,
-   "em": "2026-12-24T12:41:56.575489+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmwbfc6jhti9js107ofxfkxsk": {
    "em": "2026-12-24T13:12:10.965800+00:00",
    "quente": false,
@@ -1041,19 +1032,19 @@
   },
   "cmu75jo594axakm08rvyxkg9i": {
    "corners": 10,
-   "dangerous": 76,
+   "dangerous": 84,
    "target": 9,
    "shots": 19,
-   "em": "2026-12-25T12:38:30.878374+00:00",
+   "em": "2026-12-25T12:46:08.149395+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jnrg4atfkm084r8j5osp": {
    "corners": 6,
-   "dangerous": 79,
+   "dangerous": 85,
    "target": 3,
    "shots": 7,
-   "em": "2026-12-25T12:35:55.382265+00:00",
+   "em": "2026-12-25T12:43:36.634962+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1125,11 +1116,20 @@
    "em": "2026-12-25T12:41:03.745806+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmvvpiyw4marup707nbat6s81": {
+   "corners": 4,
+   "dangerous": 49,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-25T12:41:05.741512+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 235
+  "n": 242
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1281,6 +1281,12 @@
    "minuto": 76,
    "dangerous": 0,
    "bom": false
+  },
+  "cmu75jnqu4astkm087mlt6bx6:1P": {
+   "em": "2026-12-25T12:43:36.411603+00:00",
+   "minuto": 29,
+   "dangerous": 58,
+   "bom": true
   }
  }
 }
