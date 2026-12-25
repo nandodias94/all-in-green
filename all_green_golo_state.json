@@ -537,12 +537,13 @@
    "prob": 0.386,
    "odd_min": 1.84,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T12:33:21.524767+00:00",
    "periodo": "2P",
    "linha_canto": 7.0,
    "dif": 0,
-   "ritmo_recente": 1.86
+   "ritmo_recente": 1.86,
+   "verificado": "2026-12-25T12:53:45.795673+00:00"
   },
   "cmu75jnpi4asrkm08t8tx2vn1:cantos1P": {
    "mercado": "cantos",
@@ -553,7 +554,7 @@
    "prob": 0.368,
    "odd_min": 1.92,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-25T12:38:26.538470+00:00",
    "periodo": "1P",
    "linha_canto": 5.0,
@@ -569,7 +570,7 @@
    "prob": 0.375,
    "odd_min": 1.89,
    "fator": 0.98,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-25T12:38:29.261368+00:00",
    "periodo": "1P",
    "linha_canto": 5.0,
@@ -585,7 +586,7 @@
    "prob": 0.289,
    "odd_min": 2.4,
    "fator": 0.87,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-25T12:41:02.256334+00:00",
    "periodo": "1P",
    "linha_canto": 2.0,
@@ -601,12 +602,28 @@
    "prob": 0.382,
    "odd_min": 1.85,
    "fator": 1.08,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-25T12:41:04.309518+00:00",
    "periodo": "1P",
    "linha_canto": 5.0,
    "dif": 1,
    "ritmo_recente": 1.6
+  },
+  "cmu75jnqu4astkm087mlt6bx6:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Công An Hà Nội vs Bắc Ninh",
+   "minuto": 39,
+   "golos": 3,
+   "cantos": 0,
+   "prob": 0.307,
+   "odd_min": 2.26,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-25T12:53:48.116948+00:00",
+   "periodo": "1P",
+   "linha_canto": 1.0,
+   "dif": 1,
+   "ritmo_recente": 1.9
   }
  },
  "snapshots": {
@@ -1129,7 +1146,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 242
+  "n": 252
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
