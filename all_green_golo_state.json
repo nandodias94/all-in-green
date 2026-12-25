@@ -591,6 +591,22 @@
    "linha_canto": 2.0,
    "dif": 1,
    "ritmo_recente": 1.1
+  },
+  "cmvvpiyw4marup707nbat6s81:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Maccabi Netanya vs Hapoel Kfar Saba",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 4,
+   "prob": 0.382,
+   "odd_min": 1.85,
+   "fator": 1.08,
+   "resultado": null,
+   "em": "2026-12-25T12:41:04.309518+00:00",
+   "periodo": "1P",
+   "linha_canto": 5.0,
+   "dif": 1,
+   "ritmo_recente": 1.6
   }
  },
  "snapshots": {
@@ -1100,11 +1116,20 @@
    "em": "2026-12-25T12:38:30.658219+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmv7fnhphsg7jnv06vm5y30n8": {
+   "corners": 1,
+   "dangerous": 46,
+   "target": 1,
+   "shots": 4,
+   "em": "2026-12-25T12:41:03.745806+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 234
+  "n": 235
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
