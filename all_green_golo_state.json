@@ -951,6 +951,22 @@
    "linha_canto": 4.0,
    "dif": 0,
    "ritmo_recente": 1.5
+  },
+  "cmu75jjwp49m6km08ctre9bi3:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Port City vs Swedru All Blacks FC",
+   "minuto": 37,
+   "golos": 1,
+   "cantos": 0,
+   "prob": 0.33,
+   "odd_min": 2.12,
+   "fator": 0.88,
+   "resultado": null,
+   "em": "2026-12-25T15:36:57.672376+00:00",
+   "periodo": "1P",
+   "linha_canto": 1.0,
+   "dif": 1,
+   "ritmo_recente": 1.38
   }
  },
  "snapshots": {
@@ -1634,11 +1650,20 @@
    "em": "2026-12-25T15:29:14.723828+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jnre4atdkm08nwhq3vcn": {
+   "corners": 3,
+   "dangerous": 41,
+   "target": 2,
+   "shots": 7,
+   "em": "2026-12-25T15:36:53.707479+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 620
+  "n": 621
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
