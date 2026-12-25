@@ -618,12 +618,28 @@
    "prob": 0.307,
    "odd_min": 2.26,
    "fator": 0.99,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T12:53:48.116948+00:00",
    "periodo": "1P",
    "linha_canto": 1.0,
    "dif": 1,
    "ritmo_recente": 1.9
+  },
+  "cmu75jnqy4asxkm08erjm3s4s:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "El Sekka El Hadid vs Pharco",
+   "minuto": 38,
+   "golos": 0,
+   "cantos": 2,
+   "prob": 0.296,
+   "odd_min": 2.35,
+   "fator": 0.88,
+   "resultado": null,
+   "em": "2026-12-25T13:11:35.288002+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 0,
+   "ritmo_recente": 1.1
   }
  },
  "snapshots": {
@@ -1153,7 +1169,7 @@
    "quente": false
   },
   "cmwbfc6ketiajs107byex0l3v": {
-   "em": "2026-12-25T13:01:22.965304+00:00",
+   "em": "2026-12-25T13:09:03.837150+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1161,7 +1177,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 260
+  "n": 272
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1324,6 +1340,24 @@
    "em": "2026-12-25T13:01:22.765701+00:00",
    "minuto": 28,
    "dangerous": 29,
+   "bom": true
+  },
+  "cmu75jnr24at1km0879ilh5v8:1P": {
+   "em": "2026-12-25T13:04:01.017145+00:00",
+   "minuto": 28,
+   "dangerous": 30,
+   "bom": true
+  },
+  "cmu75jnr04aszkm08am0bj5yy:1P": {
+   "em": "2026-12-25T13:06:32.260974+00:00",
+   "minuto": 31,
+   "dangerous": 34,
+   "bom": true
+  },
+  "cmu75jnr44at3km08wsqn7e5x:1P": {
+   "em": "2026-12-25T13:09:03.667004+00:00",
+   "minuto": 28,
+   "dangerous": 30,
    "bom": true
   }
  }
