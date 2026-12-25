@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-25T14:33:11.521309+00:00"
+   "verificado": "2026-12-25T14:48:38.632112+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-25T14:33:11.708119+00:00"
+   "verificado": "2026-12-25T14:48:39.092368+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -806,7 +806,7 @@
    "prob": 0.754,
    "odd_min": 1.41,
    "fator": 1.29,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-25T14:12:51.146261+00:00"
   },
   "cmunfkjm04renqq07zv1vgcqg": {
@@ -818,8 +818,9 @@
    "prob": 0.67,
    "odd_min": 1.58,
    "fator": 1.12,
-   "resultado": null,
-   "em": "2026-12-25T14:12:53.711681+00:00"
+   "resultado": "RED",
+   "em": "2026-12-25T14:12:53.711681+00:00",
+   "verificado": "2026-12-25T14:43:36.115179+00:00"
   },
   "cmu75jnr44at3km08wsqn7e5x:cantos2P": {
    "mercado": "cantos",
@@ -878,7 +879,7 @@
    "prob": 0.362,
    "odd_min": 1.94,
    "fator": 1.03,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-25T14:38:27.381848+00:00",
    "periodo": "1P",
    "linha_canto": 3.0,
@@ -916,15 +917,25 @@
    "linha_canto": 9.0,
    "dif": 0,
    "ritmo_recente": 1.75
+  },
+  "cmu75jg7p48mikm08ielxdgb5:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Stade Tunisien vs JS Omrane",
+   "minuto": 85,
+   "golos": 1,
+   "cantos": 9,
+   "prob": 0.389,
+   "odd_min": 1.82,
+   "fator": 1.04,
+   "resultado": null,
+   "em": "2026-12-25T14:48:40.906039+00:00",
+   "periodo": "2P",
+   "linha_canto": 10.0,
+   "dif": 1,
+   "ritmo_recente": 1.88
   }
  },
  "snapshots": {
-  "cmu75jnrc4atbkm08e2lppqeg": {
-   "em": "2026-12-24T14:43:21.227137+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu74k6llpalhqu072w00ctki": {
    "corners": 8,
    "dangerous": 68,
@@ -933,12 +944,6 @@
    "em": "2026-12-24T14:49:24.599732+00:00",
    "golos": 5,
    "quente": false
-  },
-  "cmwbfc6jjti9ls107f2d7kmvj": {
-   "em": "2026-12-24T14:46:23.064654+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jo5l4axmkm08s25gydt1": {
    "corners": 11,
@@ -1442,11 +1447,11 @@
    "quente": true
   },
   "cmu75jg7p48mikm08ielxdgb5": {
-   "corners": 7,
-   "dangerous": 99,
-   "target": 7,
-   "shots": 15,
-   "em": "2026-12-25T14:38:29.488482+00:00",
+   "corners": 8,
+   "dangerous": 106,
+   "target": 8,
+   "shots": 17,
+   "em": "2026-12-25T14:43:37.433834+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1499,11 +1504,11 @@
    "corners": 0
   },
   "cmu75jg7b48m8km08l5gsv9gz": {
-   "corners": 7,
-   "dangerous": 66,
-   "target": 1,
-   "shots": 10,
-   "em": "2026-12-25T14:38:29.288969+00:00",
+   "corners": 8,
+   "dangerous": 71,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-25T14:43:37.237751+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1560,11 +1565,20 @@
    "em": "2026-12-25T14:41:02.753000+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmxu2ipr0j0dsnv07h2mwybmi": {
+   "corners": 8,
+   "dangerous": 58,
+   "target": 4,
+   "shots": 10,
+   "em": "2026-12-25T14:41:05.146784+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 508
+  "n": 520
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
