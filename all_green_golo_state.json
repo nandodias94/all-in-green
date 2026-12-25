@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-25T16:04:59.301893+00:00"
+   "verificado": "2026-12-25T16:20:12.215115+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-25T16:04:59.796916+00:00"
+   "verificado": "2026-12-25T16:20:12.712365+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -993,12 +993,13 @@
    "prob": 0.376,
    "odd_min": 1.88,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T15:47:09.065036+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
    "dif": 1,
-   "ritmo_recente": 1.12
+   "ritmo_recente": 1.12,
+   "verificado": "2026-12-25T16:07:32.236738+00:00"
   },
   "cmxu2ipr0j0dsnv07h2mwybmi:cantos2P": {
    "mercado": "cantos",
@@ -1009,12 +1010,13 @@
    "prob": 0.395,
    "odd_min": 1.8,
    "fator": 1.06,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-25T15:47:12.439992+00:00",
    "periodo": "2P",
    "linha_canto": 10.0,
    "dif": 0,
-   "ritmo_recente": 1.5
+   "ritmo_recente": 1.5,
+   "verificado": "2026-12-25T16:07:33.301220+00:00"
   },
   "cmxu2iph0j0cmnv072izlubol:cantos2P": {
    "mercado": "cantos",
@@ -1025,12 +1027,13 @@
    "prob": 0.348,
    "odd_min": 2.01,
    "fator": 1.05,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T15:47:14.537394+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
    "dif": 1,
-   "ritmo_recente": 1.5
+   "ritmo_recente": 1.5,
+   "verificado": "2026-12-25T16:07:35.283410+00:00"
   },
   "cmxu2ipu0j0e8nv076iqtcbv9:cantos2P": {
    "mercado": "cantos",
@@ -1041,12 +1044,13 @@
    "prob": 0.283,
    "odd_min": 2.45,
    "fator": 1.0,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T15:49:49.722522+00:00",
    "periodo": "2P",
    "linha_canto": 3.0,
    "dif": 1,
-   "ritmo_recente": 1.0
+   "ritmo_recente": 1.0,
+   "verificado": "2026-12-25T16:10:06.348595+00:00"
   },
   "cmxu2ipgxj0cknv072b5p39jc:cantos2P": {
    "mercado": "cantos",
@@ -1057,24 +1061,16 @@
    "prob": 0.411,
    "odd_min": 1.74,
    "fator": 1.09,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-25T15:52:24.933577+00:00",
    "periodo": "2P",
    "linha_canto": 12.0,
    "dif": 0,
-   "ritmo_recente": 2.57
+   "ritmo_recente": 2.57,
+   "verificado": "2026-12-25T16:12:37.681624+00:00"
   }
  },
  "snapshots": {
-  "cmx157t15y1g0p808175egvtt": {
-   "corners": 4,
-   "dangerous": 51,
-   "target": 8,
-   "shots": 14,
-   "em": "2026-12-24T16:08:06.714784+00:00",
-   "golos": 3,
-   "quente": false
-  },
   "cmv6crfesk6qso207e9n8gb0i": {
    "em": "2026-12-24T16:41:21.923674+00:00",
    "quente": false,
@@ -1730,36 +1726,36 @@
    "quente": false
   },
   "cmu75jnre4atdkm08nwhq3vcn": {
-   "corners": 3,
-   "dangerous": 41,
-   "target": 2,
-   "shots": 7,
-   "em": "2026-12-25T15:36:53.707479+00:00",
-   "golos": 0,
+   "corners": 5,
+   "dangerous": 74,
+   "target": 5,
+   "shots": 11,
+   "em": "2026-12-25T16:20:13.458530+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmu75jjwp49m6km08ctre9bi3": {
-   "corners": 0,
-   "dangerous": 57,
+   "corners": 1,
+   "dangerous": 84,
    "target": 4,
-   "shots": 5,
-   "em": "2026-12-25T15:36:59.286200+00:00",
+   "shots": 8,
+   "em": "2026-12-25T16:20:13.098414+00:00",
    "golos": 1,
    "quente": false
   },
   "cmwr55ewc5zc0od08ydk80ugw": {
-   "corners": 3,
-   "dangerous": 60,
-   "target": 2,
-   "shots": 5,
-   "em": "2026-12-25T15:39:33.877055+00:00",
+   "corners": 6,
+   "dangerous": 107,
+   "target": 4,
+   "shots": 10,
+   "em": "2026-12-25T16:20:13.278706+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 674
+  "n": 701
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -2277,6 +2273,12 @@
    "minuto": 28,
    "dangerous": 20,
    "bom": false
+  },
+  "cmxfflodrud24s107j0saa5zn:1P": {
+   "em": "2026-12-25T16:15:09.599006+00:00",
+   "minuto": 29,
+   "dangerous": 29,
+   "bom": true
   }
  }
 }
