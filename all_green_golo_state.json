@@ -634,21 +634,31 @@
    "prob": 0.296,
    "odd_min": 2.35,
    "fator": 0.88,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-25T13:11:35.288002+00:00",
    "periodo": "1P",
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.1
+  },
+  "cmuxfdjbh5mrvp407ocnanxz0:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Emirates vs Dibba Al Hisn",
+   "minuto": 38,
+   "golos": 2,
+   "cantos": 5,
+   "prob": 0.376,
+   "odd_min": 1.88,
+   "fator": 1.06,
+   "resultado": null,
+   "em": "2026-12-25T13:24:18.530218+00:00",
+   "periodo": "1P",
+   "linha_canto": 6.0,
+   "dif": 0,
+   "ritmo_recente": 1.25
   }
  },
  "snapshots": {
-  "cmwbfc6hati8ns107zvio8bk9": {
-   "em": "2026-12-24T13:18:14.830241+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmuwr65bg5i1fti07yl8mqsli": {
    "corners": 7,
    "dangerous": 68,
@@ -1118,11 +1128,11 @@
    "quente": false
   },
   "cmvvpiyudmarkp707aa4dkn4f": {
-   "corners": 3,
-   "dangerous": 31,
-   "target": 2,
-   "shots": 7,
-   "em": "2026-12-25T12:38:28.370605+00:00",
+   "corners": 6,
+   "dangerous": 58,
+   "target": 4,
+   "shots": 14,
+   "em": "2026-12-25T13:21:47.178634+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1146,10 +1156,10 @@
   },
   "cmvvpiyw4marup707nbat6s81": {
    "corners": 7,
-   "dangerous": 72,
-   "target": 6,
-   "shots": 19,
-   "em": "2026-12-25T13:16:41.390843+00:00",
+   "dangerous": 80,
+   "target": 7,
+   "shots": 20,
+   "em": "2026-12-25T13:21:46.776014+00:00",
    "golos": 2,
    "quente": true
   },
@@ -1163,7 +1173,7 @@
    "quente": false
   },
   "cmwbfc6ketiajs107byex0l3v": {
-   "em": "2026-12-25T13:11:36.942824+00:00",
+   "em": "2026-12-25T13:21:47.371955+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1212,11 +1222,35 @@
    "em": "2026-12-25T13:16:41.200286+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmv7fnhpmsg7lnv060bkrhr5k": {
+   "em": "2026-12-25T13:19:14.500391+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmv7fnhposg7nnv06n9jbtdgp": {
+   "em": "2026-12-25T13:19:14.701716+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmvvpiyu1marap7072cf1fa9s": {
+   "em": "2026-12-25T13:19:14.894112+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmv7fnhpssg7rnv06ktf0p9qw": {
+   "em": "2026-12-25T13:21:46.984333+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 289
+  "n": 305
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
@@ -1410,6 +1444,24 @@
    "minuto": 30,
    "dangerous": 35,
    "bom": true
+  },
+  "cmuxfdjay5mrdp407qji1o8nm:1P": {
+   "em": "2026-12-25T13:19:13.952062+00:00",
+   "minuto": 28,
+   "dangerous": 37,
+   "bom": true
+  },
+  "cmwbfc6ketiajs107byex0l3v:2P": {
+   "em": "2026-12-25T13:19:14.137448+00:00",
+   "minuto": 76,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmunfkjm04renqq07zv1vgcqg:1P": {
+   "em": "2026-12-25T13:21:46.540032+00:00",
+   "minuto": 32,
+   "dangerous": 26,
+   "bom": false
   }
  }
 }
