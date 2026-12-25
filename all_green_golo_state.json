@@ -977,7 +977,7 @@
    "prob": 0.339,
    "odd_min": 2.06,
    "fator": 0.98,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-25T15:39:32.353682+00:00",
    "periodo": "1P",
    "linha_canto": 4.0,
@@ -1047,6 +1047,22 @@
    "linha_canto": 3.0,
    "dif": 1,
    "ritmo_recente": 1.0
+  },
+  "cmxu2ipgxj0cknv072b5p39jc:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "USM Annaba vs MSP Batna",
+   "minuto": 85,
+   "golos": 0,
+   "cantos": 11,
+   "prob": 0.411,
+   "odd_min": 1.74,
+   "fator": 1.09,
+   "resultado": null,
+   "em": "2026-12-25T15:52:24.933577+00:00",
+   "periodo": "2P",
+   "linha_canto": 12.0,
+   "dif": 0,
+   "ritmo_recente": 2.57
   }
  },
  "snapshots": {
@@ -1743,7 +1759,7 @@
  },
  "uso": {
   "dia": "2026-12-25",
-  "n": 661
+  "n": 664
  },
  "obs": {
   "cmu75jo5m4axokm08ow7foqux:1P": {
