@@ -1268,6 +1268,22 @@
    "linha_canto": 11.0,
    "dif": 0,
    "ritmo_recente": 1.75
+  },
+  "cmueusaxqpmjtl607dyux1mbj:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Sheger Ketema vs Welwalo Adigrat Uni",
+   "minuto": 86,
+   "golos": 0,
+   "cantos": 8,
+   "prob": 0.351,
+   "odd_min": 2.0,
+   "fator": 1.06,
+   "resultado": null,
+   "em": "2026-12-26T13:46:43.925317+00:00",
+   "periodo": "2P",
+   "linha_canto": 9.0,
+   "dif": 0,
+   "ritmo_recente": 2.2
   }
  },
  "snapshots": {
@@ -1671,11 +1687,11 @@
    "quente": false
   },
   "cmu75jo2p4aw6km08bga44ua9": {
-   "corners": 9,
-   "dangerous": 124,
+   "corners": 10,
+   "dangerous": 138,
    "target": 3,
    "shots": 3,
-   "em": "2026-12-26T13:39:01.491734+00:00",
+   "em": "2026-12-26T13:46:43.148787+00:00",
    "golos": 2,
    "quente": false
   },
@@ -1799,7 +1815,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 172
+  "n": 173
  },
  "obs": {
   "cmwbfc714tidfs107wnwdmhwk:1P": {
