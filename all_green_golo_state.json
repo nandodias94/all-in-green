@@ -1514,6 +1514,22 @@
    "linha_canto": 7.0,
    "dif": 0,
    "ritmo_recente": 1.0
+  },
+  "cmu75jysi4eiqkm087ljwicke:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Al Khor vs Al Rayyan",
+   "minuto": 86,
+   "golos": 3,
+   "cantos": 15,
+   "prob": 0.422,
+   "odd_min": 1.7,
+   "fator": 1.23,
+   "resultado": null,
+   "em": "2026-12-26T14:48:26.947298+00:00",
+   "periodo": "2P",
+   "linha_canto": 16.0,
+   "dif": 1,
+   "ritmo_recente": 1.75
   }
  },
  "snapshots": {
@@ -1888,10 +1904,10 @@
   },
   "cmu75jndl4aowkm081br91mnk": {
    "corners": 6,
-   "dangerous": 97,
+   "dangerous": 105,
    "target": 5,
    "shots": 22,
-   "em": "2026-12-26T14:38:14.462209+00:00",
+   "em": "2026-12-26T14:45:54.716667+00:00",
    "golos": 0,
    "quente": false
   },
@@ -2007,11 +2023,11 @@
    "corners": 0
   },
   "cmu75jg7i48mekm08sko76o8n": {
-   "corners": 3,
-   "dangerous": 53,
-   "target": 2,
-   "shots": 4,
-   "em": "2026-12-26T14:15:02.421786+00:00",
+   "corners": 4,
+   "dangerous": 84,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-26T14:45:54.932874+00:00",
    "golos": 0,
    "quente": false
   },
@@ -2043,7 +2059,7 @@
    "quente": false
   },
   "cmu75jnd34aockm083r508au5": {
-   "em": "2026-12-26T14:43:18.906258+00:00",
+   "em": "2026-12-26T14:45:55.916056+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -2059,24 +2075,24 @@
   },
   "cmv6c9x9hhluko207x9d8f1d4": {
    "corners": 10,
-   "dangerous": 67,
+   "dangerous": 68,
    "target": 9,
    "shots": 19,
-   "em": "2026-12-26T14:43:19.113932+00:00",
+   "em": "2026-12-26T14:45:55.180541+00:00",
    "golos": 3,
    "quente": true
   },
   "cmu75jg7848m6km086fitqpmd": {
    "corners": 8,
-   "dangerous": 58,
-   "target": 3,
-   "shots": 16,
-   "em": "2026-12-26T14:40:46.524622+00:00",
+   "dangerous": 65,
+   "target": 4,
+   "shots": 19,
+   "em": "2026-12-26T14:45:55.440331+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jpfv4bchkm080h6cijoj": {
-   "em": "2026-12-26T14:43:18.690606+00:00",
+   "em": "2026-12-26T14:45:55.662683+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -2105,7 +2121,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 366
+  "n": 373
  },
  "obs": {
   "cmu75jnrk4atjkm08y3uiprct:2P": {
