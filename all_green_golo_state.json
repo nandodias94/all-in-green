@@ -1643,10 +1643,10 @@
   },
   "cmu75jo2u4awakm08lp5f01mg": {
    "corners": 6,
-   "dangerous": 82,
+   "dangerous": 85,
    "target": 9,
    "shots": 23,
-   "em": "2026-12-26T13:15:50.323796+00:00",
+   "em": "2026-12-26T13:18:24.596675+00:00",
    "golos": 2,
    "quente": true
   },
@@ -1676,11 +1676,44 @@
    "em": "2026-12-26T13:15:51.089943+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jptz4bjckm089j4yksh4": {
+   "corners": 7,
+   "dangerous": 47,
+   "target": 5,
+   "shots": 13,
+   "em": "2026-12-26T13:18:24.328918+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jntp4aubkm08unig9xz8": {
+   "corners": 12,
+   "dangerous": 84,
+   "target": 7,
+   "shots": 18,
+   "em": "2026-12-26T13:18:24.831664+00:00",
+   "golos": 0,
+   "quente": true
+  },
+  "cmu75jo2s4aw8km08vyb9ia10": {
+   "corners": 5,
+   "dangerous": 60,
+   "target": 3,
+   "shots": 11,
+   "em": "2026-12-26T13:18:25.097054+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jo334awckm08ssoenpeb": {
+   "em": "2026-12-26T13:18:25.362305+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 81
+  "n": 85
  },
  "obs": {
   "cmuxfdjay5mrdp407qji1o8nm:1P": {
