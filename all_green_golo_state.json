@@ -1192,6 +1192,18 @@
    "fator": 1.19,
    "resultado": null,
    "em": "2026-12-26T13:28:41.068442+00:00"
+  },
+  "cmu75jntp4aubkm08unig9xz8": {
+   "mercado": "golos",
+   "jogo": "Port vs Uthai Thani",
+   "minuto": 65,
+   "golos": 0,
+   "cantos": 12,
+   "prob": 0.675,
+   "odd_min": 1.57,
+   "fator": 1.17,
+   "resultado": null,
+   "em": "2026-12-26T13:28:43.347949+00:00"
   }
  },
  "snapshots": {
@@ -1655,11 +1667,11 @@
    "quente": false
   },
   "cmu75jo2u4awakm08lp5f01mg": {
-   "corners": 6,
-   "dangerous": 94,
-   "target": 9,
-   "shots": 24,
-   "em": "2026-12-26T13:26:07.948499+00:00",
+   "corners": 7,
+   "dangerous": 99,
+   "target": 10,
+   "shots": 26,
+   "em": "2026-12-26T13:28:42.598793+00:00",
    "golos": 2,
    "quente": true
   },
@@ -1735,7 +1747,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 112
+  "n": 113
  },
  "obs": {
   "cmu74flvonu5mqu072x92pous:1P": {
