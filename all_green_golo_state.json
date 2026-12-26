@@ -1567,6 +1567,22 @@
    "linha_canto": 6.0,
    "dif": 1,
    "ritmo_recente": 1.09
+  },
+  "cmu74fmhinu9kqu079n7ntcdc:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Roan United vs Red Arrows",
+   "minuto": 87,
+   "golos": 2,
+   "cantos": 11,
+   "prob": 0.305,
+   "odd_min": 2.28,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2026-12-26T15:11:25.901219+00:00",
+   "periodo": "2P",
+   "linha_canto": 12.0,
+   "dif": 0,
+   "ritmo_recente": 1.12
   }
  },
  "snapshots": {
@@ -2163,11 +2179,20 @@
    "em": "2026-12-26T15:11:22.859142+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmy119w7r81rco307qkdirmyg": {
+   "corners": 5,
+   "dangerous": 40,
+   "target": 4,
+   "shots": 8,
+   "em": "2026-12-26T15:11:25.093873+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 423
+  "n": 424
  },
  "obs": {
   "cmu75jnre4atdkm08nwhq3vcn:1P": {
