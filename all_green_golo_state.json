@@ -1752,7 +1752,7 @@
    "prob": 0.828,
    "odd_min": 1.28,
    "fator": 0.88,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T17:05:38.790044+00:00"
   },
   "cmy119z7181yuo307cszd1tkg:over15": {
@@ -1766,6 +1766,18 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-26T17:10:43.718864+00:00"
+  },
+  "cmxwxelr7qhw7m407k3n3ajlt:over15": {
+   "mercado": "over15",
+   "fid": "cmxwxelr7qhw7m407k3n3ajlt",
+   "jogo": "Chemal vs Pompiers",
+   "minuto": 18,
+   "golos": 1,
+   "prob": 0.893,
+   "odd_min": 1.19,
+   "fator": 0.95,
+   "resultado": null,
+   "em": "2026-12-26T17:21:41.335254+00:00"
   }
  },
  "snapshots": {
@@ -2394,11 +2406,11 @@
    "corners": 0
   },
   "cmxfflqw2udbks107d8ve2yld": {
-   "corners": 6,
-   "dangerous": 75,
+   "corners": 8,
+   "dangerous": 86,
    "target": 5,
-   "shots": 12,
-   "em": "2026-12-26T17:10:43.145326+00:00",
+   "shots": 13,
+   "em": "2026-12-26T17:21:40.185559+00:00",
    "golos": 2,
    "quente": false
   },
@@ -2493,11 +2505,11 @@
    "corners": 0
   },
   "cmxzs9tut2dvapb07h8d51yxl": {
-   "corners": 2,
-   "dangerous": 54,
-   "target": 2,
-   "shots": 8,
-   "em": "2026-12-26T16:38:14.911682+00:00",
+   "corners": 5,
+   "dangerous": 88,
+   "target": 5,
+   "shots": 17,
+   "em": "2026-12-26T17:21:39.570561+00:00",
    "golos": 0,
    "quente": false
   },
@@ -2569,15 +2581,28 @@
    "em": "2026-12-26T17:10:42.691962+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmxpfo8phjreis107q82ulfyy": {
+   "corners": 7,
+   "dangerous": 63,
+   "target": 3,
+   "shots": 9,
+   "em": "2026-12-26T17:21:38.987675+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 693
+  "n": 709
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
   "cmy490gz47rraoo07uyio0hk5": "2026-12-26T17:05:40.290231+00:00",
-  "cmy119z7181yuo307cszd1tkg": "2026-12-26T17:10:43.342769+00:00"
- }
+  "cmy119z7181yuo307cszd1tkg": "2026-12-26T17:10:43.342769+00:00",
+  "cmtksvvuard0bo607tbir0q2w": "2026-12-26T17:16:33.933952+00:00",
+  "cmxwxelr7qhw7m407k3n3ajlt": "2026-12-26T17:21:40.819759+00:00",
+  "cmy490gzf7rrcoo07xb3pucgx": "2026-12-26T17:16:35.158470+00:00"
+ },
+ "cantos8_visto": {}
 }
