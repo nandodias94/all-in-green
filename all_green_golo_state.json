@@ -1252,27 +1252,25 @@
    "linha_canto": 9.0,
    "dif": 1,
    "ritmo_recente": 1.38
+  },
+  "cmu75jo2p4aw6km08bga44ua9:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Muangthong United vs Chanthaburi",
+   "minuto": 86,
+   "golos": 2,
+   "cantos": 10,
+   "prob": 0.317,
+   "odd_min": 2.2,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-26T13:46:41.809409+00:00",
+   "periodo": "2P",
+   "linha_canto": 11.0,
+   "dif": 0,
+   "ritmo_recente": 1.75
   }
  },
  "snapshots": {
-  "cmu75jnpi4asrkm08t8tx2vn1": {
-   "corners": 8,
-   "dangerous": 122,
-   "target": 7,
-   "shots": 22,
-   "em": "2026-12-25T13:44:49.947643+00:00",
-   "golos": 0,
-   "quente": false
-  },
-  "cmu75jo4y4awykm089tc6kt0y": {
-   "corners": 6,
-   "dangerous": 99,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-25T13:44:47.792504+00:00",
-   "golos": 0,
-   "quente": false
-  },
   "cmvvpiyu9margp7079h9eonvc": {
    "corners": 10,
    "dangerous": 122,
@@ -1613,20 +1611,20 @@
    "quente": false
   },
   "cmueusaxkpmjpl60796dzde57": {
-   "corners": 3,
-   "dangerous": 60,
-   "target": 5,
-   "shots": 9,
-   "em": "2026-12-26T13:08:08.423678+00:00",
+   "corners": 4,
+   "dangerous": 99,
+   "target": 9,
+   "shots": 14,
+   "em": "2026-12-26T13:44:10.305469+00:00",
    "golos": 1,
-   "quente": false
+   "quente": true
   },
   "cmu75jo354awekm08loubuhfw": {
-   "corners": 2,
-   "dangerous": 41,
-   "target": 0,
-   "shots": 8,
-   "em": "2026-12-26T13:08:11.130439+00:00",
+   "corners": 5,
+   "dangerous": 63,
+   "target": 3,
+   "shots": 15,
+   "em": "2026-12-26T13:44:10.538022+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1664,13 +1662,13 @@
    "quente": false
   },
   "cmu75jo2u4awakm08lp5f01mg": {
-   "corners": 7,
-   "dangerous": 99,
-   "target": 10,
-   "shots": 26,
-   "em": "2026-12-26T13:28:42.598793+00:00",
-   "golos": 2,
-   "quente": true
+   "corners": 8,
+   "dangerous": 123,
+   "target": 13,
+   "shots": 33,
+   "em": "2026-12-26T13:44:09.227030+00:00",
+   "golos": 3,
+   "quente": false
   },
   "cmu75jo2p4aw6km08bga44ua9": {
    "corners": 9,
@@ -1701,12 +1699,12 @@
   },
   "cmu75jptz4bjckm089j4yksh4": {
    "corners": 7,
-   "dangerous": 47,
-   "target": 5,
-   "shots": 13,
-   "em": "2026-12-26T13:18:24.328918+00:00",
+   "dangerous": 63,
+   "target": 7,
+   "shots": 16,
+   "em": "2026-12-26T13:44:09.817710+00:00",
    "golos": 1,
-   "quente": false
+   "quente": true
   },
   "cmu75jntp4aubkm08unig9xz8": {
    "corners": 12,
@@ -1791,19 +1789,19 @@
    "em": "2026-12-26T13:41:35.930865+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu2wh9e1y69sob07s7mflifx": {
+   "em": "2026-12-26T13:44:10.069591+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 166
+  "n": 172
  },
  "obs": {
-  "cmv7fnhppsg7pnv06xgv5e8ab:2P": {
-   "em": "2026-12-25T13:44:45.588946+00:00",
-   "minuto": 76,
-   "dangerous": 0,
-   "bom": false
-  },
   "cmwbfc714tidfs107wnwdmhwk:1P": {
    "em": "2026-12-25T14:00:03.458921+00:00",
    "minuto": 29,
