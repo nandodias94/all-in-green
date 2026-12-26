@@ -1132,6 +1132,22 @@
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.75
+  },
+  "cmu75jpu54bjikm08lnqoikcg:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Sopoti Librazhd vs Pogradeci",
+   "minuto": 38,
+   "golos": 0,
+   "cantos": 5,
+   "prob": 0.381,
+   "odd_min": 1.86,
+   "fator": 1.07,
+   "resultado": null,
+   "em": "2026-12-26T13:10:45.354034+00:00",
+   "periodo": "1P",
+   "linha_canto": 6.0,
+   "dif": 0,
+   "ritmo_recente": 1.12
   }
  },
  "snapshots": {
@@ -1590,11 +1606,20 @@
    "em": "2026-12-26T13:08:11.618697+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jo4n4awokm08mwuojze4": {
+   "corners": 2,
+   "dangerous": 48,
+   "target": 3,
+   "shots": 11,
+   "em": "2026-12-26T13:10:44.548112+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 61
+  "n": 62
  },
  "obs": {
   "cmwbfc70ttid3s107f09v5kkx:1P": {
