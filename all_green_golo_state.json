@@ -1764,7 +1764,7 @@
    "prob": 0.738,
    "odd_min": 1.44,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T17:10:43.718864+00:00"
   },
   "cmxwxelr7qhw7m407k3n3ajlt:over15": {
@@ -1893,18 +1893,21 @@
    "fator": 1.15,
    "resultado": null,
    "em": "2026-12-26T18:40:47.501973+00:00"
+  },
+  "cmu75jo524ax2km086mbb8fx8:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jo524ax2km086mbb8fx8",
+   "jogo": "Hapoel Umm al-Fahm vs Hapoel Tirat HaCarmel",
+   "minuto": 17,
+   "golos": 1,
+   "prob": 0.879,
+   "odd_min": 1.21,
+   "fator": 0.89,
+   "resultado": null,
+   "em": "2026-12-26T18:48:26.914972+00:00"
   }
  },
  "snapshots": {
-  "cmxwxeis5qhmlm407z5plsfdz": {
-   "corners": 9,
-   "dangerous": 85,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-25T18:46:14.280169+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu74hdapoe5dqu07l8bys838": {
    "corners": 5,
    "dangerous": 44,
@@ -2744,26 +2747,35 @@
   },
   "cmtksvvuard0bo607tbir0q2w": {
    "corners": 9,
-   "dangerous": 54,
+   "dangerous": 56,
    "target": 10,
-   "shots": 18,
-   "em": "2026-12-26T18:40:45.960313+00:00",
+   "shots": 19,
+   "em": "2026-12-26T18:45:53.106667+00:00",
    "golos": 2,
    "quente": true
   },
   "cmu75jpv34bkikm08m1487j97": {
-   "corners": 7,
-   "dangerous": 45,
+   "corners": 10,
+   "dangerous": 53,
    "target": 2,
-   "shots": 17,
-   "em": "2026-12-26T18:40:46.715266+00:00",
+   "shots": 21,
+   "em": "2026-12-26T18:48:25.800902+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jpv44bkkkm08u27d31uq": {
+   "corners": 9,
+   "dangerous": 101,
+   "target": 8,
+   "shots": 18,
+   "em": "2026-12-26T18:48:25.212062+00:00",
+   "golos": 1,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 850
+  "n": 863
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2777,8 +2789,9 @@
   "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:18.895018+00:00",
   "cmu75jo584ax8km08rhf8lgc9": "2026-12-26T17:59:52.287523+00:00",
   "cmxpfo8msjrees1075f1kyi7e": "2026-12-26T18:12:37.773364+00:00",
-  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:38:10.264450+00:00",
-  "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:46.966748+00:00"
+  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:43:21.160535+00:00",
+  "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:46.966748+00:00",
+  "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:48:26.381715+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
