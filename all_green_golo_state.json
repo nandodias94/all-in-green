@@ -1406,12 +1406,13 @@
    "prob": 0.299,
    "odd_min": 2.32,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-26T14:17:34.070990+00:00",
    "periodo": "2P",
    "linha_canto": 7.0,
    "dif": 0,
-   "ritmo_recente": 1.29
+   "ritmo_recente": 1.29,
+   "verificado": "2026-12-26T14:38:07.913162+00:00"
   },
   "cmu75jpu54bjikm08lnqoikcg:cantos2P": {
    "mercado": "cantos",
@@ -1422,12 +1423,13 @@
    "prob": 0.274,
    "odd_min": 2.52,
    "fator": 0.98,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-26T14:17:36.269380+00:00",
    "periodo": "2P",
    "linha_canto": 8.0,
    "dif": 1,
-   "ritmo_recente": 1.0
+   "ritmo_recente": 1.0,
+   "verificado": "2026-12-26T14:38:09.542784+00:00"
   },
   "cmu75jo4u4awukm083pujod9j": {
    "mercado": "golos",
@@ -1464,18 +1466,25 @@
    "fator": 1.1,
    "resultado": null,
    "em": "2026-12-26T14:35:33.777099+00:00"
+  },
+  "cmu75jnrq4atpkm08ks7gd9yu:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Naft Maysan vs Al Gharraf",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 3,
+   "prob": 0.35,
+   "odd_min": 2.0,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-26T14:38:12.509866+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0,
+   "dif": 1,
+   "ritmo_recente": 1.7
   }
  },
  "snapshots": {
-  "cmuxfdjbh5mrvp407ocnanxz0": {
-   "corners": 9,
-   "dangerous": 103,
-   "target": 18,
-   "shots": 36,
-   "em": "2026-12-25T14:35:50.210157+00:00",
-   "golos": 4,
-   "quente": false
-  },
   "cmu75jg7p48mikm08ielxdgb5": {
    "corners": 9,
    "dangerous": 118,
@@ -2052,7 +2061,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 333
+  "n": 343
  },
  "obs": {
   "cmxu2ipudj0efnv072a99lily:1P": {
@@ -2568,6 +2577,30 @@
   "cmu75jo5t4axukm08j87yhsp8:2P": {
    "em": "2026-12-26T14:35:32.783022+00:00",
    "minuto": 78,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmvvpiyw6marwp707oyufcyab:2P": {
+   "em": "2026-12-26T14:38:10.983561+00:00",
+   "minuto": 78,
+   "dangerous": 141,
+   "bom": true
+  },
+  "cmu75jo4u4awukm083pujod9j:2P": {
+   "em": "2026-12-26T14:38:11.227672+00:00",
+   "minuto": 77,
+   "dangerous": 82,
+   "bom": true
+  },
+  "cmu75jndl4aowkm081br91mnk:2P": {
+   "em": "2026-12-26T14:38:11.496677+00:00",
+   "minuto": 77,
+   "dangerous": 97,
+   "bom": true
+  },
+  "cmu75jpe44bbxkm08kn32h3v6:2P": {
+   "em": "2026-12-26T14:38:11.743726+00:00",
+   "minuto": 79,
    "dangerous": 0,
    "bom": false
   }
