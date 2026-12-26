@@ -1754,6 +1754,18 @@
    "fator": 0.88,
    "resultado": null,
    "em": "2026-12-26T17:05:38.790044+00:00"
+  },
+  "cmy119z7181yuo307cszd1tkg:over15": {
+   "mercado": "over15",
+   "fid": "cmy119z7181yuo307cszd1tkg",
+   "jogo": "Yacoub El Mansour vs Olympic Safi",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.738,
+   "odd_min": 1.44,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-26T17:10:43.718864+00:00"
   }
  },
  "snapshots": {
@@ -2271,11 +2283,11 @@
    "corners": 0
   },
   "cmu75jnrs4atrkm08pfo2um70": {
-   "corners": 3,
-   "dangerous": 105,
+   "corners": 6,
+   "dangerous": 113,
    "target": 2,
    "shots": 6,
-   "em": "2026-12-26T17:05:37.573543+00:00",
+   "em": "2026-12-26T17:10:42.096967+00:00",
    "golos": 2,
    "quente": false
   },
@@ -2383,11 +2395,11 @@
   },
   "cmxfflqw2udbks107d8ve2yld": {
    "corners": 6,
-   "dangerous": 69,
-   "target": 3,
-   "shots": 10,
-   "em": "2026-12-26T17:05:36.755389+00:00",
-   "golos": 1,
+   "dangerous": 75,
+   "target": 5,
+   "shots": 12,
+   "em": "2026-12-26T17:10:43.145326+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmu75jpg44bcrkm0865dgxpmr": {
@@ -2517,11 +2529,11 @@
    "quente": false
   },
   "cmu75jprd4bi4km08obswucd8": {
-   "corners": 2,
-   "dangerous": 46,
+   "corners": 3,
+   "dangerous": 64,
    "target": 5,
-   "shots": 14,
-   "em": "2026-12-26T16:43:25.975180+00:00",
+   "shots": 18,
+   "em": "2026-12-26T17:08:11.102362+00:00",
    "golos": 2,
    "quente": false
   },
@@ -2535,26 +2547,37 @@
    "quente": false
   },
   "cmu75jprh4bi8km087lc5c8go": {
-   "corners": 8,
-   "dangerous": 56,
+   "corners": 9,
+   "dangerous": 57,
    "target": 6,
    "shots": 17,
-   "em": "2026-12-26T17:05:37.201813+00:00",
+   "em": "2026-12-26T17:08:11.708662+00:00",
    "golos": 3,
    "quente": false
   },
   "cmu75jpe84bc1km08k3udr8ft": {
-   "em": "2026-12-26T17:05:37.995151+00:00",
+   "em": "2026-12-26T17:10:42.270055+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmvvpiyufmarmp707hqmxb5rz": {
+   "corners": 13,
+   "dangerous": 0,
+   "target": 3,
+   "shots": 3,
+   "em": "2026-12-26T17:10:42.691962+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 681
+  "n": 693
  },
  "over15_lido": {
-  "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00"
+  "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
+  "cmy490gz47rraoo07uyio0hk5": "2026-12-26T17:05:40.290231+00:00",
+  "cmy119z7181yuo307cszd1tkg": "2026-12-26T17:10:43.342769+00:00"
  }
 }
