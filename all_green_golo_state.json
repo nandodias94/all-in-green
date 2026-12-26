@@ -1437,6 +1437,18 @@
    "fator": 1.19,
    "resultado": null,
    "em": "2026-12-26T14:27:49.934253+00:00"
+  },
+  "cmueusaxipmjnl60753d5p1qb": {
+   "mercado": "golos",
+   "jogo": "Awassa Kenema vs Ethiopia Bunna",
+   "minuto": 69,
+   "golos": 2,
+   "cantos": 5,
+   "prob": 0.613,
+   "odd_min": 1.73,
+   "fator": 1.15,
+   "resultado": null,
+   "em": "2026-12-26T14:30:23.899829+00:00"
   }
  },
  "snapshots": {
@@ -1912,13 +1924,13 @@
    "quente": false
   },
   "cmu75jo4s4awskm08rr2uzx3c": {
-   "corners": 8,
-   "dangerous": 56,
-   "target": 9,
-   "shots": 17,
-   "em": "2026-12-26T14:02:07.372283+00:00",
-   "golos": 2,
-   "quente": true
+   "corners": 11,
+   "dangerous": 88,
+   "target": 12,
+   "shots": 26,
+   "em": "2026-12-26T14:30:23.068598+00:00",
+   "golos": 3,
+   "quente": false
   },
   "cmuxfdkxv5od9p407n837boxi": {
    "corners": 5,
@@ -1951,7 +1963,7 @@
    "corners": 0
   },
   "cmu75joma4b2zkm087epq1dcf": {
-   "em": "2026-12-26T14:15:02.153657+00:00",
+   "em": "2026-12-26T14:27:51.661593+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1984,11 +1996,11 @@
    "corners": 0
   },
   "cmu75jo4u4awukm083pujod9j": {
-   "corners": 6,
-   "dangerous": 67,
+   "corners": 8,
+   "dangerous": 70,
    "target": 11,
-   "shots": 21,
-   "em": "2026-12-26T14:25:16.792080+00:00",
+   "shots": 22,
+   "em": "2026-12-26T14:27:51.199004+00:00",
    "golos": 3,
    "quente": true
   },
@@ -2009,43 +2021,19 @@
   },
   "cmv6c9x9hhluko207x9d8f1d4": {
    "corners": 7,
-   "dangerous": 50,
+   "dangerous": 51,
    "target": 8,
-   "shots": 15,
-   "em": "2026-12-26T14:25:17.035122+00:00",
+   "shots": 16,
+   "em": "2026-12-26T14:27:51.442220+00:00",
    "golos": 3,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 301
+  "n": 308
  },
  "obs": {
-  "cmxu2ipukj0ehnv07fkmp241l:1P": {
-   "em": "2026-12-25T14:28:08.099115+00:00",
-   "minuto": 28,
-   "dangerous": 25,
-   "bom": false
-  },
-  "cmwbfc6jsti9vs107s5uvip6u:1P": {
-   "em": "2026-12-25T14:28:08.292339+00:00",
-   "minuto": 28,
-   "dangerous": 26,
-   "bom": true
-  },
-  "cmxu2ipusj0ejnv071pmotf63:1P": {
-   "em": "2026-12-25T14:28:08.508389+00:00",
-   "minuto": 28,
-   "dangerous": 36,
-   "bom": true
-  },
-  "cmxu2iph0j0cmnv072izlubol:1P": {
-   "em": "2026-12-25T14:28:08.721344+00:00",
-   "minuto": 28,
-   "dangerous": 42,
-   "bom": true
-  },
   "cmxu2ipr4j0dunv07kgtipffi:1P": {
    "em": "2026-12-25T14:30:40.033301+00:00",
    "minuto": 28,
@@ -2571,6 +2559,18 @@
   "cmu75jo7w4aygkm08wiyayppo:1P": {
    "em": "2026-12-26T14:27:48.907461+00:00",
    "minuto": 28,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jo7u4ayekm080ui2ytgh:1P": {
+   "em": "2026-12-26T14:30:22.421401+00:00",
+   "minuto": 30,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jomf4b35km08kuf4o4cg:1P": {
+   "em": "2026-12-26T14:30:22.712177+00:00",
+   "minuto": 30,
    "dangerous": 0,
    "bom": false
   }
