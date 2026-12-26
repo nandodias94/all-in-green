@@ -1811,7 +1811,7 @@
    "prob": 0.95,
    "odd_min": 1.12,
    "fator": 1.17,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T17:57:19.391515+00:00"
   },
   "cmu75jo584ax8km08rhf8lgc9:over15": {
@@ -2682,27 +2682,54 @@
    "quente": false
   },
   "cmy490gzf7rrcoo07xb3pucgx": {
-   "corners": 5,
-   "dangerous": 64,
-   "target": 3,
-   "shots": 5,
-   "em": "2026-12-26T18:17:43.399459+00:00",
-   "golos": 1,
+   "corners": 7,
+   "dangerous": 74,
+   "target": 5,
+   "shots": 7,
+   "em": "2026-12-26T18:33:02.756016+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmy119z7181yuo307cszd1tkg": {
    "corners": 3,
-   "dangerous": 35,
+   "dangerous": 45,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-26T18:30:30.459690+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmxwxelr7qhw7m407k3n3ajlt": {
+   "corners": 5,
+   "dangerous": 41,
+   "target": 8,
+   "shots": 10,
+   "em": "2026-12-26T18:33:02.531714+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmtksvvuard0bo607tbir0q2w": {
+   "corners": 8,
+   "dangerous": 49,
+   "target": 7,
+   "shots": 15,
+   "em": "2026-12-26T18:33:01.915835+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jpv34bkikm08m1487j97": {
+   "corners": 7,
+   "dangerous": 38,
    "target": 2,
-   "shots": 11,
-   "em": "2026-12-26T18:17:43.649883+00:00",
+   "shots": 14,
+   "em": "2026-12-26T18:33:01.685812+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 798
+  "n": 830
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2716,7 +2743,7 @@
   "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:18.895018+00:00",
   "cmu75jo584ax8km08rhf8lgc9": "2026-12-26T17:59:52.287523+00:00",
   "cmxpfo8msjrees1075f1kyi7e": "2026-12-26T18:12:37.773364+00:00",
-  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:17:44.124405+00:00"
+  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:33:03.335389+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
