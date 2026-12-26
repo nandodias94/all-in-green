@@ -1094,7 +1094,7 @@
    "prob": 0.36,
    "odd_min": 1.95,
    "fator": 1.03,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-26T13:08:06.874467+00:00",
    "periodo": "1P",
    "linha_canto": 4.0,
@@ -1110,7 +1110,7 @@
    "prob": 0.357,
    "odd_min": 1.97,
    "fator": 0.94,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-26T13:08:09.216359+00:00",
    "periodo": "1P",
    "linha_canto": 3.0,
@@ -1126,7 +1126,7 @@
    "prob": 0.302,
    "odd_min": 2.3,
    "fator": 0.98,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-26T13:10:43.140527+00:00",
    "periodo": "1P",
    "linha_canto": 3.0,
@@ -1142,7 +1142,7 @@
    "prob": 0.381,
    "odd_min": 1.86,
    "fator": 1.07,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-26T13:10:45.354034+00:00",
    "periodo": "1P",
    "linha_canto": 6.0,
@@ -1158,12 +1158,28 @@
    "prob": 0.466,
    "odd_min": 1.57,
    "fator": 1.18,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-26T13:18:22.824039+00:00",
    "periodo": "1P",
    "linha_canto": 8.0,
    "dif": 1,
    "ritmo_recente": 1.67
+  },
+  "cmuxfdkxy5odbp4079a6ktqj4:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Al Thaid vs Al Bataeh",
+   "minuto": 37,
+   "golos": 1,
+   "cantos": 6,
+   "prob": 0.394,
+   "odd_min": 1.8,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-26T13:23:34.990004+00:00",
+   "periodo": "1P",
+   "linha_canto": 7.0,
+   "dif": 1,
+   "ritmo_recente": 1.14
   }
  },
  "snapshots": {
@@ -1220,12 +1236,6 @@
    "em": "2026-12-25T13:26:54.382642+00:00",
    "golos": 2,
    "quente": true
-  },
-  "cmwbfc6ketiajs107byex0l3v": {
-   "em": "2026-12-25T13:21:47.371955+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jnqy4asxkm08erjm3s4s": {
    "corners": 7,
@@ -1643,28 +1653,28 @@
   },
   "cmu75jo2u4awakm08lp5f01mg": {
    "corners": 6,
-   "dangerous": 85,
+   "dangerous": 90,
    "target": 9,
    "shots": 23,
-   "em": "2026-12-26T13:18:24.596675+00:00",
+   "em": "2026-12-26T13:21:02.543150+00:00",
    "golos": 2,
    "quente": true
   },
   "cmu75jo2p4aw6km08bga44ua9": {
-   "corners": 6,
-   "dangerous": 90,
+   "corners": 7,
+   "dangerous": 95,
    "target": 2,
    "shots": 2,
-   "em": "2026-12-26T13:15:50.586816+00:00",
+   "em": "2026-12-26T13:21:03.036401+00:00",
    "golos": 1,
    "quente": false
   },
   "cmueusaxqpmjtl607dyux1mbj": {
    "corners": 6,
-   "dangerous": 115,
+   "dangerous": 126,
    "target": 1,
    "shots": 10,
-   "em": "2026-12-26T13:15:50.835583+00:00",
+   "em": "2026-12-26T13:21:03.278783+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1688,10 +1698,10 @@
   },
   "cmu75jntp4aubkm08unig9xz8": {
    "corners": 12,
-   "dangerous": 84,
+   "dangerous": 88,
    "target": 7,
    "shots": 18,
-   "em": "2026-12-26T13:18:24.831664+00:00",
+   "em": "2026-12-26T13:21:02.788222+00:00",
    "golos": 0,
    "quente": true
   },
@@ -1713,27 +1723,9 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 85
+  "n": 97
  },
  "obs": {
-  "cmuxfdjay5mrdp407qji1o8nm:1P": {
-   "em": "2026-12-25T13:19:13.952062+00:00",
-   "minuto": 28,
-   "dangerous": 37,
-   "bom": true
-  },
-  "cmwbfc6ketiajs107byex0l3v:2P": {
-   "em": "2026-12-25T13:19:14.137448+00:00",
-   "minuto": 76,
-   "dangerous": 0,
-   "bom": false
-  },
-  "cmunfkjm04renqq07zv1vgcqg:1P": {
-   "em": "2026-12-25T13:21:46.540032+00:00",
-   "minuto": 32,
-   "dangerous": 26,
-   "bom": false
-  },
   "cmu74flvonu5mqu072x92pous:1P": {
    "em": "2026-12-25T13:29:26.658763+00:00",
    "minuto": 28,
