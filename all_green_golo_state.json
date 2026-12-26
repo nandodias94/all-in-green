@@ -1639,12 +1639,28 @@
    "prob": 0.317,
    "odd_min": 2.2,
    "fator": 0.93,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-26T16:10:10.008191+00:00",
    "periodo": "1P",
    "linha_canto": 3.0,
    "dif": 1,
    "ritmo_recente": 1.5
+  },
+  "cmy119w8j81rgo307ekkkeihr:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "USM Oujda vs Chabab Atlas Khénifra",
+   "minuto": 86,
+   "golos": 0,
+   "cantos": 10,
+   "prob": 0.324,
+   "odd_min": 2.15,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-26T16:20:20.092464+00:00",
+   "periodo": "2P",
+   "linha_canto": 11.0,
+   "dif": 0,
+   "ritmo_recente": 1.38
   }
  },
  "snapshots": {
@@ -2111,20 +2127,20 @@
    "quente": false
   },
   "cmy119w8j81rgo307ekkkeihr": {
-   "corners": 9,
-   "dangerous": 82,
-   "target": 5,
-   "shots": 9,
-   "em": "2026-12-26T16:07:36.535171+00:00",
+   "corners": 10,
+   "dangerous": 89,
+   "target": 6,
+   "shots": 11,
+   "em": "2026-12-26T16:10:12.164060+00:00",
    "golos": 0,
    "quente": false
   },
   "cmy119w7r81rco307qkdirmyg": {
-   "corners": 9,
-   "dangerous": 80,
-   "target": 6,
-   "shots": 14,
-   "em": "2026-12-26T16:05:04.714172+00:00",
+   "corners": 10,
+   "dangerous": 87,
+   "target": 8,
+   "shots": 16,
+   "em": "2026-12-26T16:10:11.912745+00:00",
    "golos": 2,
    "quente": false
   },
@@ -2175,10 +2191,10 @@
   },
   "cmy119w8981reo3070o0pcyiw": {
    "corners": 6,
-   "dangerous": 45,
+   "dangerous": 46,
    "target": 5,
    "shots": 12,
-   "em": "2026-12-26T16:05:04.484185+00:00",
+   "em": "2026-12-26T16:10:11.670496+00:00",
    "golos": 0,
    "quente": false
   },
@@ -2192,7 +2208,91 @@
    "quente": false
   },
   "cmu75jo8b4ayskm08qqmfflyq": {
-   "em": "2026-12-26T16:07:36.758765+00:00",
+   "em": "2026-12-26T16:10:12.471603+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jnrs4atrkm08pfo2um70": {
+   "corners": 2,
+   "dangerous": 53,
+   "target": 1,
+   "shots": 5,
+   "em": "2026-12-26T16:10:11.394756+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jjw649lukm08djg8uhpv": {
+   "em": "2026-12-26T16:12:43.699556+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jpds4bblkm084plnsnwr": {
+   "em": "2026-12-26T16:12:43.982308+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jpgo4bddkm08ja2vzu47": {
+   "em": "2026-12-26T16:12:44.368799+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jp244b7ykm08rugsbfw1": {
+   "corners": 5,
+   "dangerous": 44,
+   "target": 3,
+   "shots": 19,
+   "em": "2026-12-26T16:12:44.615325+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75joll4b2bkm08y03vp21l": {
+   "em": "2026-12-26T16:15:15.339522+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jprf4bi6km08u5j6igm0": {
+   "corners": 7,
+   "dangerous": 41,
+   "target": 7,
+   "shots": 15,
+   "em": "2026-12-26T16:17:46.908337+00:00",
+   "golos": 4,
+   "quente": true
+  },
+  "cmu75jpef4bc9km086ibgbx74": {
+   "em": "2026-12-26T16:15:15.870278+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jolk4b29km08jyejl4kg": {
+   "em": "2026-12-26T16:15:16.113524+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jp014b78km08snwmuw0p": {
+   "corners": 2,
+   "dangerous": 45,
+   "target": 5,
+   "shots": 10,
+   "em": "2026-12-26T16:17:47.135672+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jom64b2vkm08q8eplbc2": {
+   "em": "2026-12-26T16:17:47.756593+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jomj4b39km08a4770r8b": {
+   "em": "2026-12-26T16:17:47.983733+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -2200,15 +2300,9 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 557
+  "n": 581
  },
  "obs": {
-  "cmxfflodrud24s107j0saa5zn:1P": {
-   "em": "2026-12-25T16:15:09.599006+00:00",
-   "minuto": 29,
-   "dangerous": 29,
-   "bom": true
-  },
   "cmxpfo53cjr31s107s598h6nu:2P": {
    "em": "2026-12-25T17:42:23.263711+00:00",
    "minuto": 79,
@@ -2874,6 +2968,18 @@
    "minuto": 77,
    "dangerous": 0,
    "bom": false
+  },
+  "cmxfflqw2udbks107d8ve2yld:1P": {
+   "em": "2026-12-26T16:12:43.178047+00:00",
+   "minuto": 28,
+   "dangerous": 29,
+   "bom": true
+  },
+  "cmy119w8j81rgo307ekkkeihr:2P": {
+   "em": "2026-12-26T16:12:43.438739+00:00",
+   "minuto": 78,
+   "dangerous": 93,
+   "bom": true
   }
  }
 }
