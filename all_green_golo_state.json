@@ -1180,6 +1180,18 @@
    "linha_canto": 7.0,
    "dif": 1,
    "ritmo_recente": 1.14
+  },
+  "cmu75jo2u4awakm08lp5f01mg": {
+   "mercado": "golos",
+   "jogo": "Persijap vs PSM Makassar",
+   "minuto": 70,
+   "golos": 2,
+   "cantos": 7,
+   "prob": 0.611,
+   "odd_min": 1.74,
+   "fator": 1.19,
+   "resultado": null,
+   "em": "2026-12-26T13:28:41.068442+00:00"
   }
  },
  "snapshots": {
@@ -1227,15 +1239,6 @@
    "em": "2026-12-25T13:42:14.942831+00:00",
    "golos": 1,
    "quente": false
-  },
-  "cmvvpiyw4marup707nbat6s81": {
-   "corners": 7,
-   "dangerous": 85,
-   "target": 8,
-   "shots": 22,
-   "em": "2026-12-25T13:26:54.382642+00:00",
-   "golos": 2,
-   "quente": true
   },
   "cmu75jnqy4asxkm08erjm3s4s": {
    "corners": 7,
@@ -1653,19 +1656,19 @@
   },
   "cmu75jo2u4awakm08lp5f01mg": {
    "corners": 6,
-   "dangerous": 90,
+   "dangerous": 94,
    "target": 9,
-   "shots": 23,
-   "em": "2026-12-26T13:21:02.543150+00:00",
+   "shots": 24,
+   "em": "2026-12-26T13:26:07.948499+00:00",
    "golos": 2,
    "quente": true
   },
   "cmu75jo2p4aw6km08bga44ua9": {
-   "corners": 7,
-   "dangerous": 95,
+   "corners": 9,
+   "dangerous": 104,
    "target": 2,
    "shots": 2,
-   "em": "2026-12-26T13:21:03.036401+00:00",
+   "em": "2026-12-26T13:26:08.881981+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1679,11 +1682,11 @@
    "quente": false
   },
   "cmu75jnty4aulkm082fbhw16s": {
-   "corners": 4,
-   "dangerous": 41,
-   "target": 2,
-   "shots": 6,
-   "em": "2026-12-26T13:15:51.089943+00:00",
+   "corners": 6,
+   "dangerous": 50,
+   "target": 4,
+   "shots": 9,
+   "em": "2026-12-26T13:23:37.055708+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1698,32 +1701,41 @@
   },
   "cmu75jntp4aubkm08unig9xz8": {
    "corners": 12,
-   "dangerous": 88,
+   "dangerous": 90,
    "target": 7,
-   "shots": 18,
-   "em": "2026-12-26T13:21:02.788222+00:00",
+   "shots": 19,
+   "em": "2026-12-26T13:26:08.197711+00:00",
    "golos": 0,
    "quente": true
   },
   "cmu75jo2s4aw8km08vyb9ia10": {
    "corners": 5,
-   "dangerous": 60,
+   "dangerous": 65,
    "target": 3,
    "shots": 11,
-   "em": "2026-12-26T13:18:25.097054+00:00",
+   "em": "2026-12-26T13:23:37.310073+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jo334awckm08ssoenpeb": {
-   "em": "2026-12-26T13:18:25.362305+00:00",
+   "em": "2026-12-26T13:26:08.435246+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmuxfdkxy5odbp4079a6ktqj4": {
+   "corners": 6,
+   "dangerous": 40,
+   "target": 2,
+   "shots": 4,
+   "em": "2026-12-26T13:23:36.332908+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 97
+  "n": 112
  },
  "obs": {
   "cmu74flvonu5mqu072x92pous:1P": {
@@ -2163,6 +2175,30 @@
    "minuto": 28,
    "dangerous": 23,
    "bom": false
+  },
+  "cmu75jysi4eiqkm087ljwicke:1P": {
+   "em": "2026-12-26T13:28:39.587867+00:00",
+   "minuto": 29,
+   "dangerous": 45,
+   "bom": true
+  },
+  "cmu75jo5t4axukm08j87yhsp8:1P": {
+   "em": "2026-12-26T13:28:39.818821+00:00",
+   "minuto": 28,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmueusaxipmjnl60753d5p1qb:1P": {
+   "em": "2026-12-26T13:28:40.038735+00:00",
+   "minuto": 28,
+   "dangerous": 36,
+   "bom": true
+  },
+  "cmu75jyso4eiwkm08f5nez1ox:1P": {
+   "em": "2026-12-26T13:28:40.260181+00:00",
+   "minuto": 28,
+   "dangerous": 38,
+   "bom": true
   }
  }
 }
