@@ -2631,26 +2631,26 @@
   },
   "cmu75jnrv4attkm086vw1raxq": {
    "corners": 4,
-   "dangerous": 92,
+   "dangerous": 96,
    "target": 3,
-   "shots": 8,
-   "em": "2026-12-26T17:59:52.031404+00:00",
+   "shots": 9,
+   "em": "2026-12-26T18:02:25.585930+00:00",
    "golos": 2,
    "quente": false
   },
   "cmy490gz47rraoo07uyio0hk5": {
    "corners": 3,
-   "dangerous": 127,
-   "target": 3,
-   "shots": 14,
-   "em": "2026-12-26T17:59:51.793541+00:00",
+   "dangerous": 132,
+   "target": 4,
+   "shots": 15,
+   "em": "2026-12-26T18:02:24.947681+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 771
+  "n": 774
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
