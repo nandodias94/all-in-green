@@ -1300,6 +1300,18 @@
    "linha_canto": 17.0,
    "dif": 1,
    "ritmo_recente": 2.0
+  },
+  "cmu75jpu54bjikm08lnqoikcg": {
+   "mercado": "golos",
+   "jogo": "Sopoti Librazhd vs Pogradeci",
+   "minuto": 59,
+   "golos": 1,
+   "cantos": 7,
+   "prob": 0.72,
+   "odd_min": 1.47,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-26T13:49:22.972523+00:00"
   }
  },
  "snapshots": {
@@ -1620,10 +1632,10 @@
   },
   "cmueusaxkpmjpl60796dzde57": {
    "corners": 4,
-   "dangerous": 101,
+   "dangerous": 108,
    "target": 9,
    "shots": 14,
-   "em": "2026-12-26T13:46:46.060193+00:00",
+   "em": "2026-12-26T13:49:22.136556+00:00",
    "golos": 1,
    "quente": true
   },
@@ -1707,21 +1719,21 @@
   },
   "cmu75jptz4bjckm089j4yksh4": {
    "corners": 7,
-   "dangerous": 67,
+   "dangerous": 69,
    "target": 7,
    "shots": 16,
-   "em": "2026-12-26T13:46:45.820480+00:00",
+   "em": "2026-12-26T13:49:21.888384+00:00",
    "golos": 1,
    "quente": true
   },
   "cmu75jntp4aubkm08unig9xz8": {
-   "corners": 12,
-   "dangerous": 94,
-   "target": 8,
-   "shots": 21,
-   "em": "2026-12-26T13:28:44.694645+00:00",
-   "golos": 0,
-   "quente": true
+   "corners": 16,
+   "dangerous": 129,
+   "target": 10,
+   "shots": 29,
+   "em": "2026-12-26T13:49:21.660340+00:00",
+   "golos": 1,
+   "quente": false
   },
   "cmu75jo2s4aw8km08vyb9ia10": {
    "corners": 8,
@@ -1813,7 +1825,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 184
+  "n": 187
  },
  "obs": {
   "cmwbfc714tidfs107wnwdmhwk:1P": {
