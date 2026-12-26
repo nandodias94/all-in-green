@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-26T14:20:10.328649+00:00"
+   "verificado": "2026-12-26T14:35:29.265115+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-26T14:20:10.968721+00:00"
+   "verificado": "2026-12-26T14:35:29.485678+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -1355,12 +1355,13 @@
    "prob": 0.442,
    "odd_min": 1.64,
    "fator": 1.16,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T14:12:23.590436+00:00",
    "periodo": "2P",
    "linha_canto": 12.0,
    "dif": 0,
-   "ritmo_recente": 1.62
+   "ritmo_recente": 1.62,
+   "verificado": "2026-12-26T14:32:56.992514+00:00"
   },
   "cmueusaxkpmjpl60796dzde57:cantos2P": {
    "mercado": "cantos",
@@ -1371,12 +1372,13 @@
    "prob": 0.35,
    "odd_min": 2.0,
    "fator": 1.05,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-26T14:14:57.260047+00:00",
    "periodo": "2P",
    "linha_canto": 8.0,
    "dif": 0,
-   "ritmo_recente": 2.25
+   "ritmo_recente": 2.25,
+   "verificado": "2026-12-26T14:35:29.710652+00:00"
   },
   "cmu75jo354awekm08loubuhfw:cantos2P": {
    "mercado": "cantos",
@@ -1387,12 +1389,13 @@
    "prob": 0.335,
    "odd_min": 2.08,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-26T14:14:59.969196+00:00",
    "periodo": "2P",
    "linha_canto": 10.0,
    "dif": 1,
-   "ritmo_recente": 1.14
+   "ritmo_recente": 1.14,
+   "verificado": "2026-12-26T14:35:30.718640+00:00"
   },
   "cmu75jo4n4awokm08mwuojze4:cantos2P": {
    "mercado": "cantos",
@@ -1449,6 +1452,18 @@
    "fator": 1.15,
    "resultado": null,
    "em": "2026-12-26T14:30:23.899829+00:00"
+  },
+  "cmu75jysi4eiqkm087ljwicke": {
+   "mercado": "golos",
+   "jogo": "Al Khor vs Al Rayyan",
+   "minuto": 73,
+   "golos": 2,
+   "cantos": 13,
+   "prob": 0.535,
+   "odd_min": 1.98,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-26T14:35:33.777099+00:00"
   }
  },
  "snapshots": {
@@ -1468,15 +1483,6 @@
    "shots": 19,
    "em": "2026-12-25T14:48:42.289142+00:00",
    "golos": 1,
-   "quente": false
-  },
-  "cmu75jnr44at3km08wsqn7e5x": {
-   "corners": 5,
-   "dangerous": 112,
-   "target": 8,
-   "shots": 15,
-   "em": "2026-12-25T14:33:17.543037+00:00",
-   "golos": 3,
    "quente": false
   },
   "cmu75jnrk4atjkm08y3uiprct": {
@@ -1840,13 +1846,13 @@
    "corners": 0
   },
   "cmu75jysi4eiqkm087ljwicke": {
-   "corners": 9,
-   "dangerous": 99,
-   "target": 5,
-   "shots": 10,
-   "em": "2026-12-26T14:17:39.244906+00:00",
+   "corners": 13,
+   "dangerous": 130,
+   "target": 7,
+   "shots": 16,
+   "em": "2026-12-26T14:32:58.726085+00:00",
    "golos": 2,
-   "quente": false
+   "quente": true
   },
   "cmu75jndl4aowkm081br91mnk": {
    "corners": 5,
@@ -1858,11 +1864,11 @@
    "quente": false
   },
   "cmueusaxipmjnl60753d5p1qb": {
-   "corners": 4,
-   "dangerous": 87,
-   "target": 10,
-   "shots": 17,
-   "em": "2026-12-26T14:27:49.152380+00:00",
+   "corners": 5,
+   "dangerous": 93,
+   "target": 11,
+   "shots": 18,
+   "em": "2026-12-26T14:30:25.677534+00:00",
    "golos": 2,
    "quente": true
   },
@@ -1984,13 +1990,13 @@
    "corners": 0
   },
   "cmu75jome4b33km089jw87yz3": {
-   "em": "2026-12-26T14:17:38.999190+00:00",
+   "em": "2026-12-26T14:30:26.743620+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jnp44asdkm08mvfxoro7": {
-   "em": "2026-12-26T14:20:12.212046+00:00",
+   "em": "2026-12-26T14:32:58.967948+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -2020,68 +2026,35 @@
    "quente": false
   },
   "cmv6c9x9hhluko207x9d8f1d4": {
-   "corners": 7,
-   "dangerous": 51,
+   "corners": 8,
+   "dangerous": 58,
    "target": 8,
-   "shots": 16,
-   "em": "2026-12-26T14:27:51.442220+00:00",
+   "shots": 17,
+   "em": "2026-12-26T14:35:33.008267+00:00",
    "golos": 3,
    "quente": true
+  },
+  "cmu75jg7848m6km086fitqpmd": {
+   "corners": 6,
+   "dangerous": 51,
+   "target": 2,
+   "shots": 14,
+   "em": "2026-12-26T14:30:26.464619+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jpfv4bchkm080h6cijoj": {
+   "em": "2026-12-26T14:32:58.471024+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 308
+  "n": 331
  },
  "obs": {
-  "cmxu2ipr4j0dunv07kgtipffi:1P": {
-   "em": "2026-12-25T14:30:40.033301+00:00",
-   "minuto": 28,
-   "dangerous": 44,
-   "bom": true
-  },
-  "cmxu2ipubj0ednv07la9eycn1:1P": {
-   "em": "2026-12-25T14:30:40.213394+00:00",
-   "minuto": 30,
-   "dangerous": 28,
-   "bom": true
-  },
-  "cmxu2iptij0e2nv07849ayr2u:1P": {
-   "em": "2026-12-25T14:30:40.400692+00:00",
-   "minuto": 29,
-   "dangerous": 29,
-   "bom": true
-  },
-  "cmxu2ipu5j0ebnv07ht9y5cda:1P": {
-   "em": "2026-12-25T14:30:40.582033+00:00",
-   "minuto": 31,
-   "dangerous": 55,
-   "bom": true
-  },
-  "cmxu2ipu0j0e8nv076iqtcbv9:1P": {
-   "em": "2026-12-25T14:33:12.352467+00:00",
-   "minuto": 29,
-   "dangerous": 36,
-   "bom": true
-  },
-  "cmxu2ipr0j0dsnv07h2mwybmi:1P": {
-   "em": "2026-12-25T14:33:12.561551+00:00",
-   "minuto": 30,
-   "dangerous": 44,
-   "bom": true
-  },
-  "cmxu2ipgxj0cknv072b5p39jc:1P": {
-   "em": "2026-12-25T14:33:12.738339+00:00",
-   "minuto": 28,
-   "dangerous": 23,
-   "bom": false
-  },
-  "cmxu2iptnj0e4nv070j184jda:1P": {
-   "em": "2026-12-25T14:33:12.976523+00:00",
-   "minuto": 29,
-   "dangerous": 24,
-   "bom": false
-  },
   "cmxu2ipudj0efnv072a99lily:1P": {
    "em": "2026-12-25T14:38:21.387366+00:00",
    "minuto": 29,
@@ -2571,6 +2544,30 @@
   "cmu75jomf4b35km08kuf4o4cg:1P": {
    "em": "2026-12-26T14:30:22.712177+00:00",
    "minuto": 30,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jg7i48mekm08sko76o8n:2P": {
+   "em": "2026-12-26T14:35:31.925231+00:00",
+   "minuto": 76,
+   "dangerous": 76,
+   "bom": true
+  },
+  "cmu75jo5w4axwkm089vfusswc:2P": {
+   "em": "2026-12-26T14:35:32.151811+00:00",
+   "minuto": 76,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jo5y4axykm08ivumvfcb:2P": {
+   "em": "2026-12-26T14:35:32.388661+00:00",
+   "minuto": 76,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jo5t4axukm08j87yhsp8:2P": {
+   "em": "2026-12-26T14:35:32.783022+00:00",
+   "minuto": 78,
    "dangerous": 0,
    "bom": false
   }
