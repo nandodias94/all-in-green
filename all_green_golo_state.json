@@ -1528,12 +1528,29 @@
    "prob": 0.422,
    "odd_min": 1.7,
    "fator": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T14:48:26.947298+00:00",
    "periodo": "2P",
    "linha_canto": 16.0,
    "dif": 1,
-   "ritmo_recente": 1.75
+   "ritmo_recente": 1.75,
+   "verificado": "2026-12-26T15:08:48.511705+00:00"
+  },
+  "cmy119w8j81rgo307ekkkeihr:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "USM Oujda vs Chabab Atlas Khénifra",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 4,
+   "prob": 0.337,
+   "odd_min": 2.07,
+   "fator": 0.97,
+   "resultado": null,
+   "em": "2026-12-26T15:11:21.554400+00:00",
+   "periodo": "1P",
+   "linha_canto": 5.0,
+   "dif": 1,
+   "ritmo_recente": 1.11
   }
  },
  "snapshots": {
@@ -2112,25 +2129,22 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jo8g4aywkm08bqso8qnq": {
+   "corners": 3,
+   "dangerous": 44,
+   "target": 1,
+   "shots": 7,
+   "em": "2026-12-26T15:11:20.579678+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 415
+  "n": 422
  },
  "obs": {
-  "cmu75jnrk4atjkm08y3uiprct:2P": {
-   "em": "2026-12-25T15:08:58.766927+00:00",
-   "minuto": 77,
-   "dangerous": 99,
-   "bom": true
-  },
-  "cmwbfc714tidfs107wnwdmhwk:2P": {
-   "em": "2026-12-25T15:08:58.960641+00:00",
-   "minuto": 77,
-   "dangerous": 0,
-   "bom": false
-  },
   "cmu75jnre4atdkm08nwhq3vcn:1P": {
    "em": "2026-12-25T15:29:13.590690+00:00",
    "minuto": 30,
