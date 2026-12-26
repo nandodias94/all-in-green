@@ -1726,6 +1726,22 @@
    "linha_canto": 16.0,
    "dif": 1,
    "ritmo_recente": 2.44
+  },
+  "cmu75jp2d4b88km084s4qd246:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "West Ham United vs Norwich City",
+   "minuto": 85,
+   "golos": 2,
+   "cantos": 7,
+   "prob": 0.396,
+   "odd_min": 1.8,
+   "fator": 1.06,
+   "resultado": null,
+   "em": "2026-12-26T16:48:33.884237+00:00",
+   "periodo": "2P",
+   "linha_canto": 8.0,
+   "dif": 0,
+   "ritmo_recente": 1.38
   }
  },
  "snapshots": {
@@ -2327,28 +2343,28 @@
    "corners": 0
   },
   "cmu75jpgd4bd1km082hle133u": {
-   "em": "2026-12-26T16:33:05.889599+00:00",
+   "em": "2026-12-26T16:46:01.210294+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jped4bc7km08m19zb4qt": {
-   "em": "2026-12-26T16:33:06.364718+00:00",
+   "em": "2026-12-26T16:46:01.830831+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jpro4bigkm082kr6acov": {
    "corners": 5,
-   "dangerous": 48,
-   "target": 4,
-   "shots": 10,
-   "em": "2026-12-26T16:33:06.125106+00:00",
+   "dangerous": 57,
+   "target": 5,
+   "shots": 15,
+   "em": "2026-12-26T16:46:01.511608+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jpg64bctkm08jydmpw2o": {
-   "em": "2026-12-26T16:33:06.610059+00:00",
+   "em": "2026-12-26T16:46:02.055646+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -2496,11 +2512,20 @@
    "em": "2026-12-26T16:43:25.975180+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jp0f4b7mkm08vtf043fu": {
+   "corners": 15,
+   "dangerous": 128,
+   "target": 8,
+   "shots": 31,
+   "em": "2026-12-26T16:46:00.990256+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 667
+  "n": 675
  },
  "obs": {
   "cmxpfo53cjr31s107s598h6nu:2P": {
@@ -3318,6 +3343,18 @@
    "minuto": 79,
    "dangerous": 120,
    "bom": true
+  },
+  "cmu75jq9c4bofkm08c0ydcc6o:1P": {
+   "em": "2026-12-26T16:48:32.830057+00:00",
+   "minuto": 30,
+   "dangerous": 30,
+   "bom": true
+  },
+  "cmu75jpg44bcrkm0865dgxpmr:2P": {
+   "em": "2026-12-26T16:48:33.060433+00:00",
+   "minuto": 81,
+   "dangerous": 0,
+   "bom": false
   }
  }
 }
