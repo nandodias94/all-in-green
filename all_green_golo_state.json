@@ -1328,6 +1328,18 @@
    "linha_canto": 6.0,
    "dif": 0,
    "ritmo_recente": 1.25
+  },
+  "cmu75jo4s4awskm08rr2uzx3c": {
+   "mercado": "golos",
+   "jogo": "Trefelin vs Briton Ferry",
+   "minuto": 58,
+   "golos": 2,
+   "cantos": 8,
+   "prob": 0.748,
+   "odd_min": 1.42,
+   "fator": 1.16,
+   "resultado": null,
+   "em": "2026-12-26T14:02:05.799496+00:00"
   }
  },
  "snapshots": {
@@ -1648,11 +1660,11 @@
   },
   "cmueusaxkpmjpl60796dzde57": {
    "corners": 5,
-   "dangerous": 118,
-   "target": 9,
-   "shots": 16,
-   "em": "2026-12-26T13:56:59.849027+00:00",
-   "golos": 1,
+   "dangerous": 122,
+   "target": 10,
+   "shots": 17,
+   "em": "2026-12-26T14:02:05.000592+00:00",
+   "golos": 2,
    "quente": true
   },
   "cmu75jo354awekm08loubuhfw": {
@@ -1818,13 +1830,13 @@
    "corners": 0
   },
   "cmu75jo364awgkm08bj7qbzxk": {
-   "corners": 6,
-   "dangerous": 41,
-   "target": 5,
-   "shots": 18,
-   "em": "2026-12-26T13:41:35.930865+00:00",
-   "golos": 1,
-   "quente": false
+   "corners": 7,
+   "dangerous": 59,
+   "target": 8,
+   "shots": 24,
+   "em": "2026-12-26T13:59:34.331508+00:00",
+   "golos": 2,
+   "quente": true
   },
   "cmu2wh9e1y69sob07s7mflifx": {
    "em": "2026-12-26T13:57:00.325416+00:00",
@@ -1833,7 +1845,7 @@
    "corners": 0
   },
   "cmu75jptv4bj8km0858imkgfu": {
-   "em": "2026-12-26T13:46:46.514561+00:00",
+   "em": "2026-12-26T13:59:34.082215+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -1858,19 +1870,31 @@
    "em": "2026-12-26T13:54:28.916816+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu74fmhinu9kqu079n7ntcdc": {
+   "corners": 5,
+   "dangerous": 50,
+   "target": 1,
+   "shots": 7,
+   "em": "2026-12-26T13:59:33.376728+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jo4s4awskm08rr2uzx3c": {
+   "corners": 6,
+   "dangerous": 51,
+   "target": 8,
+   "shots": 15,
+   "em": "2026-12-26T13:59:33.854465+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 206
+  "n": 213
  },
  "obs": {
-  "cmwbfc714tidfs107wnwdmhwk:1P": {
-   "em": "2026-12-25T14:00:03.458921+00:00",
-   "minuto": 29,
-   "dangerous": 0,
-   "bom": false
-  },
   "cmu75jnrk4atjkm08y3uiprct:1P": {
    "em": "2026-12-25T14:02:35.921297+00:00",
    "minuto": 28,
