@@ -2,6 +2,7 @@
 ALL GREEN GOLO V3 - ao vivo:
   GOLOS:  Over golos atuais + 0.5  (55'-80')
   OVER15: Over 1.5 golos no jogo, com 0-0, 1-0 ou 0-1 e probabilidade >= 70%
+  CANTOS8: aviso de jogos entre os 8' e os 10' ainda sem cantos
 
 Estratégia
   1. Janela 55'-80', diferença no marcador <= 2.
@@ -59,6 +60,10 @@ O15_PROB_MIN = 0.70
 O15_MIN_INI = 10          # antes disto há poucas estatísticas
 O15_STATS_POR_CICLO = 3
 O15_REVER_SEG = 300       # não repetir o mesmo jogo antes de 5 min
+
+# Aviso: sem cantos entre os 8' e os 10'
+C8_MIN_INI, C8_MIN_FIM = 8, 10
+C8_STATS_POR_CICLO = 8    # cada jogo verificado gasta 1 pedido
 
 # Modelo
 GOLOS_MEDIA = 2.7
@@ -431,6 +436,50 @@ def ciclo_over15(estado, ao_vivo, cache):
             guardar_estado(estado)
 
 
+# ---------------------------------------------------------------- Sem cantos
+def total_cantos(resposta):
+    """Total de cantos, ou None se a API não os indicar."""
+    dados = resposta.get("data") if isinstance(resposta, dict) else None
+    if not isinstance(dados, dict):
+        return None
+    for item in (dados.get("match") or {}).get("fullTime") or []:
+        if normalizar(item.get("type")) == "corners":
+            h, a = numero(item.get("home")), numero(item.get("away"))
+            if h is not None and a is not None:
+                return h + a
+    return None
+
+
+def alerta_sem_cantos(j, minuto, golos):
+    h, a = golos
+    return (
+        f"🟡 SEM CANTOS\n"
+        f"⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
+        f"🏆 {(j.get('league') or {}).get('name', '')}\n"
+        f"⏱️ {minuto}' ({agora():%H:%M:%S})\n\n"
+        f"🚩 0 cantos até agora")
+
+
+def ciclo_sem_cantos(estado, ao_vivo):
+    vistos = estado.setdefault("cantos8_visto", {})
+    pedidos = 0
+    for fid, j in ao_vivo.items():
+        minuto, golos = minuto_jogo(j), marcador(j)
+        if (fid in vistos or not golos or minuto is None
+                or not C8_MIN_INI <= minuto <= C8_MIN_FIM
+                or estado_jogo(j) in PARADOS):
+            continue
+        if pedidos >= C8_STATS_POR_CICLO:
+            break
+        pedidos += 1
+        cantos = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
+        if cantos is None:
+            continue  # sem dados não é o mesmo que zero
+        # já há cantos, ou o aviso foi enviado: não voltar a pedir
+        if cantos > 0 or enviar_telegram(alerta_sem_cantos(j, minuto, golos)):
+            vistos[fid] = agora().isoformat()
+
+
 def ciclo(estado):
     resposta = api_get(estado, "/fixtures/live")
     jogos = resposta.get("data") or []
@@ -438,6 +487,7 @@ def ciclo(estado):
         jogos = jogos.get("fixtures") or jogos.get("matches") or []
     ao_vivo = {str(j["id"]): j for j in jogos if j.get("id")}
     verificar_pendentes(estado, ao_vivo)
+    ciclo_sem_cantos(estado, ao_vivo)  # primeiro: a janela é curta
 
     candidatos = []
     for fid, j in ao_vivo.items():
@@ -511,6 +561,9 @@ def limpar(estado):
                            if v["em"] > limite}
     estado["over15_lido"] = {k: v for k, v in
                              estado.get("over15_lido", {}).items() if v > limite}
+    estado["cantos8_visto"] = {k: v for k, v in
+                               estado.get("cantos8_visto", {}).items()
+                               if v > limite}
     estado.pop("obs", None)  # leituras dos cantos, já não usadas
     # os sinais ficam todos: são o histórico para calibrar
 
