@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-26T16:07:35.179963+00:00"
+   "verificado": "2026-12-26T16:22:53.615470+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-26T16:07:35.401026+00:00"
+   "verificado": "2026-12-26T16:22:53.846095+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -1661,6 +1661,22 @@
    "linha_canto": 11.0,
    "dif": 0,
    "ritmo_recente": 1.38
+  },
+  "cmxfflqw2udbks107d8ve2yld:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Sohar vs Al Nahda",
+   "minuto": 37,
+   "golos": 1,
+   "cantos": 4,
+   "prob": 0.396,
+   "odd_min": 1.8,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-26T16:22:54.882659+00:00",
+   "periodo": "1P",
+   "linha_canto": 5.0,
+   "dif": 1,
+   "ritmo_recente": 1.56
   }
  },
  "snapshots": {
@@ -1689,15 +1705,6 @@
    "shots": 11,
    "em": "2026-12-25T16:27:50.417908+00:00",
    "golos": 1,
-   "quente": false
-  },
-  "cmxfflodrud24s107j0saa5zn": {
-   "corners": 4,
-   "dangerous": 37,
-   "target": 4,
-   "shots": 6,
-   "em": "2026-12-25T16:22:47.498488+00:00",
-   "golos": 0,
    "quente": false
   },
   "cmxpfo53cjr31s107s598h6nu": {
@@ -2128,10 +2135,10 @@
   },
   "cmy119w8j81rgo307ekkkeihr": {
    "corners": 10,
-   "dangerous": 89,
+   "dangerous": 104,
    "target": 6,
-   "shots": 11,
-   "em": "2026-12-26T16:10:12.164060+00:00",
+   "shots": 13,
+   "em": "2026-12-26T16:20:21.590677+00:00",
    "golos": 0,
    "quente": false
   },
@@ -2296,11 +2303,38 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jpgd4bd1km082hle133u": {
+   "em": "2026-12-26T16:20:21.833918+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jped4bc7km08m19zb4qt": {
+   "em": "2026-12-26T16:20:22.065743+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jpro4bigkm082kr6acov": {
+   "corners": 4,
+   "dangerous": 42,
+   "target": 3,
+   "shots": 8,
+   "em": "2026-12-26T16:20:22.412555+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jpg64bctkm08jydmpw2o": {
+   "em": "2026-12-26T16:20:22.648607+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 581
+  "n": 589
  },
  "obs": {
   "cmxpfo53cjr31s107s598h6nu:2P": {
