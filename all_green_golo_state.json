@@ -1881,6 +1881,18 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-26T18:40:44.512639+00:00"
+  },
+  "cmxzs9u7q2dvypb07z0s3c1ua:over15": {
+   "mercado": "over15",
+   "fid": "cmxzs9u7q2dvypb07z0s3c1ua",
+   "jogo": "Derby Academie vs Onze Créateurs",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.792,
+   "odd_min": 1.34,
+   "fator": 1.15,
+   "resultado": null,
+   "em": "2026-12-26T18:40:47.501973+00:00"
   }
  },
  "snapshots": {
@@ -2705,10 +2717,10 @@
   },
   "cmy490gzf7rrcoo07xb3pucgx": {
    "corners": 9,
-   "dangerous": 79,
+   "dangerous": 83,
    "target": 5,
-   "shots": 7,
-   "em": "2026-12-26T18:38:08.230161+00:00",
+   "shots": 8,
+   "em": "2026-12-26T18:40:46.457419+00:00",
    "golos": 2,
    "quente": false
   },
@@ -2722,36 +2734,36 @@
    "quente": false
   },
   "cmxwxelr7qhw7m407k3n3ajlt": {
-   "corners": 6,
-   "dangerous": 42,
+   "corners": 7,
+   "dangerous": 46,
    "target": 8,
    "shots": 11,
-   "em": "2026-12-26T18:35:36.957846+00:00",
+   "em": "2026-12-26T18:40:46.200243+00:00",
    "golos": 2,
    "quente": false
   },
   "cmtksvvuard0bo607tbir0q2w": {
    "corners": 9,
    "dangerous": 54,
-   "target": 9,
-   "shots": 17,
-   "em": "2026-12-26T18:38:10.034056+00:00",
-   "golos": 1,
+   "target": 10,
+   "shots": 18,
+   "em": "2026-12-26T18:40:45.960313+00:00",
+   "golos": 2,
    "quente": true
   },
   "cmu75jpv34bkikm08m1487j97": {
    "corners": 7,
-   "dangerous": 44,
+   "dangerous": 45,
    "target": 2,
-   "shots": 16,
-   "em": "2026-12-26T18:38:09.421526+00:00",
+   "shots": 17,
+   "em": "2026-12-26T18:40:46.715266+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 845
+  "n": 850
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2765,7 +2777,8 @@
   "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:18.895018+00:00",
   "cmu75jo584ax8km08rhf8lgc9": "2026-12-26T17:59:52.287523+00:00",
   "cmxpfo8msjrees1075f1kyi7e": "2026-12-26T18:12:37.773364+00:00",
-  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:38:10.264450+00:00"
+  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:38:10.264450+00:00",
+  "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:46.966748+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
