@@ -1360,6 +1360,22 @@
    "linha_canto": 12.0,
    "dif": 0,
    "ritmo_recente": 1.62
+  },
+  "cmueusaxkpmjpl60796dzde57:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Mekelakeya vs Hadiya Hosaena",
+   "minuto": 86,
+   "golos": 2,
+   "cantos": 7,
+   "prob": 0.35,
+   "odd_min": 2.0,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2026-12-26T14:14:57.260047+00:00",
+   "periodo": "2P",
+   "linha_canto": 8.0,
+   "dif": 0,
+   "ritmo_recente": 2.25
   }
  },
  "snapshots": {
@@ -1399,15 +1415,6 @@
    "golos": 4,
    "quente": false
   },
-  "cmuxfdjay5mrdp407qji1o8nm": {
-   "corners": 6,
-   "dangerous": 93,
-   "target": 13,
-   "shots": 18,
-   "em": "2026-12-25T14:12:52.632582+00:00",
-   "golos": 3,
-   "quente": true
-  },
   "cmu75jg7p48mikm08ielxdgb5": {
    "corners": 9,
    "dangerous": 118,
@@ -1440,15 +1447,6 @@
    "em": "2026-12-25T14:33:17.543037+00:00",
    "golos": 3,
    "quente": false
-  },
-  "cmunfkjm04renqq07zv1vgcqg": {
-   "corners": 6,
-   "dangerous": 68,
-   "target": 7,
-   "shots": 27,
-   "em": "2026-12-25T14:12:55.036673+00:00",
-   "golos": 2,
-   "quente": true
   },
   "cmu75jnrk4atjkm08y3uiprct": {
    "corners": 7,
@@ -1706,12 +1704,12 @@
    "quente": false
   },
   "cmu75jo4q4awqkm08fgundp1s": {
-   "corners": 7,
-   "dangerous": 57,
-   "target": 2,
-   "shots": 11,
-   "em": "2026-12-26T13:08:11.618697+00:00",
-   "golos": 0,
+   "corners": 11,
+   "dangerous": 138,
+   "target": 8,
+   "shots": 26,
+   "em": "2026-12-26T14:12:25.022331+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmu75jo4n4awokm08mwuojze4": {
@@ -1802,11 +1800,11 @@
    "corners": 0
   },
   "cmuxfdkxy5odbp4079a6ktqj4": {
-   "corners": 11,
-   "dangerous": 79,
+   "corners": 12,
+   "dangerous": 83,
    "target": 6,
-   "shots": 13,
-   "em": "2026-12-26T14:09:50.945426+00:00",
+   "shots": 14,
+   "em": "2026-12-26T14:12:25.258545+00:00",
    "golos": 2,
    "quente": true
   },
@@ -1919,18 +1917,30 @@
    "quente": false
   },
   "cmxfflouvud3vs107sismc7vy": {
-   "corners": 4,
-   "dangerous": 58,
+   "corners": 5,
+   "dangerous": 62,
    "target": 5,
-   "shots": 10,
-   "em": "2026-12-26T14:07:16.836947+00:00",
+   "shots": 11,
+   "em": "2026-12-26T14:12:26.012465+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jpgl4bd9km087f7pdvgn": {
+   "em": "2026-12-26T14:12:25.511683+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jo5t4axukm08j87yhsp8": {
+   "em": "2026-12-26T14:12:25.768417+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 256
+  "n": 262
  },
  "obs": {
   "cmu75jnr44at3km08wsqn7e5x:2P": {
