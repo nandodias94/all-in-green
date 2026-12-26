@@ -413,7 +413,7 @@
    "em": "2026-12-24T18:43:48.629252+00:00",
    "periodo": "2P",
    "linha_canto": 5.0,
-   "verificado": "2026-12-26T13:33:48.011129+00:00"
+   "verificado": "2026-12-26T13:49:17.321768+00:00"
   },
   "cmvvpiytxmar6p707p9kr7ail:cantos2P": {
    "mercado": "cantos",
@@ -428,7 +428,7 @@
    "em": "2026-12-24T18:43:50.734888+00:00",
    "periodo": "2P",
    "linha_canto": 9.0,
-   "verificado": "2026-12-26T13:33:48.242990+00:00"
+   "verificado": "2026-12-26T13:49:17.551671+00:00"
   },
   "cmvvpiyuhmarop707tnd16s4f:cantos2P": {
    "mercado": "cantos",
@@ -1214,7 +1214,7 @@
    "prob": 0.43,
    "odd_min": 1.68,
    "fator": 1.1,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T13:36:25.164588+00:00",
    "periodo": "1P",
    "linha_canto": 7.0,
@@ -1230,7 +1230,7 @@
    "prob": 0.318,
    "odd_min": 2.19,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "DEVOLVIDA",
    "em": "2026-12-26T13:41:34.003103+00:00",
    "periodo": "1P",
    "linha_canto": 5.0,
@@ -1284,18 +1284,25 @@
    "linha_canto": 9.0,
    "dif": 0,
    "ritmo_recente": 2.2
+  },
+  "cmu75jntp4aubkm08unig9xz8:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Port vs Uthai Thani",
+   "minuto": 86,
+   "golos": 1,
+   "cantos": 16,
+   "prob": 0.432,
+   "odd_min": 1.67,
+   "fator": 1.26,
+   "resultado": null,
+   "em": "2026-12-26T13:49:20.152441+00:00",
+   "periodo": "2P",
+   "linha_canto": 17.0,
+   "dif": 1,
+   "ritmo_recente": 2.0
   }
  },
  "snapshots": {
-  "cmvvpiyu9margp7079h9eonvc": {
-   "corners": 10,
-   "dangerous": 122,
-   "target": 8,
-   "shots": 14,
-   "em": "2026-12-25T13:47:25.537170+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmu75jnqy4asxkm08erjm3s4s": {
    "corners": 7,
    "dangerous": 85,
@@ -1323,15 +1330,6 @@
    "golos": 2,
    "quente": false
   },
-  "cmvvpiytzmar8p707s2mci1xs": {
-   "corners": 10,
-   "dangerous": 102,
-   "target": 8,
-   "shots": 22,
-   "em": "2026-12-25T13:47:23.367517+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmuxfdjbh5mrvp407ocnanxz0": {
    "corners": 9,
    "dangerous": 103,
@@ -1340,12 +1338,6 @@
    "em": "2026-12-25T14:35:50.210157+00:00",
    "golos": 4,
    "quente": false
-  },
-  "cmv7fnhppsg7pnv06xgv5e8ab": {
-   "em": "2026-12-25T13:47:25.750711+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmuxfdjay5mrdp407qji1o8nm": {
    "corners": 6,
@@ -1628,10 +1620,10 @@
   },
   "cmueusaxkpmjpl60796dzde57": {
    "corners": 4,
-   "dangerous": 99,
+   "dangerous": 101,
    "target": 9,
    "shots": 14,
-   "em": "2026-12-26T13:44:10.305469+00:00",
+   "em": "2026-12-26T13:46:46.060193+00:00",
    "golos": 1,
    "quente": true
   },
@@ -1669,13 +1661,13 @@
    "quente": false
   },
   "cmu75jpu54bjikm08lnqoikcg": {
-   "corners": 5,
-   "dangerous": 50,
-   "target": 2,
-   "shots": 10,
-   "em": "2026-12-26T13:10:46.698093+00:00",
-   "golos": 0,
-   "quente": false
+   "corners": 6,
+   "dangerous": 69,
+   "target": 6,
+   "shots": 17,
+   "em": "2026-12-26T13:46:46.281195+00:00",
+   "golos": 1,
+   "quente": true
   },
   "cmu75jo2u4awakm08lp5f01mg": {
    "corners": 8,
@@ -1696,11 +1688,11 @@
    "quente": false
   },
   "cmueusaxqpmjtl607dyux1mbj": {
-   "corners": 7,
-   "dangerous": 147,
+   "corners": 8,
+   "dangerous": 169,
    "target": 3,
-   "shots": 12,
-   "em": "2026-12-26T13:36:27.311728+00:00",
+   "shots": 13,
+   "em": "2026-12-26T13:46:45.337105+00:00",
    "golos": 0,
    "quente": false
   },
@@ -1715,10 +1707,10 @@
   },
   "cmu75jptz4bjckm089j4yksh4": {
    "corners": 7,
-   "dangerous": 63,
+   "dangerous": 67,
    "target": 7,
    "shots": 16,
-   "em": "2026-12-26T13:44:09.817710+00:00",
+   "em": "2026-12-26T13:46:45.820480+00:00",
    "golos": 1,
    "quente": true
   },
@@ -1732,11 +1724,11 @@
    "quente": true
   },
   "cmu75jo2s4aw8km08vyb9ia10": {
-   "corners": 6,
-   "dangerous": 72,
+   "corners": 8,
+   "dangerous": 76,
    "target": 4,
-   "shots": 13,
-   "em": "2026-12-26T13:39:01.011729+00:00",
+   "shots": 14,
+   "em": "2026-12-26T13:46:45.588660+00:00",
    "golos": 1,
    "quente": false
   },
@@ -1811,11 +1803,17 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jptv4bj8km0858imkgfu": {
+   "em": "2026-12-26T13:46:46.514561+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 173
+  "n": 184
  },
  "obs": {
   "cmwbfc714tidfs107wnwdmhwk:1P": {
