@@ -1116,6 +1116,22 @@
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.12
+  },
+  "cmu75jo4n4awokm08mwuojze4:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Club Brugge vs Sporting Charleroi",
+   "minuto": 39,
+   "golos": 0,
+   "cantos": 2,
+   "prob": 0.302,
+   "odd_min": 2.3,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-26T13:10:43.140527+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 0,
+   "ritmo_recente": 1.75
   }
  },
  "snapshots": {
@@ -1525,22 +1541,22 @@
    "quente": false
   },
   "cmu75jntu4auhkm0876ge61zb": {
-   "corners": 5,
-   "dangerous": 58,
+   "corners": 6,
+   "dangerous": 59,
    "target": 9,
    "shots": 20,
-   "em": "2026-12-26T13:05:35.341542+00:00",
+   "em": "2026-12-26T13:08:11.838439+00:00",
    "golos": 4,
-   "quente": true
+   "quente": false
   },
   "cmu75jntx4aujkm087o2d8pzv": {
    "corners": 5,
    "dangerous": 80,
-   "target": 8,
-   "shots": 21,
-   "em": "2026-12-26T13:05:35.595301+00:00",
-   "golos": 3,
-   "quente": false
+   "target": 10,
+   "shots": 23,
+   "em": "2026-12-26T13:08:12.056927+00:00",
+   "golos": 4,
+   "quente": true
   },
   "cmueusaxkpmjpl60796dzde57": {
    "corners": 3,
@@ -1550,19 +1566,37 @@
    "em": "2026-12-26T13:08:08.423678+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jo354awekm08loubuhfw": {
+   "corners": 2,
+   "dangerous": 41,
+   "target": 0,
+   "shots": 8,
+   "em": "2026-12-26T13:08:11.130439+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jo384awikm08p6jdkmhp": {
+   "em": "2026-12-26T13:08:11.355993+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jo4q4awqkm08fgundp1s": {
+   "corners": 7,
+   "dangerous": 57,
+   "target": 2,
+   "shots": 11,
+   "em": "2026-12-26T13:08:11.618697+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 55
+  "n": 61
  },
  "obs": {
-  "cmu75jnr44at3km08wsqn7e5x:1P": {
-   "em": "2026-12-25T13:09:03.667004+00:00",
-   "minuto": 28,
-   "dangerous": 30,
-   "bom": true
-  },
   "cmwbfc70ttid3s107f09v5kkx:1P": {
    "em": "2026-12-25T13:14:07.907690+00:00",
    "minuto": 29,
