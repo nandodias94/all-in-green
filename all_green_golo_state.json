@@ -1376,6 +1376,22 @@
    "linha_canto": 8.0,
    "dif": 0,
    "ritmo_recente": 2.25
+  },
+  "cmu75jo354awekm08loubuhfw:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Chiangrai United vs Rayong",
+   "minuto": 86,
+   "golos": 1,
+   "cantos": 9,
+   "prob": 0.335,
+   "odd_min": 2.08,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-26T14:14:59.969196+00:00",
+   "periodo": "2P",
+   "linha_canto": 10.0,
+   "dif": 1,
+   "ritmo_recente": 1.14
   }
  },
  "snapshots": {
@@ -1677,13 +1693,13 @@
    "quente": false
   },
   "cmueusaxkpmjpl60796dzde57": {
-   "corners": 6,
-   "dangerous": 130,
-   "target": 10,
-   "shots": 17,
-   "em": "2026-12-26T14:07:16.606944+00:00",
+   "corners": 7,
+   "dangerous": 148,
+   "target": 11,
+   "shots": 20,
+   "em": "2026-12-26T14:14:58.685566+00:00",
    "golos": 2,
-   "quente": true
+   "quente": false
   },
   "cmu75jo354awekm08loubuhfw": {
    "corners": 6,
@@ -1713,22 +1729,22 @@
    "quente": false
   },
   "cmu75jo4n4awokm08mwuojze4": {
-   "corners": 4,
-   "dangerous": 104,
+   "corners": 6,
+   "dangerous": 106,
    "target": 6,
-   "shots": 25,
-   "em": "2026-12-26T14:09:51.209930+00:00",
+   "shots": 26,
+   "em": "2026-12-26T14:14:58.931814+00:00",
    "golos": 3,
    "quente": false
   },
   "cmu75jpu54bjikm08lnqoikcg": {
    "corners": 7,
-   "dangerous": 72,
-   "target": 7,
-   "shots": 18,
-   "em": "2026-12-26T13:49:24.427164+00:00",
+   "dangerous": 96,
+   "target": 8,
+   "shots": 20,
+   "em": "2026-12-26T14:14:59.189579+00:00",
    "golos": 1,
-   "quente": true
+   "quente": false
   },
   "cmu75jo2u4awakm08lp5f01mg": {
    "corners": 8,
@@ -1940,7 +1956,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 262
+  "n": 265
  },
  "obs": {
   "cmu75jnr44at3km08wsqn7e5x:2P": {
