@@ -1612,18 +1612,25 @@
    "linha_canto": 3.0,
    "dif": 0,
    "ritmo_recente": 1.6
+  },
+  "cmu75joxv4b6ckm08u6brnm10:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "St. Johnstone vs Aberdeen",
+   "minuto": 39,
+   "golos": 3,
+   "cantos": 2,
+   "prob": 0.332,
+   "odd_min": 2.1,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2026-12-26T15:41:56.342484+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 1,
+   "ritmo_recente": 1.0
   }
  },
  "snapshots": {
-  "cmxu2ipusj0ejnv071pmotf63": {
-   "corners": 9,
-   "dangerous": 97,
-   "target": 10,
-   "shots": 16,
-   "em": "2026-12-25T15:39:34.233459+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmxu2ipubj0ednv07la9eycn1": {
    "corners": 5,
    "dangerous": 89,
@@ -2214,37 +2221,22 @@
    "em": "2026-12-26T15:39:22.540383+00:00",
    "golos": 3,
    "quente": false
+  },
+  "cmu75jp2d4b88km084s4qd246": {
+   "corners": 2,
+   "dangerous": 43,
+   "target": 5,
+   "shots": 11,
+   "em": "2026-12-26T15:39:24.764162+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 488
+  "n": 490
  },
  "obs": {
-  "cmxu2ipr0j0dsnv07h2mwybmi:2P": {
-   "em": "2026-12-25T15:39:30.815584+00:00",
-   "minuto": 77,
-   "dangerous": 109,
-   "bom": true
-  },
-  "cmxu2iptij0e2nv07849ayr2u:2P": {
-   "em": "2026-12-25T15:39:31.258812+00:00",
-   "minuto": 77,
-   "dangerous": 80,
-   "bom": true
-  },
-  "cmxu2ipu0j0e8nv076iqtcbv9:2P": {
-   "em": "2026-12-25T15:39:31.460639+00:00",
-   "minuto": 76,
-   "dangerous": 105,
-   "bom": true
-  },
-  "cmxu2iph0j0cmnv072izlubol:2P": {
-   "em": "2026-12-25T15:39:31.642955+00:00",
-   "minuto": 78,
-   "dangerous": 103,
-   "bom": true
-  },
   "cmxu2ipgxj0cknv072b5p39jc:2P": {
    "em": "2026-12-25T15:44:36.958219+00:00",
    "minuto": 78,
