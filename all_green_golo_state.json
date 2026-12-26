@@ -1100,6 +1100,22 @@
    "linha_canto": 4.0,
    "dif": 1,
    "ritmo_recente": 1.6
+  },
+  "cmu75jo354awekm08loubuhfw:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Chiangrai United vs Rayong",
+   "minuto": 37,
+   "golos": 0,
+   "cantos": 2,
+   "prob": 0.357,
+   "odd_min": 1.97,
+   "fator": 0.94,
+   "resultado": null,
+   "em": "2026-12-26T13:08:09.216359+00:00",
+   "periodo": "1P",
+   "linha_canto": 3.0,
+   "dif": 0,
+   "ritmo_recente": 1.12
   }
  },
  "snapshots": {
@@ -1525,11 +1541,20 @@
    "em": "2026-12-26T13:05:35.595301+00:00",
    "golos": 3,
    "quente": false
+  },
+  "cmueusaxkpmjpl60796dzde57": {
+   "corners": 3,
+   "dangerous": 60,
+   "target": 5,
+   "shots": 9,
+   "em": "2026-12-26T13:08:08.423678+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 54
+  "n": 55
  },
  "obs": {
   "cmu75jnr44at3km08wsqn7e5x:1P": {
