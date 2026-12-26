@@ -1825,6 +1825,17 @@
    "fator": 0.98,
    "resultado": null,
    "em": "2026-12-26T17:59:52.837475+00:00"
+  },
+  "cmvvpiytrmar2p7072drm8e8r:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmvvpiytrmar2p7072drm8e8r",
+   "jogo": "Beitar Jerusalem vs Ashdod",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-26T18:10:01.493968+00:00"
   }
  },
  "snapshots": {
@@ -2631,26 +2642,26 @@
   },
   "cmu75jnrv4attkm086vw1raxq": {
    "corners": 4,
-   "dangerous": 96,
+   "dangerous": 99,
    "target": 3,
-   "shots": 9,
-   "em": "2026-12-26T18:02:25.585930+00:00",
+   "shots": 10,
+   "em": "2026-12-26T18:07:29.619460+00:00",
    "golos": 2,
    "quente": false
   },
   "cmy490gz47rraoo07uyio0hk5": {
    "corners": 3,
-   "dangerous": 132,
+   "dangerous": 137,
    "target": 4,
    "shots": 15,
-   "em": "2026-12-26T18:02:24.947681+00:00",
+   "em": "2026-12-26T18:07:29.394847+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 774
+  "n": 782
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2668,6 +2679,7 @@
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
   "cmu75jpv44bkkkm08u27d31uq": "2026-12-26T17:42:01.408091+00:00",
   "cmu75jo584ax8km08rhf8lgc9": "2026-12-26T17:57:15.826400+00:00",
-  "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:17.883687+00:00"
+  "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:17.883687+00:00",
+  "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:10:01.493939+00:00"
  }
 }
