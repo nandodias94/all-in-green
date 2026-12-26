@@ -1710,6 +1710,22 @@
    "linha_canto": 12.0,
    "dif": 0,
    "ritmo_recente": 1.8
+  },
+  "cmu75jp0f4b7mkm08vtf043fu:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Oxford United vs Plymouth Argyle",
+   "minuto": 86,
+   "golos": 1,
+   "cantos": 15,
+   "prob": 0.43,
+   "odd_min": 1.68,
+   "fator": 1.25,
+   "resultado": null,
+   "em": "2026-12-26T16:45:59.474004+00:00",
+   "periodo": "2P",
+   "linha_canto": 16.0,
+   "dif": 1,
+   "ritmo_recente": 2.44
   }
  },
  "snapshots": {
@@ -2290,11 +2306,11 @@
    "corners": 0
   },
   "cmu75jp014b78km08snwmuw0p": {
-   "corners": 3,
-   "dangerous": 55,
+   "corners": 5,
+   "dangerous": 67,
    "target": 6,
-   "shots": 15,
-   "em": "2026-12-26T16:30:34.962159+00:00",
+   "shots": 19,
+   "em": "2026-12-26T16:43:26.448400+00:00",
    "golos": 1,
    "quente": false
   },
@@ -2431,7 +2447,7 @@
    "quente": false
   },
   "cmu75jomb4b31km087zriabap": {
-   "em": "2026-12-26T16:30:34.722501+00:00",
+   "em": "2026-12-26T16:43:26.207168+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -2444,11 +2460,47 @@
    "em": "2026-12-26T16:38:14.911682+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jox94b5qkm080qdh8z3q": {
+   "corners": 11,
+   "dangerous": 136,
+   "target": 8,
+   "shots": 26,
+   "em": "2026-12-26T16:43:25.284577+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jp294b84km08krxs8v68": {
+   "corners": 20,
+   "dangerous": 94,
+   "target": 6,
+   "shots": 28,
+   "em": "2026-12-26T16:45:58.211843+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmy2tkos03nsfld07mekeee8r": {
+   "corners": 4,
+   "dangerous": 82,
+   "target": 0,
+   "shots": 5,
+   "em": "2026-12-26T16:43:25.747981+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jprd4bi4km08obswucd8": {
+   "corners": 2,
+   "dangerous": 46,
+   "target": 5,
+   "shots": 14,
+   "em": "2026-12-26T16:43:25.975180+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 655
+  "n": 667
  },
  "obs": {
   "cmxpfo53cjr31s107s598h6nu:2P": {
@@ -3242,6 +3294,30 @@
    "minuto": 77,
    "dangerous": 57,
    "bom": false
+  },
+  "cmu75jpgd4bd1km082hle133u:2P": {
+   "em": "2026-12-26T16:45:57.256736+00:00",
+   "minuto": 79,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jp0b4b7ikm082mrxbtf2:2P": {
+   "em": "2026-12-26T16:45:57.504929+00:00",
+   "minuto": 80,
+   "dangerous": 73,
+   "bom": true
+  },
+  "cmu75jom84b2xkm08hezmqfig:2P": {
+   "em": "2026-12-26T16:45:57.718632+00:00",
+   "minuto": 80,
+   "dangerous": 0,
+   "bom": false
+  },
+  "cmu75jjwt49m8km08yihhn08l:2P": {
+   "em": "2026-12-26T16:45:57.935561+00:00",
+   "minuto": 79,
+   "dangerous": 120,
+   "bom": true
   }
  }
 }
