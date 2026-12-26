@@ -1551,6 +1551,22 @@
    "linha_canto": 5.0,
    "dif": 1,
    "ritmo_recente": 1.11
+  },
+  "cmy119w7r81rco307qkdirmyg:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "KAC Kénitra vs JS Soualem",
+   "minuto": 39,
+   "golos": 1,
+   "cantos": 5,
+   "prob": 0.317,
+   "odd_min": 2.19,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-26T15:11:23.653184+00:00",
+   "periodo": "1P",
+   "linha_canto": 6.0,
+   "dif": 1,
+   "ritmo_recente": 1.09
   }
  },
  "snapshots": {
@@ -2138,11 +2154,20 @@
    "em": "2026-12-26T15:11:20.579678+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmy119w8j81rgo307ekkkeihr": {
+   "corners": 4,
+   "dangerous": 42,
+   "target": 4,
+   "shots": 6,
+   "em": "2026-12-26T15:11:22.859142+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 422
+  "n": 423
  },
  "obs": {
   "cmu75jnre4atdkm08nwhq3vcn:1P": {
