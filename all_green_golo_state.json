@@ -1084,6 +1084,22 @@
    "linha_canto": 5.0,
    "dif": 0,
    "ritmo_recente": 1.0
+  },
+  "cmueusaxkpmjpl60796dzde57:cantos1P": {
+   "mercado": "cantos",
+   "jogo": "Mekelakeya vs Hadiya Hosaena",
+   "minuto": 38,
+   "golos": 1,
+   "cantos": 3,
+   "prob": 0.36,
+   "odd_min": 1.95,
+   "fator": 1.03,
+   "resultado": null,
+   "em": "2026-12-26T13:08:06.874467+00:00",
+   "periodo": "1P",
+   "linha_canto": 4.0,
+   "dif": 1,
+   "ritmo_recente": 1.6
   }
  },
  "snapshots": {
@@ -1495,39 +1511,27 @@
   "cmu75jntu4auhkm0876ge61zb": {
    "corners": 5,
    "dangerous": 58,
-   "target": 8,
-   "shots": 18,
-   "em": "2026-12-26T13:03:02.639682+00:00",
-   "golos": 3,
-   "quente": false
+   "target": 9,
+   "shots": 20,
+   "em": "2026-12-26T13:05:35.341542+00:00",
+   "golos": 4,
+   "quente": true
   },
   "cmu75jntx4aujkm087o2d8pzv": {
    "corners": 5,
-   "dangerous": 79,
+   "dangerous": 80,
    "target": 8,
-   "shots": 20,
-   "em": "2026-12-26T13:03:02.880599+00:00",
+   "shots": 21,
+   "em": "2026-12-26T13:05:35.595301+00:00",
    "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 47
+  "n": 54
  },
  "obs": {
-  "cmu75jnr24at1km0879ilh5v8:1P": {
-   "em": "2026-12-25T13:04:01.017145+00:00",
-   "minuto": 28,
-   "dangerous": 30,
-   "bom": true
-  },
-  "cmu75jnr04aszkm08am0bj5yy:1P": {
-   "em": "2026-12-25T13:06:32.260974+00:00",
-   "minuto": 31,
-   "dangerous": 34,
-   "bom": true
-  },
   "cmu75jnr44at3km08wsqn7e5x:1P": {
    "em": "2026-12-25T13:09:03.667004+00:00",
    "minuto": 28,
@@ -1964,6 +1968,18 @@
    "em": "2026-12-26T13:03:02.382521+00:00",
    "minuto": 31,
    "dangerous": 34,
+   "bom": true
+  },
+  "cmu75jntx4aujkm087o2d8pzv:2P": {
+   "em": "2026-12-26T13:05:35.056825+00:00",
+   "minuto": 76,
+   "dangerous": 80,
+   "bom": true
+  },
+  "cmu75jptz4bjckm089j4yksh4:1P": {
+   "em": "2026-12-26T13:08:06.077604+00:00",
+   "minuto": 28,
+   "dangerous": 32,
    "bom": true
   }
  }
