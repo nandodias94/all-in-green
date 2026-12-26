@@ -1545,7 +1545,7 @@
    "prob": 0.337,
    "odd_min": 2.07,
    "fator": 0.97,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-26T15:11:21.554400+00:00",
    "periodo": "1P",
    "linha_canto": 5.0,
@@ -1583,6 +1583,18 @@
    "linha_canto": 12.0,
    "dif": 0,
    "ritmo_recente": 1.12
+  },
+  "cmu75jnrq4atpkm08ks7gd9yu": {
+   "mercado": "golos",
+   "jogo": "Naft Maysan vs Al Gharraf",
+   "minuto": 64,
+   "golos": 2,
+   "cantos": 4,
+   "prob": 0.678,
+   "odd_min": 1.56,
+   "fator": 1.14,
+   "resultado": null,
+   "em": "2026-12-26T15:24:07.883493+00:00"
   }
  },
  "snapshots": {
@@ -2189,7 +2201,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 443
+  "n": 446
  },
  "obs": {
   "cmu75jnre4atdkm08nwhq3vcn:1P": {
