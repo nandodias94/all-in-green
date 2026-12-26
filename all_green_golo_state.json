@@ -1870,6 +1870,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-26T18:40:42.424403+00:00"
+  },
+  "cmxzs9u7q2dvypb07z0s3c1ua:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxzs9u7q2dvypb07z0s3c1ua",
+   "jogo": "Derby Academie vs Onze Créateurs",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-26T18:40:44.512639+00:00"
   }
  },
  "snapshots": {
@@ -2740,7 +2751,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 844
+  "n": 845
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2763,6 +2774,7 @@
   "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:17.883687+00:00",
   "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:10:01.493939+00:00",
   "cmxpfo8msjrees1075f1kyi7e": "2026-12-26T18:10:03.976275+00:00",
-  "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:40:42.424376+00:00"
+  "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:40:42.424376+00:00",
+  "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:44.512612+00:00"
  }
 }
