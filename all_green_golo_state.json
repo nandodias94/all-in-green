@@ -1813,6 +1813,18 @@
    "fator": 1.17,
    "resultado": null,
    "em": "2026-12-26T17:57:19.391515+00:00"
+  },
+  "cmu75jo584ax8km08rhf8lgc9:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jo584ax8km08rhf8lgc9",
+   "jogo": "Maccabi Neve Sha'anan vs Hapoel Nof HaGalil",
+   "minuto": 11,
+   "golos": 0,
+   "prob": 0.712,
+   "odd_min": 1.49,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-26T17:59:52.837475+00:00"
   }
  },
  "snapshots": {
@@ -2619,26 +2631,26 @@
   },
   "cmu75jnrv4attkm086vw1raxq": {
    "corners": 4,
-   "dangerous": 91,
+   "dangerous": 92,
    "target": 3,
    "shots": 8,
-   "em": "2026-12-26T17:57:18.670216+00:00",
+   "em": "2026-12-26T17:59:52.031404+00:00",
    "golos": 2,
    "quente": false
   },
   "cmy490gz47rraoo07uyio0hk5": {
    "corners": 3,
-   "dangerous": 121,
-   "target": 2,
-   "shots": 13,
-   "em": "2026-12-26T17:57:18.449511+00:00",
+   "dangerous": 127,
+   "target": 3,
+   "shots": 14,
+   "em": "2026-12-26T17:59:51.793541+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 767
+  "n": 771
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2649,7 +2661,8 @@
   "cmy490gzf7rrcoo07xb3pucgx": "2026-12-26T17:36:58.326893+00:00",
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:54:44.089637+00:00",
   "cmu75jpv44bkkkm08u27d31uq": "2026-12-26T17:42:02.025495+00:00",
-  "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:18.895018+00:00"
+  "cmu75jpv64bkmkm089dav03qw": "2026-12-26T17:57:18.895018+00:00",
+  "cmu75jo584ax8km08rhf8lgc9": "2026-12-26T17:59:52.287523+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
