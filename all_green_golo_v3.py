@@ -2,7 +2,7 @@
 ALL GREEN GOLO V3 - ao vivo:
   GOLOS:  Over golos atuais + 0.5  (55'-80')
   OVER15: Over 1.5 golos no jogo, com 0-0, 1-0 ou 0-1 e probabilidade >= 70%
-  CANTOS8: aviso de jogos entre os 8' e os 10' ainda sem cantos
+  CANTOS8: sem cantos entre os 8' e os 10' -> Mais de 2 cantos asiáticos 1.ª parte
 
 Estratégia
   1. Janela 55'-80', diferença no marcador <= 2.
@@ -61,9 +61,11 @@ O15_MIN_INI = 10          # antes disto há poucas estatísticas
 O15_STATS_POR_CICLO = 3
 O15_REVER_SEG = 300       # não repetir o mesmo jogo antes de 5 min
 
-# Aviso: sem cantos entre os 8' e os 10'
+# Sem cantos entre os 8' e os 10': Mais de 2 cantos asiáticos (1.ª parte)
+# 3+ cantos = GREEN, 2 = devolvido, 0 ou 1 = RED
 C8_MIN_INI, C8_MIN_FIM = 8, 10
 C8_STATS_POR_CICLO = 8    # cada jogo verificado gasta 1 pedido
+C8_CANTOS_1P = 4.6        # média na 1.ª parte (estimativa, não calibrada)
 
 # Modelo
 GOLOS_MEDIA = 2.7
@@ -281,6 +283,8 @@ def pressao_recente(atual, anterior):
 
 # ---------------------------------------------------------------- Sinais
 def linha(s):
+    if s.get("mercado") == "cantos8":
+        return "Mais de 2 cantos asiáticos 1.ª parte"
     if s.get("mercado") == "over15":
         return "Over 1.5 golos"
     return f"Over {s['golos'] + 0.5} golos"
@@ -450,14 +454,53 @@ def total_cantos(resposta):
     return None
 
 
-def alerta_sem_cantos(j, minuto, golos):
+def prob_cantos8(minuto):
+    """(prob. de 3+ cantos, prob. de 0 ou 1) até ao intervalo."""
+    lam = C8_CANTOS_1P * (47 - minuto) / 47  # 47' com compensação
+    p0 = math.exp(-lam)
+    p1, p2 = p0 * lam, p0 * lam ** 2 / 2
+    return 1 - p0 - p1 - p2, p0 + p1
+
+
+def alerta_sem_cantos(j, minuto, golos, ganha, odd):
     h, a = golos
     return (
-        f"🟡 SEM CANTOS\n"
+        f"🟡 CANTOS 1.ª PARTE\n"
         f"⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
         f"🏆 {(j.get('league') or {}).get('name', '')}\n"
-        f"⏱️ {minuto}' ({agora():%H:%M:%S})\n\n"
-        f"🚩 0 cantos até agora")
+        f"⏱️ {minuto}' ({agora():%H:%M:%S}) | 🚩 0 cantos\n\n"
+        f"✅ MAIS DE 2 CANTOS ASIÁTICOS (1.ª parte)\n"
+        f"Probabilidade estimada de 3+: {ganha:.0%} (2 = devolvido)\n"
+        f"💰 ODD MÍNIMA: {odd:.2f}\n"
+        f"⛔ Abaixo disso, ou se já houve canto: não entrar.")
+
+
+def verificar_cantos8(estado, ao_vivo):
+    """Liquida ao intervalo, com o total de cantos desse momento."""
+    for s in estado["sinais"].values():
+        if s["resultado"] or s.get("mercado") != "cantos8":
+            continue
+        fid = s["fid"]
+        j = ao_vivo.get(fid)
+        idade = agora() - datetime.fromisoformat(s["em"])
+        if j is None:
+            if idade < timedelta(minutes=30):
+                continue
+            j = api_get(estado, f"/fixtures/{fid}").get("data")
+            if not isinstance(j, dict):
+                continue
+        st = estado_jogo(j)
+        if st in ("ht", "halftime"):
+            n = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
+            if n is not None:
+                fechar(estado, s, "GREEN" if n >= 3
+                       else "DEVOLVIDO" if n == 2 else "RED")
+        elif (st in FINAIS | FINAIS_PROLONGAMENTO | {"2h", "secondhalf"}
+              or (minuto_jogo(j) or 0) > 50
+              or idade > timedelta(hours=2)):
+            # intervalo não apanhado: o total já não é o da 1.ª parte
+            s["resultado"] = "VERIFICAR"
+            enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
 
 
 def ciclo_sem_cantos(estado, ao_vivo):
@@ -475,9 +518,20 @@ def ciclo_sem_cantos(estado, ao_vivo):
         cantos = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
         if cantos is None:
             continue  # sem dados não é o mesmo que zero
-        # já há cantos, ou o aviso foi enviado: não voltar a pedir
-        if cantos > 0 or enviar_telegram(alerta_sem_cantos(j, minuto, golos)):
+        if cantos > 0:  # já há cantos: não voltar a pedir
             vistos[fid] = agora().isoformat()
+            continue
+        ganha, perde = prob_cantos8(minuto)
+        odd = 1 + (perde + MARGEM) / ganha  # a devolução não conta
+        if enviar_telegram(alerta_sem_cantos(j, minuto, golos, ganha, odd)):
+            vistos[fid] = agora().isoformat()
+            estado["sinais"][f"{fid}:cantos8"] = {
+                "mercado": "cantos8", "fid": fid,
+                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
+                "minuto": minuto, "golos": sum(golos),
+                "prob": round(ganha, 3), "odd_min": round(odd, 2),
+                "resultado": None, "em": agora().isoformat()}
+            guardar_estado(estado)
 
 
 def ciclo(estado):
@@ -487,6 +541,7 @@ def ciclo(estado):
         jogos = jogos.get("fixtures") or jogos.get("matches") or []
     ao_vivo = {str(j["id"]): j for j in jogos if j.get("id")}
     verificar_pendentes(estado, ao_vivo)
+    verificar_cantos8(estado, ao_vivo)
     ciclo_sem_cantos(estado, ao_vivo)  # primeiro: a janela é curta
 
     candidatos = []
@@ -573,6 +628,7 @@ def main():
     if "--relatorio" in sys.argv:
         print(relatorio(estado, "golos"))
         print(relatorio(estado, "over15"))
+        print(relatorio(estado, "cantos8"))
         return
     if not API_KEY:
         raise SystemExit("GOAL_API_KEY não configurada.")
