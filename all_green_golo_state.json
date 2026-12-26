@@ -1498,6 +1498,22 @@
    "linha_canto": 4.0,
    "dif": 0,
    "ritmo_recente": 1.86
+  },
+  "cmu75jndl4aowkm081br91mnk:cantos2P": {
+   "mercado": "cantos",
+   "jogo": "Khankendi vs Şimal",
+   "minuto": 85,
+   "golos": 0,
+   "cantos": 6,
+   "prob": 0.364,
+   "odd_min": 1.93,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-26T14:45:53.207272+00:00",
+   "periodo": "2P",
+   "linha_canto": 7.0,
+   "dif": 0,
+   "ritmo_recente": 1.0
   }
  },
  "snapshots": {
@@ -2018,13 +2034,13 @@
    "corners": 0
   },
   "cmu75jo4u4awukm083pujod9j": {
-   "corners": 8,
-   "dangerous": 70,
-   "target": 11,
-   "shots": 22,
-   "em": "2026-12-26T14:27:51.199004+00:00",
+   "corners": 10,
+   "dangerous": 87,
+   "target": 15,
+   "shots": 30,
+   "em": "2026-12-26T14:45:52.442799+00:00",
    "golos": 3,
-   "quente": true
+   "quente": false
   },
   "cmu75jnd34aockm083r508au5": {
    "em": "2026-12-26T14:43:18.906258+00:00",
@@ -2034,10 +2050,10 @@
   },
   "cmvvpiyw6marwp707oyufcyab": {
    "corners": 3,
-   "dangerous": 136,
-   "target": 4,
-   "shots": 14,
-   "em": "2026-12-26T14:35:35.688257+00:00",
+   "dangerous": 154,
+   "target": 5,
+   "shots": 18,
+   "em": "2026-12-26T14:45:52.175556+00:00",
    "golos": 2,
    "quente": false
   },
@@ -2089,7 +2105,7 @@
  },
  "uso": {
   "dia": "2026-12-26",
-  "n": 364
+  "n": 366
  },
  "obs": {
   "cmu75jnrk4atjkm08y3uiprct:2P": {
