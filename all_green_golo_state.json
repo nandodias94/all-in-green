@@ -2488,6 +2488,18 @@
    "fator": 1.04,
    "resultado": null,
    "em": "2026-12-27T14:11:54.682733+00:00"
+  },
+  "cmuxfdvjr5xsap407xt0zva7u": {
+   "mercado": "golos",
+   "jogo": "Gulf United vs Dubai City",
+   "minuto": 62,
+   "golos": 1,
+   "cantos": 4,
+   "prob": 0.717,
+   "odd_min": 1.48,
+   "fator": 1.19,
+   "resultado": null,
+   "em": "2026-12-27T14:14:27.572144+00:00"
   }
  },
  "snapshots": {
@@ -2507,24 +2519,6 @@
    "shots": 19,
    "em": "2026-12-26T14:15:01.390669+00:00",
    "golos": 1,
-   "quente": false
-  },
-  "cmu75jo384awikm08p6jdkmhp": {
-   "corners": 4,
-   "dangerous": 94,
-   "target": 3,
-   "shots": 14,
-   "em": "2026-12-26T14:12:22.747010+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jo4q4awqkm08fgundp1s": {
-   "corners": 11,
-   "dangerous": 138,
-   "target": 8,
-   "shots": 26,
-   "em": "2026-12-26T14:12:25.022331+00:00",
-   "golos": 2,
    "quente": false
   },
   "cmu75jo4n4awokm08mwuojze4": {
@@ -2598,27 +2592,6 @@
    "em": "2026-12-26T14:30:23.068598+00:00",
    "golos": 3,
    "quente": false
-  },
-  "cmxfflouvud3vs107sismc7vy": {
-   "corners": 5,
-   "dangerous": 62,
-   "target": 5,
-   "shots": 11,
-   "em": "2026-12-26T14:12:26.012465+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jpgl4bd9km087f7pdvgn": {
-   "em": "2026-12-26T14:12:25.511683+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jo5t4axukm08j87yhsp8": {
-   "em": "2026-12-26T14:12:25.768417+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75joma4b2zkm087epq1dcf": {
    "em": "2026-12-26T14:40:46.306237+00:00",
@@ -3460,7 +3433,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 592
+  "n": 595
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3514,7 +3487,8 @@
   "cmu75jnp14asbkm08bznqr100": "2026-12-27T13:33:32.111827+00:00",
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
-  "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00"
+  "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:56.354873+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
