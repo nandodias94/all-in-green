@@ -2748,7 +2748,7 @@
    "golos": 0,
    "prob": 0.701,
    "odd_min": 1.26,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:11:39.940677+00:00"
   },
   "cmxpfo9nmjriks107a685f91s:cantos8": {
@@ -2806,7 +2806,7 @@
    "prob": 0.773,
    "odd_min": 1.37,
    "fator": 0.9,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:19:28.831852+00:00"
   },
   "cmu74g2aynzg1qu0720qb2gcg:over15": {
@@ -2901,6 +2901,18 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-27T16:47:46.862553+00:00"
+  },
+  "cmwr55i8v60d1od08zht0tcmu:over15": {
+   "mercado": "over15",
+   "fid": "cmwr55i8v60d1od08zht0tcmu",
+   "jogo": "Muharraq vs Al Hidd",
+   "minuto": 40,
+   "golos": 1,
+   "prob": 0.824,
+   "odd_min": 1.29,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-27T16:50:21.943806+00:00"
   }
  },
  "snapshots": {
@@ -3539,26 +3551,32 @@
   },
   "cmu75jqp84bsskm08gj1njwmm": {
    "corners": 3,
-   "dangerous": 49,
-   "target": 3,
-   "shots": 10,
-   "em": "2026-12-27T16:47:45.416154+00:00",
-   "golos": 1,
+   "dangerous": 51,
+   "target": 4,
+   "shots": 12,
+   "em": "2026-12-27T16:50:21.085778+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmu75jysj4eiskm087c9tuyc9": {
    "corners": 6,
-   "dangerous": 100,
+   "dangerous": 106,
    "target": 10,
    "shots": 12,
-   "em": "2026-12-27T16:47:45.651612+00:00",
+   "em": "2026-12-27T16:50:20.441971+00:00",
    "golos": 3,
    "quente": true
+  },
+  "cmu75jysp4eiykm08fl9xr3w5": {
+   "em": "2026-12-27T16:50:20.864866+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 899
+  "n": 906
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3636,10 +3654,10 @@
   "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:37:22.811054+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00",
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00",
-  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:45:14.422932+00:00",
+  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:50:21.308860+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:34:48.996966+00:00",
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:57.096477+00:00",
-  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:42:38.902358+00:00",
+  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:47:48.663193+00:00",
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:47:46.344598+00:00",
   "cmy490icu7rw7oo072mk8p8er": "2026-12-27T16:42:39.349419+00:00"
  },
