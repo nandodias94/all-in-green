@@ -2866,18 +2866,20 @@
    "fator": 0.97,
    "resultado": null,
    "em": "2026-12-27T16:39:57.667137+00:00"
+  },
+  "cmy490iax7rw5oo07tkmfp6gv:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmy490iax7rw5oo07tkmfp6gv",
+   "jogo": "AJEL vs Pikine",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-27T16:42:36.294048+00:00"
   }
  },
  "snapshots": {
-  "cmu75jp2d4b88km084s4qd246": {
-   "corners": 5,
-   "dangerous": 82,
-   "target": 6,
-   "shots": 30,
-   "em": "2026-12-26T16:40:51.000191+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu75jnrs4atrkm08pfo2um70": {
    "corners": 6,
    "dangerous": 113,
@@ -2931,30 +2933,6 @@
    "em": "2026-12-26T17:26:48.560139+00:00",
    "golos": 2,
    "quente": false
-  },
-  "cmu75joxf4b5wkm08k60mdprp": {
-   "corners": 8,
-   "dangerous": 70,
-   "target": 9,
-   "shots": 16,
-   "em": "2026-12-26T16:40:50.235682+00:00",
-   "golos": 3,
-   "quente": false
-  },
-  "cmu75jp0b4b7ikm082mrxbtf2": {
-   "corners": 6,
-   "dangerous": 70,
-   "target": 5,
-   "shots": 19,
-   "em": "2026-12-26T16:40:50.490931+00:00",
-   "golos": 3,
-   "quente": false
-  },
-  "cmu75jom84b2xkm08hezmqfig": {
-   "em": "2026-12-26T16:40:50.730626+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jomb4b31km087zriabap": {
    "em": "2026-12-26T16:43:26.207168+00:00",
@@ -3616,7 +3594,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 878
+  "n": 880
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3761,6 +3739,7 @@
   "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00",
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:53.335746+00:00",
-  "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:39:54.124710+00:00"
+  "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:39:54.124710+00:00",
+  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:42:36.294020+00:00"
  }
 }
