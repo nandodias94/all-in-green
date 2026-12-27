@@ -2584,6 +2584,18 @@
    "fator": 1.22,
    "resultado": null,
    "em": "2026-12-27T14:27:26.457656+00:00"
+  },
+  "cmu75jnd14aoakm087esh9nyh": {
+   "mercado": "golos",
+   "jogo": "Kansanshi Dynamos vs Zanaco",
+   "minuto": 71,
+   "golos": 1,
+   "cantos": 10,
+   "prob": 0.601,
+   "odd_min": 1.76,
+   "fator": 1.21,
+   "resultado": null,
+   "em": "2026-12-27T14:32:32.383802+00:00"
   }
  },
  "snapshots": {
@@ -2605,15 +2617,6 @@
    "golos": 0,
    "quente": false
   },
-  "cmueusaxipmjnl60753d5p1qb": {
-   "corners": 5,
-   "dangerous": 93,
-   "target": 11,
-   "shots": 18,
-   "em": "2026-12-26T14:30:25.677534+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmu74fmhinu9kqu079n7ntcdc": {
    "corners": 11,
    "dangerous": 117,
@@ -2621,15 +2624,6 @@
    "shots": 17,
    "em": "2026-12-26T15:11:27.419601+00:00",
    "golos": 2,
-   "quente": false
-  },
-  "cmu75jo4s4awskm08rr2uzx3c": {
-   "corners": 11,
-   "dangerous": 88,
-   "target": 12,
-   "shots": 26,
-   "em": "2026-12-26T14:30:23.068598+00:00",
-   "golos": 3,
    "quente": false
   },
   "cmu75joma4b2zkm087epq1dcf": {
@@ -3458,19 +3452,19 @@
    "quente": true
   },
   "cmu75jq8z4bo7km08a4bwy0n3": {
-   "em": "2026-12-27T14:17:09.421874+00:00",
+   "em": "2026-12-27T14:30:00.535329+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jq8x4bo5km08ocfgan4x": {
-   "em": "2026-12-27T14:17:09.775533+00:00",
+   "em": "2026-12-27T14:30:00.313135+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jq8p4bo3km08rc48b1su": {
-   "em": "2026-12-27T14:14:29.482024+00:00",
+   "em": "2026-12-27T14:27:28.591024+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3486,21 +3480,21 @@
   },
   "cmu75jdcw47jhkm08sp7hy84i": {
    "corners": 7,
-   "dangerous": 112,
+   "dangerous": 119,
    "target": 10,
-   "shots": 18,
-   "em": "2026-12-27T14:24:53.760980+00:00",
+   "shots": 19,
+   "em": "2026-12-27T14:27:28.002381+00:00",
    "golos": 1,
    "quente": true
   },
   "cmu75jg7c48makm08b80d7cm1": {
    "corners": 7,
-   "dangerous": 90,
+   "dangerous": 93,
    "target": 7,
    "shots": 15,
-   "em": "2026-12-27T14:24:53.967803+00:00",
+   "em": "2026-12-27T14:29:59.917652+00:00",
    "golos": 2,
-   "quente": true
+   "quente": false
   },
   "cmu75jyse4eimkm08j034wdk6": {
    "corners": 4,
@@ -3537,11 +3531,20 @@
    "em": "2026-12-27T14:24:54.334301+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jnd14aoakm087esh9nyh": {
+   "corners": 9,
+   "dangerous": 123,
+   "target": 8,
+   "shots": 30,
+   "em": "2026-12-27T14:30:00.093638+00:00",
+   "golos": 1,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 632
+  "n": 646
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3596,13 +3599,13 @@
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
-  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:22:19.343366+00:00",
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:27:28.999738+00:00",
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00",
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00",
-  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:22:19.151412+00:00",
-  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:24:54.520914+00:00",
-  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:24:54.724072+00:00"
+  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:27:28.793279+00:00",
+  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:30:00.723566+00:00",
+  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:30:00.949258+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
