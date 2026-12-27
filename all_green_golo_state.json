@@ -2691,6 +2691,18 @@
    "fator": 0.8,
    "resultado": null,
    "em": "2026-12-27T15:40:58.247412+00:00"
+  },
+  "cmu75jjwg49m2km087izngqgp:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jjwg49m2km087izngqgp",
+   "jogo": "Basake Holy Stars vs Aduana Stars",
+   "minuto": 37,
+   "golos": 1,
+   "prob": 0.828,
+   "odd_min": 1.28,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-27T15:41:00.653485+00:00"
   }
  },
  "snapshots": {
@@ -3540,7 +3552,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 721
+  "n": 722
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3607,7 +3619,8 @@
   "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:58:07.886242+00:00",
   "cmy17pffx9iljo3078xckpn5j": "2026-12-27T15:00:40.811745+00:00",
   "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00",
-  "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00"
+  "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
+  "cmu75jjwg49m2km087izngqgp": "2026-12-27T15:41:00.121157+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
