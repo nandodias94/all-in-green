@@ -2335,7 +2335,7 @@
    "prob": 0.945,
    "odd_min": 1.12,
    "fator": 1.18,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T13:15:41.687790+00:00"
   },
   "cmuxfdvjk5xs8p407z6mwh9u7:over15": {
@@ -2594,7 +2594,7 @@
    "prob": 0.601,
    "odd_min": 1.76,
    "fator": 1.21,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:32:32.383802+00:00"
   },
   "cmv6d1rtolzigo207lnsb8ljh:cantos8": {
@@ -2607,6 +2607,17 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-27T14:35:05.846658+00:00"
+  },
+  "cmv6crfddk6qoo207ubrwpna4:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmv6crfddk6qoo207ubrwpna4",
+   "jogo": "Aigle Royal vs Unisport Bafang",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T14:40:15.232212+00:00"
   }
  },
  "snapshots": {
@@ -2714,18 +2725,6 @@
    "em": "2026-12-26T15:24:09.328347+00:00",
    "golos": 2,
    "quente": true
-  },
-  "cmu75jo5w4axwkm089vfusswc": {
-   "em": "2026-12-26T14:38:14.696862+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jo5r4axskm08f7i8pd74": {
-   "em": "2026-12-26T14:38:14.941929+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jo8g4aywkm08bqso8qnq": {
    "corners": 6,
@@ -3549,7 +3548,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 667
+  "n": 670
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3662,6 +3661,8 @@
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:11:44.671295+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:45.314827+00:00",
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:11:47.375168+00:00",
-  "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:35:05.846645+00:00"
+  "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:35:05.846645+00:00",
+  "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:40:14.647064+00:00",
+  "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:40:15.232199+00:00"
  }
 }
