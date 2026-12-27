@@ -2655,6 +2655,18 @@
    "fator": 1.13,
    "resultado": null,
    "em": "2026-12-27T14:42:54.792700+00:00"
+  },
+  "cmv8q0wqttu5onv079jd02opx:over15": {
+   "mercado": "over15",
+   "fid": "cmv8q0wqttu5onv079jd02opx",
+   "jogo": "Union Abong-Mbang vs Cotonsport",
+   "minuto": 27,
+   "golos": 1,
+   "prob": 0.876,
+   "odd_min": 1.21,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-27T15:00:39.274805+00:00"
   }
  },
  "snapshots": {
@@ -2666,21 +2678,6 @@
    "em": "2026-12-26T15:11:27.419601+00:00",
    "golos": 2,
    "quente": false
-  },
-  "cmu75jg7848m6km086fitqpmd": {
-   "corners": 9,
-   "dangerous": 70,
-   "target": 4,
-   "shots": 19,
-   "em": "2026-12-26T14:53:34.725066+00:00",
-   "golos": 0,
-   "quente": false
-  },
-  "cmu75jpfv4bchkm080h6cijoj": {
-   "em": "2026-12-26T14:56:05.692869+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jnrq4atpkm08ks7gd9yu": {
    "corners": 4,
@@ -3513,7 +3510,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 706
+  "n": 713
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3577,9 +3574,9 @@
   "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:45:27.734981+00:00",
   "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:42:54.414921+00:00",
   "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:42:52.443491+00:00",
-  "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:53:04.599154+00:00",
-  "cmy17pffx9iljo3078xckpn5j": "2026-12-27T14:50:32.311998+00:00",
-  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T14:50:32.118032+00:00"
+  "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:58:07.886242+00:00",
+  "cmy17pffx9iljo3078xckpn5j": "2026-12-27T14:55:36.892999+00:00",
+  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
