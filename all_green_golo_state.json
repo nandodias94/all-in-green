@@ -2772,6 +2772,18 @@
    "fator": 0.94,
    "resultado": null,
    "em": "2026-12-27T16:14:18.071873+00:00"
+  },
+  "cmxzs9v2v2dzapb07nh9423c9:over15": {
+   "mercado": "over15",
+   "fid": "cmxzs9v2v2dzapb07nh9423c9",
+   "jogo": "Réal Bamako vs Diarra",
+   "minuto": 15,
+   "golos": 0,
+   "prob": 0.731,
+   "odd_min": 1.45,
+   "fator": 1.07,
+   "resultado": null,
+   "em": "2026-12-27T16:16:52.057122+00:00"
   }
  },
  "snapshots": {
@@ -2802,12 +2814,6 @@
    "golos": 2,
    "quente": false
   },
-  "cmu75joll4b2bkm08y03vp21l": {
-   "em": "2026-12-26T16:15:15.339522+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75jprf4bi6km08u5j6igm0": {
    "corners": 7,
    "dangerous": 41,
@@ -2816,18 +2822,6 @@
    "em": "2026-12-26T16:17:46.908337+00:00",
    "golos": 4,
    "quente": true
-  },
-  "cmu75jpef4bc9km086ibgbx74": {
-   "em": "2026-12-26T16:15:15.870278+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jolk4b29km08jyejl4kg": {
-   "em": "2026-12-26T16:15:16.113524+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jp014b78km08snwmuw0p": {
    "corners": 5,
@@ -3553,18 +3547,36 @@
    "quente": false
   },
   "cmv8q0wqttu5onv079jd02opx": {
-   "corners": 5,
-   "dangerous": 71,
+   "corners": 6,
+   "dangerous": 73,
    "target": 8,
-   "shots": 12,
-   "em": "2026-12-27T16:14:17.284361+00:00",
+   "shots": 13,
+   "em": "2026-12-27T16:16:51.059542+00:00",
    "golos": 3,
+   "quente": false
+  },
+  "cmueusaxspmjvl607n4uu9g0h": {
+   "corners": 7,
+   "dangerous": 102,
+   "target": 1,
+   "shots": 4,
+   "em": "2026-12-27T16:16:50.600148+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jjwb49lykm08kofr9tik": {
+   "corners": 9,
+   "dangerous": 97,
+   "target": 4,
+   "shots": 10,
+   "em": "2026-12-27T16:16:50.829097+00:00",
+   "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 804
+  "n": 812
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3633,14 +3645,15 @@
   "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00",
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
   "cmu75jjwg49m2km087izngqgp": "2026-12-27T15:41:00.121157+00:00",
-  "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:09:08.679582+00:00",
-  "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:09:08.900507+00:00",
+  "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
+  "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:14:19.852293+00:00",
   "cmv8q0q5kts78nv076q1h8dbf": "2026-12-27T15:48:42.580623+00:00",
   "cmu75jjw449lskm08h4qap72h": "2026-12-27T15:46:08.040198+00:00",
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:11:42.869519+00:00",
-  "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:42.403934+00:00",
+  "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:16:51.300628+00:00",
   "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:11:42.636922+00:00",
-  "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00"
+  "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00",
+  "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
