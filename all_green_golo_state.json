@@ -2462,7 +2462,7 @@
    "prob": 0.409,
    "odd_min": 2.59,
    "fator": 1.13,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:11:49.521106+00:00"
   },
   "cmu75jqaw4bovkm08zggiqla4:over15": {
@@ -2536,27 +2536,21 @@
    "fator": 0.86,
    "resultado": null,
    "em": "2026-12-27T14:14:34.703672+00:00"
+  },
+  "cmuxfdvjg5xs6p407jiscelmu": {
+   "mercado": "golos",
+   "jogo": "Dibba Al Fujairah vs Al Orooba",
+   "minuto": 67,
+   "golos": 0,
+   "cantos": 8,
+   "prob": 0.644,
+   "odd_min": 1.64,
+   "fator": 1.16,
+   "resultado": null,
+   "em": "2026-12-27T14:17:07.544927+00:00"
   }
  },
  "snapshots": {
-  "cmueusaxkpmjpl60796dzde57": {
-   "corners": 7,
-   "dangerous": 148,
-   "target": 11,
-   "shots": 20,
-   "em": "2026-12-26T14:14:58.685566+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jo354awekm08loubuhfw": {
-   "corners": 9,
-   "dangerous": 106,
-   "target": 6,
-   "shots": 19,
-   "em": "2026-12-26T14:15:01.390669+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmu75jo4n4awokm08mwuojze4": {
    "corners": 6,
    "dangerous": 113,
@@ -2643,12 +2637,6 @@
    "em": "2026-12-26T14:45:54.932874+00:00",
    "golos": 0,
    "quente": false
-  },
-  "cmu75jomh4b37km08vcc49hyn": {
-   "em": "2026-12-26T14:15:02.671056+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jome4b33km089jw87yz3": {
    "em": "2026-12-26T14:40:46.760721+00:00",
@@ -3481,7 +3469,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 601
+  "n": 603
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
