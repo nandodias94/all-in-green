@@ -2749,6 +2749,17 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-27T16:11:39.940677+00:00"
+  },
+  "cmxpfo9nmjriks107a685f91s:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxpfo9nmjriks107a685f91s",
+   "jogo": "Amal Tiznit vs Raja Casablanca",
+   "minuto": 9,
+   "golos": 2,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T16:14:15.573806+00:00"
   }
  },
  "snapshots": {
@@ -2777,33 +2788,6 @@
    "shots": 6,
    "em": "2026-12-26T17:10:42.096967+00:00",
    "golos": 2,
-   "quente": false
-  },
-  "cmu75jjw649lukm08djg8uhpv": {
-   "em": "2026-12-26T16:12:43.699556+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jpds4bblkm084plnsnwr": {
-   "em": "2026-12-26T16:12:43.982308+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jpgo4bddkm08ja2vzu47": {
-   "em": "2026-12-26T16:12:44.368799+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jp244b7ykm08rugsbfw1": {
-   "corners": 5,
-   "dangerous": 44,
-   "target": 3,
-   "shots": 19,
-   "em": "2026-12-26T16:12:44.615325+00:00",
-   "golos": 0,
    "quente": false
   },
   "cmu75joll4b2bkm08y03vp21l": {
@@ -3568,7 +3552,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 800
+  "n": 802
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3703,6 +3687,7 @@
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T15:43:34.931612+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:09:05.419115+00:00",
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:09:07.485407+00:00",
-  "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00"
+  "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00",
+  "cmxpfo9nmjriks107a685f91s": "2026-12-27T16:14:15.573774+00:00"
  }
 }
