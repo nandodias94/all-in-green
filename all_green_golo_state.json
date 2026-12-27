@@ -2371,7 +2371,7 @@
    "prob": 0.768,
    "odd_min": 1.38,
    "fator": 0.76,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T13:38:40.231071+00:00"
   },
   "cmu75jg7t48mkkm08q9mi5yzs:over15": {
@@ -2395,7 +2395,7 @@
    "prob": 0.856,
    "odd_min": 1.24,
    "fator": 1.16,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T13:43:46.538267+00:00"
   },
   "cmu75jq954bobkm08dlbyxan2:cantos8": {
@@ -2560,36 +2560,21 @@
    "fator": 1.12,
    "resultado": null,
    "em": "2026-12-27T14:17:10.341974+00:00"
+  },
+  "cmu75jyse4eimkm08j034wdk6": {
+   "mercado": "golos",
+   "jogo": "Al Gharafa vs Al Ahli",
+   "minuto": 61,
+   "golos": 2,
+   "cantos": 4,
+   "prob": 0.728,
+   "odd_min": 1.46,
+   "fator": 1.19,
+   "resultado": null,
+   "em": "2026-12-27T14:22:17.142456+00:00"
   }
  },
  "snapshots": {
-  "cmu75jo4n4awokm08mwuojze4": {
-   "corners": 6,
-   "dangerous": 113,
-   "target": 8,
-   "shots": 29,
-   "em": "2026-12-26T14:17:35.485525+00:00",
-   "golos": 4,
-   "quente": false
-  },
-  "cmu75jpu54bjikm08lnqoikcg": {
-   "corners": 7,
-   "dangerous": 100,
-   "target": 8,
-   "shots": 20,
-   "em": "2026-12-26T14:17:38.167108+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmuxfdkxy5odbp4079a6ktqj4": {
-   "corners": 13,
-   "dangerous": 95,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-26T14:20:11.719218+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu75jysi4eiqkm087ljwicke": {
    "corners": 15,
    "dangerous": 160,
@@ -3477,11 +3462,47 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jg7m48mgkm081zp4keq3": {
+   "corners": 3,
+   "dangerous": 53,
+   "target": 3,
+   "shots": 5,
+   "em": "2026-12-27T14:19:43.982343+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jdcw47jhkm08sp7hy84i": {
+   "corners": 7,
+   "dangerous": 109,
+   "target": 10,
+   "shots": 18,
+   "em": "2026-12-27T14:22:16.320740+00:00",
+   "golos": 1,
+   "quente": true
+  },
+  "cmu75jg7c48makm08b80d7cm1": {
+   "corners": 7,
+   "dangerous": 87,
+   "target": 7,
+   "shots": 15,
+   "em": "2026-12-27T14:22:16.534422+00:00",
+   "golos": 2,
+   "quente": true
+  },
+  "cmu75jyse4eimkm08j034wdk6": {
+   "corners": 2,
+   "dangerous": 45,
+   "target": 10,
+   "shots": 15,
+   "em": "2026-12-27T14:19:44.880607+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 607
+  "n": 620
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3536,10 +3557,13 @@
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
-  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:56.354873+00:00",
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:17:12.336242+00:00",
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00",
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
-  "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00"
+  "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00",
+  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:17:12.147040+00:00",
+  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:19:45.084733+00:00",
+  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:19:45.339946+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
