@@ -2130,6 +2130,17 @@
    "fator": 0.93,
    "resultado": null,
    "em": "2026-12-27T12:01:34.999756+00:00"
+  },
+  "cmu75jq874bnrkm08la17pyta:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jq874bnrkm08la17pyta",
+   "jogo": "BG Pathum United vs Lamphun Warriors",
+   "minuto": 9,
+   "golos": 1,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T12:09:10.484566+00:00"
   }
  },
  "snapshots": {
@@ -3057,7 +3068,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 278
+  "n": 282
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3086,7 +3097,7 @@
   "cmu75jq814bnlkm083z9xaphr": "2026-12-27T11:13:30.201975+00:00",
   "cmu75jq7x4bnhkm08xbdday08": "2026-12-27T11:36:18.007177+00:00",
   "cmu75jq7y4bnjkm08upg1c1nm": "2026-12-27T11:38:51.312945+00:00",
-  "cmu75jq824bnnkm08yup8mkph": "2026-12-27T12:01:36.609962+00:00",
+  "cmu75jq824bnnkm08yup8mkph": "2026-12-27T12:06:39.406905+00:00",
   "cmu75jq844bnpkm08l0nwvpdz": "2026-12-27T12:01:34.620526+00:00",
   "cmu75jqas4borkm080mor3di6": "2026-12-27T11:43:53.390356+00:00"
  },
@@ -3111,6 +3122,7 @@
   "cmu75jq814bnlkm083z9xaphr": "2026-12-27T11:10:53.036548+00:00",
   "cmu75jq824bnnkm08yup8mkph": "2026-12-27T11:38:50.890333+00:00",
   "cmu75jq844bnpkm08l0nwvpdz": "2026-12-27T11:38:51.101185+00:00",
-  "cmu75jqas4borkm080mor3di6": "2026-12-27T11:41:22.010121+00:00"
+  "cmu75jqas4borkm080mor3di6": "2026-12-27T11:41:22.010121+00:00",
+  "cmu75jq874bnrkm08la17pyta": "2026-12-27T12:09:10.484552+00:00"
  }
 }
