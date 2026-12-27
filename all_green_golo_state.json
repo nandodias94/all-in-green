@@ -2452,6 +2452,18 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-27T14:11:47.375179+00:00"
+  },
+  "cmu75jq8m4bo1km08djtri7aw": {
+   "mercado": "golos",
+   "jogo": "Anderlecht vs Sint-Truiden",
+   "minuto": 80,
+   "golos": 3,
+   "cantos": 7,
+   "prob": 0.409,
+   "odd_min": 2.59,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-27T14:11:49.521106+00:00"
   }
  },
  "snapshots": {
@@ -3418,7 +3430,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 586
+  "n": 587
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
