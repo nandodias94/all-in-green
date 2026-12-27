@@ -2524,6 +2524,18 @@
    "fator": 0.95,
    "resultado": null,
    "em": "2026-12-27T14:14:32.570535+00:00"
+  },
+  "cmu75jg7m48mgkm081zp4keq3:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jg7m48mgkm081zp4keq3",
+   "jogo": "Monastir vs Olympique Béja",
+   "minuto": 49,
+   "golos": 1,
+   "prob": 0.721,
+   "odd_min": 1.47,
+   "fator": 0.86,
+   "resultado": null,
+   "em": "2026-12-27T14:14:34.703672+00:00"
   }
  },
  "snapshots": {
@@ -3469,7 +3481,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 600
+  "n": 601
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3512,7 +3524,7 @@
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T13:02:48.947953+00:00",
   "cmuxfdvjr5xsap407xt0zva7u": "2026-12-27T13:00:15.478014+00:00",
   "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:30:58.295780+00:00",
-  "cmu75jg7m48mgkm081zp4keq3": "2026-12-27T13:36:06.736072+00:00",
+  "cmu75jg7m48mgkm081zp4keq3": "2026-12-27T14:14:34.334346+00:00",
   "cmu75jq8x4bo5km08ocfgan4x": "2026-12-27T13:36:06.550705+00:00",
   "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:30:58.102083+00:00",
   "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:13:04.226669+00:00",
