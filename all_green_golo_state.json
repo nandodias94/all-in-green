@@ -2548,6 +2548,18 @@
    "fator": 1.16,
    "resultado": null,
    "em": "2026-12-27T14:17:07.544927+00:00"
+  },
+  "cmu75jq994bodkm080vyj1cfj:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jq994bodkm080vyj1cfj",
+   "jogo": "Arezzo vs Vicenza",
+   "minuto": 14,
+   "golos": 0,
+   "prob": 0.76,
+   "odd_min": 1.39,
+   "fator": 1.12,
+   "resultado": null,
+   "em": "2026-12-27T14:17:10.341974+00:00"
   }
  },
  "snapshots": {
@@ -3423,19 +3435,19 @@
   },
   "cmuxfdvjk5xs8p407z6mwh9u7": {
    "corners": 4,
-   "dangerous": 52,
+   "dangerous": 55,
    "target": 5,
-   "shots": 13,
-   "em": "2026-12-27T14:11:51.469865+00:00",
+   "shots": 14,
+   "em": "2026-12-27T14:17:09.604879+00:00",
    "golos": 1,
    "quente": false
   },
   "cmuxfdvjg5xs6p407jiscelmu": {
    "corners": 8,
-   "dangerous": 82,
-   "target": 7,
-   "shots": 20,
-   "em": "2026-12-27T14:14:29.969521+00:00",
+   "dangerous": 85,
+   "target": 9,
+   "shots": 23,
+   "em": "2026-12-27T14:17:08.977879+00:00",
    "golos": 0,
    "quente": true
   },
@@ -3449,13 +3461,13 @@
    "quente": true
   },
   "cmu75jq8z4bo7km08a4bwy0n3": {
-   "em": "2026-12-27T14:11:51.287531+00:00",
+   "em": "2026-12-27T14:17:09.421874+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jq8x4bo5km08ocfgan4x": {
-   "em": "2026-12-27T14:14:29.295453+00:00",
+   "em": "2026-12-27T14:17:09.775533+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3469,7 +3481,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 603
+  "n": 607
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3526,7 +3538,8 @@
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
   "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:56.354873+00:00",
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00",
-  "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00"
+  "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
+  "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
