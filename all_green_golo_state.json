@@ -2046,6 +2046,18 @@
    "fator": 1.06,
    "resultado": null,
    "em": "2026-12-27T11:10:55.578007+00:00"
+  },
+  "cmu75jqog4bs0km08gpeu4oat:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqog4bs0km08gpeu4oat",
+   "jogo": "Chaves vs Torreense",
+   "minuto": 12,
+   "golos": 0,
+   "prob": 0.707,
+   "odd_min": 1.5,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-27T11:13:28.330784+00:00"
   }
  },
  "snapshots": {
@@ -2973,7 +2985,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 217
+  "n": 219
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2996,7 +3008,8 @@
   "cmu75jq8g4bnxkm088yylck87": "2026-12-27T09:25:03.960311+00:00",
   "cmu75jq7p4bn9km082037hb3y": "2026-12-27T11:10:54.793596+00:00",
   "cmu75jq7v4bnfkm0876c54vry": "2026-12-27T11:10:54.993675+00:00",
-  "cmu75jq7r4bnbkm08xezuzh7j": "2026-12-27T11:10:55.178183+00:00"
+  "cmu75jq7r4bnbkm08xezuzh7j": "2026-12-27T11:10:55.178183+00:00",
+  "cmu75jqog4bs0km08gpeu4oat": "2026-12-27T11:13:27.917057+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
