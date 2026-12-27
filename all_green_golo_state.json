@@ -2642,6 +2642,18 @@
    "fator": 1.04,
    "resultado": null,
    "em": "2026-12-27T14:42:52.852141+00:00"
+  },
+  "cmv6d1rtolzigo207lnsb8ljh:over15": {
+   "mercado": "over15",
+   "fid": "cmv6d1rtolzigo207lnsb8ljh",
+   "jogo": "Dynamo de Douala vs Canon",
+   "minuto": 17,
+   "golos": 0,
+   "prob": 0.747,
+   "odd_min": 1.42,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-27T14:42:54.792700+00:00"
   }
  },
  "snapshots": {
@@ -3560,7 +3572,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 685
+  "n": 687
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3622,8 +3634,9 @@
   "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:37:41.187779+00:00",
   "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:40:17.622123+00:00",
   "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:40:17.422071+00:00",
-  "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:37:40.796510+00:00",
-  "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:42:52.443491+00:00"
+  "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:42:54.414921+00:00",
+  "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:42:52.443491+00:00",
+  "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:42:54.237361+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
