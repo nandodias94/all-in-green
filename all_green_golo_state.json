@@ -2152,6 +2152,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-27T12:09:12.789225+00:00"
+  },
+  "cmueusaxnpmjrl60746ylglny:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmueusaxnpmjrl60746ylglny",
+   "jogo": "Negele Arsi Ketema vs Fasil Kenema",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T12:09:14.880339+00:00"
   }
  },
  "snapshots": {
@@ -3079,7 +3090,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 284
+  "n": 285
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3136,6 +3147,7 @@
   "cmu75jqas4borkm080mor3di6": "2026-12-27T11:41:22.010121+00:00",
   "cmu75jq874bnrkm08la17pyta": "2026-12-27T12:09:10.484552+00:00",
   "cmu75jq8a4bntkm084vpit2ld": "2026-12-27T12:09:12.189928+00:00",
-  "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:09:12.789213+00:00"
+  "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:09:12.789213+00:00",
+  "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:09:14.880326+00:00"
  }
 }
