@@ -2877,6 +2877,18 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-27T16:42:36.294048+00:00"
+  },
+  "cmy490icu7rw7oo072mk8p8er:over15": {
+   "mercado": "over15",
+   "fid": "cmy490icu7rw7oo072mk8p8er",
+   "jogo": "Stade de Mbour vs Casa Sport",
+   "minuto": 11,
+   "golos": 0,
+   "prob": 0.708,
+   "odd_min": 1.5,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-27T16:42:39.903534+00:00"
   }
  },
  "snapshots": {
@@ -3544,21 +3556,21 @@
    "quente": false
   },
   "cmu75jjwg49m2km087izngqgp": {
-   "corners": 10,
-   "dangerous": 73,
-   "target": 5,
-   "shots": 20,
-   "em": "2026-12-27T16:37:22.350375+00:00",
+   "corners": 11,
+   "dangerous": 79,
+   "target": 6,
+   "shots": 24,
+   "em": "2026-12-27T16:42:38.440033+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jqb14bp1km08mrhbb6bv": {
    "corners": 9,
-   "dangerous": 86,
-   "target": 5,
-   "shots": 19,
-   "em": "2026-12-27T16:37:21.648593+00:00",
-   "golos": 0,
+   "dangerous": 88,
+   "target": 7,
+   "shots": 24,
+   "em": "2026-12-27T16:42:37.989150+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmu75jjw449lskm08h4qap72h": {
@@ -3571,17 +3583,17 @@
    "quente": false
   },
   "cmv8q0q5kts78nv076q1h8dbf": {
-   "em": "2026-12-27T16:37:21.880972+00:00",
+   "em": "2026-12-27T16:42:38.211163+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jqpi4bt2km08g08h0igv": {
    "corners": 3,
-   "dangerous": 71,
+   "dangerous": 74,
    "target": 1,
    "shots": 12,
-   "em": "2026-12-27T16:39:55.844993+00:00",
+   "em": "2026-12-27T16:42:38.669479+00:00",
    "golos": 1,
    "quente": false
   },
@@ -3594,7 +3606,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 880
+  "n": 887
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3674,7 +3686,10 @@
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00",
   "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:37:22.581244+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:34:48.996966+00:00",
-  "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:57.096477+00:00"
+  "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:57.096477+00:00",
+  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:42:38.902358+00:00",
+  "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:42:39.124588+00:00",
+  "cmy490icu7rw7oo072mk8p8er": "2026-12-27T16:42:39.349419+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
