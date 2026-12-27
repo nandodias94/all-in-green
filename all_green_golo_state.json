@@ -2691,8 +2691,9 @@
    "prob": 0.779,
    "odd_min": 1.36,
    "fator": 0.8,
-   "resultado": null,
-   "em": "2026-12-27T15:40:58.247412+00:00"
+   "resultado": "RED",
+   "em": "2026-12-27T15:40:58.247412+00:00",
+   "verificado": "2026-12-27T17:10:40.682799+00:00"
   },
   "cmu75jjwg49m2km087izngqgp:over15": {
    "mercado": "over15",
@@ -2703,8 +2704,9 @@
    "prob": 0.828,
    "odd_min": 1.28,
    "fator": 0.96,
-   "resultado": null,
-   "em": "2026-12-27T15:41:00.653485+00:00"
+   "resultado": "RED",
+   "em": "2026-12-27T15:41:00.653485+00:00",
+   "verificado": "2026-12-27T17:05:35.806117+00:00"
   },
   "cmu75jqp84bsskm08gj1njwmm:cantos8": {
    "mercado": "cantos8",
@@ -2795,7 +2797,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:19:25.333188+00:00"
   },
   "cmu75jqp84bsskm08gj1njwmm:over15": {
@@ -2830,7 +2832,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:27:08.635291+00:00"
   },
   "cmu75jqak4bojkm08i535kiqa:over15": {
@@ -2924,20 +2926,22 @@
    "prob": 0.602,
    "odd_min": 1.76,
    "fator": 1.21,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T17:03:03.879101+00:00"
+  },
+  "cmy490id07rwboo078d4fi0tt:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmy490id07rwboo078d4fi0tt",
+   "jogo": "Jaraaf vs Génération Foot",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-27T17:13:12.888094+00:00"
   }
  },
  "snapshots": {
-  "cmu75jnrs4atrkm08pfo2um70": {
-   "corners": 6,
-   "dangerous": 113,
-   "target": 2,
-   "shots": 6,
-   "em": "2026-12-26T17:10:42.096967+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmxfflqw2udbks107d8ve2yld": {
    "corners": 8,
    "dangerous": 89,
@@ -2954,39 +2958,6 @@
    "shots": 18,
    "em": "2026-12-26T17:36:57.094398+00:00",
    "golos": 0,
-   "quente": false
-  },
-  "cmu75jprd4bi4km08obswucd8": {
-   "corners": 3,
-   "dangerous": 64,
-   "target": 5,
-   "shots": 18,
-   "em": "2026-12-26T17:08:11.102362+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jprh4bi8km087lc5c8go": {
-   "corners": 9,
-   "dangerous": 57,
-   "target": 6,
-   "shots": 17,
-   "em": "2026-12-26T17:08:11.708662+00:00",
-   "golos": 3,
-   "quente": false
-  },
-  "cmu75jpe84bc1km08k3udr8ft": {
-   "em": "2026-12-26T17:10:42.270055+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmvvpiyufmarmp707hqmxb5rz": {
-   "corners": 13,
-   "dangerous": 0,
-   "target": 3,
-   "shots": 3,
-   "em": "2026-12-26T17:10:42.691962+00:00",
-   "golos": 2,
    "quente": false
   },
   "cmxpfo8phjreis107q82ulfyy": {
@@ -3573,10 +3544,10 @@
   },
   "cmu75jysj4eiskm087c9tuyc9": {
    "corners": 7,
-   "dangerous": 116,
-   "target": 10,
-   "shots": 12,
-   "em": "2026-12-27T17:00:32.799800+00:00",
+   "dangerous": 119,
+   "target": 13,
+   "shots": 15,
+   "em": "2026-12-27T17:03:05.340324+00:00",
    "golos": 4,
    "quente": true
   },
@@ -3589,12 +3560,9 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 927
+  "n": 938
  },
  "over15_lido": {
-  "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
-  "cmy490gz47rraoo07uyio0hk5": "2026-12-26T17:05:40.290231+00:00",
-  "cmy119z7181yuo307cszd1tkg": "2026-12-26T17:10:43.342769+00:00",
   "cmtksvvuard0bo607tbir0q2w": "2026-12-26T17:42:04.579086+00:00",
   "cmxwxelr7qhw7m407k3n3ajlt": "2026-12-26T17:21:40.819759+00:00",
   "cmy490gzf7rrcoo07xb3pucgx": "2026-12-26T17:36:58.326893+00:00",
@@ -3670,7 +3638,7 @@
   "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:50:21.308860+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:34:48.996966+00:00",
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:57.096477+00:00",
-  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:57:59.197476+00:00",
+  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T17:08:10.413026+00:00",
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:47:46.344598+00:00",
   "cmy490icu7rw7oo072mk8p8er": "2026-12-27T16:42:39.349419+00:00"
  },
@@ -3738,6 +3706,7 @@
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00",
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:53.335746+00:00",
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:39:54.124710+00:00",
-  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:42:36.294020+00:00"
+  "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:42:36.294020+00:00",
+  "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:13:12.888066+00:00"
  }
 }
