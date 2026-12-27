@@ -2385,6 +2385,18 @@
    "fator": 0.82,
    "resultado": null,
    "em": "2026-12-27T13:43:44.506024+00:00"
+  },
+  "cmu75jyse4eimkm08j034wdk6:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jyse4eimkm08j034wdk6",
+   "jogo": "Al Gharafa vs Al Ahli",
+   "minuto": 43,
+   "golos": 1,
+   "prob": 0.856,
+   "odd_min": 1.24,
+   "fator": 1.16,
+   "resultado": null,
+   "em": "2026-12-27T13:43:46.538267+00:00"
   }
  },
  "snapshots": {
@@ -3426,7 +3438,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 533
+  "n": 534
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3478,7 +3490,7 @@
   "cmu75jnd14aoakm087esh9nyh": "2026-12-27T13:15:41.317479+00:00",
   "cmu75jg7f48mckm080ugv5r9b": "2026-12-27T13:38:39.810510+00:00",
   "cmu75jnp14asbkm08bznqr100": "2026-12-27T13:33:32.111827+00:00",
-  "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:36:06.931670+00:00"
+  "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
