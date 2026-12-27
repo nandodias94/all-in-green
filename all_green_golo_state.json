@@ -2397,6 +2397,17 @@
    "fator": 1.16,
    "resultado": null,
    "em": "2026-12-27T13:43:46.538267+00:00"
+  },
+  "cmu75jq954bobkm08dlbyxan2:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jq954bobkm08dlbyxan2",
+   "jogo": "Coventry City vs Chelsea",
+   "minuto": 9,
+   "golos": 1,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T14:09:06.362281+00:00"
   }
  },
  "snapshots": {
@@ -2492,18 +2503,6 @@
   },
   "cmu75jptv4bj8km0858imkgfu": {
    "em": "2026-12-26T14:09:50.475764+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jo3c4awmkm084jdocs4c": {
-   "em": "2026-12-26T14:07:17.066459+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jolr4b2hkm08ywmybe5c": {
-   "em": "2026-12-26T14:07:17.288586+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3381,7 +3380,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 571
+  "n": 573
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3475,6 +3474,7 @@
   "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:10:30.547860+00:00",
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:10:30.760109+00:00",
   "cmu75jg7f48mckm080ugv5r9b": "2026-12-27T13:13:02.654903+00:00",
-  "cmu75jnp14asbkm08bznqr100": "2026-12-27T13:15:38.710798+00:00"
+  "cmu75jnp14asbkm08bznqr100": "2026-12-27T13:15:38.710798+00:00",
+  "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:09:06.362267+00:00"
  }
 }
