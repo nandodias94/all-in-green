@@ -2068,7 +2068,7 @@
    "prob": 0.713,
    "odd_min": 1.49,
    "fator": 1.0,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T11:13:30.583314+00:00"
   },
   "cmu75jq7p4bn9km082037hb3y:over15": {
@@ -2207,7 +2207,7 @@
    "prob": 0.633,
    "odd_min": 1.68,
    "fator": 1.26,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T12:29:40.657084+00:00"
   },
   "cmu74k1n5p8pmqu07jzemskvj:over15": {
@@ -2221,6 +2221,17 @@
    "fator": 0.94,
    "resultado": null,
    "em": "2026-12-27T12:32:15.074491+00:00"
+  },
+  "cmueus85opjn0l607grbmc822:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmueus85opjn0l607grbmc822",
+   "jogo": "Ethiopia Nigd Bank vs Dicha SC",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-27T12:39:54.096478+00:00"
   }
  },
  "snapshots": {
@@ -3147,10 +3158,10 @@
   },
   "cmu75jq7x4bnhkm08xbdday08": {
    "corners": 8,
-   "dangerous": 125,
+   "dangerous": 131,
    "target": 3,
-   "shots": 12,
-   "em": "2026-12-27T12:32:13.872779+00:00",
+   "shots": 13,
+   "em": "2026-12-27T12:37:21.058775+00:00",
    "golos": 2,
    "quente": false
   },
@@ -3165,10 +3176,10 @@
   },
   "cmu75jq7v4bnfkm0876c54vry": {
    "corners": 11,
-   "dangerous": 128,
+   "dangerous": 131,
    "target": 8,
-   "shots": 18,
-   "em": "2026-12-27T12:34:47.561384+00:00",
+   "shots": 19,
+   "em": "2026-12-27T12:37:20.875353+00:00",
    "golos": 2,
    "quente": true
   },
@@ -3201,26 +3212,26 @@
   },
   "cmu75jq7p4bn9km082037hb3y": {
    "corners": 6,
-   "dangerous": 66,
+   "dangerous": 71,
    "target": 3,
    "shots": 18,
-   "em": "2026-12-27T12:32:14.060781+00:00",
+   "em": "2026-12-27T12:37:21.267549+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jqog4bs0km08gpeu4oat": {
    "corners": 6,
-   "dangerous": 98,
+   "dangerous": 103,
    "target": 3,
    "shots": 14,
-   "em": "2026-12-27T12:32:14.365335+00:00",
+   "em": "2026-12-27T12:37:21.487496+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 357
+  "n": 366
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3253,8 +3264,8 @@
   "cmu75jq844bnpkm08l0nwvpdz": "2026-12-27T12:01:34.620526+00:00",
   "cmu75jqas4borkm080mor3di6": "2026-12-27T11:43:53.390356+00:00",
   "cmu75jq874bnrkm08la17pyta": "2026-12-27T12:11:50.082455+00:00",
-  "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:32:16.541464+00:00",
-  "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:32:16.756164+00:00",
+  "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:37:21.868366+00:00",
+  "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:37:21.680022+00:00",
   "cmu75jq8a4bntkm084vpit2ld": "2026-12-27T12:34:48.402371+00:00",
   "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:34:48.597486+00:00",
   "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:32:14.573056+00:00"
@@ -3286,6 +3297,7 @@
   "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:09:12.789213+00:00",
   "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:09:14.880326+00:00",
   "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:09:16.914798+00:00",
-  "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:24:34.275874+00:00"
+  "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:24:34.275874+00:00",
+  "cmueus85opjn0l607grbmc822": "2026-12-27T12:39:54.096464+00:00"
  }
 }
