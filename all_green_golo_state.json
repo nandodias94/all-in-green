@@ -2430,6 +2430,17 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-27T14:11:42.780257+00:00"
+  },
+  "cmu75jqaw4bovkm08zggiqla4:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jqaw4bovkm08zggiqla4",
+   "jogo": "Südtirol vs Carrarese",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-27T14:11:45.314839+00:00"
   }
  },
  "snapshots": {
@@ -3396,7 +3407,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 582
+  "n": 585
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3494,6 +3505,9 @@
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:09:06.362267+00:00",
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:09:08.625890+00:00",
   "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:11:42.128654+00:00",
-  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:42.780244+00:00"
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:42.780244+00:00",
+  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:11:44.490212+00:00",
+  "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:11:44.671295+00:00",
+  "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:45.314827+00:00"
  }
 }
