@@ -2488,7 +2488,7 @@
    "prob": 0.929,
    "odd_min": 1.14,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:11:54.682733+00:00"
   },
   "cmuxfdvjr5xsap407xt0zva7u": {
@@ -2607,7 +2607,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-27T14:35:05.846658+00:00"
   },
   "cmv6crfddk6qoo207ubrwpna4:cantos8": {
@@ -2653,7 +2653,7 @@
    "prob": 0.747,
    "odd_min": 1.42,
    "fator": 1.13,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:42:54.792700+00:00"
   },
   "cmv8q0wqttu5onv079jd02opx:over15": {
@@ -2665,7 +2665,7 @@
    "prob": 0.876,
    "odd_min": 1.21,
    "fator": 0.99,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T15:00:39.274805+00:00"
   },
   "cmy17pffx9iljo3078xckpn5j:over15": {
@@ -2679,27 +2679,21 @@
    "fator": 0.81,
    "resultado": null,
    "em": "2026-12-27T15:00:41.210710+00:00"
+  },
+  "cmu75jqpi4bt2km08g08h0igv:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqpi4bt2km08g08h0igv",
+   "jogo": "ENPPI vs National Bank of Egypt",
+   "minuto": 35,
+   "golos": 1,
+   "prob": 0.779,
+   "odd_min": 1.36,
+   "fator": 0.8,
+   "resultado": null,
+   "em": "2026-12-27T15:40:58.247412+00:00"
   }
  },
  "snapshots": {
-  "cmu74fmhinu9kqu079n7ntcdc": {
-   "corners": 11,
-   "dangerous": 117,
-   "target": 6,
-   "shots": 17,
-   "em": "2026-12-26T15:11:27.419601+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jnrq4atpkm08ks7gd9yu": {
-   "corners": 4,
-   "dangerous": 100,
-   "target": 10,
-   "shots": 16,
-   "em": "2026-12-26T15:24:09.328347+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmu75jo8g4aywkm08bqso8qnq": {
    "corners": 6,
    "dangerous": 92,
@@ -2726,18 +2720,6 @@
    "em": "2026-12-26T16:10:11.912745+00:00",
    "golos": 2,
    "quente": false
-  },
-  "cmu75jomf4b35km08kuf4o4cg": {
-   "em": "2026-12-26T15:36:49.772858+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jo7w4aygkm08wiyayppo": {
-   "em": "2026-12-26T15:36:50.008789+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75joxv4b6ckm08u6brnm10": {
    "corners": 2,
@@ -3518,11 +3500,47 @@
    "em": "2026-12-27T14:32:33.594133+00:00",
    "golos": 1,
    "quente": true
+  },
+  "cmu75jqoc4brwkm083i9kql85": {
+   "corners": 12,
+   "dangerous": 81,
+   "target": 11,
+   "shots": 22,
+   "em": "2026-12-27T15:40:56.595278+00:00",
+   "golos": 4,
+   "quente": true
+  },
+  "cmu75jqaf4bohkm08opuzm9lf": {
+   "corners": 11,
+   "dangerous": 81,
+   "target": 5,
+   "shots": 34,
+   "em": "2026-12-27T15:40:56.832700+00:00",
+   "golos": 0,
+   "quente": true
+  },
+  "cmu75jqap4bopkm082qwitcqq": {
+   "corners": 8,
+   "dangerous": 74,
+   "target": 6,
+   "shots": 15,
+   "em": "2026-12-27T15:40:57.250860+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jq994bodkm080vyj1cfj": {
+   "corners": 8,
+   "dangerous": 77,
+   "target": 8,
+   "shots": 30,
+   "em": "2026-12-27T15:40:57.499465+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 714
+  "n": 721
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3588,7 +3606,8 @@
   "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:42:52.443491+00:00",
   "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:58:07.886242+00:00",
   "cmy17pffx9iljo3078xckpn5j": "2026-12-27T15:00:40.811745+00:00",
-  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00"
+  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00",
+  "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
@@ -3643,6 +3662,7 @@
   "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:40:14.647064+00:00",
   "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:40:15.232199+00:00",
   "cmy17pffx9iljo3078xckpn5j": "2026-12-27T14:42:49.965742+00:00",
-  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T14:42:51.446012+00:00"
+  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T14:42:51.446012+00:00",
+  "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00"
  }
 }
