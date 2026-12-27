@@ -11,6 +11,10 @@ Estratégia
   4. O alerta indica a ODD MÍNIMA. Abaixo dela não se aposta.
   5. Cada sinal é registado e liquidado (green/red) automaticamente.
 
+DUPLAS (2 jogos diferentes, golos ou vencedor):
+  PRÉ:  uma por dia, pelos últimos resultados de cada equipa.
+  LIVE: Over golos ou vencedor de quem já está à frente.
+
 Os coeficientes do modelo são estimativas iniciais, NÃO calibradas.
 Usar em papel até haver pelo menos 200 sinais liquidados.
 
@@ -18,6 +22,7 @@ Uso
   python all_green_golo_v3.py              # um ciclo
   DURACAO_MIN=350 python all_green_golo_v3.py   # ciclo contínuo
   python all_green_golo_v3.py --relatorio
+  python all_green_golo_v3.py --diagnostico  # confirma os dados do pré-jogo
   python all_green_golo_v3.py --ver-odds ID_DO_JOGO   # requer plano pago
 """
 
@@ -66,6 +71,15 @@ O15_REVER_SEG = 300       # não repetir o mesmo jogo antes de 5 min
 C8_MIN_INI, C8_MIN_FIM = 8, 10
 C8_STATS_POR_CICLO = 8    # cada jogo verificado gasta 1 pedido
 C8_CANTOS_1P = 4.6        # média na 1.ª parte (estimativa, não calibrada)
+
+# Duplas
+DUPLA_PERNA_MIN = 0.75            # probabilidade mínima de cada seleção
+DUPLA_MIN, DUPLA_MAX = 0.57, 0.80 # probabilidade conjunta (acima: odd inútil)
+PRE_HORA = 10                     # só procura a dupla pré a partir desta hora
+PRE_MAX_JOGOS = 30                # cada jogo gasta 2 pedidos
+PRE_MIN_HISTORICO = 6             # jogos mínimos por equipa
+LIVE_DUPLAS_DIA = 3
+NAO_INICIADO = {"", "scheduled", "notstarted", "ns", "timed", "fixture"}
 
 # Modelo
 GOLOS_MEDIA = 2.7
@@ -283,6 +297,8 @@ def pressao_recente(atual, anterior):
 
 # ---------------------------------------------------------------- Sinais
 def linha(s):
+    if "pernas" in s:
+        return "Dupla: " + " + ".join(p["texto"] for p in s["pernas"])
     if s.get("mercado") == "cantos8":
         return "Mais de 2 cantos asiáticos 1.ª parte"
     if s.get("mercado") == "over15":
@@ -295,7 +311,8 @@ def fechar(estado, s, resultado):
     icone = {"GREEN": "✅", "RED": "❌"}.get(resultado, "↩️")
     enviar_telegram(
         f"{icone} {resultado}\n{s['jogo']}\n"
-        f"{linha(s)} (sinal aos {s['minuto']}')\n\n"
+        + (f"{linha(s)}\n\n" if "pernas" in s
+           else f"{linha(s)} (sinal aos {s['minuto']}')\n\n")
         + relatorio(estado, s.get("mercado", "golos")))
 
 
@@ -420,6 +437,7 @@ def ciclo_over15(estado, ao_vivo, cache):
         elif pedidos < O15_STATS_POR_CICLO:
             pedidos += 1
             t = ler_estatisticas(api_get(estado, f"/fixtures/{fid}/statistics"))
+            cache[fid] = t
             lidos[fid] = agora().isoformat()
         else:
             continue
@@ -608,6 +626,222 @@ def ciclo(estado):
                       "quente": quente}
 
     ciclo_over15(estado, ao_vivo, cache)
+    verificar_duplas(estado, ao_vivo)
+    ciclo_dupla_live(estado, ao_vivo, cache)
+    ciclo_dupla_pre(estado)
+
+
+# ---------------------------------------------------------------- Duplas
+def id_equipa(j, lado):
+    e = j.get(lado + "Team")
+    v = (e.get("id") if isinstance(e, dict) else None) or j.get(lado + "TeamId")
+    return str(v) if v else None
+
+
+def medias(estado, equipa, memo):
+    """(golos marcados, sofridos) por jogo nos últimos 10, ou None."""
+    if equipa in memo:
+        return memo[equipa]
+    hoje = agora().date()
+    r = api_get(estado, f"/results?teamId={equipa}&limit=100"
+                        f"&from={hoje - timedelta(days=240)}&to={hoje}")
+    jogos = []
+    for j in r.get("data") or []:
+        m = marcador(j)
+        if not m or estado_jogo(j) in FINAIS_PROLONGAMENTO:
+            continue
+        data = str(j.get("matchDate") or j.get("date") or "")
+        if id_equipa(j, "home") == equipa:
+            jogos.append((data, m[0], m[1]))
+        elif id_equipa(j, "away") == equipa:
+            jogos.append((data, m[1], m[0]))
+    jogos = sorted(jogos, reverse=True)[:10]
+    n = len(jogos)
+    memo[equipa] = None
+    if n >= PRE_MIN_HISTORICO:
+        # junta 5 jogos "médios" para não confiar em séries curtas
+        media = GOLOS_MEDIA / 2
+        memo[equipa] = tuple((sum(j[i] for j in jogos) + 5 * media) / (n + 5)
+                             for i in (1, 2))
+    return memo[equipa]
+
+
+def poisson(lam, k):
+    return math.exp(-lam) * lam ** k / math.factorial(k)
+
+
+def prob_resultado(lam_c, lam_f, dif=0):
+    """(prob. casa vence, prob. fora vence) partindo da diferença atual."""
+    casa = fora = 0.0
+    for x in range(11):
+        for y in range(11):
+            p = poisson(lam_c, x) * poisson(lam_f, y)
+            if dif + x - y > 0:
+                casa += p
+            elif dif + x - y < 0:
+                fora += p
+    return casa, fora
+
+
+def perna(fid, j, tipo, p, linha_golos=None):
+    casa, fora = nome(j, "home"), nome(j, "away")
+    texto = {"over": f"Over {linha_golos} golos",
+             "casa": f"Vence {casa}", "fora": f"Vence {fora}"}[tipo]
+    return {"fid": fid, "tipo": tipo, "linha": linha_golos, "p": p,
+            "jogo": f"{casa} vs {fora}", "texto": texto, "res": None}
+
+
+def escolher_dupla(pernas):
+    """As duas seleções mais prováveis, de jogos diferentes, dentro do intervalo."""
+    melhor = None
+    for i, a in enumerate(pernas):
+        for b in pernas[i + 1:]:
+            p = a["p"] * b["p"]
+            if (a["fid"] != b["fid"] and DUPLA_MIN <= p <= DUPLA_MAX
+                    and (not melhor or p > melhor[0])):
+                melhor = (p, a, b)
+    return melhor
+
+
+def enviar_dupla(estado, mercado, dupla):
+    p, a, b = dupla
+    titulo = "PRÉ-JOGO" if mercado == "dupla_pre" else "AO VIVO"
+    texto = f"🟣 DUPLA {titulo}\n\n"
+    for i, x in enumerate((a, b), 1):
+        texto += f"{i}) {x['jogo']}\n✅ {x['texto']} ({x['p']:.0%})\n\n"
+    texto += (f"Probabilidade conjunta estimada: {p:.0%}\n"
+              f"💰 ODD TOTAL MÍNIMA: {odd_minima(p):.2f}\n"
+              f"⛔ Abaixo disso, não entrar.")
+    if not enviar_telegram(texto):
+        return False
+    chave = f"{mercado}:{a['fid']}:{b['fid']}"
+    estado["sinais"][chave] = {
+        "mercado": mercado, "pernas": [a, b],
+        "jogo": f"{a['jogo']} | {b['jogo']}", "minuto": 0,
+        "prob": round(p, 3), "odd_min": round(odd_minima(p), 2),
+        "resultado": None, "em": agora().isoformat()}
+    guardar_estado(estado)
+    return True
+
+
+def jogos_do_dia(estado):
+    dia = agora().date().isoformat()
+    jogos = []
+    for offset in (0, 100, 200):
+        r = api_get(estado, f"/fixtures/date/{dia}?limit=100&offset={offset}")
+        jogos += r.get("data") or []
+        if not (r.get("pagination") or {}).get("hasMore"):
+            break
+    return jogos
+
+
+def ciclo_dupla_pre(estado):
+    hoje = agora().date().isoformat()
+    if agora().hour < PRE_HORA or estado.get("dupla_pre_dia") == hoje:
+        return
+    jogos = jogos_do_dia(estado)
+    if not jogos:
+        return  # falha da API: volta a tentar no ciclo seguinte
+    estado["dupla_pre_dia"] = hoje
+    por_jogar = [j for j in jogos if j.get("id") and estado_jogo(j) in NAO_INICIADO
+                 and id_equipa(j, "home") and id_equipa(j, "away")]
+    log.info("Dupla pré: %s jogos hoje, %s por começar (estados: %s)",
+             len(jogos), len(por_jogar), sorted({estado_jogo(j) for j in jogos}))
+    memo, pernas = {}, []
+    for j in por_jogar[:PRE_MAX_JOGOS]:
+        c = medias(estado, id_equipa(j, "home"), memo)
+        f = medias(estado, id_equipa(j, "away"), memo) if c else None
+        if not (c and f):
+            continue
+        lam_c = (c[0] + f[1]) / 2 * 1.10  # fator casa
+        lam_f = (f[0] + c[1]) / 2 * 0.90
+        total = lam_c + lam_f
+        casa, fora = prob_resultado(lam_c, lam_f)
+        opcoes = [("over", 1 - math.exp(-total) * (1 + total), 1.5),
+                  ("casa", casa, None), ("fora", fora, None)]
+        tipo, p, lg = max(opcoes, key=lambda o: o[1])
+        if p >= DUPLA_PERNA_MIN:
+            pernas.append(perna(str(j["id"]), j, tipo, round(p, 3), lg))
+    dupla = escolher_dupla(pernas)
+    if dupla:
+        enviar_dupla(estado, "dupla_pre", dupla)
+    else:
+        log.info("Dupla pré: hoje não há duas seleções fortes.")
+
+
+def ciclo_dupla_live(estado, ao_vivo, cache):
+    hoje = agora().date().isoformat()
+    feitas = [s for s in estado["sinais"].values()
+              if s.get("mercado") == "dupla_live" and s["em"][:10] == hoje]
+    if len(feitas) >= LIVE_DUPLAS_DIA:
+        return
+    usados = {p["fid"] for s in feitas for p in s["pernas"]}
+    pernas = []
+    for fid, j in ao_vivo.items():
+        minuto, golos = minuto_jogo(j), marcador(j)
+        if (fid in usados or not golos or minuto is None
+                or not 55 <= minuto <= 80 or estado_jogo(j) in PARADOS):
+            continue
+        opcoes = []
+        dif = golos[0] - golos[1]
+        if dif:  # vencedor: só quem já está à frente
+            resto = 0.55 * (90 - minuto) / 45 + 0.05
+            lam = GOLOS_MEDIA * resto / 2
+            casa, fora = prob_resultado(lam, lam, dif)
+            opcoes.append(("casa", casa, None) if dif > 0 else ("fora", fora, None))
+        t = cache.get(fid)
+        if t:
+            p, fator = prob_mais_um_golo(t, minuto)
+            if fator >= FATOR_MIN:
+                opcoes.append(("over", p, sum(golos) + 0.5))
+        opcoes = [o for o in opcoes if DUPLA_PERNA_MIN <= o[1] <= 0.92]
+        if opcoes:
+            tipo, p, lg = max(opcoes, key=lambda o: o[1])
+            pernas.append(perna(fid, j, tipo, round(p, 3), lg))
+    dupla = escolher_dupla(pernas)
+    if dupla:
+        enviar_dupla(estado, "dupla_live", dupla)
+
+
+def resolver_perna(x, j):
+    st, m = estado_jogo(j), marcador(j)
+    if st in FINAIS_PROLONGAMENTO | {"postponed", "cancelled", "abandoned"}:
+        return "VERIFICAR"
+    if x["tipo"] == "over" and m and sum(m) > x["linha"]:
+        return "GREEN"
+    if not m or st not in FINAIS:
+        return None
+    if x["tipo"] == "over":
+        return "RED"
+    ganhou = m[0] > m[1] if x["tipo"] == "casa" else m[1] > m[0]
+    return "GREEN" if ganhou else "RED"
+
+
+def verificar_duplas(estado, ao_vivo):
+    for s in list(estado["sinais"].values()):
+        if s["resultado"] or "pernas" not in s:
+            continue
+        for x in s["pernas"]:
+            if x["res"]:
+                continue
+            j = ao_vivo.get(x["fid"])
+            if j is None:
+                ultima = x.get("verificado")
+                if ultima and (agora() - datetime.fromisoformat(ultima)
+                               < timedelta(minutes=20)):
+                    continue
+                x["verificado"] = agora().isoformat()
+                j = api_get(estado, f"/fixtures/{x['fid']}").get("data")
+            if isinstance(j, dict):
+                x["res"] = resolver_perna(x, j)
+        res = [x["res"] for x in s["pernas"]]
+        if "RED" in res:
+            fechar(estado, s, "RED")
+        elif res == ["GREEN", "GREEN"]:
+            fechar(estado, s, "GREEN")
+        elif "VERIFICAR" in res and None not in res:
+            s["resultado"] = "VERIFICAR"
+            enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
 
 
 def limpar(estado):
@@ -629,9 +863,19 @@ def main():
         print(relatorio(estado, "golos"))
         print(relatorio(estado, "over15"))
         print(relatorio(estado, "cantos8"))
+        print(relatorio(estado, "dupla_pre"))
+        print(relatorio(estado, "dupla_live"))
         return
     if not API_KEY:
         raise SystemExit("GOAL_API_KEY não configurada.")
+    if "--diagnostico" in sys.argv:
+        jogos = jogos_do_dia(estado)
+        print("Jogos hoje:", len(jogos))
+        if jogos:
+            print(json.dumps(jogos[0], indent=2, ensure_ascii=False))
+            equipa = id_equipa(jogos[0], "home")
+            print("Médias (marcados, sofridos):", medias(estado, equipa, {}))
+        return
     if "--ver-odds" in sys.argv:
         fid = sys.argv[sys.argv.index("--ver-odds") + 1]
         print(json.dumps(api_get(estado, f"/fixtures/{fid}/live-odds"),
