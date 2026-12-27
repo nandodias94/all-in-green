@@ -2784,6 +2784,17 @@
    "fator": 1.07,
    "resultado": null,
    "em": "2026-12-27T16:16:52.057122+00:00"
+  },
+  "cmwr55i8v60d1od08zht0tcmu:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmwr55i8v60d1od08zht0tcmu",
+   "jogo": "Muharraq vs Al Hidd",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-27T16:19:25.333188+00:00"
   }
  },
  "snapshots": {
@@ -2814,15 +2825,6 @@
    "golos": 2,
    "quente": false
   },
-  "cmu75jprf4bi6km08u5j6igm0": {
-   "corners": 7,
-   "dangerous": 41,
-   "target": 7,
-   "shots": 15,
-   "em": "2026-12-26T16:17:46.908337+00:00",
-   "golos": 4,
-   "quente": true
-  },
   "cmu75jp014b78km08snwmuw0p": {
    "corners": 5,
    "dangerous": 67,
@@ -2834,12 +2836,6 @@
   },
   "cmu75jom64b2vkm08q8eplbc2": {
    "em": "2026-12-26T16:30:35.206615+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jomj4b39km08a4770r8b": {
-   "em": "2026-12-26T16:17:47.983733+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3576,7 +3572,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 812
+  "n": 815
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3651,7 +3647,7 @@
   "cmu75jjw449lskm08h4qap72h": "2026-12-27T15:46:08.040198+00:00",
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:11:42.869519+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:16:51.300628+00:00",
-  "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:11:42.636922+00:00",
+  "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:16:53.920656+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00",
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00"
  },
@@ -3714,6 +3710,7 @@
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:09:05.419115+00:00",
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:09:07.485407+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00",
-  "cmxpfo9nmjriks107a685f91s": "2026-12-27T16:14:15.573774+00:00"
+  "cmxpfo9nmjriks107a685f91s": "2026-12-27T16:14:15.573774+00:00",
+  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00"
  }
 }
