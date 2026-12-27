@@ -2512,6 +2512,18 @@
    "fator": 0.94,
    "resultado": null,
    "em": "2026-12-27T14:14:30.575012+00:00"
+  },
+  "cmu75jqao4bonkm08sj2hmfis:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqao4bonkm08sj2hmfis",
+   "jogo": "Virtus Entella vs Benevento",
+   "minuto": 13,
+   "golos": 1,
+   "prob": 0.906,
+   "odd_min": 1.17,
+   "fator": 0.95,
+   "resultado": null,
+   "em": "2026-12-27T14:14:32.570535+00:00"
   }
  },
  "snapshots": {
@@ -3457,7 +3469,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 599
+  "n": 600
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3513,7 +3525,8 @@
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
   "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:56.354873+00:00",
-  "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00"
+  "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00",
+  "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
