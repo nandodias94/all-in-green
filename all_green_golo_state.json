@@ -2056,7 +2056,7 @@
    "prob": 0.707,
    "odd_min": 1.5,
    "fator": 0.99,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T11:13:28.330784+00:00"
   },
   "cmu75jq814bnlkm083z9xaphr:over15": {
@@ -2232,6 +2232,18 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-27T12:39:54.096478+00:00"
+  },
+  "cmu75jq8m4bo1km08djtri7aw:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jq8m4bo1km08djtri7aw",
+   "jogo": "Anderlecht vs Sint-Truiden",
+   "minuto": 11,
+   "golos": 0,
+   "prob": 0.733,
+   "odd_min": 1.45,
+   "fator": 1.03,
+   "resultado": null,
+   "em": "2026-12-27T12:42:28.689542+00:00"
   }
  },
  "snapshots": {
@@ -3157,11 +3169,11 @@
    "quente": true
   },
   "cmu75jq7x4bnhkm08xbdday08": {
-   "corners": 8,
-   "dangerous": 131,
+   "corners": 9,
+   "dangerous": 137,
    "target": 3,
-   "shots": 13,
-   "em": "2026-12-27T12:37:21.058775+00:00",
+   "shots": 15,
+   "em": "2026-12-27T12:39:55.933493+00:00",
    "golos": 2,
    "quente": false
   },
@@ -3212,26 +3224,26 @@
   },
   "cmu75jq7p4bn9km082037hb3y": {
    "corners": 6,
-   "dangerous": 71,
+   "dangerous": 76,
    "target": 3,
    "shots": 18,
-   "em": "2026-12-27T12:37:21.267549+00:00",
+   "em": "2026-12-27T12:42:27.878287+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jqog4bs0km08gpeu4oat": {
-   "corners": 6,
-   "dangerous": 103,
-   "target": 3,
-   "shots": 14,
-   "em": "2026-12-27T12:37:21.487496+00:00",
-   "golos": 1,
+   "corners": 7,
+   "dangerous": 107,
+   "target": 4,
+   "shots": 16,
+   "em": "2026-12-27T12:42:28.098209+00:00",
+   "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 366
+  "n": 375
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3268,7 +3280,9 @@
   "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:37:21.680022+00:00",
   "cmu75jq8a4bntkm084vpit2ld": "2026-12-27T12:34:48.402371+00:00",
   "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:34:48.597486+00:00",
-  "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:32:14.573056+00:00"
+  "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:32:14.573056+00:00",
+  "cmueus85opjn0l607grbmc822": "2026-12-27T12:39:56.497439+00:00",
+  "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:42:28.298860+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
@@ -3298,6 +3312,7 @@
   "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:09:14.880326+00:00",
   "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:09:16.914798+00:00",
   "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:24:34.275874+00:00",
-  "cmueus85opjn0l607grbmc822": "2026-12-27T12:39:54.096464+00:00"
+  "cmueus85opjn0l607grbmc822": "2026-12-27T12:39:54.096464+00:00",
+  "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:39:55.755496+00:00"
  }
 }
