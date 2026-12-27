@@ -2195,7 +2195,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T12:24:34.275893+00:00"
   },
   "cmu75jq7r4bnbkm08xezuzh7j": {
@@ -2268,6 +2268,17 @@
    "fator": 1.09,
    "resultado": null,
    "em": "2026-12-27T13:02:49.431942+00:00"
+  },
+  "cmu75jg7t48mkkm08q9mi5yzs:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jg7t48mkkm08q9mi5yzs",
+   "jogo": "Zarzis vs Etoile du Sahel",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T13:10:28.421530+00:00"
   }
  },
  "snapshots": {
@@ -3265,27 +3276,27 @@
    "quente": false
   },
   "cmu75jq824bnnkm08yup8mkph": {
-   "corners": 8,
-   "dangerous": 126,
-   "target": 3,
-   "shots": 13,
-   "em": "2026-12-27T13:05:22.579575+00:00",
+   "corners": 9,
+   "dangerous": 131,
+   "target": 4,
+   "shots": 14,
+   "em": "2026-12-27T13:07:56.678153+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jqas4borkm080mor3di6": {
    "corners": 3,
-   "dangerous": 69,
+   "dangerous": 70,
    "target": 7,
-   "shots": 24,
-   "em": "2026-12-27T13:05:22.759789+00:00",
+   "shots": 25,
+   "em": "2026-12-27T13:07:56.874664+00:00",
    "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 418
+  "n": 431
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3327,7 +3338,7 @@
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:42:28.298860+00:00",
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T13:02:48.947953+00:00",
   "cmuxfdvjr5xsap407xt0zva7u": "2026-12-27T13:00:15.478014+00:00",
-  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:02:48.505467+00:00"
+  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:07:57.058647+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
@@ -3361,6 +3372,9 @@
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:39:55.755496+00:00",
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T12:55:10.558019+00:00",
   "cmuxfdvjr5xsap407xt0zva7u": "2026-12-27T13:00:14.140422+00:00",
-  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:00:14.632959+00:00"
+  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:00:14.632959+00:00",
+  "cmu75jg7m48mgkm081zp4keq3": "2026-12-27T13:07:56.110254+00:00",
+  "cmu75jnd14aoakm087esh9nyh": "2026-12-27T13:10:27.541814+00:00",
+  "cmu75jg7t48mkkm08q9mi5yzs": "2026-12-27T13:10:28.421504+00:00"
  }
 }
