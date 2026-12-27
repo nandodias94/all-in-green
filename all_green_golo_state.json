@@ -2500,6 +2500,18 @@
    "fator": 1.19,
    "resultado": null,
    "em": "2026-12-27T14:14:27.572144+00:00"
+  },
+  "cmu75jqoc4brwkm083i9kql85:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqoc4brwkm083i9kql85",
+   "jogo": "AVS vs Porto II",
+   "minuto": 12,
+   "golos": 1,
+   "prob": 0.904,
+   "odd_min": 1.17,
+   "fator": 0.94,
+   "resultado": null,
+   "em": "2026-12-27T14:14:30.575012+00:00"
   }
  },
  "snapshots": {
@@ -3407,20 +3419,20 @@
    "quente": false
   },
   "cmuxfdvjg5xs6p407jiscelmu": {
-   "corners": 7,
-   "dangerous": 75,
-   "target": 5,
-   "shots": 18,
-   "em": "2026-12-27T14:09:11.100056+00:00",
+   "corners": 8,
+   "dangerous": 82,
+   "target": 7,
+   "shots": 20,
+   "em": "2026-12-27T14:14:29.969521+00:00",
    "golos": 0,
-   "quente": false
+   "quente": true
   },
   "cmuxfdvjr5xsap407xt0zva7u": {
    "corners": 4,
-   "dangerous": 86,
-   "target": 9,
-   "shots": 21,
-   "em": "2026-12-27T14:11:51.109194+00:00",
+   "dangerous": 92,
+   "target": 10,
+   "shots": 22,
+   "em": "2026-12-27T14:14:29.105798+00:00",
    "golos": 1,
    "quente": true
   },
@@ -3429,11 +3441,23 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jq8x4bo5km08ocfgan4x": {
+   "em": "2026-12-27T14:14:29.295453+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jq8p4bo3km08rc48b1su": {
+   "em": "2026-12-27T14:14:29.482024+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 595
+  "n": 599
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3488,7 +3512,8 @@
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
-  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:56.354873+00:00"
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:11:56.354873+00:00",
+  "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
