@@ -1966,6 +1966,18 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-27T09:25:04.394627+00:00"
+  },
+  "cmu75jq7n4bn7km080bwdapfi:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jq7n4bn7km080bwdapfi",
+   "jogo": "Adelaide United FC vs Central Coast Mariners",
+   "minuto": 26,
+   "golos": 1,
+   "prob": 0.91,
+   "odd_min": 1.16,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-27T09:27:37.405374+00:00"
   }
  },
  "snapshots": {
@@ -2875,7 +2887,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 148
+  "n": 150
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2894,7 +2906,7 @@
   "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:48:26.381715+00:00",
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
   "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:44:03.828599+00:00",
-  "cmu75jq7n4bn7km080bwdapfi": "2026-12-27T09:22:33.000484+00:00",
+  "cmu75jq7n4bn7km080bwdapfi": "2026-12-27T09:27:36.970610+00:00",
   "cmu75jq8g4bnxkm088yylck87": "2026-12-27T09:25:03.960311+00:00"
  },
  "cantos8_visto": {
