@@ -2713,7 +2713,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T15:43:34.931644+00:00"
   },
   "cmu75jjw449lskm08h4qap72h:over15": {
@@ -2819,6 +2819,17 @@
    "fator": 0.94,
    "resultado": null,
    "em": "2026-12-27T16:22:03.201978+00:00"
+  },
+  "cmu75jqak4bojkm08i535kiqa:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jqak4bojkm08i535kiqa",
+   "jogo": "Cesena vs Pisa",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T16:27:08.635291+00:00"
   }
  },
  "snapshots": {
@@ -2935,15 +2946,6 @@
    "quente": false,
    "shots": 0,
    "corners": 0
-  },
-  "cmwr55gzy5zzjod08334sd33j": {
-   "corners": 9,
-   "dangerous": 85,
-   "target": 5,
-   "shots": 13,
-   "em": "2026-12-26T16:25:30.533217+00:00",
-   "golos": 1,
-   "quente": false
   },
   "cmu75jpu14bjekm08rdgscldy": {
    "em": "2026-12-26T16:38:15.899116+00:00",
@@ -3568,10 +3570,10 @@
   },
   "cmueusaxspmjvl607n4uu9g0h": {
    "corners": 8,
-   "dangerous": 105,
+   "dangerous": 114,
    "target": 1,
    "shots": 4,
-   "em": "2026-12-27T16:19:27.995391+00:00",
+   "em": "2026-12-27T16:24:37.575085+00:00",
    "golos": 0,
    "quente": false
   },
@@ -3604,10 +3606,10 @@
   },
   "cmu75jjw449lskm08h4qap72h": {
    "corners": 2,
-   "dangerous": 87,
+   "dangerous": 93,
    "target": 3,
    "shots": 8,
-   "em": "2026-12-27T16:19:27.718239+00:00",
+   "em": "2026-12-27T16:24:37.317976+00:00",
    "golos": 1,
    "quente": false
   },
@@ -3616,11 +3618,26 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jqpi4bt2km08g08h0igv": {
+   "corners": 2,
+   "dangerous": 48,
+   "target": 1,
+   "shots": 10,
+   "em": "2026-12-27T16:24:36.842458+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jjwm49m4km08vprwvhvc": {
+   "em": "2026-12-27T16:24:37.075087+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 826
+  "n": 836
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3695,9 +3712,10 @@
   "cmu75jjw449lskm08h4qap72h": "2026-12-27T15:46:08.040198+00:00",
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:19:28.228917+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:22:02.692969+00:00",
-  "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:16:53.920656+00:00",
+  "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:22:05.155542+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00",
-  "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00"
+  "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00",
+  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:22:04.930482+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
@@ -3759,6 +3777,7 @@
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:09:07.485407+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00",
   "cmxpfo9nmjriks107a685f91s": "2026-12-27T16:14:15.573774+00:00",
-  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00"
+  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00",
+  "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00"
  }
 }
