@@ -2596,6 +2596,17 @@
    "fator": 1.21,
    "resultado": null,
    "em": "2026-12-27T14:32:32.383802+00:00"
+  },
+  "cmv6d1rtolzigo207lnsb8ljh:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmv6d1rtolzigo207lnsb8ljh",
+   "jogo": "Dynamo de Douala vs Canon",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-27T14:35:05.846658+00:00"
   }
  },
  "snapshots": {
@@ -2643,12 +2654,6 @@
   },
   "cmu75jome4b33km089jw87yz3": {
    "em": "2026-12-26T14:40:46.760721+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jnp44asdkm08mvfxoro7": {
-   "em": "2026-12-26T14:32:58.967948+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3471,10 +3476,10 @@
   },
   "cmu75jg7m48mgkm081zp4keq3": {
    "corners": 3,
-   "dangerous": 53,
-   "target": 3,
-   "shots": 5,
-   "em": "2026-12-27T14:19:43.982343+00:00",
+   "dangerous": 64,
+   "target": 4,
+   "shots": 9,
+   "em": "2026-12-27T14:32:33.798895+00:00",
    "golos": 1,
    "quente": false
   },
@@ -3507,19 +3512,19 @@
   },
   "cmu75jg7t48mkkm08q9mi5yzs": {
    "corners": 3,
-   "dangerous": 36,
+   "dangerous": 41,
    "target": 3,
-   "shots": 7,
-   "em": "2026-12-27T14:22:18.939775+00:00",
+   "shots": 9,
+   "em": "2026-12-27T14:32:33.993625+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jg7f48mckm080ugv5r9b": {
-   "corners": 3,
+   "corners": 4,
    "dangerous": 0,
    "target": 2,
    "shots": 2,
-   "em": "2026-12-27T14:24:54.160822+00:00",
+   "em": "2026-12-27T14:32:34.201996+00:00",
    "golos": 2,
    "quente": false
   },
@@ -3533,18 +3538,18 @@
    "quente": false
   },
   "cmu75jnd14aoakm087esh9nyh": {
-   "corners": 9,
-   "dangerous": 123,
+   "corners": 10,
+   "dangerous": 128,
    "target": 8,
-   "shots": 30,
-   "em": "2026-12-27T14:30:00.093638+00:00",
+   "shots": 31,
+   "em": "2026-12-27T14:32:33.594133+00:00",
    "golos": 1,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 646
+  "n": 653
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3599,11 +3604,11 @@
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
-  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:27:28.999738+00:00",
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:32:34.588497+00:00",
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00",
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00",
-  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:27:28.793279+00:00",
+  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:32:34.400817+00:00",
   "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:30:00.723566+00:00",
   "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:30:00.949258+00:00"
  },
@@ -3655,6 +3660,7 @@
   "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:11:44.490212+00:00",
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:11:44.671295+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:45.314827+00:00",
-  "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:11:47.375168+00:00"
+  "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:11:47.375168+00:00",
+  "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:35:05.846645+00:00"
  }
 }
