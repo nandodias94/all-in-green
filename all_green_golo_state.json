@@ -1990,6 +1990,17 @@
    "fator": 1.22,
    "resultado": "GREEN",
    "em": "2026-12-27T10:20:26.395473+00:00"
+  },
+  "cmu75jq7y4bnjkm08upg1c1nm:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jq7y4bnjkm08upg1c1nm",
+   "jogo": "Visakha vs Moi Kompong Dewa",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-27T11:08:15.271666+00:00"
   }
  },
  "snapshots": {
@@ -2917,7 +2928,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 203
+  "n": 207
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2949,6 +2960,8 @@
   "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:40:42.424376+00:00",
   "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:44.512612+00:00",
   "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:18:54.435544+00:00",
-  "cmu75jq8g4bnxkm088yylck87": "2026-12-27T09:22:31.180671+00:00"
+  "cmu75jq8g4bnxkm088yylck87": "2026-12-27T09:22:31.180671+00:00",
+  "cmu75jq7x4bnhkm08xbdday08": "2026-12-27T11:08:14.597849+00:00",
+  "cmu75jq7y4bnjkm08upg1c1nm": "2026-12-27T11:08:15.271636+00:00"
  }
 }
