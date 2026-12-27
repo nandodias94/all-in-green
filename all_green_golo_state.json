@@ -2788,7 +2788,7 @@
    "fator": 1.07,
    "resultado": null,
    "em": "2026-12-27T16:16:52.057122+00:00",
-   "verificado": "2026-12-27T21:55:17.647859+00:00"
+   "verificado": "2026-12-27T22:10:19.076753+00:00"
   },
   "cmwr55i8v60d1od08zht0tcmu:cantos8": {
    "mercado": "cantos8",
@@ -2824,7 +2824,7 @@
    "fator": 0.94,
    "resultado": null,
    "em": "2026-12-27T16:22:03.201978+00:00",
-   "verificado": "2026-12-27T21:55:17.647904+00:00"
+   "verificado": "2026-12-27T22:10:19.076803+00:00"
   },
   "cmu75jqak4bojkm08i535kiqa:cantos8": {
    "mercado": "cantos8",
@@ -2848,7 +2848,7 @@
    "fator": 0.99,
    "resultado": null,
    "em": "2026-12-27T16:34:49.548514+00:00",
-   "verificado": "2026-12-27T21:55:17.647937+00:00"
+   "verificado": "2026-12-27T22:10:19.076844+00:00"
   },
   "cmu75jqpe4bsykm08wyq1clpc:cantos8": {
    "mercado": "cantos8",
@@ -2872,7 +2872,7 @@
    "fator": 0.97,
    "resultado": null,
    "em": "2026-12-27T16:39:57.667137+00:00",
-   "verificado": "2026-12-27T21:55:17.647966+00:00"
+   "verificado": "2026-12-27T22:10:19.076875+00:00"
   },
   "cmy490iax7rw5oo07tkmfp6gv:cantos8": {
    "mercado": "cantos8",
@@ -2896,7 +2896,7 @@
    "fator": 0.98,
    "resultado": null,
    "em": "2026-12-27T16:42:39.903534+00:00",
-   "verificado": "2026-12-27T21:55:17.647992+00:00"
+   "verificado": "2026-12-27T22:10:19.076905+00:00"
   },
   "cmu75jqpe4bsykm08wyq1clpc:over15": {
    "mercado": "over15",
@@ -2909,7 +2909,7 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-27T16:47:46.862553+00:00",
-   "verificado": "2026-12-27T21:55:17.648017+00:00"
+   "verificado": "2026-12-27T22:10:19.076935+00:00"
   },
   "cmwr55i8v60d1od08zht0tcmu:over15": {
    "mercado": "over15",
@@ -2957,7 +2957,7 @@
    "fator": 0.78,
    "resultado": null,
    "em": "2026-12-27T17:13:15.272301+00:00",
-   "verificado": "2026-12-27T21:50:17.640840+00:00"
+   "verificado": "2026-12-27T22:05:19.069738+00:00"
   },
   "cmxzs9v2v2dzapb07nh9423c9": {
    "mercado": "golos",
@@ -2970,7 +2970,7 @@
    "fator": 1.11,
    "resultado": null,
    "em": "2026-12-27T17:18:19.982531+00:00",
-   "verificado": "2026-12-27T21:55:17.648048+00:00"
+   "verificado": "2026-12-27T22:10:19.076968+00:00"
   }
  },
  "snapshots": {
