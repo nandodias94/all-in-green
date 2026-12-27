@@ -3491,18 +3491,27 @@
    "quente": true
   },
   "cmu75jyse4eimkm08j034wdk6": {
-   "corners": 2,
-   "dangerous": 45,
-   "target": 10,
-   "shots": 15,
-   "em": "2026-12-27T14:19:44.880607+00:00",
+   "corners": 4,
+   "dangerous": 48,
+   "target": 12,
+   "shots": 18,
+   "em": "2026-12-27T14:22:18.744443+00:00",
    "golos": 2,
    "quente": true
+  },
+  "cmu75jg7t48mkkm08q9mi5yzs": {
+   "corners": 3,
+   "dangerous": 36,
+   "target": 3,
+   "shots": 7,
+   "em": "2026-12-27T14:22:18.939775+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 620
+  "n": 623
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3557,11 +3566,11 @@
   "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:43:46.129839+00:00",
   "cmu75jqaw4bovkm08zggiqla4": "2026-12-27T14:11:51.656079+00:00",
   "cmu75jq954bobkm08dlbyxan2": "2026-12-27T14:11:54.290618+00:00",
-  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:17:12.336242+00:00",
+  "cmu75jqaf4bohkm08opuzm9lf": "2026-12-27T14:22:19.343366+00:00",
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:14:30.173900+00:00",
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00",
-  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:17:12.147040+00:00",
+  "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:22:19.151412+00:00",
   "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:19:45.084733+00:00",
   "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:19:45.339946+00:00"
  },
