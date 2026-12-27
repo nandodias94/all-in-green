@@ -1930,6 +1930,18 @@
    "fator": 1.04,
    "resultado": "GREEN",
    "em": "2026-12-27T02:38:12.557445+00:00"
+  },
+  "cmy1e4upjahv5o307wkbfv71v:over15": {
+   "mercado": "over15",
+   "fid": "cmy1e4upjahv5o307wkbfv71v",
+   "jogo": "Kashiwa Reysol vs Gamba Osaka",
+   "minuto": 32,
+   "golos": 1,
+   "prob": 0.788,
+   "odd_min": 1.35,
+   "fator": 0.79,
+   "resultado": null,
+   "em": "2026-12-27T04:44:04.273643+00:00"
   }
  },
  "snapshots": {
@@ -2839,7 +2851,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 131
+  "n": 139
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2857,7 +2869,7 @@
   "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:46.966748+00:00",
   "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:48:26.381715+00:00",
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
-  "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:28:57.373598+00:00"
+  "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:44:03.828599+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
