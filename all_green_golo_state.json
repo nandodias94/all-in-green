@@ -2256,6 +2256,18 @@
    "fator": 0.97,
    "resultado": null,
    "em": "2026-12-27T13:00:15.880400+00:00"
+  },
+  "cmuxfdvjg5xs6p407jiscelmu:over15": {
+   "mercado": "over15",
+   "fid": "cmuxfdvjg5xs6p407jiscelmu",
+   "jogo": "Dibba Al Fujairah vs Al Orooba",
+   "minuto": 16,
+   "golos": 0,
+   "prob": 0.737,
+   "odd_min": 1.44,
+   "fator": 1.09,
+   "resultado": null,
+   "em": "2026-12-27T13:02:49.431942+00:00"
   }
  },
  "snapshots": {
@@ -3254,26 +3266,26 @@
   },
   "cmu75jq824bnnkm08yup8mkph": {
    "corners": 8,
-   "dangerous": 120,
+   "dangerous": 121,
    "target": 3,
    "shots": 12,
-   "em": "2026-12-27T13:00:14.890320+00:00",
+   "em": "2026-12-27T13:02:48.133706+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jqas4borkm080mor3di6": {
    "corners": 3,
-   "dangerous": 64,
-   "target": 5,
-   "shots": 20,
-   "em": "2026-12-27T13:00:15.279607+00:00",
+   "dangerous": 68,
+   "target": 6,
+   "shots": 23,
+   "em": "2026-12-27T13:02:48.322800+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 408
+  "n": 414
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3311,10 +3323,11 @@
   "cmu75jq8a4bntkm084vpit2ld": "2026-12-27T12:34:48.402371+00:00",
   "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:34:48.597486+00:00",
   "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:32:14.573056+00:00",
-  "cmueus85opjn0l607grbmc822": "2026-12-27T12:55:11.471348+00:00",
+  "cmueus85opjn0l607grbmc822": "2026-12-27T13:00:17.708555+00:00",
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:42:28.298860+00:00",
-  "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T12:57:43.002524+00:00",
-  "cmuxfdvjr5xsap407xt0zva7u": "2026-12-27T13:00:15.478014+00:00"
+  "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T13:02:48.947953+00:00",
+  "cmuxfdvjr5xsap407xt0zva7u": "2026-12-27T13:00:15.478014+00:00",
+  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:02:48.505467+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
