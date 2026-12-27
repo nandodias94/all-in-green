@@ -2795,6 +2795,18 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-27T16:19:25.333188+00:00"
+  },
+  "cmu75jqp84bsskm08gj1njwmm:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqp84bsskm08gj1njwmm",
+   "jogo": "Santa Clara vs Estrela",
+   "minuto": 44,
+   "golos": 1,
+   "prob": 0.773,
+   "odd_min": 1.37,
+   "fator": 0.9,
+   "resultado": null,
+   "em": "2026-12-27T16:19:28.831852+00:00"
   }
  },
  "snapshots": {
@@ -3552,11 +3564,11 @@
    "quente": false
   },
   "cmueusaxspmjvl607n4uu9g0h": {
-   "corners": 7,
-   "dangerous": 102,
+   "corners": 8,
+   "dangerous": 105,
    "target": 1,
    "shots": 4,
-   "em": "2026-12-27T16:16:50.600148+00:00",
+   "em": "2026-12-27T16:19:27.995391+00:00",
    "golos": 0,
    "quente": false
   },
@@ -3568,11 +3580,38 @@
    "em": "2026-12-27T16:16:50.829097+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jjwg49m2km087izngqgp": {
+   "corners": 5,
+   "dangerous": 62,
+   "target": 4,
+   "shots": 16,
+   "em": "2026-12-27T16:19:27.227080+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jqb14bp1km08mrhbb6bv": {
+   "corners": 8,
+   "dangerous": 71,
+   "target": 5,
+   "shots": 16,
+   "em": "2026-12-27T16:19:27.473964+00:00",
+   "golos": 0,
+   "quente": true
+  },
+  "cmu75jjw449lskm08h4qap72h": {
+   "corners": 2,
+   "dangerous": 87,
+   "target": 3,
+   "shots": 8,
+   "em": "2026-12-27T16:19:27.718239+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 815
+  "n": 820
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3645,7 +3684,7 @@
   "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:14:19.852293+00:00",
   "cmv8q0q5kts78nv076q1h8dbf": "2026-12-27T15:48:42.580623+00:00",
   "cmu75jjw449lskm08h4qap72h": "2026-12-27T15:46:08.040198+00:00",
-  "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:11:42.869519+00:00",
+  "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:19:28.228917+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:16:51.300628+00:00",
   "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:16:53.920656+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00",
