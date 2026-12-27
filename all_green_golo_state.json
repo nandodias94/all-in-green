@@ -2254,7 +2254,7 @@
    "prob": 0.71,
    "odd_min": 1.49,
    "fator": 0.97,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T13:00:15.880400+00:00"
   },
   "cmuxfdvjg5xs6p407jiscelmu:over15": {
@@ -2474,7 +2474,7 @@
    "prob": 0.918,
    "odd_min": 1.15,
    "fator": 0.98,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:11:52.079774+00:00"
   },
   "cmu75jq954bobkm08dlbyxan2:over15": {
@@ -2498,7 +2498,7 @@
    "prob": 0.717,
    "odd_min": 1.48,
    "fator": 1.19,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:14:27.572144+00:00"
   },
   "cmu75jqoc4brwkm083i9kql85:over15": {
@@ -2510,7 +2510,7 @@
    "prob": 0.904,
    "odd_min": 1.17,
    "fator": 0.94,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:14:30.575012+00:00"
   },
   "cmu75jqao4bonkm08sj2hmfis:over15": {
@@ -2546,7 +2546,7 @@
    "prob": 0.644,
    "odd_min": 1.64,
    "fator": 1.16,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:17:07.544927+00:00"
   },
   "cmu75jq994bodkm080vyj1cfj:over15": {
@@ -2570,8 +2570,20 @@
    "prob": 0.728,
    "odd_min": 1.46,
    "fator": 1.19,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T14:22:17.142456+00:00"
+  },
+  "cmu75jdcw47jhkm08sp7hy84i": {
+   "mercado": "golos",
+   "jogo": "Kelantan Red Warrior vs Melaka",
+   "minuto": 62,
+   "golos": 1,
+   "cantos": 7,
+   "prob": 0.726,
+   "odd_min": 1.46,
+   "fator": 1.22,
+   "resultado": null,
+   "em": "2026-12-27T14:27:26.457656+00:00"
   }
  },
  "snapshots": {
@@ -3474,19 +3486,19 @@
   },
   "cmu75jdcw47jhkm08sp7hy84i": {
    "corners": 7,
-   "dangerous": 109,
+   "dangerous": 112,
    "target": 10,
    "shots": 18,
-   "em": "2026-12-27T14:22:16.320740+00:00",
+   "em": "2026-12-27T14:24:53.760980+00:00",
    "golos": 1,
    "quente": true
   },
   "cmu75jg7c48makm08b80d7cm1": {
    "corners": 7,
-   "dangerous": 87,
+   "dangerous": 90,
    "target": 7,
    "shots": 15,
-   "em": "2026-12-27T14:22:16.534422+00:00",
+   "em": "2026-12-27T14:24:53.967803+00:00",
    "golos": 2,
    "quente": true
   },
@@ -3507,11 +3519,29 @@
    "em": "2026-12-27T14:22:18.939775+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jg7f48mckm080ugv5r9b": {
+   "corners": 3,
+   "dangerous": 0,
+   "target": 2,
+   "shots": 2,
+   "em": "2026-12-27T14:24:54.160822+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jnp14asbkm08bznqr100": {
+   "corners": 4,
+   "dangerous": 73,
+   "target": 5,
+   "shots": 14,
+   "em": "2026-12-27T14:24:54.334301+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 623
+  "n": 632
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3571,8 +3601,8 @@
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00",
   "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:22:19.151412+00:00",
-  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:19:45.084733+00:00",
-  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:19:45.339946+00:00"
+  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:24:54.520914+00:00",
+  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:24:54.724072+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
