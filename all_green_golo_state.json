@@ -2337,6 +2337,18 @@
    "fator": 1.18,
    "resultado": null,
    "em": "2026-12-27T13:15:41.687790+00:00"
+  },
+  "cmuxfdvjk5xs8p407z6mwh9u7:over15": {
+   "mercado": "over15",
+   "fid": "cmuxfdvjk5xs8p407z6mwh9u7",
+   "jogo": "Al Ittifaq vs Fujairah",
+   "minuto": 39,
+   "golos": 1,
+   "prob": 0.812,
+   "odd_min": 1.31,
+   "fator": 0.94,
+   "resultado": null,
+   "em": "2026-12-27T13:30:58.743489+00:00"
   }
  },
  "snapshots": {
@@ -3334,51 +3346,54 @@
    "quente": false
   },
   "cmu75jq8c4bnvkm08vcczxli4": {
-   "em": "2026-12-27T13:20:47.583585+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jq8a4bntkm084vpit2ld": {
-   "corners": 7,
-   "dangerous": 70,
+   "corners": 4,
+   "dangerous": 176,
    "target": 5,
    "shots": 18,
-   "em": "2026-12-27T13:20:47.788521+00:00",
+   "em": "2026-12-27T13:30:57.097138+00:00",
    "golos": 0,
    "quente": false
   },
+  "cmu75jq8a4bntkm084vpit2ld": {
+   "corners": 8,
+   "dangerous": 74,
+   "target": 7,
+   "shots": 20,
+   "em": "2026-12-27T13:30:57.323488+00:00",
+   "golos": 1,
+   "quente": false
+  },
   "cmueusaxnpmjrl60746ylglny": {
-   "corners": 4,
-   "dangerous": 97,
+   "corners": 6,
+   "dangerous": 108,
    "target": 2,
-   "shots": 6,
-   "em": "2026-12-27T13:20:47.963963+00:00",
+   "shots": 10,
+   "em": "2026-12-27T13:30:57.526820+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jq8i4bnzkm081helf6w5": {
-   "corners": 4,
-   "dangerous": 57,
+   "corners": 7,
+   "dangerous": 69,
    "target": 5,
    "shots": 17,
-   "em": "2026-12-27T13:18:15.744613+00:00",
+   "em": "2026-12-27T13:30:57.716840+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jq874bnrkm08la17pyta": {
-   "corners": 9,
-   "dangerous": 48,
-   "target": 3,
-   "shots": 16,
-   "em": "2026-12-27T13:20:47.033009+00:00",
+   "corners": 13,
+   "dangerous": 62,
+   "target": 4,
+   "shots": 18,
+   "em": "2026-12-27T13:28:26.106598+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 471
+  "n": 503
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3420,17 +3435,17 @@
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:42:28.298860+00:00",
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T13:02:48.947953+00:00",
   "cmuxfdvjr5xsap407xt0zva7u": "2026-12-27T13:00:15.478014+00:00",
-  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:07:57.058647+00:00",
+  "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:30:58.295780+00:00",
   "cmu75jg7m48mgkm081zp4keq3": "2026-12-27T13:10:31.170552+00:00",
-  "cmu75jq8x4bo5km08ocfgan4x": "2026-12-27T13:20:48.505086+00:00",
-  "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:20:48.140330+00:00",
+  "cmu75jq8x4bo5km08ocfgan4x": "2026-12-27T13:30:57.913155+00:00",
+  "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:30:58.102083+00:00",
   "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:13:04.226669+00:00",
-  "cmu75jg7t48mkkm08q9mi5yzs": "2026-12-27T13:18:16.170569+00:00",
+  "cmu75jg7t48mkkm08q9mi5yzs": "2026-12-27T13:28:26.483860+00:00",
   "cmu75jdcw47jhkm08sp7hy84i": "2026-12-27T13:13:06.229287+00:00",
   "cmu75jnd14aoakm087esh9nyh": "2026-12-27T13:15:41.317479+00:00",
-  "cmu75jg7f48mckm080ugv5r9b": "2026-12-27T13:20:48.318077+00:00",
-  "cmu75jnp14asbkm08bznqr100": "2026-12-27T13:18:15.958933+00:00",
-  "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:18:16.345089+00:00"
+  "cmu75jg7f48mckm080ugv5r9b": "2026-12-27T13:25:54.508846+00:00",
+  "cmu75jnp14asbkm08bznqr100": "2026-12-27T13:28:26.287150+00:00",
+  "cmu75jyse4eimkm08j034wdk6": "2026-12-27T13:28:26.661308+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
