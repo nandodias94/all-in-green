@@ -2618,7 +2618,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-27T14:40:15.232212+00:00"
   },
   "cmy17pffx9iljo3078xckpn5j:cantos8": {
@@ -2629,7 +2629,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-27T14:42:49.965755+00:00"
   },
   "cmy17pfg89ilpo307a8qo1caq:over15": {
@@ -2703,6 +2703,17 @@
    "fator": 0.96,
    "resultado": null,
    "em": "2026-12-27T15:41:00.653485+00:00"
+  },
+  "cmu75jqp84bsskm08gj1njwmm:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jqp84bsskm08gj1njwmm",
+   "jogo": "Santa Clara vs Estrela",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-27T15:43:34.931644+00:00"
   }
  },
  "snapshots": {
@@ -2731,15 +2742,6 @@
    "shots": 16,
    "em": "2026-12-26T16:10:11.912745+00:00",
    "golos": 2,
-   "quente": false
-  },
-  "cmu75joxv4b6ckm08u6brnm10": {
-   "corners": 2,
-   "dangerous": 54,
-   "target": 6,
-   "shots": 16,
-   "em": "2026-12-26T15:41:57.723058+00:00",
-   "golos": 3,
    "quente": false
   },
   "cmu75jp2d4b88km084s4qd246": {
@@ -3552,7 +3554,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 722
+  "n": 725
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3620,7 +3622,8 @@
   "cmy17pffx9iljo3078xckpn5j": "2026-12-27T15:00:40.811745+00:00",
   "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00",
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
-  "cmu75jjwg49m2km087izngqgp": "2026-12-27T15:41:00.121157+00:00"
+  "cmu75jjwg49m2km087izngqgp": "2026-12-27T15:41:00.121157+00:00",
+  "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T15:41:02.417617+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
@@ -3676,6 +3679,7 @@
   "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:40:15.232199+00:00",
   "cmy17pffx9iljo3078xckpn5j": "2026-12-27T14:42:49.965742+00:00",
   "cmv8q0wqttu5onv079jd02opx": "2026-12-27T14:42:51.446012+00:00",
-  "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00"
+  "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
+  "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T15:43:34.931612+00:00"
  }
 }
