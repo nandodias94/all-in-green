@@ -2788,7 +2788,7 @@
    "fator": 1.07,
    "resultado": null,
    "em": "2026-12-27T16:16:52.057122+00:00",
-   "verificado": "2026-12-27T18:24:54.493428+00:00"
+   "verificado": "2026-12-27T18:39:55.887856+00:00"
   },
   "cmwr55i8v60d1od08zht0tcmu:cantos8": {
    "mercado": "cantos8",
@@ -2824,7 +2824,7 @@
    "fator": 0.94,
    "resultado": null,
    "em": "2026-12-27T16:22:03.201978+00:00",
-   "verificado": "2026-12-27T18:24:54.493475+00:00"
+   "verificado": "2026-12-27T18:39:55.887890+00:00"
   },
   "cmu75jqak4bojkm08i535kiqa:cantos8": {
    "mercado": "cantos8",
@@ -2848,7 +2848,7 @@
    "fator": 0.99,
    "resultado": null,
    "em": "2026-12-27T16:34:49.548514+00:00",
-   "verificado": "2026-12-27T18:24:54.493509+00:00"
+   "verificado": "2026-12-27T18:39:55.887914+00:00"
   },
   "cmu75jqpe4bsykm08wyq1clpc:cantos8": {
    "mercado": "cantos8",
@@ -2872,7 +2872,7 @@
    "fator": 0.97,
    "resultado": null,
    "em": "2026-12-27T16:39:57.667137+00:00",
-   "verificado": "2026-12-27T18:24:54.493535+00:00"
+   "verificado": "2026-12-27T18:39:55.887948+00:00"
   },
   "cmy490iax7rw5oo07tkmfp6gv:cantos8": {
    "mercado": "cantos8",
@@ -2896,7 +2896,7 @@
    "fator": 0.98,
    "resultado": null,
    "em": "2026-12-27T16:42:39.903534+00:00",
-   "verificado": "2026-12-27T18:24:54.493578+00:00"
+   "verificado": "2026-12-27T18:39:55.887977+00:00"
   },
   "cmu75jqpe4bsykm08wyq1clpc:over15": {
    "mercado": "over15",
@@ -2909,7 +2909,7 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-27T16:47:46.862553+00:00",
-   "verificado": "2026-12-27T18:24:54.493605+00:00"
+   "verificado": "2026-12-27T18:39:55.888005+00:00"
   },
   "cmwr55i8v60d1od08zht0tcmu:over15": {
    "mercado": "over15",
@@ -2957,7 +2957,7 @@
    "fator": 0.78,
    "resultado": null,
    "em": "2026-12-27T17:13:15.272301+00:00",
-   "verificado": "2026-12-27T18:19:54.486341+00:00"
+   "verificado": "2026-12-27T18:34:55.880769+00:00"
   },
   "cmxzs9v2v2dzapb07nh9423c9": {
    "mercado": "golos",
@@ -2970,37 +2970,10 @@
    "fator": 1.11,
    "resultado": null,
    "em": "2026-12-27T17:18:19.982531+00:00",
-   "verificado": "2026-12-27T18:24:54.493638+00:00"
+   "verificado": "2026-12-27T18:39:55.888041+00:00"
   }
  },
  "snapshots": {
-  "cmy490gzf7rrcoo07xb3pucgx": {
-   "corners": 9,
-   "dangerous": 83,
-   "target": 5,
-   "shots": 8,
-   "em": "2026-12-26T18:40:46.457419+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmy119z7181yuo307cszd1tkg": {
-   "corners": 4,
-   "dangerous": 53,
-   "target": 5,
-   "shots": 18,
-   "em": "2026-12-26T18:38:08.857406+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmxwxelr7qhw7m407k3n3ajlt": {
-   "corners": 7,
-   "dangerous": 46,
-   "target": 8,
-   "shots": 11,
-   "em": "2026-12-26T18:40:46.200243+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmtksvvuard0bo607tbir0q2w": {
    "corners": 9,
    "dangerous": 56,
@@ -3584,7 +3557,6 @@
  },
  "over15_lido": {
   "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:48:28.513353+00:00",
-  "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:46.966748+00:00",
   "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:48:26.381715+00:00",
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
   "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:44:03.828599+00:00",
@@ -3656,8 +3628,6 @@
   "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:18:22.491898+00:00"
  },
  "cantos8_visto": {
-  "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:40:42.424376+00:00",
-  "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:44.512612+00:00",
   "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:18:54.435544+00:00",
   "cmu75jq8g4bnxkm088yylck87": "2026-12-27T09:22:31.180671+00:00",
   "cmu75jq7x4bnhkm08xbdday08": "2026-12-27T11:08:14.597849+00:00",
