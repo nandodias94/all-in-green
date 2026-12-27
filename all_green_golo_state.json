@@ -2843,6 +2843,17 @@
    "fator": 0.99,
    "resultado": null,
    "em": "2026-12-27T16:34:49.548514+00:00"
+  },
+  "cmu75jqpe4bsykm08wyq1clpc:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jqpe4bsykm08wyq1clpc",
+   "jogo": "Manchester United vs Nottingham Forest",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T16:39:54.124745+00:00"
   }
  },
  "snapshots": {
@@ -2909,12 +2920,6 @@
    "golos": 2,
    "quente": false
   },
-  "cmu75jpg44bcrkm0865dgxpmr": {
-   "em": "2026-12-26T16:35:38.806297+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75joxf4b5wkm08k60mdprp": {
    "corners": 8,
    "dangerous": 70,
@@ -2923,42 +2928,6 @@
    "em": "2026-12-26T16:40:50.235682+00:00",
    "golos": 3,
    "quente": false
-  },
-  "cmu75joml4b3bkm08hhrglfmk": {
-   "em": "2026-12-26T16:35:39.078214+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75joxj4b60km08q37b38st": {
-   "corners": 8,
-   "dangerous": 65,
-   "target": 1,
-   "shots": 11,
-   "em": "2026-12-26T16:35:39.324150+00:00",
-   "golos": 0,
-   "quente": false
-  },
-  "cmu75jjwt49m8km08yihhn08l": {
-   "corners": 6,
-   "dangerous": 110,
-   "target": 2,
-   "shots": 9,
-   "em": "2026-12-26T16:38:15.415295+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jolp4b2fkm084wfvlszz": {
-   "em": "2026-12-26T16:38:15.657370+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmu75jpu14bjekm08rdgscldy": {
-   "em": "2026-12-26T16:38:15.899116+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jp0b4b7ikm082mrxbtf2": {
    "corners": 6,
@@ -3577,28 +3546,28 @@
   },
   "cmu75jjwb49lykm08kofr9tik": {
    "corners": 13,
-   "dangerous": 125,
+   "dangerous": 132,
    "target": 4,
-   "shots": 12,
-   "em": "2026-12-27T16:32:16.645899+00:00",
+   "shots": 13,
+   "em": "2026-12-27T16:37:22.113426+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jjwg49m2km087izngqgp": {
    "corners": 10,
-   "dangerous": 70,
-   "target": 4,
-   "shots": 19,
-   "em": "2026-12-27T16:32:16.879507+00:00",
+   "dangerous": 73,
+   "target": 5,
+   "shots": 20,
+   "em": "2026-12-27T16:37:22.350375+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jqb14bp1km08mrhbb6bv": {
    "corners": 9,
-   "dangerous": 84,
+   "dangerous": 86,
    "target": 5,
-   "shots": 18,
-   "em": "2026-12-27T16:32:16.200989+00:00",
+   "shots": 19,
+   "em": "2026-12-27T16:37:21.648593+00:00",
    "golos": 0,
    "quente": false
   },
@@ -3612,7 +3581,7 @@
    "quente": false
   },
   "cmv8q0q5kts78nv076q1h8dbf": {
-   "em": "2026-12-27T16:32:16.434655+00:00",
+   "em": "2026-12-27T16:37:21.880972+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3635,7 +3604,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 862
+  "n": 872
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3710,10 +3679,10 @@
   "cmu75jjw449lskm08h4qap72h": "2026-12-27T15:46:08.040198+00:00",
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:19:28.228917+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:22:02.692969+00:00",
-  "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:32:17.359808+00:00",
+  "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:37:22.811054+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:14:17.539359+00:00",
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00",
-  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:32:17.112429+00:00",
+  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:37:22.581244+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:34:48.996966+00:00"
  },
  "cantos8_visto": {
@@ -3777,6 +3746,8 @@
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00",
   "cmxpfo9nmjriks107a685f91s": "2026-12-27T16:14:15.573774+00:00",
   "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00",
-  "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00"
+  "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00",
+  "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:53.335746+00:00",
+  "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:39:54.124710+00:00"
  }
 }
