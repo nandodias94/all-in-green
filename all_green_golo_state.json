@@ -1918,6 +1918,18 @@
    "resultado": "RED",
    "em": "2026-12-26T18:53:37.175392+00:00",
    "verificado": "2026-12-26T19:26:27.951971+00:00"
+  },
+  "cmxn8283c9ofts107wgnivd1j:over15": {
+   "mercado": "over15",
+   "fid": "cmxn8283c9ofts107wgnivd1j",
+   "jogo": "Cartaginés vs Alajuelense",
+   "minuto": 37,
+   "golos": 1,
+   "prob": 0.851,
+   "odd_min": 1.25,
+   "fator": 1.04,
+   "resultado": null,
+   "em": "2026-12-27T02:38:12.557445+00:00"
   }
  },
  "snapshots": {
@@ -2818,7 +2830,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 64
+  "n": 69
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -2835,7 +2847,7 @@
   "cmvvpiytrmar2p7072drm8e8r": "2026-12-26T18:48:28.513353+00:00",
   "cmxzs9u7q2dvypb07z0s3c1ua": "2026-12-26T18:40:46.966748+00:00",
   "cmu75jo524ax2km086mbb8fx8": "2026-12-26T18:48:26.381715+00:00",
-  "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:28:06.932423+00:00"
+  "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
