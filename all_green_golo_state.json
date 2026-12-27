@@ -2373,6 +2373,18 @@
    "fator": 0.76,
    "resultado": null,
    "em": "2026-12-27T13:38:40.231071+00:00"
+  },
+  "cmu75jg7t48mkkm08q9mi5yzs:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jg7t48mkkm08q9mi5yzs",
+   "jogo": "Zarzis vs Etoile du Sahel",
+   "minuto": 42,
+   "golos": 1,
+   "prob": 0.752,
+   "odd_min": 1.41,
+   "fator": 0.82,
+   "resultado": null,
+   "em": "2026-12-27T13:43:44.506024+00:00"
   }
  },
  "snapshots": {
@@ -2484,12 +2496,6 @@
    "golos": 1,
    "quente": false
   },
-  "cmu75jo334awckm08ssoenpeb": {
-   "em": "2026-12-26T13:39:01.244843+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmuxfdkxy5odbp4079a6ktqj4": {
    "corners": 13,
    "dangerous": 95,
@@ -2498,12 +2504,6 @@
    "em": "2026-12-26T14:20:11.719218+00:00",
    "golos": 2,
    "quente": false
-  },
-  "cmu75jnpg4aspkm08zqiqz4kq": {
-   "em": "2026-12-26T13:41:36.183526+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jysi4eiqkm087ljwicke": {
    "corners": 15,
@@ -3370,11 +3370,11 @@
    "quente": false
   },
   "cmu75jq8a4bntkm084vpit2ld": {
-   "corners": 8,
-   "dangerous": 86,
+   "corners": 9,
+   "dangerous": 90,
    "target": 7,
-   "shots": 24,
-   "em": "2026-12-27T13:38:39.059296+00:00",
+   "shots": 25,
+   "em": "2026-12-27T13:41:12.640269+00:00",
    "golos": 1,
    "quente": false
   },
@@ -3407,17 +3407,26 @@
   },
   "cmu74k1n5p8pmqu07jzemskvj": {
    "corners": 3,
-   "dangerous": 76,
+   "dangerous": 82,
    "target": 6,
-   "shots": 13,
-   "em": "2026-12-27T13:38:39.615040+00:00",
+   "shots": 14,
+   "em": "2026-12-27T13:43:43.619485+00:00",
    "golos": 4,
+   "quente": false
+  },
+  "cmueus85opjn0l607grbmc822": {
+   "corners": 3,
+   "dangerous": 52,
+   "target": 2,
+   "shots": 6,
+   "em": "2026-12-27T13:43:43.437375+00:00",
+   "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 525
+  "n": 533
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3464,7 +3473,7 @@
   "cmu75jq8x4bo5km08ocfgan4x": "2026-12-27T13:36:06.550705+00:00",
   "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:30:58.102083+00:00",
   "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:13:04.226669+00:00",
-  "cmu75jg7t48mkkm08q9mi5yzs": "2026-12-27T13:33:34.355596+00:00",
+  "cmu75jg7t48mkkm08q9mi5yzs": "2026-12-27T13:43:44.103602+00:00",
   "cmu75jdcw47jhkm08sp7hy84i": "2026-12-27T13:13:06.229287+00:00",
   "cmu75jnd14aoakm087esh9nyh": "2026-12-27T13:15:41.317479+00:00",
   "cmu75jg7f48mckm080ugv5r9b": "2026-12-27T13:38:39.810510+00:00",
