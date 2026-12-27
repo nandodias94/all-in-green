@@ -2302,6 +2302,18 @@
    "fator": 1.0,
    "resultado": null,
    "em": "2026-12-27T13:13:04.621375+00:00"
+  },
+  "cmu75jdcw47jhkm08sp7hy84i:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jdcw47jhkm08sp7hy84i",
+   "jogo": "Kelantan Red Warrior vs Melaka",
+   "minuto": 11,
+   "golos": 0,
+   "prob": 0.717,
+   "odd_min": 1.48,
+   "fator": 0.99,
+   "resultado": null,
+   "em": "2026-12-27T13:13:06.615868+00:00"
   }
  },
  "snapshots": {
@@ -3328,7 +3340,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 443
+  "n": 445
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3374,7 +3386,9 @@
   "cmu75jg7m48mgkm081zp4keq3": "2026-12-27T13:10:31.170552+00:00",
   "cmu75jq8x4bo5km08ocfgan4x": "2026-12-27T13:10:31.361735+00:00",
   "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:10:31.566887+00:00",
-  "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:13:04.226669+00:00"
+  "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:13:04.226669+00:00",
+  "cmu75jg7t48mkkm08q9mi5yzs": "2026-12-27T13:13:06.053797+00:00",
+  "cmu75jdcw47jhkm08sp7hy84i": "2026-12-27T13:13:06.229287+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
