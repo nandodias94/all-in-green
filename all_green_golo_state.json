@@ -1928,7 +1928,7 @@
    "prob": 0.851,
    "odd_min": 1.25,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T02:38:12.557445+00:00"
   }
  },
@@ -2826,11 +2826,20 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmxn8283c9ofts107wgnivd1j": {
+   "corners": 4,
+   "dangerous": 83,
+   "target": 5,
+   "shots": 15,
+   "em": "2026-12-27T03:31:03.087499+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 84
+  "n": 95
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
