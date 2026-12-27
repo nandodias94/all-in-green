@@ -2290,6 +2290,18 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-27T13:13:02.654917+00:00"
+  },
+  "cmu75jg7c48makm08b80d7cm1:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jg7c48makm08b80d7cm1",
+   "jogo": "Club Africain vs Hammam-Lif",
+   "minuto": 11,
+   "golos": 1,
+   "prob": 0.921,
+   "odd_min": 1.15,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-27T13:13:04.621375+00:00"
   }
  },
  "snapshots": {
@@ -3303,11 +3315,20 @@
    "em": "2026-12-27T13:07:56.874664+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jq8c4bnvkm08vcczxli4": {
+   "corners": 2,
+   "dangerous": 135,
+   "target": 4,
+   "shots": 14,
+   "em": "2026-12-27T13:13:04.047341+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 441
+  "n": 443
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3352,7 +3373,8 @@
   "cmuxfdvjk5xs8p407z6mwh9u7": "2026-12-27T13:07:57.058647+00:00",
   "cmu75jg7m48mgkm081zp4keq3": "2026-12-27T13:10:31.170552+00:00",
   "cmu75jq8x4bo5km08ocfgan4x": "2026-12-27T13:10:31.361735+00:00",
-  "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:10:31.566887+00:00"
+  "cmu75jq8p4bo3km08rc48b1su": "2026-12-27T13:10:31.566887+00:00",
+  "cmu75jg7c48makm08b80d7cm1": "2026-12-27T13:13:04.226669+00:00"
  },
  "cantos8_visto": {
   "cmu75jpv34bkikm08m1487j97": "2026-12-26T17:26:47.171557+00:00",
