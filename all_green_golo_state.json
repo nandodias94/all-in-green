@@ -2266,8 +2266,9 @@
    "prob": 0.737,
    "odd_min": 1.44,
    "fator": 1.09,
-   "resultado": null,
-   "em": "2026-12-27T13:02:49.431942+00:00"
+   "resultado": "RED",
+   "em": "2026-12-27T13:02:49.431942+00:00",
+   "verificado": "2026-12-27T14:42:48.118409+00:00"
   },
   "cmu75jg7t48mkkm08q9mi5yzs:cantos8": {
    "mercado": "cantos8",
@@ -2383,7 +2384,7 @@
    "prob": 0.752,
    "odd_min": 1.41,
    "fator": 0.82,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T13:43:44.506024+00:00"
   },
   "cmu75jyse4eimkm08j034wdk6:over15": {
@@ -2618,6 +2619,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-27T14:40:15.232212+00:00"
+  },
+  "cmy17pffx9iljo3078xckpn5j:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmy17pffx9iljo3078xckpn5j",
+   "jogo": "Chabab Ben Guerir vs Khouribga",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-27T14:42:49.965755+00:00"
   }
  },
  "snapshots": {
@@ -2648,12 +2660,6 @@
    "golos": 2,
    "quente": false
   },
-  "cmu75joma4b2zkm087epq1dcf": {
-   "em": "2026-12-26T14:40:46.306237+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75jg7i48mekm08sko76o8n": {
    "corners": 4,
    "dangerous": 84,
@@ -2662,12 +2668,6 @@
    "em": "2026-12-26T14:45:54.932874+00:00",
    "golos": 0,
    "quente": false
-  },
-  "cmu75jome4b33km089jw87yz3": {
-   "em": "2026-12-26T14:40:46.760721+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmu75jo4u4awukm083pujod9j": {
    "corners": 10,
@@ -3474,11 +3474,11 @@
    "corners": 0
   },
   "cmu75jg7m48mgkm081zp4keq3": {
-   "corners": 3,
-   "dangerous": 64,
-   "target": 6,
-   "shots": 11,
-   "em": "2026-12-27T14:37:39.750241+00:00",
+   "corners": 5,
+   "dangerous": 68,
+   "target": 7,
+   "shots": 12,
+   "em": "2026-12-27T14:40:16.879191+00:00",
    "golos": 2,
    "quente": false
   },
@@ -3493,10 +3493,10 @@
   },
   "cmu75jg7c48makm08b80d7cm1": {
    "corners": 7,
-   "dangerous": 100,
+   "dangerous": 105,
    "target": 7,
-   "shots": 18,
-   "em": "2026-12-27T14:35:07.894539+00:00",
+   "shots": 22,
+   "em": "2026-12-27T14:40:16.682196+00:00",
    "golos": 2,
    "quente": false
   },
@@ -3510,11 +3510,11 @@
    "quente": true
   },
   "cmu75jg7t48mkkm08q9mi5yzs": {
-   "corners": 4,
-   "dangerous": 45,
+   "corners": 5,
+   "dangerous": 48,
    "target": 3,
-   "shots": 9,
-   "em": "2026-12-27T14:37:40.226739+00:00",
+   "shots": 10,
+   "em": "2026-12-27T14:40:17.063104+00:00",
    "golos": 1,
    "quente": false
   },
@@ -3523,7 +3523,7 @@
    "dangerous": 0,
    "target": 2,
    "shots": 2,
-   "em": "2026-12-27T14:37:40.417974+00:00",
+   "em": "2026-12-27T14:40:17.247038+00:00",
    "golos": 2,
    "quente": false
   },
@@ -3548,7 +3548,7 @@
  },
  "uso": {
   "dia": "2026-12-27",
-  "n": 670
+  "n": 679
  },
  "over15_lido": {
   "cmu75jnrv4attkm086vw1raxq": "2026-12-26T17:05:38.375751+00:00",
@@ -3608,8 +3608,8 @@
   "cmu75jqao4bonkm08sj2hmfis": "2026-12-27T14:14:32.187290+00:00",
   "cmu75jq994bodkm080vyj1cfj": "2026-12-27T14:17:09.962823+00:00",
   "cmu75jqap4bopkm082qwitcqq": "2026-12-27T14:37:41.187779+00:00",
-  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:35:08.270591+00:00",
-  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:35:08.456266+00:00",
+  "cmu75jqal4bolkm08lqruh481": "2026-12-27T14:40:17.622123+00:00",
+  "cmu75jq914bo9km08qg2ls3pv": "2026-12-27T14:40:17.422071+00:00",
   "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:37:40.796510+00:00"
  },
  "cantos8_visto": {
@@ -3663,6 +3663,7 @@
   "cmu75jqoc4brwkm083i9kql85": "2026-12-27T14:11:47.375168+00:00",
   "cmv6d1rtolzigo207lnsb8ljh": "2026-12-27T14:35:05.846645+00:00",
   "cmy17pfg89ilpo307a8qo1caq": "2026-12-27T14:40:14.647064+00:00",
-  "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:40:15.232199+00:00"
+  "cmv6crfddk6qoo207ubrwpna4": "2026-12-27T14:40:15.232199+00:00",
+  "cmy17pffx9iljo3078xckpn5j": "2026-12-27T14:42:49.965742+00:00"
  }
 }
