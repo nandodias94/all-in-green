@@ -3162,7 +3162,7 @@
    "prob": 0.933,
    "odd_min": 1.14,
    "fator": 1.05,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:10:10.895401+00:00"
   },
   "cmu75js424c8jkm08ulgqaldz:over15": {
@@ -3222,45 +3222,20 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-28T15:40:46.626019+00:00"
+  },
+  "cmy2tkr3l3nzhld07z0jncrv5:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmy2tkr3l3nzhld07z0jncrv5",
+   "jogo": "AFAD vs Mouna",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-28T15:43:21.353700+00:00"
   }
  },
  "snapshots": {
-  "cmu75jqoc4brwkm083i9kql85": {
-   "corners": 12,
-   "dangerous": 81,
-   "target": 11,
-   "shots": 22,
-   "em": "2026-12-27T15:40:56.595278+00:00",
-   "golos": 4,
-   "quente": true
-  },
-  "cmu75jqaf4bohkm08opuzm9lf": {
-   "corners": 11,
-   "dangerous": 81,
-   "target": 5,
-   "shots": 34,
-   "em": "2026-12-27T15:40:56.832700+00:00",
-   "golos": 0,
-   "quente": true
-  },
-  "cmu75jqap4bopkm082qwitcqq": {
-   "corners": 8,
-   "dangerous": 74,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-27T15:40:57.250860+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jq994bodkm080vyj1cfj": {
-   "corners": 8,
-   "dangerous": 77,
-   "target": 8,
-   "shots": 30,
-   "em": "2026-12-27T15:40:57.499465+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmv6crfddk6qoo207ubrwpna4": {
    "corners": 3,
    "dangerous": 89,
@@ -3493,7 +3468,7 @@
    "corners": 0
   },
   "cmu75js3t4c8fkm08z0tpkhfa": {
-   "em": "2026-12-28T15:38:12.489734+00:00",
+   "em": "2026-12-28T15:40:48.692369+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3501,11 +3476,9 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 565
+  "n": 573
  },
  "over15_lido": {
-  "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
-  "cmu75jjwg49m2km087izngqgp": "2026-12-27T15:41:00.121157+00:00",
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
   "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:45:14.204835+00:00",
   "cmv8q0q5kts78nv076q1h8dbf": "2026-12-27T15:48:42.580623+00:00",
@@ -3540,7 +3513,7 @@
   "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:17:57.378508+00:00",
   "cmu75jqrj4btokm083iu7p1ol": "2026-12-28T15:12:48.729027+00:00",
   "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:20:29.437303+00:00",
-  "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:35:41.050925+00:00",
+  "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:40:48.930276+00:00",
   "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:23:00.646910+00:00",
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
   "cmu75jr644by6km08xreuos3j": "2026-12-28T15:38:14.872185+00:00",
@@ -3549,11 +3522,11 @@
   "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:35:41.271277+00:00",
   "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00",
   "cmu75jr5r4bxwkm08wf036inm": "2026-12-28T15:33:09.162038+00:00",
-  "cmu75jr3e4bx2km08awdcosh7": "2026-12-28T15:35:41.505026+00:00",
-  "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:38:12.727718+00:00"
+  "cmu75jr3e4bx2km08awdcosh7": "2026-12-28T15:40:49.173102+00:00",
+  "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:38:12.727718+00:00",
+  "cmu75jr574bxekm082hctt17e": "2026-12-28T15:40:49.391540+00:00"
  },
  "cantos8_visto": {
-  "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T15:43:34.931612+00:00",
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:09:05.419115+00:00",
   "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:09:07.485407+00:00",
@@ -3579,7 +3552,10 @@
   "cmu75js404c8hkm081tmsxddq": "2026-12-28T15:07:34.948795+00:00",
   "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:12:46.327165+00:00",
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:15:19.776342+00:00",
-  "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T15:40:46.625989+00:00"
+  "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T15:40:46.625989+00:00",
+  "cmu75jysg4eiokm08ab77hoyh": "2026-12-28T15:40:48.457910+00:00",
+  "cmu75jnra4at9km087w1yl0qz": "2026-12-28T15:43:20.564531+00:00",
+  "cmy2tkr3l3nzhld07z0jncrv5": "2026-12-28T15:43:21.353679+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
