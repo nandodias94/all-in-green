@@ -3481,6 +3481,18 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-28T18:11:04.108274+00:00"
+  },
+  "cmu75jqp54bsokm08nzu6vke2:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqp54bsokm08nzu6vke2",
+   "jogo": "Marítimo vs Sporting Braga",
+   "minuto": 12,
+   "golos": 0,
+   "prob": 0.755,
+   "odd_min": 1.4,
+   "fator": 1.08,
+   "resultado": null,
+   "em": "2026-12-28T18:11:06.933465+00:00"
   }
  },
  "snapshots": {
@@ -3809,7 +3821,7 @@
    "quente": false
   },
   "cmxqv44kj44urmw0730odq0zl": {
-   "em": "2026-12-28T18:08:33.078104+00:00",
+   "em": "2026-12-28T18:11:06.165228+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3817,7 +3829,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 873
+  "n": 876
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
@@ -3870,7 +3882,8 @@
   "cmu75jr534bxakm08fvgupr04": "2026-12-28T16:24:36.393793+00:00",
   "cmu75jr2o4bwqkm08s99vulze": "2026-12-28T16:27:08.512316+00:00",
   "cmu75jr6c4byakm08ob5cd4dy": "2026-12-28T16:50:08.083464+00:00",
-  "cmxqv44kj44urmw0730odq0zl": "2026-12-28T17:28:13.128796+00:00"
+  "cmxqv44kj44urmw0730odq0zl": "2026-12-28T17:28:13.128796+00:00",
+  "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:11:06.414222+00:00"
  },
  "cantos8_visto": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:10:59.375407+00:00",
@@ -3896,7 +3909,8 @@
   "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:08:52.331793+00:00",
   "cmxqv44m144uvmw07qvymu7gm": "2026-12-28T16:14:08.326948+00:00",
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:08:32.839899+00:00",
-  "cmu75jrjv4c1jkm08fv54rhh8": "2026-12-28T18:11:04.108244+00:00"
+  "cmu75jrjv4c1jkm08fv54rhh8": "2026-12-28T18:11:04.108244+00:00",
+  "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:11:05.904745+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
