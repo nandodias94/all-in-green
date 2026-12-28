@@ -3018,6 +3018,35 @@
    "fator": 0.99,
    "resultado": "GREEN",
    "em": "2026-12-28T08:47:00.917323+00:00"
+  },
+  "dupla_pre:cmu75joj74b17km083i0bs4xj:cmu75jpg34bcpkm08ortcpcre": {
+   "mercado": "dupla_pre",
+   "pernas": [
+    {
+     "fid": "cmu75joj74b17km083i0bs4xj",
+     "tipo": "over",
+     "linha": 1.5,
+     "p": 0.867,
+     "jogo": "Nairn County vs Inverurie Loco Works",
+     "texto": "Over 1.5 golos",
+     "res": null
+    },
+    {
+     "fid": "cmu75jpg34bcpkm08ortcpcre",
+     "tipo": "over",
+     "linha": 1.5,
+     "p": 0.831,
+     "jogo": "Uxbridge vs Chertsey Town",
+     "texto": "Over 1.5 golos",
+     "res": null
+    }
+   ],
+   "jogo": "Nairn County vs Inverurie Loco Works | Uxbridge vs Chertsey Town",
+   "minuto": 0,
+   "prob": 0.72,
+   "odd_min": 1.47,
+   "resultado": null,
+   "em": "2026-12-28T10:00:19.263033+00:00"
   }
  },
  "snapshots": {
@@ -3539,11 +3568,20 @@
    "em": "2026-12-28T09:37:25.393022+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jq684bn3km08hc6j4a37": {
+   "corners": 4,
+   "dangerous": 106,
+   "target": 3,
+   "shots": 19,
+   "em": "2026-12-28T10:00:03.602288+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 251
+  "n": 319
  },
  "over15_lido": {
   "cmu75jq7p4bn9km082037hb3y": "2026-12-27T11:16:02.958449+00:00",
@@ -3674,5 +3712,6 @@
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:10:59.375407+00:00",
   "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:09:17.826824+00:00",
   "cmu75jq684bn3km08hc6j4a37": "2026-12-28T08:39:28.478828+00:00"
- }
+ },
+ "dupla_pre_dia": "2026-12-28"
 }
