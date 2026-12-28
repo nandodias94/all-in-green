@@ -2992,8 +2992,20 @@
    "prob": 0.944,
    "odd_min": 1.12,
    "fator": 1.13,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T00:13:33.070910+00:00"
+  },
+  "cmxyj9xew76ompp07ilnj41u2:over15": {
+   "mercado": "over15",
+   "fid": "cmxyj9xew76ompp07ilnj41u2",
+   "jogo": "Defence Force vs Police",
+   "minuto": 11,
+   "golos": 1,
+   "prob": 0.934,
+   "odd_min": 1.13,
+   "fator": 1.07,
+   "resultado": null,
+   "em": "2026-12-28T00:21:10.346657+00:00"
   }
  },
  "snapshots": {
@@ -3501,7 +3513,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 17
+  "n": 21
  },
  "over15_lido": {
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
@@ -3572,7 +3584,8 @@
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:47:46.344598+00:00",
   "cmy490icu7rw7oo072mk8p8er": "2026-12-27T16:42:39.349419+00:00",
   "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:18:22.491898+00:00",
-  "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00"
+  "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
+  "cmxyj9xew76ompp07ilnj41u2": "2026-12-28T00:21:09.912682+00:00"
  },
  "cantos8_visto": {
   "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:18:54.435544+00:00",
