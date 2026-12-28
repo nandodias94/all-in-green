@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T18:54:11.451469+00:00"
+     "verificado": "2026-12-28T19:14:24.818438+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3491,7 +3491,7 @@
    "prob": 0.755,
    "odd_min": 1.4,
    "fator": 1.08,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T18:11:06.933465+00:00"
   },
   "cmu75jrjv4c1jkm08fv54rhh8:over15": {
@@ -3538,7 +3538,7 @@
    "prob": 0.707,
    "odd_min": 1.5,
    "fator": 0.97,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T18:46:28.979467+00:00"
   },
   "cmu75jrlx4c29km08ds2kjaqi:over15": {
@@ -3607,7 +3607,7 @@
    "prob": 0.92,
    "odd_min": 1.15,
    "fator": 1.03,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T19:01:48.438489+00:00"
   }
  },
@@ -3941,11 +3941,38 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jqp54bsokm08nzu6vke2": {
+   "corners": 5,
+   "dangerous": 37,
+   "target": 7,
+   "shots": 24,
+   "em": "2026-12-28T19:19:28.366860+00:00",
+   "golos": 2,
+   "quente": true
+  },
+  "cmu75jrjv4c1jkm08fv54rhh8": {
+   "corners": 4,
+   "dangerous": 39,
+   "target": 6,
+   "shots": 10,
+   "em": "2026-12-28T19:19:27.818738+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jrlx4c29km08ds2kjaqi": {
+   "corners": 6,
+   "dangerous": 59,
+   "target": 3,
+   "shots": 10,
+   "em": "2026-12-28T19:19:28.112712+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 928
+  "n": 944
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
@@ -4006,7 +4033,7 @@
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:46:28.419933+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:37.890847+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T19:01:47.894648+00:00",
-  "cmu75jnr84at7km082275mdjw": "2026-12-28T19:04:20.490922+00:00"
+  "cmu75jnr84at7km082275mdjw": "2026-12-28T19:19:28.648574+00:00"
  },
  "cantos8_visto": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:10:59.375407+00:00",
