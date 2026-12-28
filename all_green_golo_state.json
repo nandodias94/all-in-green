@@ -3152,6 +3152,18 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-28T15:07:34.948828+00:00"
+  },
+  "cmu75js534c8rkm08fowzfrwf:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js534c8rkm08fowzfrwf",
+   "jogo": "Nasarawa United vs Abia Warriors",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.933,
+   "odd_min": 1.14,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2026-12-28T15:10:10.895401+00:00"
   }
  },
  "snapshots": {
@@ -3425,7 +3437,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 487
+  "n": 497
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3456,7 +3468,8 @@
   "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:46:27.382229+00:00",
   "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:46:27.866868+00:00",
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
-  "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00"
+  "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00",
+  "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
