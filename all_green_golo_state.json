@@ -3061,6 +3061,17 @@
    "fator": 1.07,
    "resultado": "GREEN",
    "em": "2026-12-28T12:11:03.274539+00:00"
+  },
+  "cmu75jmwj4aixkm08as0vwgyz:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jmwj4aixkm08as0vwgyz",
+   "jogo": "Al Tai vs Al Jeel",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-28T12:38:47.748038+00:00"
   }
  },
  "snapshots": {
@@ -3072,15 +3083,6 @@
    "em": "2026-12-27T12:39:55.933493+00:00",
    "golos": 2,
    "quente": false
-  },
-  "cmu75jq7v4bnfkm0876c54vry": {
-   "corners": 11,
-   "dangerous": 131,
-   "target": 8,
-   "shots": 19,
-   "em": "2026-12-27T12:37:20.875353+00:00",
-   "golos": 2,
-   "quente": true
   },
   "cmu75jq7p4bn9km082037hb3y": {
    "corners": 6,
@@ -3547,11 +3549,9 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 418
+  "n": 421
  },
  "over15_lido": {
-  "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:37:21.868366+00:00",
-  "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:37:21.680022+00:00",
   "cmueus85opjn0l607grbmc822": "2026-12-27T13:05:23.219422+00:00",
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:42:28.298860+00:00",
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T13:02:48.947953+00:00",
@@ -3648,7 +3648,9 @@
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:10:59.375407+00:00",
   "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:09:17.826824+00:00",
   "cmu75jq684bn3km08hc6j4a37": "2026-12-28T08:39:28.478828+00:00",
-  "cmu75jq6a4bn5km08fe0gsnmv": "2026-12-28T12:08:32.260476+00:00"
+  "cmu75jq6a4bn5km08fe0gsnmv": "2026-12-28T12:08:32.260476+00:00",
+  "cmu75jmwh4aivkm08ujuif1sb": "2026-12-28T12:38:47.122039+00:00",
+  "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:38:47.748006+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
