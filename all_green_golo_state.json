@@ -3586,6 +3586,17 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-28T18:56:42.856909+00:00"
+  },
+  "cmu75jnr84at7km082275mdjw:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jnr84at7km082275mdjw",
+   "jogo": "Maccabi Ashdod vs Hapoel Azor",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-28T18:56:45.170305+00:00"
   }
  },
  "snapshots": {
@@ -3922,7 +3933,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 920
+  "n": 921
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
@@ -4012,7 +4023,8 @@
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:43:56.330269+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00",
-  "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00"
+  "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00",
+  "cmu75jnr84at7km082275mdjw": "2026-12-28T18:56:45.170275+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
