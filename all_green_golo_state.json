@@ -3268,6 +3268,17 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-28T16:08:49.995299+00:00"
+  },
+  "cmxqv44k644upmw07c18vvnth:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxqv44k644upmw07c18vvnth",
+   "jogo": "Bombada vs Hawks",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-28T16:08:52.331813+00:00"
   }
  },
  "snapshots": {
@@ -3520,7 +3531,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 616
+  "n": 617
  },
  "over15_lido": {
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
@@ -3607,7 +3618,8 @@
   "cmu75jnra4at9km087w1yl0qz": "2026-12-28T15:43:20.564531+00:00",
   "cmy2tkr3l3nzhld07z0jncrv5": "2026-12-28T15:43:21.353679+00:00",
   "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:08:49.219007+00:00",
-  "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:08:49.995279+00:00"
+  "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:08:49.995279+00:00",
+  "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:08:52.331793+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
