@@ -3572,18 +3572,18 @@
    "quente": false
   },
   "cmu75jq684bn3km08hc6j4a37": {
-   "corners": 5,
-   "dangerous": 110,
+   "corners": 6,
+   "dangerous": 112,
    "target": 4,
    "shots": 22,
-   "em": "2026-12-28T10:05:22.928974+00:00",
+   "em": "2026-12-28T10:07:55.656276+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 325
+  "n": 332
  },
  "over15_lido": {
   "cmu75jq7p4bn9km082037hb3y": "2026-12-27T11:16:02.958449+00:00",
