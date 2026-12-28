@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T11:23:18.675787+00:00"
+     "verificado": "2026-12-28T11:43:24.827327+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3040,7 +3040,7 @@
      "jogo": "Uxbridge vs Chertsey Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T11:23:19.155090+00:00"
+     "verificado": "2026-12-28T11:43:25.031876+00:00"
     }
    ],
    "jogo": "Nairn County vs Inverurie Loco Works | Uxbridge vs Chertsey Town",
@@ -3565,15 +3565,12 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 375
+  "n": 384
  },
  "over15_lido": {
   "cmu75jq7t4bndkm088sfjod4i": "2026-12-27T12:22:03.169096+00:00",
-  "cmu75jq7x4bnhkm08xbdday08": "2026-12-27T11:36:18.007177+00:00",
-  "cmu75jq7y4bnjkm08upg1c1nm": "2026-12-27T11:38:51.312945+00:00",
   "cmu75jq824bnnkm08yup8mkph": "2026-12-27T12:06:39.406905+00:00",
   "cmu75jq844bnpkm08l0nwvpdz": "2026-12-27T12:01:34.620526+00:00",
-  "cmu75jqas4borkm080mor3di6": "2026-12-27T11:43:53.390356+00:00",
   "cmu75jq874bnrkm08la17pyta": "2026-12-27T12:11:50.082455+00:00",
   "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:37:21.868366+00:00",
   "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:37:21.680022+00:00",
@@ -3631,12 +3628,9 @@
   "cmxyj9xew76ompp07ilnj41u2": "2026-12-28T00:21:09.912682+00:00",
   "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:47:00.520076+00:00",
   "cmu75jq684bn3km08hc6j4a37": "2026-12-28T09:07:11.735953+00:00",
-  "cmv6c5ueggvu7o207di54buwu": "2026-12-28T11:33:21.604651+00:00"
+  "cmv6c5ueggvu7o207di54buwu": "2026-12-28T11:38:24.090966+00:00"
  },
  "cantos8_visto": {
-  "cmu75jq824bnnkm08yup8mkph": "2026-12-27T11:38:50.890333+00:00",
-  "cmu75jq844bnpkm08l0nwvpdz": "2026-12-27T11:38:51.101185+00:00",
-  "cmu75jqas4borkm080mor3di6": "2026-12-27T11:41:22.010121+00:00",
   "cmu75jq874bnrkm08la17pyta": "2026-12-27T12:09:10.484552+00:00",
   "cmu75jq8a4bntkm084vpit2ld": "2026-12-27T12:09:12.189928+00:00",
   "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:09:12.789213+00:00",
