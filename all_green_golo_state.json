@@ -3072,6 +3072,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-28T12:38:47.748038+00:00"
+  },
+  "cmueus872pjn2l607ni91jnq4:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmueus872pjn2l607ni91jnq4",
+   "jogo": "Ethiopian Medhin vs Halaba Ketema",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-28T12:38:49.936101+00:00"
   }
  },
  "snapshots": {
@@ -3549,7 +3560,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 421
+  "n": 422
  },
  "over15_lido": {
   "cmueus85opjn0l607grbmc822": "2026-12-27T13:05:23.219422+00:00",
@@ -3650,7 +3661,8 @@
   "cmu75jq684bn3km08hc6j4a37": "2026-12-28T08:39:28.478828+00:00",
   "cmu75jq6a4bn5km08fe0gsnmv": "2026-12-28T12:08:32.260476+00:00",
   "cmu75jmwh4aivkm08ujuif1sb": "2026-12-28T12:38:47.122039+00:00",
-  "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:38:47.748006+00:00"
+  "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:38:47.748006+00:00",
+  "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:38:49.936071+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
