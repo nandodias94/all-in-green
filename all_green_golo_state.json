@@ -3096,6 +3096,18 @@
    "resultado": "RED",
    "em": "2026-12-28T12:41:23.271507+00:00",
    "verificado": "2026-12-28T14:29:33.748573+00:00"
+  },
+  "cmu75jmwl4aizkm0893p8r8ou:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jmwl4aizkm0893p8r8ou",
+   "jogo": "Al Anwar vs Al Raed",
+   "minuto": 11,
+   "golos": 0,
+   "prob": 0.702,
+   "odd_min": 1.51,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-28T15:02:24.256315+00:00"
   }
  },
  "snapshots": {
@@ -3369,11 +3381,9 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 479
+  "n": 481
  },
  "over15_lido": {
-  "cmy17pffx9iljo3078xckpn5j": "2026-12-27T15:00:40.811745+00:00",
-  "cmv8q0wqttu5onv079jd02opx": "2026-12-27T15:00:38.849579+00:00",
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
   "cmu75jjwg49m2km087izngqgp": "2026-12-27T15:41:00.121157+00:00",
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
@@ -3401,7 +3411,8 @@
   "cmu75jmwh4aivkm08ujuif1sb": "2026-12-28T12:41:22.808413+00:00",
   "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:46:27.382229+00:00",
   "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:46:27.866868+00:00",
-  "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00"
+  "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
+  "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
