@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T18:33:49.539040+00:00"
+     "verificado": "2026-12-28T18:54:11.451469+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3479,7 +3479,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T18:11:04.108274+00:00"
   },
   "cmu75jqp54bsokm08nzu6vke2:over15": {
@@ -3575,6 +3575,17 @@
    "fator": 1.04,
    "resultado": null,
    "em": "2026-12-28T18:51:38.506336+00:00"
+  },
+  "cmu75jqp34bsmkm08x7vx1ery:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jqp34bsmkm08x7vx1ery",
+   "jogo": "Gil Vicente vs Arouca",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-28T18:56:42.856909+00:00"
   }
  },
  "snapshots": {
@@ -3911,7 +3922,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 915
+  "n": 920
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
@@ -4000,7 +4011,8 @@
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:11:05.904745+00:00",
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:43:56.330269+00:00",
-  "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00"
+  "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00",
+  "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
