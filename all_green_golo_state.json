@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T14:49:49.308413+00:00"
+     "verificado": "2026-12-28T15:10:15.070973+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3176,6 +3176,17 @@
    "fator": 0.95,
    "resultado": null,
    "em": "2026-12-28T15:10:13.437673+00:00"
+  },
+  "cmu75js594c8tkm08ewnilc4j:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75js594c8tkm08ewnilc4j",
+   "jogo": "Plateau United vs Enugu Rangers",
+   "minuto": 9,
+   "golos": 1,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-28T15:15:19.776372+00:00"
   }
  },
  "snapshots": {
@@ -3449,7 +3460,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 499
+  "n": 514
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3483,7 +3494,10 @@
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00",
   "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00",
   "cmu75jqsf4buckm080ss9i7xt": "2026-12-28T15:10:12.681347+00:00",
-  "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:10:12.916443+00:00"
+  "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:10:12.916443+00:00",
+  "cmu75jr5w4by0km08td31sdue": "2026-12-28T15:12:48.244778+00:00",
+  "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:12:48.480410+00:00",
+  "cmu75jqrj4btokm083iu7p1ol": "2026-12-28T15:12:48.729027+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
@@ -3509,7 +3523,9 @@
   "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:07:27.716615+00:00",
   "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T15:07:30.270196+00:00",
   "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:07:32.716721+00:00",
-  "cmu75js404c8hkm081tmsxddq": "2026-12-28T15:07:34.948795+00:00"
+  "cmu75js404c8hkm081tmsxddq": "2026-12-28T15:07:34.948795+00:00",
+  "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:12:46.327165+00:00",
+  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:15:19.776342+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
