@@ -3187,6 +3187,18 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-28T15:15:19.776372+00:00"
+  },
+  "cmu75js594c8tkm08ewnilc4j:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js594c8tkm08ewnilc4j",
+   "jogo": "Plateau United vs Enugu Rangers",
+   "minuto": 12,
+   "golos": 1,
+   "prob": 0.919,
+   "odd_min": 1.15,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-28T15:17:55.309772+00:00"
   }
  },
  "snapshots": {
@@ -3460,7 +3472,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 517
+  "n": 519
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3500,7 +3512,8 @@
   "cmu75jqrj4btokm083iu7p1ol": "2026-12-28T15:12:48.729027+00:00",
   "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:15:21.698547+00:00",
   "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:15:21.929617+00:00",
-  "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:15:22.162411+00:00"
+  "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:15:22.162411+00:00",
+  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
