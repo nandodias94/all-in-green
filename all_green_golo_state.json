@@ -3117,7 +3117,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:07:27.716647+00:00"
   },
   "cmu75jqb44bp3km08s6zpb4qv:cantos8": {
@@ -3128,7 +3128,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "DEVOLVIDO",
    "em": "2026-12-28T15:07:30.270226+00:00"
   },
   "cmu75js424c8jkm08ulgqaldz:cantos8": {
@@ -3139,7 +3139,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:07:32.716752+00:00"
   },
   "cmu75js404c8hkm081tmsxddq:cantos8": {
@@ -3150,7 +3150,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:07:34.948828+00:00"
   },
   "cmu75js534c8rkm08fowzfrwf:over15": {
@@ -3233,6 +3233,18 @@
    "odd_min": 1.26,
    "resultado": null,
    "em": "2026-12-28T15:43:21.353700+00:00"
+  },
+  "cmu75jysg4eiokm08ab77hoyh:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jysg4eiokm08ab77hoyh",
+   "jogo": "Al Kharaitiyat vs Al Bidda",
+   "minuto": 20,
+   "golos": 1,
+   "prob": 0.888,
+   "odd_min": 1.19,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-28T15:51:03.550129+00:00"
   }
  },
  "snapshots": {
@@ -3476,13 +3488,11 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 581
+  "n": 591
  },
  "over15_lido": {
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
   "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:45:14.204835+00:00",
-  "cmv8q0q5kts78nv076q1h8dbf": "2026-12-27T15:48:42.580623+00:00",
-  "cmu75jjw449lskm08h4qap72h": "2026-12-27T15:46:08.040198+00:00",
   "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:19:28.228917+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:22:02.692969+00:00",
   "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:37:22.811054+00:00",
@@ -3518,14 +3528,16 @@
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
   "cmu75jr644by6km08xreuos3j": "2026-12-28T15:43:23.803997+00:00",
   "cmu75js4b4c8pkm08yik2sldq": "2026-12-28T15:30:35.537717+00:00",
-  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:43:23.330967+00:00",
+  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:48:32.110947+00:00",
   "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:35:41.271277+00:00",
   "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00",
   "cmu75jr5r4bxwkm08wf036inm": "2026-12-28T15:33:09.162038+00:00",
   "cmu75jr3e4bx2km08awdcosh7": "2026-12-28T15:45:55.602851+00:00",
   "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:38:12.727718+00:00",
-  "cmu75jr574bxekm082hctt17e": "2026-12-28T15:40:49.391540+00:00",
-  "cmu75jqrk4btqkm08145hof6r": "2026-12-28T15:45:55.365263+00:00"
+  "cmu75jr574bxekm082hctt17e": "2026-12-28T15:48:31.853786+00:00",
+  "cmu75jqrk4btqkm08145hof6r": "2026-12-28T15:45:55.365263+00:00",
+  "cmu75jqrw4btykm08j4iy9y71": "2026-12-28T15:48:32.361242+00:00",
+  "cmu75jysg4eiokm08ab77hoyh": "2026-12-28T15:51:03.017017+00:00"
  },
  "cantos8_visto": {
   "cmwr55i8s60czod08ne71genv": "2026-12-27T16:09:05.419115+00:00",
