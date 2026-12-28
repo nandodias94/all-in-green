@@ -3106,7 +3106,7 @@
    "prob": 0.702,
    "odd_min": 1.51,
    "fator": 0.96,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:02:24.256315+00:00"
   },
   "cmu75js534c8rkm08fowzfrwf:cantos8": {
@@ -3174,7 +3174,7 @@
    "prob": 0.91,
    "odd_min": 1.16,
    "fator": 0.95,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:10:13.437673+00:00"
   },
   "cmu75js594c8tkm08ewnilc4j:cantos8": {
@@ -3199,6 +3199,18 @@
    "fator": 1.0,
    "resultado": null,
    "em": "2026-12-28T15:17:55.309772+00:00"
+  },
+  "cmu75js5d4c8vkm081jnfbgtb:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js5d4c8vkm081jnfbgtb",
+   "jogo": "Ranchers Bees vs Sporting Lagos",
+   "minuto": 35,
+   "golos": 1,
+   "prob": 0.893,
+   "odd_min": 1.19,
+   "fator": 1.18,
+   "resultado": null,
+   "em": "2026-12-28T15:38:13.281134+00:00"
   }
  },
  "snapshots": {
@@ -3470,7 +3482,7 @@
    "corners": 0
   },
   "cmu75js3t4c8fkm08z0tpkhfa": {
-   "em": "2026-12-28T15:30:35.269071+00:00",
+   "em": "2026-12-28T15:38:12.489734+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3478,7 +3490,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 548
+  "n": 561
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3517,14 +3529,17 @@
   "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:17:57.378508+00:00",
   "cmu75jqrj4btokm083iu7p1ol": "2026-12-28T15:12:48.729027+00:00",
   "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:20:29.437303+00:00",
-  "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:30:35.785838+00:00",
+  "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:35:41.050925+00:00",
   "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:23:00.646910+00:00",
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
-  "cmu75jr644by6km08xreuos3j": "2026-12-28T15:28:04.131510+00:00",
+  "cmu75jr644by6km08xreuos3j": "2026-12-28T15:33:09.389139+00:00",
   "cmu75js4b4c8pkm08yik2sldq": "2026-12-28T15:30:35.537717+00:00",
-  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:28:04.375576+00:00",
-  "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:30:36.038395+00:00",
-  "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00"
+  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:33:09.680887+00:00",
+  "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:35:41.271277+00:00",
+  "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00",
+  "cmu75jr5r4bxwkm08wf036inm": "2026-12-28T15:33:09.162038+00:00",
+  "cmu75jr3e4bx2km08awdcosh7": "2026-12-28T15:35:41.505026+00:00",
+  "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:38:12.727718+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
