@@ -3755,51 +3755,51 @@
    "quente": false
   },
   "cmxqv44k644upmw07c18vvnth": {
-   "corners": 8,
-   "dangerous": 94,
+   "corners": 9,
+   "dangerous": 97,
    "target": 3,
-   "shots": 6,
-   "em": "2026-12-28T17:33:16.301712+00:00",
+   "shots": 7,
+   "em": "2026-12-28T17:38:22.605326+00:00",
    "golos": 2,
    "quente": false
   },
   "cmxzs9w5y2e2fpb070jscq4ao": {
    "corners": 13,
-   "dangerous": 104,
-   "target": 8,
-   "shots": 16,
-   "em": "2026-12-28T17:33:15.761301+00:00",
+   "dangerous": 110,
+   "target": 9,
+   "shots": 17,
+   "em": "2026-12-28T17:35:48.910867+00:00",
    "golos": 1,
    "quente": true
   },
   "cmxqv44m344uxmw07itayo2aa": {
-   "em": "2026-12-28T17:30:45.231062+00:00",
+   "em": "2026-12-28T17:40:53.316321+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmxzs9w5w2e2dpb07ml8rmu92": {
    "corners": 8,
-   "dangerous": 122,
+   "dangerous": 128,
    "target": 6,
    "shots": 12,
-   "em": "2026-12-28T17:33:16.048276+00:00",
+   "em": "2026-12-28T17:38:22.372533+00:00",
    "golos": 1,
    "quente": false
   },
   "cmxqv44m144uvmw07qvymu7gm": {
-   "corners": 6,
-   "dangerous": 80,
-   "target": 6,
-   "shots": 21,
-   "em": "2026-12-28T17:33:16.574962+00:00",
-   "golos": 2,
+   "corners": 7,
+   "dangerous": 87,
+   "target": 8,
+   "shots": 23,
+   "em": "2026-12-28T17:43:23.804716+00:00",
+   "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 840
+  "n": 857
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
