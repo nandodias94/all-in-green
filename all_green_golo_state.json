@@ -3303,6 +3303,18 @@
    "fator": 0.96,
    "resultado": null,
    "em": "2026-12-28T16:11:29.733431+00:00"
+  },
+  "cmu75jqb44bp3km08s6zpb4qv:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jqb44bp3km08s6zpb4qv",
+   "jogo": "El Gouna vs Ghazl El Mehalla",
+   "minuto": 48,
+   "golos": 1,
+   "prob": 0.712,
+   "odd_min": 1.49,
+   "fator": 0.82,
+   "resultado": null,
+   "em": "2026-12-28T16:11:32.402653+00:00"
   }
  },
  "snapshots": {
@@ -3558,7 +3570,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 627
+  "n": 628
  },
  "over15_lido": {
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
@@ -3614,7 +3626,8 @@
   "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T16:08:54.284486+00:00",
   "cmu75jqsc4buakm08be0z6kwc": "2026-12-28T16:03:46.672920+00:00",
   "cmu75jr564bxckm08cq13pas6": "2026-12-28T16:06:17.878757+00:00",
-  "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:11:29.215854+00:00"
+  "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:11:29.215854+00:00",
+  "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T16:11:31.836732+00:00"
  },
  "cantos8_visto": {
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00",
