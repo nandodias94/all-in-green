@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T12:03:29.430263+00:00"
+     "verificado": "2026-12-28T12:23:39.695859+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3040,7 +3040,7 @@
      "jogo": "Uxbridge vs Chertsey Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T12:03:29.617606+00:00"
+     "verificado": "2026-12-28T12:23:40.175974+00:00"
     }
    ],
    "jogo": "Nairn County vs Inverurie Loco Works | Uxbridge vs Chertsey Town",
@@ -3059,7 +3059,7 @@
    "prob": 0.935,
    "odd_min": 1.13,
    "fator": 1.07,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T12:11:03.274539+00:00"
   }
  },
@@ -3073,15 +3073,6 @@
    "golos": 2,
    "quente": false
   },
-  "cmu75jq7r4bnbkm08xezuzh7j": {
-   "corners": 4,
-   "dangerous": 111,
-   "target": 13,
-   "shots": 26,
-   "em": "2026-12-27T12:29:41.848253+00:00",
-   "golos": 3,
-   "quente": true
-  },
   "cmu75jq7v4bnfkm0876c54vry": {
    "corners": 11,
    "dangerous": 131,
@@ -3090,33 +3081,6 @@
    "em": "2026-12-27T12:37:20.875353+00:00",
    "golos": 2,
    "quente": true
-  },
-  "cmu75jq7y4bnjkm08upg1c1nm": {
-   "corners": 10,
-   "dangerous": 93,
-   "target": 0,
-   "shots": 18,
-   "em": "2026-12-27T12:34:47.763476+00:00",
-   "golos": 0,
-   "quente": false
-  },
-  "cmu75jq814bnlkm083z9xaphr": {
-   "corners": 5,
-   "dangerous": 116,
-   "target": 7,
-   "shots": 15,
-   "em": "2026-12-27T12:34:47.954561+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jq7t4bndkm088sfjod4i": {
-   "corners": 7,
-   "dangerous": 117,
-   "target": 7,
-   "shots": 18,
-   "em": "2026-12-27T12:34:48.189711+00:00",
-   "golos": 2,
-   "quente": false
   },
   "cmu75jq7p4bn9km082037hb3y": {
    "corners": 6,
@@ -3575,7 +3539,7 @@
    "quente": false
   },
   "cmv6c5ueggvu7o207di54buwu": {
-   "em": "2026-12-28T12:21:07.638865+00:00",
+   "em": "2026-12-28T12:36:14.686920+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3583,15 +3547,11 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 404
+  "n": 418
  },
  "over15_lido": {
-  "cmu75jq7t4bndkm088sfjod4i": "2026-12-27T12:22:03.169096+00:00",
   "cmu75jq8i4bnzkm081helf6w5": "2026-12-27T12:37:21.868366+00:00",
   "cmu75jq8c4bnvkm08vcczxli4": "2026-12-27T12:37:21.680022+00:00",
-  "cmu75jq8a4bntkm084vpit2ld": "2026-12-27T12:34:48.402371+00:00",
-  "cmueusaxnpmjrl60746ylglny": "2026-12-27T12:34:48.597486+00:00",
-  "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:32:14.573056+00:00",
   "cmueus85opjn0l607grbmc822": "2026-12-27T13:05:23.219422+00:00",
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:42:28.298860+00:00",
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T13:02:48.947953+00:00",
@@ -3647,7 +3607,6 @@
   "cmu75jq6a4bn5km08fe0gsnmv": "2026-12-28T12:11:02.858145+00:00"
  },
  "cantos8_visto": {
-  "cmu74k1n5p8pmqu07jzemskvj": "2026-12-27T12:24:34.275874+00:00",
   "cmueus85opjn0l607grbmc822": "2026-12-27T12:39:54.096464+00:00",
   "cmu75jq8m4bo1km08djtri7aw": "2026-12-27T12:39:55.755496+00:00",
   "cmuxfdvjg5xs6p407jiscelmu": "2026-12-27T12:55:10.558019+00:00",
