@@ -3470,6 +3470,17 @@
    "fator": 1.29,
    "resultado": "GREEN",
    "em": "2026-12-28T16:32:15.527977+00:00"
+  },
+  "cmu75jrjv4c1jkm08fv54rhh8:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jrjv4c1jkm08fv54rhh8",
+   "jogo": "El Qanah FC vs Petrojet",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-28T18:11:04.108274+00:00"
   }
  },
  "snapshots": {
@@ -3798,7 +3809,7 @@
    "quente": false
   },
   "cmxqv44kj44urmw0730odq0zl": {
-   "em": "2026-12-28T18:03:30.231417+00:00",
+   "em": "2026-12-28T18:08:33.078104+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3806,7 +3817,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 866
+  "n": 873
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
@@ -3883,7 +3894,9 @@
   "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:08:49.219007+00:00",
   "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:08:49.995279+00:00",
   "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:08:52.331793+00:00",
-  "cmxqv44m144uvmw07qvymu7gm": "2026-12-28T16:14:08.326948+00:00"
+  "cmxqv44m144uvmw07qvymu7gm": "2026-12-28T16:14:08.326948+00:00",
+  "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:08:32.839899+00:00",
+  "cmu75jrjv4c1jkm08fv54rhh8": "2026-12-28T18:11:04.108244+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
