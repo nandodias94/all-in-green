@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T15:51:05.697132+00:00"
+     "verificado": "2026-12-28T16:11:35.345659+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3289,7 +3289,7 @@
    "prob": 0.796,
    "odd_min": 1.33,
    "fator": 0.88,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T16:08:54.905798+00:00"
   },
   "cmxzs9w5y2e2fpb070jscq4ao:over15": {
@@ -3315,27 +3315,20 @@
    "fator": 0.82,
    "resultado": null,
    "em": "2026-12-28T16:11:32.402653+00:00"
+  },
+  "cmxqv44m144uvmw07qvymu7gm:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxqv44m144uvmw07qvymu7gm",
+   "jogo": "Hart Acedemy vs Dutch Lions",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-28T16:14:08.326979+00:00"
   }
  },
  "snapshots": {
-  "cmy17pffx9iljo3078xckpn5j": {
-   "corners": 3,
-   "dangerous": 55,
-   "target": 2,
-   "shots": 12,
-   "em": "2026-12-27T16:11:41.913527+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmy17pfg89ilpo307a8qo1caq": {
-   "corners": 8,
-   "dangerous": 66,
-   "target": 6,
-   "shots": 16,
-   "em": "2026-12-27T16:11:42.171243+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmv8q0wqttu5onv079jd02opx": {
    "corners": 6,
    "dangerous": 73,
@@ -3570,7 +3563,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 628
+  "n": 632
  },
  "over15_lido": {
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
@@ -3627,10 +3620,10 @@
   "cmu75jqsc4buakm08be0z6kwc": "2026-12-28T16:03:46.672920+00:00",
   "cmu75jr564bxckm08cq13pas6": "2026-12-28T16:06:17.878757+00:00",
   "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:11:29.215854+00:00",
-  "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T16:11:31.836732+00:00"
+  "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T16:11:31.836732+00:00",
+  "cmxqv44m344uxmw07itayo2aa": "2026-12-28T16:11:35.345571+00:00"
  },
  "cantos8_visto": {
-  "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:11:39.940642+00:00",
   "cmxpfo9nmjriks107a685f91s": "2026-12-27T16:14:15.573774+00:00",
   "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00",
@@ -3658,7 +3651,8 @@
   "cmy2tkr3l3nzhld07z0jncrv5": "2026-12-28T15:43:21.353679+00:00",
   "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:08:49.219007+00:00",
   "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:08:49.995279+00:00",
-  "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:08:52.331793+00:00"
+  "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:08:52.331793+00:00",
+  "cmxqv44m144uvmw07qvymu7gm": "2026-12-28T16:14:08.326948+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
