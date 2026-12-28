@@ -3326,6 +3326,18 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-28T16:14:08.326979+00:00"
+  },
+  "cmu75jmwl4aizkm0893p8r8ou": {
+   "mercado": "golos",
+   "jogo": "Al Anwar vs Al Raed",
+   "minuto": 62,
+   "golos": 2,
+   "cantos": 4,
+   "prob": 0.704,
+   "odd_min": 1.51,
+   "fator": 1.15,
+   "resultado": null,
+   "em": "2026-12-28T16:14:11.028935+00:00"
   }
  },
  "snapshots": {
@@ -3563,7 +3575,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 632
+  "n": 633
  },
  "over15_lido": {
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
