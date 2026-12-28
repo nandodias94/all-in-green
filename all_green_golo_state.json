@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T10:22:59.813860+00:00"
+     "verificado": "2026-12-28T10:43:05.515493+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3040,7 +3040,7 @@
      "jogo": "Uxbridge vs Chertsey Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T10:23:00.273665+00:00"
+     "verificado": "2026-12-28T10:43:05.713251+00:00"
     }
    ],
    "jogo": "Nairn County vs Inverurie Loco Works | Uxbridge vs Chertsey Town",
@@ -3574,7 +3574,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 340
+  "n": 348
  },
  "over15_lido": {
   "cmu75jq7p4bn9km082037hb3y": "2026-12-27T11:16:02.958449+00:00",
