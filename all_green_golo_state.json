@@ -3004,7 +3004,7 @@
    "prob": 0.934,
    "odd_min": 1.13,
    "fator": 1.07,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T00:21:10.346657+00:00"
   }
  },
@@ -3511,27 +3511,27 @@
    "corners": 0
   },
   "cmxyj9xew76ompp07ilnj41u2": {
-   "corners": 6,
-   "dangerous": 49,
-   "target": 4,
-   "shots": 8,
-   "em": "2026-12-28T01:29:11.331567+00:00",
-   "golos": 1,
+   "corners": 7,
+   "dangerous": 58,
+   "target": 5,
+   "shots": 9,
+   "em": "2026-12-28T01:44:24.001682+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmy5ogf1blc3crw07800o7m6q": {
-   "corners": 5,
-   "dangerous": 23,
-   "target": 7,
-   "shots": 7,
-   "em": "2026-12-28T01:29:10.722836+00:00",
+   "corners": 7,
+   "dangerous": 31,
+   "target": 9,
+   "shots": 10,
+   "em": "2026-12-28T01:44:23.755671+00:00",
    "golos": 4,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 56
+  "n": 74
  },
  "over15_lido": {
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
