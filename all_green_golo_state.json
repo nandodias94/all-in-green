@@ -3449,6 +3449,18 @@
    "odd_min": 1.48,
    "resultado": null,
    "em": "2026-12-28T16:29:42.796924+00:00"
+  },
+  "cmu75js5d4c8vkm081jnfbgtb": {
+   "mercado": "golos",
+   "jogo": "Ranchers Bees vs Sporting Lagos",
+   "minuto": 67,
+   "golos": 4,
+   "cantos": 6,
+   "prob": 0.683,
+   "odd_min": 1.55,
+   "fator": 1.29,
+   "resultado": null,
+   "em": "2026-12-28T16:32:15.527977+00:00"
   }
  },
  "snapshots": {
@@ -3812,7 +3824,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 687
+  "n": 689
  },
  "over15_lido": {
   "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:45:14.204835+00:00",
