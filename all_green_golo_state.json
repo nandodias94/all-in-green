@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T16:11:35.345659+00:00"
+     "verificado": "2026-12-28T16:32:18.698983+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3726,19 +3726,19 @@
    "corners": 0
   },
   "cmu75js4b4c8pkm08yik2sldq": {
-   "em": "2026-12-28T16:19:21.914960+00:00",
+   "em": "2026-12-28T16:32:17.650025+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jqs94bu8km08hbg5lf56": {
-   "em": "2026-12-28T16:19:22.159215+00:00",
+   "em": "2026-12-28T16:32:18.186324+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jr5t4bxykm08xeisidxo": {
-   "em": "2026-12-28T16:19:22.395376+00:00",
+   "em": "2026-12-28T16:32:17.955630+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -3756,11 +3756,11 @@
    "corners": 0
   },
   "cmu75js5d4c8vkm081jnfbgtb": {
-   "corners": 5,
-   "dangerous": 101,
-   "target": 11,
-   "shots": 26,
-   "em": "2026-12-28T16:29:41.289261+00:00",
+   "corners": 6,
+   "dangerous": 109,
+   "target": 12,
+   "shots": 28,
+   "em": "2026-12-28T16:32:16.985168+00:00",
    "golos": 4,
    "quente": true
   },
@@ -3824,7 +3824,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 689
+  "n": 695
  },
  "over15_lido": {
   "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:45:14.204835+00:00",
@@ -3877,10 +3877,10 @@
   "cmu75jr564bxckm08cq13pas6": "2026-12-28T16:06:17.878757+00:00",
   "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:11:29.215854+00:00",
   "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T16:11:31.836732+00:00",
-  "cmxqv44m344uxmw07itayo2aa": "2026-12-28T16:27:08.030716+00:00",
+  "cmxqv44m344uxmw07itayo2aa": "2026-12-28T16:32:18.457519+00:00",
   "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:29:42.278820+00:00",
   "cmxqv44m144uvmw07qvymu7gm": "2026-12-28T16:16:46.055876+00:00",
-  "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:27:08.278482+00:00",
+  "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:32:18.698914+00:00",
   "cmu75jqs94bu8km08hbg5lf56": "2026-12-28T16:22:02.159378+00:00",
   "cmu75jr6h4byekm08mfn5l881": "2026-12-28T16:24:36.157958+00:00",
   "cmu75jr534bxakm08fvgupr04": "2026-12-28T16:24:36.393793+00:00",
