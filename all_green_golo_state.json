@@ -3211,6 +3211,17 @@
    "fator": 1.18,
    "resultado": null,
    "em": "2026-12-28T15:38:13.281134+00:00"
+  },
+  "cmu75jysm4eiukm08qa5xqyp4:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jysm4eiukm08qa5xqyp4",
+   "jogo": "Al Shahaniya vs Al Mesaimeer",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-28T15:40:46.626019+00:00"
   }
  },
  "snapshots": {
@@ -3490,7 +3501,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 561
+  "n": 565
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3532,9 +3543,9 @@
   "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:35:41.050925+00:00",
   "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:23:00.646910+00:00",
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
-  "cmu75jr644by6km08xreuos3j": "2026-12-28T15:33:09.389139+00:00",
+  "cmu75jr644by6km08xreuos3j": "2026-12-28T15:38:14.872185+00:00",
   "cmu75js4b4c8pkm08yik2sldq": "2026-12-28T15:30:35.537717+00:00",
-  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:33:09.680887+00:00",
+  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:38:15.106453+00:00",
   "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:35:41.271277+00:00",
   "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00",
   "cmu75jr5r4bxwkm08wf036inm": "2026-12-28T15:33:09.162038+00:00",
@@ -3567,7 +3578,8 @@
   "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:07:32.716721+00:00",
   "cmu75js404c8hkm081tmsxddq": "2026-12-28T15:07:34.948795+00:00",
   "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:12:46.327165+00:00",
-  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:15:19.776342+00:00"
+  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:15:19.776342+00:00",
+  "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T15:40:46.625989+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
