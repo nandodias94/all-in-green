@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-28T15:10:15.070973+00:00"
+     "verificado": "2026-12-28T15:30:36.038467+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3468,11 +3468,17 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75js3t4c8fkm08z0tpkhfa": {
+   "em": "2026-12-28T15:30:35.269071+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 519
+  "n": 548
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3508,12 +3514,17 @@
   "cmu75jqsf4buckm080ss9i7xt": "2026-12-28T15:10:12.681347+00:00",
   "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:10:12.916443+00:00",
   "cmu75jr5w4by0km08td31sdue": "2026-12-28T15:12:48.244778+00:00",
-  "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:12:48.480410+00:00",
+  "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:17:57.378508+00:00",
   "cmu75jqrj4btokm083iu7p1ol": "2026-12-28T15:12:48.729027+00:00",
-  "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:15:21.698547+00:00",
-  "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:15:21.929617+00:00",
-  "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:15:22.162411+00:00",
-  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00"
+  "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:20:29.437303+00:00",
+  "cmu75jr5i4bxokm088mi13033": "2026-12-28T15:30:35.785838+00:00",
+  "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:23:00.646910+00:00",
+  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
+  "cmu75jr644by6km08xreuos3j": "2026-12-28T15:28:04.131510+00:00",
+  "cmu75js4b4c8pkm08yik2sldq": "2026-12-28T15:30:35.537717+00:00",
+  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T15:28:04.375576+00:00",
+  "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:30:36.038395+00:00",
+  "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
