@@ -3164,6 +3164,18 @@
    "fator": 1.05,
    "resultado": null,
    "em": "2026-12-28T15:10:10.895401+00:00"
+  },
+  "cmu75js424c8jkm08ulgqaldz:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js424c8jkm08ulgqaldz",
+   "jogo": "Inter Lagos vs Niger Tornadoes",
+   "minuto": 11,
+   "golos": 1,
+   "prob": 0.91,
+   "odd_min": 1.16,
+   "fator": 0.95,
+   "resultado": null,
+   "em": "2026-12-28T15:10:13.437673+00:00"
   }
  },
  "snapshots": {
@@ -3437,7 +3449,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 497
+  "n": 499
  },
  "over15_lido": {
   "cmu75jqpi4bt2km08g08h0igv": "2026-12-27T15:40:57.727394+00:00",
@@ -3469,7 +3481,9 @@
   "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:46:27.866868+00:00",
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00",
-  "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00"
+  "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00",
+  "cmu75jqsf4buckm080ss9i7xt": "2026-12-28T15:10:12.681347+00:00",
+  "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:10:12.916443+00:00"
  },
  "cantos8_visto": {
   "cmu75jysj4eiskm087c9tuyc9": "2026-12-27T15:40:56.371231+00:00",
