@@ -2982,6 +2982,18 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-28T00:10:59.375435+00:00"
+  },
+  "cmy5ogf1blc3crw07800o7m6q:over15": {
+   "mercado": "over15",
+   "fid": "cmy5ogf1blc3crw07800o7m6q",
+   "jogo": "Montego Bay United vs Racing United",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.944,
+   "odd_min": 1.12,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-28T00:13:33.070910+00:00"
   }
  },
  "snapshots": {
@@ -3489,7 +3501,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 15
+  "n": 17
  },
  "over15_lido": {
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
@@ -3559,7 +3571,8 @@
   "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T17:13:14.541523+00:00",
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:47:46.344598+00:00",
   "cmy490icu7rw7oo072mk8p8er": "2026-12-27T16:42:39.349419+00:00",
-  "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:18:22.491898+00:00"
+  "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:18:22.491898+00:00",
+  "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00"
  },
  "cantos8_visto": {
   "cmy1e4upjahv5o307wkbfv71v": "2026-12-27T04:18:54.435544+00:00",
