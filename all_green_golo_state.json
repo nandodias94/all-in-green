@@ -2786,9 +2786,9 @@
    "prob": 0.731,
    "odd_min": 1.45,
    "fator": 1.07,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-27T16:16:52.057122+00:00",
-   "verificado": "2026-12-27T23:55:46.048749+00:00"
+   "verificado": "2026-12-28T00:10:52.798465+00:00"
   },
   "cmwr55i8v60d1od08zht0tcmu:cantos8": {
    "mercado": "cantos8",
@@ -2822,9 +2822,9 @@
    "prob": 0.886,
    "odd_min": 1.2,
    "fator": 0.94,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:22:03.201978+00:00",
-   "verificado": "2026-12-27T23:55:46.048783+00:00"
+   "verificado": "2026-12-28T00:10:53.837307+00:00"
   },
   "cmu75jqak4bojkm08i535kiqa:cantos8": {
    "mercado": "cantos8",
@@ -2846,9 +2846,9 @@
    "prob": 0.907,
    "odd_min": 1.17,
    "fator": 0.99,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:34:49.548514+00:00",
-   "verificado": "2026-12-27T23:55:46.048818+00:00"
+   "verificado": "2026-12-28T00:10:54.894375+00:00"
   },
   "cmu75jqpe4bsykm08wyq1clpc:cantos8": {
    "mercado": "cantos8",
@@ -2870,9 +2870,9 @@
    "prob": 0.708,
    "odd_min": 1.5,
    "fator": 0.97,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-27T16:39:57.667137+00:00",
-   "verificado": "2026-12-27T23:55:46.048849+00:00"
+   "verificado": "2026-12-28T00:10:55.598717+00:00"
   },
   "cmy490iax7rw5oo07tkmfp6gv:cantos8": {
    "mercado": "cantos8",
@@ -2894,9 +2894,9 @@
    "prob": 0.708,
    "odd_min": 1.5,
    "fator": 0.98,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-27T16:42:39.903534+00:00",
-   "verificado": "2026-12-27T23:55:46.048880+00:00"
+   "verificado": "2026-12-28T00:10:56.286464+00:00"
   },
   "cmu75jqpe4bsykm08wyq1clpc:over15": {
    "mercado": "over15",
@@ -2907,9 +2907,9 @@
    "prob": 0.709,
    "odd_min": 1.5,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T16:47:46.862553+00:00",
-   "verificado": "2026-12-27T23:55:46.048910+00:00"
+   "verificado": "2026-12-28T00:10:57.313435+00:00"
   },
   "cmwr55i8v60d1od08zht0tcmu:over15": {
    "mercado": "over15",
@@ -2943,7 +2943,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-27T17:13:12.888094+00:00"
   },
   "cmy490iax7rw5oo07tkmfp6gv:over15": {
@@ -2955,9 +2955,9 @@
    "prob": 0.746,
    "odd_min": 1.42,
    "fator": 0.78,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-27T17:13:15.272301+00:00",
-   "verificado": "2026-12-27T23:50:46.041697+00:00"
+   "verificado": "2026-12-28T00:05:51.165863+00:00"
   },
   "cmxzs9v2v2dzapb07nh9423c9": {
    "mercado": "golos",
@@ -2968,9 +2968,20 @@
    "prob": 0.722,
    "odd_min": 1.47,
    "fator": 1.11,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-27T17:18:19.982531+00:00",
-   "verificado": "2026-12-27T23:55:46.048945+00:00"
+   "verificado": "2026-12-28T00:10:57.995069+00:00"
+  },
+  "cmy5ogf1blc3crw07800o7m6q:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmy5ogf1blc3crw07800o7m6q",
+   "jogo": "Montego Bay United vs Racing United",
+   "minuto": 8,
+   "golos": 1,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-28T00:10:59.375435+00:00"
   }
  },
  "snapshots": {
@@ -3477,8 +3488,8 @@
   }
  },
  "uso": {
-  "dia": "2026-12-27",
-  "n": 950
+  "dia": "2026-12-28",
+  "n": 15
  },
  "over15_lido": {
   "cmxn8283c9ofts107wgnivd1j": "2026-12-27T02:38:12.038601+00:00",
@@ -3607,6 +3618,7 @@
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:53.335746+00:00",
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:39:54.124710+00:00",
   "cmy490iax7rw5oo07tkmfp6gv": "2026-12-27T16:42:36.294020+00:00",
-  "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:13:12.888066+00:00"
+  "cmy490id07rwboo078d4fi0tt": "2026-12-27T17:13:12.888066+00:00",
+  "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:10:59.375407+00:00"
  }
 }
