@@ -3279,6 +3279,18 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-28T16:08:52.331813+00:00"
+  },
+  "cmu75jysm4eiukm08qa5xqyp4:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jysm4eiukm08qa5xqyp4",
+   "jogo": "Al Shahaniya vs Al Mesaimeer",
+   "minuto": 38,
+   "golos": 1,
+   "prob": 0.796,
+   "odd_min": 1.33,
+   "fator": 0.88,
+   "resultado": null,
+   "em": "2026-12-28T16:08:54.905798+00:00"
   }
  },
  "snapshots": {
@@ -3521,17 +3533,17 @@
   },
   "cmu75jmwl4aizkm0893p8r8ou": {
    "corners": 3,
-   "dangerous": 61,
+   "dangerous": 65,
    "target": 8,
    "shots": 17,
-   "em": "2026-12-28T16:06:17.367699+00:00",
+   "em": "2026-12-28T16:08:54.033945+00:00",
    "golos": 2,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 617
+  "n": 619
  },
  "over15_lido": {
   "cmu75jjwm49m4km08vprwvhvc": "2026-12-27T16:14:20.082812+00:00",
@@ -3584,7 +3596,7 @@
   "cmu75jr5j4bxqkm089qbki9lz": "2026-12-28T15:51:05.697079+00:00",
   "cmu75jnra4at9km087w1yl0qz": "2026-12-28T15:53:36.957990+00:00",
   "cmy2tkr3l3nzhld07z0jncrv5": "2026-12-28T15:58:42.333020+00:00",
-  "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T15:58:42.570421+00:00",
+  "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T16:08:54.284486+00:00",
   "cmu75jqsc4buakm08be0z6kwc": "2026-12-28T16:03:46.672920+00:00",
   "cmu75jr564bxckm08cq13pas6": "2026-12-28T16:06:17.878757+00:00"
  },
