@@ -3540,6 +3540,18 @@
    "fator": 0.97,
    "resultado": null,
    "em": "2026-12-28T18:46:28.979467+00:00"
+  },
+  "cmu75jrlx4c29km08ds2kjaqi:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jrlx4c29km08ds2kjaqi",
+   "jogo": "Al Ahly vs Al Ittihad",
+   "minuto": 45,
+   "golos": 1,
+   "prob": 0.776,
+   "odd_min": 1.37,
+   "fator": 0.92,
+   "resultado": null,
+   "em": "2026-12-28T18:49:01.672114+00:00"
   }
  },
  "snapshots": {
@@ -3876,7 +3888,7 @@
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 910
+  "n": 912
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
@@ -3932,7 +3944,7 @@
   "cmxqv44kj44urmw0730odq0zl": "2026-12-28T17:28:13.128796+00:00",
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:11:06.414222+00:00",
   "cmu75jrjv4c1jkm08fv54rhh8": "2026-12-28T18:13:39.271371+00:00",
-  "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:38:52.307391+00:00",
+  "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:41:22.840089+00:00",
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:46:28.419933+00:00"
  },
