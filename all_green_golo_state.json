@@ -3220,7 +3220,7 @@
    "golos": 0,
    "prob": 0.701,
    "odd_min": 1.26,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:40:46.626019+00:00"
   },
   "cmy2tkr3l3nzhld07z0jncrv5:cantos8": {
@@ -3231,7 +3231,7 @@
    "golos": 0,
    "prob": 0.701,
    "odd_min": 1.26,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T15:43:21.353700+00:00"
   },
   "cmu75jysg4eiokm08ab77hoyh:over15": {
@@ -3350,18 +3350,21 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-28T16:16:46.609182+00:00"
+  },
+  "cmu75js404c8hkm081tmsxddq": {
+   "mercado": "golos",
+   "jogo": "Enyimba vs Kwara United",
+   "minuto": 62,
+   "golos": 0,
+   "cantos": 10,
+   "prob": 0.69,
+   "odd_min": 1.54,
+   "fator": 1.11,
+   "resultado": null,
+   "em": "2026-12-28T16:21:58.967014+00:00"
   }
  },
  "snapshots": {
-  "cmv8q0wqttu5onv079jd02opx": {
-   "corners": 6,
-   "dangerous": 73,
-   "target": 8,
-   "shots": 13,
-   "em": "2026-12-27T16:16:51.059542+00:00",
-   "golos": 3,
-   "quente": false
-  },
   "cmueusaxspmjvl607n4uu9g0h": {
    "corners": 8,
    "dangerous": 138,
@@ -3586,10 +3589,10 @@
   },
   "cmu75js404c8hkm081tmsxddq": {
    "corners": 9,
-   "dangerous": 103,
-   "target": 4,
-   "shots": 19,
-   "em": "2026-12-28T16:16:45.081665+00:00",
+   "dangerous": 106,
+   "target": 5,
+   "shots": 20,
+   "em": "2026-12-28T16:19:21.686973+00:00",
    "golos": 0,
    "quente": true
   },
@@ -3622,18 +3625,34 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75js4b4c8pkm08yik2sldq": {
+   "em": "2026-12-28T16:19:21.914960+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jqs94bu8km08hbg5lf56": {
+   "em": "2026-12-28T16:19:22.159215+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jr5t4bxykm08xeisidxo": {
+   "em": "2026-12-28T16:19:22.395376+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-28",
-  "n": 647
+  "n": 659
  },
  "over15_lido": {
   "cmu75jysp4eiykm08fl9xr3w5": "2026-12-27T16:45:14.204835+00:00",
-  "cmu75jqp84bsskm08gj1njwmm": "2026-12-27T16:19:28.228917+00:00",
   "cmu74g2aynzg1qu0720qb2gcg": "2026-12-27T16:22:02.692969+00:00",
   "cmu75jqpc4bswkm08cf1cp3pw": "2026-12-27T16:37:22.811054+00:00",
-  "cmxzs9v2v2dzapb07nh9423c9": "2026-12-27T16:16:51.539534+00:00",
   "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:50:21.308860+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:34:48.996966+00:00",
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:57.096477+00:00",
@@ -3659,12 +3678,12 @@
   "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:17:57.378508+00:00",
   "cmu75jqrj4btokm083iu7p1ol": "2026-12-28T15:12:48.729027+00:00",
   "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:20:29.437303+00:00",
-  "cmu75jr5i4bxokm088mi13033": "2026-12-28T16:14:14.404297+00:00",
+  "cmu75jr5i4bxokm088mi13033": "2026-12-28T16:19:22.868773+00:00",
   "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:43:23.562917+00:00",
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
   "cmu75jr644by6km08xreuos3j": "2026-12-28T16:06:18.119320+00:00",
   "cmu75js4b4c8pkm08yik2sldq": "2026-12-28T15:30:35.537717+00:00",
-  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T16:14:13.558297+00:00",
+  "cmu75jr5y4by2km082dwpexp4": "2026-12-28T16:19:23.109444+00:00",
   "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:35:41.271277+00:00",
   "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00",
   "cmu75jr5r4bxwkm08wf036inm": "2026-12-28T15:33:09.162038+00:00",
@@ -3683,12 +3702,11 @@
   "cmxzs9w5y2e2fpb070jscq4ao": "2026-12-28T16:11:29.215854+00:00",
   "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T16:11:31.836732+00:00",
   "cmxqv44m344uxmw07itayo2aa": "2026-12-28T16:16:48.475116+00:00",
-  "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:14:13.785130+00:00",
+  "cmxzs9w5w2e2dpb07ml8rmu92": "2026-12-28T16:19:22.629407+00:00",
   "cmxqv44m144uvmw07qvymu7gm": "2026-12-28T16:16:46.055876+00:00",
   "cmxqv44k644upmw07c18vvnth": "2026-12-28T16:16:48.726573+00:00"
  },
  "cantos8_visto": {
-  "cmwr55i8v60d1od08zht0tcmu": "2026-12-27T16:19:25.333163+00:00",
   "cmu75jqak4bojkm08i535kiqa": "2026-12-27T16:27:08.635254+00:00",
   "cmy490icx7rw9oo07emv5kn19": "2026-12-27T16:39:53.335746+00:00",
   "cmu75jqpe4bsykm08wyq1clpc": "2026-12-27T16:39:54.124710+00:00",
