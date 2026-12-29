@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T12:52:05.374485+00:00"
+     "verificado": "2026-12-29T13:12:40.595118+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T12:52:05.561739+00:00"
+     "verificado": "2026-12-29T13:12:40.784706+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -3803,6 +3803,17 @@
    "fator": 0.96,
    "resultado": null,
    "em": "2026-12-29T13:12:38.640361+00:00"
+  },
+  "cmxv5fka74tjsm40714fjbabp:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxv5fka74tjsm40714fjbabp",
+   "jogo": "RC Kouba vs GC Mascara",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-29T13:15:12.147574+00:00"
   }
  },
  "snapshots": {
@@ -4124,7 +4135,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 233
+  "n": 241
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4221,15 +4232,18 @@
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:12:27.137627+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T13:12:29.499700+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:12:31.688485+00:00",
-  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:34.416772+00:00"
+  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:34.416772+00:00",
+  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:15:11.379136+00:00",
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:15:12.147543+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
   "cmwbf9bohsm71s107cosyikhp": "2026-12-29T12:52:05.374363+00:00",
-  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:07:17.867814+00:00"
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:12:40.243008+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
-  "cmu75js394c83km08nlytv61m": "2026-12-29T13:04:46.022068+00:00"
+  "cmu75js394c83km08nlytv61m": "2026-12-29T13:12:40.595033+00:00",
+  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:12:40.420168+00:00"
  }
 }
