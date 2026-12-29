@@ -3791,6 +3791,18 @@
    "fator": 0.88,
    "resultado": null,
    "em": "2026-12-29T13:12:36.391212+00:00"
+  },
+  "cmxv5fka14tjmm407xi7qpeys:over15": {
+   "mercado": "over15",
+   "fid": "cmxv5fka14tjmm407xi7qpeys",
+   "jogo": "NC Magra vs AS Khroub",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.706,
+   "odd_min": 1.5,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-29T13:12:38.640361+00:00"
   }
  },
  "snapshots": {
@@ -4112,7 +4124,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 231
+  "n": 233
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4168,11 +4180,12 @@
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
-  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:07:17.444295+00:00",
+  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:12:38.125650+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:09:54.997157+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:07:16.876789+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:07:17.049928+00:00",
-  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00"
+  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
