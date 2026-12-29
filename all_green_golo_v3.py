@@ -2,7 +2,8 @@
 ALL GREEN GOLO V4:
   GOLOS:  Over golos atuais + 0.5  (55'-80')
   OVER15: Over 1.5 golos no jogo, com 0-0, 1-0 ou 0-1 e probabilidade >= 70%
-  CANTOS8: sem cantos entre os 8' e os 10' -> Mais de 2 cantos asiáticos 1.ª parte
+  CANTOS8: sem cantos entre os 8' e os 10', mas com ataque -> Mais de 2 cantos
+           asiáticos 1.ª parte
 
   BTTS:    Ambas marcam. Ao vivo (10'-70', só uma equipa marcou) e pré-jogo.
   CARTOES: ao vivo (25'-75'), Over cartões atuais + 1.5.
@@ -75,6 +76,10 @@ O15_REVER_SEG = 300       # não repetir o mesmo jogo antes de 5 min
 C8_MIN_INI, C8_MIN_FIM = 8, 10
 C8_STATS_POR_CICLO = 8    # cada jogo verificado gasta 1 pedido
 C8_CANTOS_1P = 4.6        # média na 1.ª parte (estimativa, não calibrada)
+C8_DIF_MAX = 1            # jogo equilibrado no marcador
+C8_REMATES_MIN = 2        # remates totais até ao momento
+C8_PERIGOSOS_POR_MIN = 1.0  # ataques perigosos por minuto
+C8_PROB_MIN = 0.72        # probabilidade mínima de 3+ cantos
 
 # Ambas marcam (BTTS)
 BTTS_MIN_INI, BTTS_MIN_FIM = 10, 70
@@ -391,7 +396,9 @@ def verificar_pendentes(estado, ao_vivo):
 def relatorio(estado, mercado="golos"):
     decididos = [s for s in estado["sinais"].values()
                  if s.get("mercado", "golos") == mercado
-                 and s["resultado"] in ("GREEN", "RED")]
+                 and s["resultado"] in ("GREEN", "RED")
+                 # cantos: só conta os sinais já com os filtros novos
+                 and (mercado != "cantos8" or s.get("versao") == 2)]
     n = len(decididos)
     if not n:
         return "Ainda sem sinais liquidados."
@@ -514,21 +521,37 @@ def total_cantos(resposta):
     return None
 
 
-def prob_cantos8(minuto):
+def prob_cantos8(minuto, fator=1.0):
     """(prob. de 3+ cantos, prob. de 0 ou 1) até ao intervalo."""
-    lam = C8_CANTOS_1P * (47 - minuto) / 47  # 47' com compensação
+    lam = C8_CANTOS_1P * fator * (47 - minuto) / 47  # 47' com compensação
     p0 = math.exp(-lam)
     p1, p2 = p0 * lam, p0 * lam ** 2 / 2
     return 1 - p0 - p1 - p2, p0 + p1
 
 
-def alerta_sem_cantos(j, minuto, golos, ganha, odd):
+def filtro_cantos8(t, minuto):
+    """Fator de ritmo se o jogo tem ataque suficiente; senão None."""
+    if t["shots"] < C8_REMATES_MIN:
+        return None
+    if "dangerous" in t:
+        if t["dangerous"] < C8_PERIGOSOS_POR_MIN * minuto:
+            return None
+    elif t["shots"] < C8_REMATES_MIN + 1:  # sem ataques perigosos: mais remates
+        return None
+    # os cantos ficam fora do fator: são zero por definição
+    fator = fator_pressao({k: v for k, v in t.items() if k != "corners"}, minuto)
+    return fator if fator >= 1.0 else None
+
+
+def alerta_sem_cantos(j, t, minuto, golos, ganha, odd):
     h, a = golos
     return (
         f"🟡 CANTOS 1.ª PARTE\n"
         f"⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
         f"🏆 {(j.get('league') or {}).get('name', '')}\n"
         f"⏱️ {minuto}' ({agora():%H:%M:%S}) | 🚩 0 cantos\n\n"
+        f"Remates {t['shots']} | À baliza {t['target']} | "
+        f"Ataques perigosos {t.get('dangerous', 's/d')}\n\n"
         f"✅ MAIS DE 2 CANTOS ASIÁTICOS (1.ª parte)\n"
         f"Probabilidade estimada de 3+: {ganha:.0%} (2 = devolvido)\n"
         f"💰 ODD MÍNIMA: {odd:.2f}\n"
@@ -570,25 +593,36 @@ def ciclo_sem_cantos(estado, ao_vivo):
         minuto, golos = minuto_jogo(j), marcador(j)
         if (fid in vistos or not golos or minuto is None
                 or not C8_MIN_INI <= minuto <= C8_MIN_FIM
+                or abs(golos[0] - golos[1]) > C8_DIF_MAX
                 or estado_jogo(j) in PARADOS):
             continue
         if pedidos >= C8_STATS_POR_CICLO:
             break
         pedidos += 1
-        cantos = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
+        resposta = api_get(estado, f"/fixtures/{fid}/statistics")
+        cantos = total_cantos(resposta)
         if cantos is None:
             continue  # sem dados não é o mesmo que zero
         if cantos > 0:  # já há cantos: não voltar a pedir
             vistos[fid] = agora().isoformat()
             continue
-        ganha, perde = prob_cantos8(minuto)
+        # sem ritmo agora: não marcar como visto, pode melhorar até aos 10'
+        t = ler_estatisticas(resposta)
+        fator = filtro_cantos8(t, minuto) if t else None
+        if fator is None:
+            continue
+        ganha, perde = prob_cantos8(minuto, fator)
+        if ganha < C8_PROB_MIN:
+            continue
         odd = 1 + (perde + MARGEM) / ganha  # a devolução não conta
-        if enviar_telegram(alerta_sem_cantos(j, minuto, golos, ganha, odd)):
+        if enviar_telegram(alerta_sem_cantos(j, t, minuto, golos, ganha, odd)):
             vistos[fid] = agora().isoformat()
             estado["sinais"][f"{fid}:cantos8"] = {
-                "mercado": "cantos8", "fid": fid,
+                "mercado": "cantos8", "fid": fid, "versao": 2,
                 "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
                 "minuto": minuto, "golos": sum(golos),
+                "remates": t["shots"], "perigosos": t.get("dangerous"),
+                "fator": round(fator, 2),
                 "prob": round(ganha, 3), "odd_min": round(odd, 2),
                 "resultado": None, "em": agora().isoformat()}
             guardar_estado(estado)
