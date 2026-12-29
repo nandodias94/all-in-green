@@ -3757,6 +3757,17 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-29T13:12:29.499731+00:00"
+  },
+  "cmxv5fk774tj8m407vyfokc2n:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxv5fk774tj8m407vyfokc2n",
+   "jogo": "RC Arbaâ vs Sidi Benali",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-29T13:12:31.688517+00:00"
   }
  },
  "snapshots": {
@@ -4078,7 +4089,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 228
+  "n": 229
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4171,7 +4182,8 @@
   "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T13:09:52.858074+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:26.543390+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:12:27.137627+00:00",
-  "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T13:12:29.499700+00:00"
+  "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T13:12:29.499700+00:00",
+  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:12:31.688485+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
