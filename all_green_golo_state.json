@@ -3895,8 +3895,9 @@
    "prob": 0.715,
    "odd_min": 1.48,
    "fator": 0.75,
-   "resultado": null,
-   "em": "2026-12-29T13:43:27.514788+00:00"
+   "resultado": "RED",
+   "em": "2026-12-29T13:43:27.514788+00:00",
+   "verificado": "2026-12-29T14:55:27.988493+00:00"
   },
   "cmy786pypckz2lj06ljc7eex2:over15": {
    "mercado": "over15",
@@ -3931,8 +3932,9 @@
    "prob": 0.728,
    "odd_min": 1.46,
    "fator": 0.96,
-   "resultado": null,
-   "em": "2026-12-29T14:09:15.007111+00:00"
+   "resultado": "RED",
+   "em": "2026-12-29T14:09:15.007111+00:00",
+   "verificado": "2026-12-29T14:55:28.948772+00:00"
   },
   "dupla_live:cmwbf9bopsm77s107patj6psq:cmu75js394c83km08nlytv61m": {
    "mercado": "dupla_live",
@@ -3975,7 +3977,8 @@
      "p": 0.918,
      "jogo": "CR Béni Thour vs JSM Skikda",
      "texto": "Vence JSM Skikda",
-     "res": null
+     "res": "GREEN",
+     "verificado": "2026-12-29T14:58:02.384467+00:00"
     },
     {
      "fid": "cmxv5fk9s4tjim407bttmn5s9",
@@ -3984,14 +3987,14 @@
      "p": 0.795,
      "jogo": "El Bayadh vs ES Mostaganem",
      "texto": "Over 3.5 golos",
-     "res": null
+     "res": "GREEN"
     }
    ],
    "jogo": "CR Béni Thour vs JSM Skikda | El Bayadh vs ES Mostaganem",
    "minuto": 0,
    "prob": 0.73,
    "odd_min": 1.45,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T14:17:04.366234+00:00"
   },
   "cmxv5fk9s4tjim407bttmn5s9": {
@@ -4003,7 +4006,7 @@
    "prob": 0.689,
    "odd_min": 1.54,
    "fator": 1.22,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T14:27:19.953172+00:00"
   },
   "dupla_live:cmxv5fka14tjmm407xi7qpeys:cmum9okykeqpzqq0727zzrjvy": {
@@ -4016,7 +4019,8 @@
      "p": 0.752,
      "jogo": "NC Magra vs AS Khroub",
      "texto": "Vence NC Magra",
-     "res": null
+     "res": "GREEN",
+     "verificado": "2026-12-29T14:58:03.338350+00:00"
     },
     {
      "fid": "cmum9okykeqpzqq0727zzrjvy",
@@ -4025,27 +4029,19 @@
      "p": 0.787,
      "jogo": "Dubai United vs Khorfakkan",
      "texto": "Vence Khorfakkan",
-     "res": null
+     "res": "GREEN",
+     "verificado": "2026-12-29T14:55:30.440449+00:00"
     }
    ],
    "jogo": "NC Magra vs AS Khroub | Dubai United vs Khorfakkan",
    "minuto": 0,
    "prob": 0.592,
    "odd_min": 1.79,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T14:29:59.543434+00:00"
   }
  },
  "snapshots": {
-  "cmu75jysc4eikkm08nhyqefsp": {
-   "corners": 5,
-   "dangerous": 107,
-   "target": 6,
-   "shots": 13,
-   "em": "2026-12-28T14:44:45.689663+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu75js3t4c8fkm08z0tpkhfa": {
    "em": "2026-12-28T15:43:23.105795+00:00",
    "quente": false,
@@ -4580,130 +4576,129 @@
    "quente": false
   },
   "cmxv5fk9z4tjkm407kwmaczyn": {
-   "corners": 8,
-   "dangerous": 80,
-   "target": 7,
-   "shots": 15,
+   "corners": 9,
+   "dangerous": 86,
+   "target": 8,
+   "shots": 18,
    "lados": [
     {
-     "corners": 5,
-     "dangerous": 48,
+     "corners": 6,
+     "dangerous": 52,
      "target": 3,
-     "shots": 11
+     "shots": 13
     },
     {
      "corners": 3,
-     "dangerous": 32,
-     "target": 4,
-     "shots": 4
+     "dangerous": 34,
+     "target": 5,
+     "shots": 5
     }
    ],
-   "em": "2026-12-29T14:40:14.439083+00:00",
+   "em": "2026-12-29T14:45:21.796085+00:00",
    "golos": 2,
    "quente": false
   },
   "cmxv5fka74tjsm40714fjbabp": {
    "corners": 8,
-   "dangerous": 83,
+   "dangerous": 86,
    "target": 3,
    "shots": 10,
    "lados": [
     {
      "corners": 5,
-     "dangerous": 60,
+     "dangerous": 62,
      "target": 1,
      "shots": 6
     },
     {
      "corners": 3,
-     "dangerous": 23,
+     "dangerous": 24,
      "target": 2,
      "shots": 4
     }
    ],
-   "em": "2026-12-29T14:42:46.304529+00:00",
+   "em": "2026-12-29T14:45:22.588124+00:00",
    "golos": 1,
    "quente": false
   },
   "cmxv5fk7o4tjam4072uk6k1lv": {
-   "corners": 8,
-   "dangerous": 86,
+   "corners": 10,
+   "dangerous": 90,
    "target": 8,
-   "shots": 15,
+   "shots": 16,
    "lados": [
     {
-     "corners": 5,
-     "dangerous": 44,
+     "corners": 6,
+     "dangerous": 46,
      "target": 7,
      "shots": 11
     },
     {
-     "corners": 3,
-     "dangerous": 42,
+     "corners": 4,
+     "dangerous": 44,
      "target": 1,
-     "shots": 4
+     "shots": 5
     }
    ],
-   "em": "2026-12-29T14:42:46.567041+00:00",
+   "em": "2026-12-29T14:45:23.108327+00:00",
    "golos": 2,
    "quente": false
   },
   "cmxv5fk4d4tj4m407hqe7objd": {
    "corners": 6,
-   "dangerous": 75,
+   "dangerous": 87,
    "target": 1,
-   "shots": 4,
+   "shots": 5,
    "lados": [
     {
      "corners": 2,
-     "dangerous": 44,
+     "dangerous": 52,
      "target": 1,
-     "shots": 2
+     "shots": 3
     },
     {
      "corners": 4,
-     "dangerous": 31,
+     "dangerous": 35,
      "target": 0,
      "shots": 2
     }
    ],
-   "em": "2026-12-29T14:42:46.808041+00:00",
+   "em": "2026-12-29T14:50:26.015433+00:00",
    "golos": 0,
    "quente": false
   },
   "cmy786pypckz2lj06ljc7eex2": {
-   "corners": 5,
-   "dangerous": 51,
-   "target": 5,
+   "corners": 6,
+   "dangerous": 63,
+   "target": 7,
    "faltas": 17,
-   "shots": 13,
+   "shots": 17,
    "lados": [
     {
-     "corners": 2,
-     "dangerous": 28,
-     "target": 1,
+     "corners": 3,
+     "dangerous": 32,
+     "target": 3,
      "faltas": 11,
-     "shots": 7
+     "shots": 9
     },
     {
      "corners": 3,
-     "dangerous": 23,
+     "dangerous": 31,
      "target": 4,
      "faltas": 6,
-     "shots": 6
+     "shots": 8
     }
    ],
-   "em": "2026-12-29T14:40:14.689444+00:00",
-   "golos": 1,
+   "em": "2026-12-29T14:58:02.384229+00:00",
+   "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 455
+  "n": 478
  },
  "over15_lido": {
-  "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00",
   "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00",
   "cmu75jqsf4buckm080ss9i7xt": "2026-12-28T16:03:46.437345+00:00",
@@ -4834,7 +4829,7 @@
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:35:08.610757+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:37:42.634883+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:24:48.378800+00:00",
-  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:40:14.937392+00:00",
+  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:45:23.634327+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:40:15.478170+00:00"
