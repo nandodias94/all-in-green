@@ -3826,6 +3826,17 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2026-12-29T13:15:14.212751+00:00"
+  },
+  "cmxv5fk4d4tj4m407hqe7objd:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxv5fk4d4tj4m407hqe7objd",
+   "jogo": "MSP Batna vs US Chaouia",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-29T13:17:47.857526+00:00"
   }
  },
  "snapshots": {
@@ -4147,7 +4158,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 242
+  "n": 248
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4208,7 +4219,9 @@
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:07:16.876789+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:15:13.878298+00:00",
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
-  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00"
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00",
+  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:15:16.061897+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:15:16.254429+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
@@ -4246,12 +4259,15 @@
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:12:31.688485+00:00",
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:34.416772+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:15:11.379136+00:00",
-  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:15:12.147543+00:00"
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:15:12.147543+00:00",
+  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:17:47.857497+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
   "cmwbf9bohsm71s107cosyikhp": "2026-12-29T12:52:05.374363+00:00",
-  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:12:40.243008+00:00"
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:12:40.243008+00:00",
+  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:15:16.684885+00:00",
+  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:15:16.901068+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
