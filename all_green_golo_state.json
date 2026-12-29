@@ -3735,6 +3735,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-29T13:09:52.858105+00:00"
+  },
+  "cmxv5fk9z4tjkm407kwmaczyn:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxv5fk9z4tjkm407kwmaczyn",
+   "jogo": "Tiaret vs NA Hussein Dey",
+   "minuto": 8,
+   "golos": 0,
+   "prob": 0.734,
+   "odd_min": 1.23,
+   "resultado": null,
+   "em": "2026-12-29T13:12:27.137658+00:00"
   }
  },
  "snapshots": {
@@ -4056,7 +4067,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 220
+  "n": 227
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4111,9 +4122,9 @@
   "cmu75jnr84at7km082275mdjw": "2026-12-28T19:24:32.750666+00:00",
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
-  "cmu75js394c83km08nlytv61m": "2026-12-29T13:02:13.238837+00:00",
+  "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:07:17.444295+00:00",
-  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:02:12.833623+00:00",
+  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:09:54.997157+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:07:16.876789+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:07:17.049928+00:00"
  },
@@ -4146,7 +4157,9 @@
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:04:43.793609+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:04:44.354920+00:00",
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:09:50.322732+00:00",
-  "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T13:09:52.858074+00:00"
+  "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T13:09:52.858074+00:00",
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:26.543390+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:12:27.137627+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
@@ -4154,7 +4167,7 @@
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:07:17.867814+00:00"
  },
  "cartoes_lido": {
-  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:04:46.459870+00:00",
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:04:46.022068+00:00"
  }
 }
