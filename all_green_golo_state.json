@@ -3690,6 +3690,18 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-29T12:54:37.144381+00:00"
+  },
+  "cmu75jmzh4akhkm08hkdedbgk:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jmzh4akhkm08hkdedbgk",
+   "jogo": "Al Bukayriyah vs Al Najma",
+   "minuto": 34,
+   "golos": 1,
+   "prob": 0.831,
+   "odd_min": 1.28,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-29T12:59:40.446355+00:00"
   }
  },
  "snapshots": {
@@ -4011,7 +4023,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 195
+  "n": 202
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4065,8 +4077,10 @@
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T19:01:47.894648+00:00",
   "cmu75jnr84at7km082275mdjw": "2026-12-28T19:24:32.750666+00:00",
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
-  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:52:04.928610+00:00",
-  "cmu75js394c83km08nlytv61m": "2026-12-29T12:52:04.507311+00:00"
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
+  "cmu75js394c83km08nlytv61m": "2026-12-29T12:57:09.687067+00:00",
+  "cmwbf9bopsm77s107patj6psq": "2026-12-29T12:57:09.338333+00:00",
+  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T12:57:09.513119+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
@@ -4099,5 +4113,7 @@
  "btts_lido": {
   "cmwbf9bohsm71s107cosyikhp": "2026-12-29T12:52:05.374363+00:00"
  },
- "cartoes_lido": {}
+ "cartoes_lido": {
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:54:38.926869+00:00"
+ }
 }
