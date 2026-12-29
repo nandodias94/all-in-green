@@ -3962,6 +3962,35 @@
    "odd_min": 1.74,
    "resultado": null,
    "em": "2026-12-29T14:14:28.486037+00:00"
+  },
+  "dupla_live:cmxv5fk9m4tjgm407og8im028:cmxv5fk9s4tjim407bttmn5s9": {
+   "mercado": "dupla_live",
+   "pernas": [
+    {
+     "fid": "cmxv5fk9m4tjgm407og8im028",
+     "tipo": "fora",
+     "linha": null,
+     "p": 0.918,
+     "jogo": "CR Béni Thour vs JSM Skikda",
+     "texto": "Vence JSM Skikda",
+     "res": null
+    },
+    {
+     "fid": "cmxv5fk9s4tjim407bttmn5s9",
+     "tipo": "over",
+     "linha": 3.5,
+     "p": 0.795,
+     "jogo": "El Bayadh vs ES Mostaganem",
+     "texto": "Over 3.5 golos",
+     "res": null
+    }
+   ],
+   "jogo": "CR Béni Thour vs JSM Skikda | El Bayadh vs ES Mostaganem",
+   "minuto": 0,
+   "prob": 0.73,
+   "odd_min": 1.45,
+   "resultado": null,
+   "em": "2026-12-29T14:17:04.366234+00:00"
   }
  },
  "snapshots": {
@@ -4389,11 +4418,103 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmxv5fka14tjmm407xi7qpeys": {
+   "corners": 3,
+   "dangerous": 76,
+   "target": 4,
+   "shots": 9,
+   "lados": [
+    {
+     "corners": 3,
+     "dangerous": 49,
+     "target": 2,
+     "shots": 6
+    },
+    {
+     "corners": 0,
+     "dangerous": 27,
+     "target": 2,
+     "shots": 3
+    }
+   ],
+   "em": "2026-12-29T14:17:01.394177+00:00",
+   "golos": 3,
+   "quente": false
+  },
+  "cmxv5fk9m4tjgm407og8im028": {
+   "corners": 7,
+   "dangerous": 64,
+   "target": 3,
+   "shots": 12,
+   "lados": [
+    {
+     "corners": 4,
+     "dangerous": 34,
+     "target": 0,
+     "shots": 2
+    },
+    {
+     "corners": 3,
+     "dangerous": 30,
+     "target": 3,
+     "shots": 10
+    }
+   ],
+   "em": "2026-12-29T14:17:01.928693+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmxv5fk9s4tjim407bttmn5s9": {
+   "corners": 1,
+   "dangerous": 78,
+   "target": 12,
+   "shots": 15,
+   "lados": [
+    {
+     "corners": 0,
+     "dangerous": 41,
+     "target": 5,
+     "shots": 6
+    },
+    {
+     "corners": 1,
+     "dangerous": 37,
+     "target": 7,
+     "shots": 9
+    }
+   ],
+   "em": "2026-12-29T14:17:02.167243+00:00",
+   "golos": 3,
+   "quente": true
+  },
+  "cmxv5fk774tj8m407vyfokc2n": {
+   "corners": 3,
+   "dangerous": 60,
+   "target": 6,
+   "shots": 17,
+   "lados": [
+    {
+     "corners": 3,
+     "dangerous": 46,
+     "target": 4,
+     "shots": 13
+    },
+    {
+     "corners": 0,
+     "dangerous": 14,
+     "target": 2,
+     "shots": 4
+    }
+   ],
+   "em": "2026-12-29T14:17:02.724374+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 368
+  "n": 376
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4510,7 +4631,7 @@
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:56:28.678481+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:40:54.124594+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:14:27.020731+00:00",
-  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T14:11:51.031832+00:00",
+  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T14:17:03.238042+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:14:26.788873+00:00",
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:01:36.714921+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:53:55.281968+00:00",
@@ -4525,9 +4646,9 @@
   "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T14:11:51.830749+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T14:09:18.374794+00:00",
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:14:27.531086+00:00",
-  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:48:42.037749+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:17:03.868318+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:11:51.592065+00:00",
-  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:56:29.224233+00:00",
+  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:17:03.475976+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00"
  }
