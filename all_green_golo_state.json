@@ -3724,6 +3724,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-29T13:09:50.322764+00:00"
+  },
+  "cmv6c6ha4h0hho2072lhhyyp6:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmv6c6ha4h0hho2072lhhyyp6",
+   "jogo": "Al Arabi vs Al Hussein",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-29T13:09:52.858105+00:00"
   }
  },
  "snapshots": {
@@ -4045,7 +4056,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 219
+  "n": 220
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4134,7 +4145,8 @@
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T12:54:37.144349+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:04:43.793609+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:04:44.354920+00:00",
-  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:09:50.322732+00:00"
+  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:09:50.322732+00:00",
+  "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T13:09:52.858074+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
