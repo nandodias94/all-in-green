@@ -4775,83 +4775,83 @@
      "shots": 19
     }
    ],
-   "em": "2026-12-29T17:27:27.231698+00:00",
+   "em": "2026-12-29T17:30:02.021894+00:00",
    "golos": 2,
    "quente": false
   },
   "cmwbfcasmtjjls107nmppgvoi": {
    "corners": 6,
-   "dangerous": 72,
+   "dangerous": 81,
    "target": 11,
-   "shots": 18,
+   "shots": 19,
    "lados": [
     {
      "corners": 3,
-     "dangerous": 48,
+     "dangerous": 56,
      "target": 8,
      "shots": 14
     },
     {
      "corners": 3,
-     "dangerous": 24,
+     "dangerous": 25,
      "target": 3,
-     "shots": 4
+     "shots": 5
     }
    ],
-   "em": "2026-12-29T17:27:26.794523+00:00",
+   "em": "2026-12-29T17:30:01.353830+00:00",
    "golos": 5,
    "quente": true
   },
   "cmxqv44nf44v1mw07yusiam3e": {
    "corners": 4,
-   "dangerous": 84,
+   "dangerous": 94,
    "target": 1,
-   "shots": 13,
+   "shots": 15,
    "lados": [
     {
      "corners": 0,
-     "dangerous": 45,
+     "dangerous": 52,
      "target": 0,
-     "shots": 3
+     "shots": 5
     },
     {
      "corners": 4,
-     "dangerous": 39,
+     "dangerous": 42,
      "target": 1,
      "shots": 10
     }
    ],
-   "em": "2026-12-29T17:27:27.923860+00:00",
+   "em": "2026-12-29T17:35:05.386902+00:00",
    "golos": 1,
    "quente": false
   },
   "cmxqv44oq44v3mw07smfjkqk0": {
    "corners": 7,
-   "dangerous": 68,
+   "dangerous": 75,
    "target": 1,
    "shots": 7,
    "lados": [
     {
      "corners": 6,
-     "dangerous": 43,
+     "dangerous": 48,
      "target": 1,
      "shots": 6
     },
     {
      "corners": 1,
-     "dangerous": 25,
+     "dangerous": 27,
      "target": 0,
      "shots": 1
     }
    ],
-   "em": "2026-12-29T17:27:27.457858+00:00",
+   "em": "2026-12-29T17:35:04.955490+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 791
+  "n": 801
  },
  "over15_lido": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:11:06.414222+00:00",
@@ -5025,6 +5025,13 @@
    "target": 1,
    "dangerous": 56,
    "em": "2026-12-29T16:59:27.319178+00:00"
+  },
+  "cmu74iiqeor2aqu07frz9m96p": {
+   "corners": 3,
+   "shots": 6,
+   "target": 3,
+   "dangerous": 46,
+   "em": "2026-12-29T17:32:33.590060+00:00"
   }
  },
  "cantos8_2p_visto": {
