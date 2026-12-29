@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T13:12:40.595118+00:00"
+     "verificado": "2026-12-29T13:40:54.578311+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T13:12:40.784706+00:00"
+     "verificado": "2026-12-29T13:40:54.805600+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -3789,7 +3789,7 @@
    "prob": 0.895,
    "odd_min": 1.18,
    "fator": 0.88,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:12:36.391212+00:00"
   },
   "cmxv5fka14tjmm407xi7qpeys:over15": {
@@ -3885,6 +3885,18 @@
    "fator": 0.95,
    "resultado": null,
    "em": "2026-12-29T13:40:51.891693+00:00"
+  },
+  "cmu75jrk14c1nkm08qcq4j7j3:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jrk14c1nkm08qcq4j7j3",
+   "jogo": "Kagera Sugar vs Pamba",
+   "minuto": 43,
+   "golos": 1,
+   "prob": 0.715,
+   "odd_min": 1.48,
+   "fator": 0.75,
+   "resultado": null,
+   "em": "2026-12-29T13:43:27.514788+00:00"
   }
  },
  "snapshots": {
@@ -4205,9 +4217,9 @@
   },
   "cmu75jmzh4akhkm08hkdedbgk": {
    "corners": 2,
-   "dangerous": 82,
+   "dangerous": 85,
    "target": 4,
-   "shots": 11,
+   "shots": 12,
    "lados": [
     {
      "corners": 0,
@@ -4217,17 +4229,17 @@
     },
     {
      "corners": 2,
-     "dangerous": 53,
+     "dangerous": 56,
      "target": 1,
-     "shots": 4
+     "shots": 5
     }
    ],
-   "em": "2026-12-29T13:40:46.083748+00:00",
+   "em": "2026-12-29T13:43:26.268477+00:00",
    "golos": 2,
    "quente": false
   },
   "cmwbf9bohsm71s107cosyikhp": {
-   "em": "2026-12-29T13:40:46.303514+00:00",
+   "em": "2026-12-29T13:43:26.501597+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -4235,7 +4247,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 257
+  "n": 267
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4299,7 +4311,8 @@
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:40:48.998842+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:40:51.441067+00:00",
-  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:40:46.542575+00:00"
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:40:46.542575+00:00",
+  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:43:27.048558+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
@@ -4344,12 +4357,15 @@
  "btts_lido": {
   "cmwbf9bohsm71s107cosyikhp": "2026-12-29T12:52:05.374363+00:00",
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:12:40.243008+00:00",
-  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:15:16.684885+00:00",
-  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:15:16.901068+00:00"
+  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:40:53.888932+00:00",
+  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:15:16.901068+00:00",
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:40:54.124594+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:12:40.595033+00:00",
-  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:12:40.420168+00:00"
+  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:12:40.420168+00:00",
+  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:40:54.359298+00:00",
+  "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T13:40:54.578123+00:00"
  }
 }
