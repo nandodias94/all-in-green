@@ -4885,10 +4885,10 @@
    "quente": false
   },
   "cmu74iiqeor2aqu07frz9m96p": {
-   "corners": 5,
-   "dangerous": 78,
-   "target": 7,
-   "shots": 15,
+   "corners": 6,
+   "dangerous": 79,
+   "target": 8,
+   "shots": 16,
    "lados": [
     {
      "corners": 1,
@@ -4897,20 +4897,20 @@
      "shots": 6
     },
     {
-     "corners": 4,
-     "dangerous": 39,
-     "target": 3,
-     "shots": 9
+     "corners": 5,
+     "dangerous": 40,
+     "target": 4,
+     "shots": 10
     }
    ],
-   "em": "2026-12-29T18:18:19.602325+00:00",
+   "em": "2026-12-29T18:20:53.098594+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 892
+  "n": 899
  },
  "over15_lido": {
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
@@ -4948,11 +4948,11 @@
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:08:05.559292+00:00",
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T17:57:53.172125+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:10:38.680223+00:00",
-  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:15:48.126840+00:00",
-  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:15:47.943129+00:00",
+  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:20:53.479453+00:00",
+  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:20:53.743381+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:13:13.697881+00:00",
   "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:18:20.025000+00:00",
-  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:15:47.738303+00:00"
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:20:53.310278+00:00"
  },
  "cantos8_visto": {
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
@@ -5032,8 +5032,8 @@
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:56.174756+00:00",
   "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:52:47.766668+00:00",
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:13:17.023204+00:00",
-  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:15:48.764169+00:00",
-  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:15:48.340463+00:00"
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:20:54.345350+00:00",
+  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:20:54.151444+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
