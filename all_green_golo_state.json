@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T18:48:50.955450+00:00"
+     "verificado": "2026-12-29T19:08:53.923852+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T18:48:50.955482+00:00"
+     "verificado": "2026-12-29T19:08:53.923917+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -4231,7 +4231,7 @@
    "fator": 0.96,
    "resultado": null,
    "em": "2026-12-29T18:10:39.153069+00:00",
-   "verificado": "2026-12-29T19:03:52.474647+00:00"
+   "verificado": "2026-12-29T19:18:53.947922+00:00"
   },
   "cmu75jqpk4bt4km082nyu14r9:over15": {
    "mercado": "over15",
@@ -4244,7 +4244,7 @@
    "fator": 1.22,
    "resultado": null,
    "em": "2026-12-29T18:13:14.116096+00:00",
-   "verificado": "2026-12-29T19:03:52.474718+00:00"
+   "verificado": "2026-12-29T19:18:53.947981+00:00"
   },
   "cmy8jc4xv1k7fo807cjkpyfxl:btts": {
    "mercado": "btts",
@@ -4257,7 +4257,7 @@
    "fator": 1.12,
    "resultado": null,
    "em": "2026-12-29T18:18:20.686183+00:00",
-   "verificado": "2026-12-29T19:03:52.474767+00:00"
+   "verificado": "2026-12-29T19:18:53.948017+00:00"
   },
   "cmu75jqop4bs8km0811hdqh0y:over15": {
    "mercado": "over15",
@@ -4297,7 +4297,7 @@
    "fator": 1.03,
    "resultado": null,
    "em": "2026-12-29T18:43:48.209838+00:00",
-   "verificado": "2026-12-29T19:03:52.474808+00:00"
+   "verificado": "2026-12-29T19:18:53.948054+00:00"
   }
  },
  "snapshots": {
