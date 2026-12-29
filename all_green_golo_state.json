@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T17:47:43.106023+00:00"
+     "verificado": "2026-12-29T18:08:05.559474+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T17:47:43.584647+00:00"
+     "verificado": "2026-12-29T18:08:05.741163+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -4204,7 +4204,7 @@
    "prob": 0.926,
    "odd_min": 1.14,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T17:57:53.528824+00:00"
   },
   "cmu75jrkc4c1vkm08t8ungk59:btts": {
@@ -4216,8 +4216,20 @@
    "prob": 0.744,
    "odd_min": 1.42,
    "fator": 1.19,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T18:05:30.003642+00:00"
+  },
+  "cmy8jc4xv1k7fo807cjkpyfxl:over15": {
+   "mercado": "over15",
+   "fid": "cmy8jc4xv1k7fo807cjkpyfxl",
+   "jogo": "Tropezón vs Racing Santander II",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.916,
+   "odd_min": 1.16,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-29T18:10:39.153069+00:00"
   }
  },
  "snapshots": {
@@ -4850,31 +4862,31 @@
   },
   "cmu74iiqeor2aqu07frz9m96p": {
    "corners": 4,
-   "dangerous": 65,
-   "target": 6,
-   "shots": 12,
+   "dangerous": 73,
+   "target": 7,
+   "shots": 13,
    "lados": [
     {
      "corners": 1,
-     "dangerous": 34,
+     "dangerous": 37,
      "target": 4,
      "shots": 6
     },
     {
      "corners": 3,
-     "dangerous": 31,
-     "target": 2,
-     "shots": 6
+     "dangerous": 36,
+     "target": 3,
+     "shots": 7
     }
    ],
-   "em": "2026-12-29T18:05:29.155726+00:00",
+   "em": "2026-12-29T18:10:38.201312+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 855
+  "n": 868
  },
  "over15_lido": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:11:06.414222+00:00",
@@ -4910,12 +4922,12 @@
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T16:23:45.445276+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:44:13.125608+00:00",
   "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:19:48.552517+00:00",
-  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:02:58.063342+00:00",
-  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:02:57.718852+00:00",
-  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T17:57:53.172125+00:00"
+  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:08:05.370785+00:00",
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:08:05.559292+00:00",
+  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T17:57:53.172125+00:00",
+  "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:10:38.680223+00:00"
  },
  "cantos8_visto": {
-  "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:08:32.839899+00:00",
   "cmu75jrjv4c1jkm08fv54rhh8": "2026-12-28T18:11:04.108244+00:00",
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:11:05.904745+00:00",
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
@@ -4942,7 +4954,9 @@
   "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T15:53:16.738025+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:18:37.661050+00:00",
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:40:08.488623+00:00",
-  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:40:08.757186+00:00"
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:40:08.757186+00:00",
+  "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:08:04.991263+00:00",
+  "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:10:37.201542+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
