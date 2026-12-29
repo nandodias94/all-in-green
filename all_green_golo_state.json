@@ -3768,6 +3768,17 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-29T13:12:31.688517+00:00"
+  },
+  "cmxv5fk9m4tjgm407og8im028:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmxv5fk9m4tjgm407og8im028",
+   "jogo": "CR Béni Thour vs JSM Skikda",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.701,
+   "odd_min": 1.26,
+   "resultado": null,
+   "em": "2026-12-29T13:12:34.416803+00:00"
   }
  },
  "snapshots": {
@@ -4089,7 +4100,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 229
+  "n": 230
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4183,7 +4194,8 @@
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:26.543390+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:12:27.137627+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T13:12:29.499700+00:00",
-  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:12:31.688485+00:00"
+  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:12:31.688485+00:00",
+  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:34.416772+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
