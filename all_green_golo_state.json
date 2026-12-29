@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T18:28:33.242749+00:00"
+     "verificado": "2026-12-29T18:48:50.955450+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T18:28:33.414867+00:00"
+     "verificado": "2026-12-29T18:48:50.955482+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -4230,7 +4230,8 @@
    "odd_min": 1.16,
    "fator": 0.96,
    "resultado": null,
-   "em": "2026-12-29T18:10:39.153069+00:00"
+   "em": "2026-12-29T18:10:39.153069+00:00",
+   "verificado": "2026-12-29T18:48:50.955257+00:00"
   },
   "cmu75jqpk4bt4km082nyu14r9:over15": {
    "mercado": "over15",
@@ -4242,7 +4243,8 @@
    "odd_min": 1.29,
    "fator": 1.22,
    "resultado": null,
-   "em": "2026-12-29T18:13:14.116096+00:00"
+   "em": "2026-12-29T18:13:14.116096+00:00",
+   "verificado": "2026-12-29T18:48:50.955300+00:00"
   },
   "cmy8jc4xv1k7fo807cjkpyfxl:btts": {
    "mercado": "btts",
@@ -4254,7 +4256,8 @@
    "odd_min": 1.45,
    "fator": 1.12,
    "resultado": null,
-   "em": "2026-12-29T18:18:20.686183+00:00"
+   "em": "2026-12-29T18:18:20.686183+00:00",
+   "verificado": "2026-12-29T18:48:50.955323+00:00"
   },
   "cmu75jqop4bs8km0811hdqh0y:over15": {
    "mercado": "over15",
@@ -4942,36 +4945,40 @@
    "quente": false
   },
   "cmu75jrki4c1zkm087zp5bg8a": {
-   "corners": 9,
-   "dangerous": 136,
+   "em": "2026-12-29T18:46:20.948852+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jrlo4c21km08c50oco5k": {
+   "corners": 10,
+   "dangerous": 68,
    "target": 3,
-   "shots": 12,
+   "shots": 9,
    "lados": [
     {
-     "corners": 2,
+     "corners": 9,
      "dangerous": 31,
-     "target": 1,
+     "target": 0,
      "shots": 4
     },
     {
-     "corners": 7,
-     "dangerous": 105,
-     "target": 2,
-     "shots": 8
+     "corners": 1,
+     "dangerous": 37,
+     "target": 3,
+     "shots": 5
     }
    ],
-   "em": "2026-12-29T18:43:47.865653+00:00",
-   "golos": 1,
+   "em": "2026-12-29T18:46:20.948745+00:00",
+   "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 946
+  "n": 950
  },
  "over15_lido": {
-  "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
-  "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:46:28.419933+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:37.890847+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T19:01:47.894648+00:00",
   "cmu75jnr84at7km082275mdjw": "2026-12-28T19:24:32.750666+00:00",
@@ -5011,7 +5018,6 @@
   "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:41:14.093404+00:00"
  },
  "cantos8_visto": {
-  "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:43:56.330269+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00",
   "cmu75jnr84at7km082275mdjw": "2026-12-28T18:56:45.170275+00:00",
@@ -5091,10 +5097,11 @@
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:20:54.345350+00:00",
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:26:01.337992+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:38:42.739735+00:00",
-  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:38:43.141177+00:00",
-  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:28:33.242600+00:00",
-  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:41:15.000640+00:00",
-  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:41:14.528207+00:00"
+  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:43:49.853390+00:00",
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:43:50.038454+00:00",
+  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:46:20.949027+00:00",
+  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:41:14.528207+00:00",
+  "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:46:20.949070+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
