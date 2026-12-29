@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T14:42:47.320694+00:00"
+     "verificado": "2026-12-29T15:05:09.699311+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T14:42:47.867857+00:00"
+     "verificado": "2026-12-29T15:05:09.898345+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -3859,8 +3859,9 @@
    "prob": 0.785,
    "odd_min": 1.35,
    "fator": 0.81,
-   "resultado": null,
-   "em": "2026-12-29T13:40:46.972804+00:00"
+   "resultado": "RED",
+   "em": "2026-12-29T13:40:46.972804+00:00",
+   "verificado": "2026-12-29T15:05:08.951577+00:00"
   },
   "cmxv5fk7o4tjam4072uk6k1lv:over15": {
    "mercado": "over15",
@@ -4039,6 +4040,18 @@
    "odd_min": 1.79,
    "resultado": "GREEN",
    "em": "2026-12-29T14:29:59.543434+00:00"
+  },
+  "cmu75jr8p4bywkm08z1ndi70v:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jr8p4bywkm08z1ndi70v",
+   "jogo": "Al Talaba vs Al Mosul",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.915,
+   "odd_min": 1.16,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-29T15:10:12.819954+00:00"
   }
  },
  "snapshots": {
@@ -4696,11 +4709,9 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 478
+  "n": 489
  },
  "over15_lido": {
-  "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00",
-  "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00",
   "cmu75jqsf4buckm080ss9i7xt": "2026-12-28T16:03:46.437345+00:00",
   "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:10:12.916443+00:00",
   "cmu75jr5w4by0km08td31sdue": "2026-12-28T15:12:48.244778+00:00",
@@ -4763,14 +4774,10 @@
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:43:27.048558+00:00",
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:48:38.693101+00:00",
   "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:43:30.472366+00:00",
-  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:51:14.439751+00:00"
+  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:51:14.439751+00:00",
+  "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00"
  },
  "cantos8_visto": {
-  "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
-  "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:07:27.716615+00:00",
-  "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T15:07:30.270196+00:00",
-  "cmu75js424c8jkm08ulgqaldz": "2026-12-28T15:07:32.716721+00:00",
-  "cmu75js404c8hkm081tmsxddq": "2026-12-28T15:07:34.948795+00:00",
   "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:12:46.327165+00:00",
   "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:15:19.776342+00:00",
   "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T15:40:46.625989+00:00",
@@ -4833,5 +4840,7 @@
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:40:15.478170+00:00"
- }
+ },
+ "cantos_ht": {},
+ "cantos8_2p_visto": {}
 }
