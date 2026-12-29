@@ -4242,6 +4242,18 @@
    "fator": 1.22,
    "resultado": null,
    "em": "2026-12-29T18:13:14.116096+00:00"
+  },
+  "cmy8jc4xv1k7fo807cjkpyfxl:btts": {
+   "mercado": "btts",
+   "fid": "cmy8jc4xv1k7fo807cjkpyfxl",
+   "jogo": "Tropezón vs Racing Santander II",
+   "minuto": 18,
+   "golos": 1,
+   "prob": 0.732,
+   "odd_min": 1.45,
+   "fator": 1.12,
+   "resultado": null,
+   "em": "2026-12-29T18:18:20.686183+00:00"
   }
  },
  "snapshots": {
@@ -4874,34 +4886,33 @@
   },
   "cmu74iiqeor2aqu07frz9m96p": {
    "corners": 5,
-   "dangerous": 73,
+   "dangerous": 78,
    "target": 7,
-   "shots": 14,
+   "shots": 15,
    "lados": [
     {
      "corners": 1,
-     "dangerous": 37,
+     "dangerous": 39,
      "target": 4,
      "shots": 6
     },
     {
      "corners": 4,
-     "dangerous": 36,
+     "dangerous": 39,
      "target": 3,
-     "shots": 8
+     "shots": 9
     }
    ],
-   "em": "2026-12-29T18:13:13.498605+00:00",
+   "em": "2026-12-29T18:18:19.602325+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 877
+  "n": 892
  },
  "over15_lido": {
-  "cmu75jrjv4c1jkm08fv54rhh8": "2026-12-28T18:13:39.271371+00:00",
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:41:22.840089+00:00",
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:46:28.419933+00:00",
@@ -4937,9 +4948,11 @@
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:08:05.559292+00:00",
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T17:57:53.172125+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:10:38.680223+00:00",
-  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:10:41.041834+00:00",
-  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:10:41.499731+00:00",
-  "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:13:13.697881+00:00"
+  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:15:48.126840+00:00",
+  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:15:47.943129+00:00",
+  "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:13:13.697881+00:00",
+  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:18:20.025000+00:00",
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:15:47.738303+00:00"
  },
  "cantos8_visto": {
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
@@ -4990,7 +5003,8 @@
   "cmu75jnau4anekm08wnnltvr4": "2026-12-29T16:36:35.598404+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:14:44.253223+00:00",
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:04:32.667154+00:00",
-  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:05:29.567224+00:00"
+  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:05:29.567224+00:00",
+  "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:18:20.248806+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
@@ -5017,9 +5031,9 @@
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:17:16.638776+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:56.174756+00:00",
   "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:52:47.766668+00:00",
-  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:05:32.095963+00:00",
-  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:10:42.138309+00:00",
-  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:10:41.937702+00:00"
+  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:13:17.023204+00:00",
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:15:48.764169+00:00",
+  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:15:48.340463+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
@@ -5091,6 +5105,13 @@
    "target": 3,
    "dangerous": 46,
    "em": "2026-12-29T17:32:33.590060+00:00"
+  },
+  "cmu75jrki4c1zkm087zp5bg8a": {
+   "corners": 6,
+   "shots": 8,
+   "target": 2,
+   "dangerous": 111,
+   "em": "2026-12-29T18:18:19.366346+00:00"
   }
  },
  "cantos8_2p_visto": {
