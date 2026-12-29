@@ -3029,8 +3029,8 @@
      "p": 0.867,
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
-     "res": null,
-     "verificado": "2026-12-29T03:36:51.302106+00:00"
+     "res": "GREEN",
+     "verificado": "2026-12-29T12:45:35.824557+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3047,7 +3047,7 @@
    "minuto": 0,
    "prob": 0.72,
    "odd_min": 1.47,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T10:00:19.263033+00:00"
   },
   "cmu75jq6a4bn5km08fe0gsnmv:over15": {
@@ -3648,6 +3648,35 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-29T12:45:33.264892+00:00"
+  },
+  "dupla_pre:cmu75jqov4bsekm08p3gwc0nz:cmu74hwvhoklkqu076posf3xv": {
+   "mercado": "dupla_pre",
+   "pernas": [
+    {
+     "fid": "cmu75jqov4bsekm08p3gwc0nz",
+     "tipo": "over",
+     "linha": 1.5,
+     "p": 0.908,
+     "jogo": "Benfica vs Sporting CP",
+     "texto": "Over 1.5 golos",
+     "res": null
+    },
+    {
+     "fid": "cmu74hwvhoklkqu076posf3xv",
+     "tipo": "over",
+     "linha": 1.5,
+     "p": 0.851,
+     "jogo": "Leek Town vs Alfreton Town",
+     "texto": "Over 1.5 golos",
+     "res": null
+    }
+   ],
+   "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
+   "minuto": 0,
+   "prob": 0.773,
+   "odd_min": 1.37,
+   "resultado": null,
+   "em": "2026-12-29T12:45:54.598790+00:00"
   }
  },
  "snapshots": {
@@ -3969,7 +3998,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 123
+  "n": 186
  },
  "over15_lido": {
   "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:46:27.382229+00:00",
@@ -4024,7 +4053,8 @@
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:37.890847+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T19:01:47.894648+00:00",
   "cmu75jnr84at7km082275mdjw": "2026-12-28T19:24:32.750666+00:00",
-  "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00"
+  "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:45:35.824492+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
@@ -4052,5 +4082,5 @@
   "cmu75jnr84at7km082275mdjw": "2026-12-28T18:56:45.170275+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00"
  },
- "dupla_pre_dia": "2026-12-28"
+ "dupla_pre_dia": "2026-12-29"
 }
