@@ -4192,8 +4192,9 @@
    "fator": 1.06,
    "prob": 0.84,
    "odd_min": 1.14,
-   "resultado": null,
-   "em": "2026-12-29T17:55:19.737735+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-29T17:55:19.737735+00:00",
+   "verificado": "2026-12-29T18:38:41.372263+00:00"
   },
   "cmu75jrkc4c1vkm08t8ungk59:over15": {
    "mercado": "over15",
@@ -4264,8 +4265,23 @@
    "prob": 0.853,
    "odd_min": 1.24,
    "fator": 0.89,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T18:25:58.720435+00:00"
+  },
+  "cmu75jrlo4c21km08c50oco5k:cantos8_2p": {
+   "mercado": "cantos8_2p",
+   "fid": "cmu75jrlo4c21km08c50oco5k",
+   "jogo": "Ironi Kiryat Shmona vs Hapoel Jerusalem",
+   "minuto": 53,
+   "golos": 0,
+   "cantos_ht": 10,
+   "remates": 2,
+   "perigosos": 11,
+   "fator": 1.03,
+   "prob": 0.829,
+   "odd_min": 1.14,
+   "resultado": null,
+   "em": "2026-12-29T18:43:46.149955+00:00"
   }
  },
  "snapshots": {
@@ -4916,11 +4932,10 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 932
+  "n": 945
  },
  "over15_lido": {
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
-  "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:41:22.840089+00:00",
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:46:28.419933+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:37.890847+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T19:01:47.894648+00:00",
@@ -4957,11 +4972,10 @@
   "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:25:58.289166+00:00",
   "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:36:08.298501+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:13:13.697881+00:00",
-  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:33:36.002011+00:00",
-  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:36:07.883652+00:00"
+  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:38:42.549923+00:00",
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:41:14.093404+00:00"
  },
  "cantos8_visto": {
-  "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:43:56.330269+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00",
@@ -5041,11 +5055,11 @@
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:13:17.023204+00:00",
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:20:54.345350+00:00",
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:26:01.337992+00:00",
-  "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:33:36.474433+00:00",
-  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:33:36.701241+00:00",
+  "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:38:42.739735+00:00",
+  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:38:43.141177+00:00",
   "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:28:33.242600+00:00",
-  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:36:08.939382+00:00",
-  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:36:08.741107+00:00"
+  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:41:15.000640+00:00",
+  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:41:14.528207+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
@@ -5149,6 +5163,8 @@
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:09:38.874444+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:17:15.001793+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:55.315369+00:00",
-  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:55:19.737698+00:00"
+  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:55:19.737698+00:00",
+  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:41:13.865938+00:00",
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:43:46.149920+00:00"
  }
 }
