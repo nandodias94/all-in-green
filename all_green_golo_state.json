@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T14:01:36.715112+00:00"
+     "verificado": "2026-12-29T14:22:14.059761+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T14:01:36.948244+00:00"
+     "verificado": "2026-12-29T14:22:14.299994+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -3883,7 +3883,7 @@
    "prob": 0.825,
    "odd_min": 1.28,
    "fator": 0.95,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:40:51.891693+00:00"
   },
   "cmu75jrk14c1nkm08qcq4j7j3:over15": {
@@ -3907,7 +3907,7 @@
    "prob": 0.841,
    "odd_min": 1.26,
    "fator": 0.96,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:48:39.149498+00:00"
   },
   "cmxv5fk774tj8m407vyfokc2n:over15": {
@@ -3919,7 +3919,7 @@
    "prob": 0.817,
    "odd_min": 1.3,
    "fator": 1.05,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:51:14.901694+00:00"
   },
   "cmum9okykeqpzqq0727zzrjvy:over15": {
@@ -3991,6 +3991,18 @@
    "odd_min": 1.45,
    "resultado": null,
    "em": "2026-12-29T14:17:04.366234+00:00"
+  },
+  "cmxv5fk9s4tjim407bttmn5s9": {
+   "mercado": "golos",
+   "jogo": "El Bayadh vs ES Mostaganem",
+   "minuto": 65,
+   "golos": 3,
+   "cantos": 1,
+   "prob": 0.689,
+   "odd_min": 1.54,
+   "fator": 1.22,
+   "resultado": null,
+   "em": "2026-12-29T14:27:19.953172+00:00"
   }
  },
  "snapshots": {
@@ -4363,58 +4375,58 @@
   },
   "cmu75jmzi4akjkm08iv9mqpbi": {
    "corners": 9,
-   "dangerous": 71,
+   "dangerous": 81,
    "target": 3,
-   "shots": 14,
+   "shots": 15,
    "lados": [
     {
      "corners": 0,
-     "dangerous": 23,
+     "dangerous": 30,
      "target": 1,
-     "shots": 4
+     "shots": 5
     },
     {
      "corners": 9,
-     "dangerous": 48,
+     "dangerous": 51,
      "target": 2,
      "shots": 10
     }
    ],
-   "em": "2026-12-29T14:11:50.520367+00:00",
+   "em": "2026-12-29T14:19:38.574348+00:00",
    "golos": 2,
    "quente": false
   },
   "cmwbf9bopsm77s107patj6psq": {
-   "em": "2026-12-29T14:14:26.276833+00:00",
+   "em": "2026-12-29T14:24:47.315248+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmum9okykeqpzqq0727zzrjvy": {
-   "corners": 8,
-   "dangerous": 61,
-   "target": 4,
-   "shots": 9,
+   "corners": 9,
+   "dangerous": 80,
+   "target": 5,
+   "shots": 13,
    "lados": [
     {
      "corners": 5,
-     "dangerous": 31,
+     "dangerous": 44,
      "target": 2,
-     "shots": 5
+     "shots": 8
     },
     {
-     "corners": 3,
-     "dangerous": 30,
-     "target": 2,
-     "shots": 4
+     "corners": 4,
+     "dangerous": 36,
+     "target": 3,
+     "shots": 5
     }
    ],
-   "em": "2026-12-29T14:14:26.040808+00:00",
+   "em": "2026-12-29T14:24:46.796076+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jrk44c1pkm08g0n9o0s3": {
-   "em": "2026-12-29T14:14:24.984090+00:00",
+   "em": "2026-12-29T14:24:46.538153+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -4467,24 +4479,24 @@
   },
   "cmxv5fk9s4tjim407bttmn5s9": {
    "corners": 1,
-   "dangerous": 78,
+   "dangerous": 85,
    "target": 12,
-   "shots": 15,
+   "shots": 16,
    "lados": [
     {
      "corners": 0,
-     "dangerous": 41,
+     "dangerous": 44,
      "target": 5,
-     "shots": 6
+     "shots": 7
     },
     {
      "corners": 1,
-     "dangerous": 37,
+     "dangerous": 41,
      "target": 7,
      "shots": 9
     }
    ],
-   "em": "2026-12-29T14:17:02.167243+00:00",
+   "em": "2026-12-29T14:24:46.307032+00:00",
    "golos": 3,
    "quente": true
   },
@@ -4510,11 +4522,126 @@
    "em": "2026-12-29T14:17:02.724374+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmv6c6ha4h0hho2072lhhyyp6": {
+   "corners": 3,
+   "dangerous": 52,
+   "target": 6,
+   "shots": 11,
+   "lados": [
+    {
+     "corners": 1,
+     "dangerous": 16,
+     "target": 2,
+     "shots": 4
+    },
+    {
+     "corners": 2,
+     "dangerous": 36,
+     "target": 4,
+     "shots": 7
+    }
+   ],
+   "em": "2026-12-29T14:19:37.802754+00:00",
+   "golos": 4,
+   "quente": false
+  },
+  "cmu75jrk14c1nkm08qcq4j7j3": {
+   "corners": 2,
+   "dangerous": 57,
+   "target": 3,
+   "shots": 7,
+   "lados": [
+    {
+     "corners": 2,
+     "dangerous": 38,
+     "target": 3,
+     "shots": 7
+    },
+    {
+     "corners": 0,
+     "dangerous": 19,
+     "target": 0,
+     "shots": 0
+    }
+   ],
+   "em": "2026-12-29T14:19:38.330803+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmxv5fk9z4tjkm407kwmaczyn": {
+   "corners": 6,
+   "dangerous": 58,
+   "target": 6,
+   "shots": 12,
+   "lados": [
+    {
+     "corners": 4,
+     "dangerous": 36,
+     "target": 3,
+     "shots": 9
+    },
+    {
+     "corners": 2,
+     "dangerous": 22,
+     "target": 3,
+     "shots": 3
+    }
+   ],
+   "em": "2026-12-29T14:22:12.251841+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmxv5fka74tjsm40714fjbabp": {
+   "corners": 5,
+   "dangerous": 52,
+   "target": 2,
+   "shots": 6,
+   "lados": [
+    {
+     "corners": 2,
+     "dangerous": 37,
+     "target": 0,
+     "shots": 3
+    },
+    {
+     "corners": 3,
+     "dangerous": 15,
+     "target": 2,
+     "shots": 3
+    }
+   ],
+   "em": "2026-12-29T14:22:12.786984+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmxv5fk7o4tjam4072uk6k1lv": {
+   "corners": 5,
+   "dangerous": 64,
+   "target": 5,
+   "shots": 8,
+   "lados": [
+    {
+     "corners": 2,
+     "dangerous": 35,
+     "target": 5,
+     "shots": 7
+    },
+    {
+     "corners": 3,
+     "dangerous": 29,
+     "target": 0,
+     "shots": 1
+    }
+   ],
+   "em": "2026-12-29T14:22:13.012557+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 376
+  "n": 403
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4630,9 +4757,9 @@
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T14:09:17.522302+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:56:28.678481+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:40:54.124594+00:00",
-  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:14:27.020731+00:00",
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:19:39.640733+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T14:17:03.238042+00:00",
-  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:14:26.788873+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:19:39.102982+00:00",
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:01:36.714921+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:53:55.281968+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:09:17.199304+00:00"
@@ -4641,14 +4768,14 @@
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:12:40.595033+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:56:29.465755+00:00",
-  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:59:03.485805+00:00",
+  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:24:47.846106+00:00",
   "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T14:04:09.708488+00:00",
   "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T14:11:51.830749+00:00",
-  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T14:09:18.374794+00:00",
-  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:14:27.531086+00:00",
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T14:19:40.407379+00:00",
+  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:22:14.059545+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:17:03.868318+00:00",
-  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:11:51.592065+00:00",
-  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:17:03.475976+00:00",
+  "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:24:48.378800+00:00",
+  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:22:13.532609+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00"
  }
