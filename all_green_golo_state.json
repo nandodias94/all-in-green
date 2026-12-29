@@ -3646,7 +3646,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "DEVOLVIDO",
    "em": "2026-12-29T12:45:33.264892+00:00"
   },
   "dupla_pre:cmu75jqov4bsekm08p3gwc0nz:cmu74hwvhoklkqu076posf3xv": {
@@ -3688,7 +3688,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T12:54:37.144381+00:00"
   },
   "cmu75jmzh4akhkm08hkdedbgk:over15": {
@@ -3700,7 +3700,7 @@
    "prob": 0.831,
    "odd_min": 1.28,
    "fator": 0.93,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T12:59:40.446355+00:00"
   },
   "cmum9q4pmg6plqq078hjmdso4:cantos8": {
@@ -3824,7 +3824,7 @@
    "prob": 0.904,
    "odd_min": 1.17,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:15:14.212751+00:00"
   },
   "cmxv5fk4d4tj4m407hqe7objd:cantos8": {
@@ -3849,6 +3849,18 @@
    "fator": 0.84,
    "resultado": null,
    "em": "2026-12-29T13:17:50.043387+00:00"
+  },
+  "cmxv5fka74tjsm40714fjbabp:over15": {
+   "mercado": "over15",
+   "fid": "cmxv5fka74tjsm40714fjbabp",
+   "jogo": "RC Kouba vs GC Mascara",
+   "minuto": 35,
+   "golos": 1,
+   "prob": 0.785,
+   "odd_min": 1.35,
+   "fator": 0.81,
+   "resultado": null,
+   "em": "2026-12-29T13:40:46.972804+00:00"
   }
  },
  "snapshots": {
@@ -4166,11 +4178,40 @@
    "em": "2026-12-29T02:38:59.788399+00:00",
    "golos": 2,
    "quente": true
+  },
+  "cmu75jmzh4akhkm08hkdedbgk": {
+   "corners": 2,
+   "dangerous": 82,
+   "target": 4,
+   "shots": 11,
+   "lados": [
+    {
+     "corners": 0,
+     "dangerous": 29,
+     "target": 3,
+     "shots": 7
+    },
+    {
+     "corners": 2,
+     "dangerous": 53,
+     "target": 1,
+     "shots": 4
+    }
+   ],
+   "em": "2026-12-29T13:40:46.083748+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmwbf9bohsm71s107cosyikhp": {
+   "em": "2026-12-29T13:40:46.303514+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 249
+  "n": 255
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4233,7 +4274,8 @@
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:15:16.061897+00:00",
-  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:15:16.254429+00:00"
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:15:16.254429+00:00",
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:40:46.542575+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
