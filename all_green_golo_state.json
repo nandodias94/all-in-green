@@ -3503,9 +3503,9 @@
    "prob": 0.939,
    "odd_min": 1.13,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-28T18:13:39.806800+00:00",
-   "verificado": "2026-12-28T23:55:07.802953+00:00"
+   "verificado": "2026-12-29T00:10:17.605763+00:00"
   },
   "cmxzs9w6g2e2hpb0736tu8o1n:over15": {
    "mercado": "over15",
@@ -3516,9 +3516,9 @@
    "prob": 0.736,
    "odd_min": 1.44,
    "fator": 1.03,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-28T18:41:23.377744+00:00",
-   "verificado": "2026-12-28T23:55:07.803037+00:00"
+   "verificado": "2026-12-29T00:10:18.340857+00:00"
   },
   "cmu75jo564ax6km08sipm08hl:cantos8": {
    "mercado": "cantos8",
@@ -3563,7 +3563,7 @@
    "golos": 0,
    "prob": 0.701,
    "odd_min": 1.26,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-28T18:51:36.027952+00:00"
   },
   "cmu75jnr64at5km08sucza0tw:over15": {
@@ -3575,9 +3575,9 @@
    "prob": 0.744,
    "odd_min": 1.43,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-28T18:51:38.506336+00:00",
-   "verificado": "2026-12-28T23:55:07.803105+00:00"
+   "verificado": "2026-12-29T00:10:19.431463+00:00"
   },
   "cmu75jqp34bsmkm08x7vx1ery:cantos8": {
    "mercado": "cantos8",
@@ -3587,7 +3587,7 @@
    "golos": 0,
    "prob": 0.701,
    "odd_min": 1.26,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-28T18:56:42.856909+00:00"
   },
   "cmu75jnr84at7km082275mdjw:cantos8": {
@@ -3598,7 +3598,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "VERIFICAR",
    "em": "2026-12-28T18:56:45.170305+00:00"
   },
   "cmu75jqp34bsmkm08x7vx1ery:over15": {
@@ -3965,8 +3965,8 @@
   }
  },
  "uso": {
-  "dia": "2026-12-28",
-  "n": 950
+  "dia": "2026-12-29",
+  "n": 11
  },
  "over15_lido": {
   "cmy5ogf1blc3crw07800o7m6q": "2026-12-28T00:13:32.585530+00:00",
