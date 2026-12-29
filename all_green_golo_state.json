@@ -4138,6 +4138,18 @@
    "fator": 1.06,
    "resultado": null,
    "em": "2026-12-29T16:31:25.044422+00:00"
+  },
+  "cmum9ok41eqgyqq07sr6clca2:btts": {
+   "mercado": "btts",
+   "fid": "cmum9ok41eqgyqq07sr6clca2",
+   "jogo": "Al Ain vs Ajman",
+   "minuto": 45,
+   "golos": 1,
+   "prob": 0.62,
+   "odd_min": 1.71,
+   "fator": 1.2,
+   "resultado": null,
+   "em": "2026-12-29T16:33:59.750017+00:00"
   }
  },
  "snapshots": {
@@ -4159,12 +4171,6 @@
    "shots": 0,
    "corners": 0
   },
-  "cmu75jqs94bu8km08hbg5lf56": {
-   "em": "2026-12-28T16:32:18.186324+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75jr5t4bxykm08xeisidxo": {
    "em": "2026-12-28T16:42:27.830525+00:00",
    "quente": false,
@@ -4182,15 +4188,6 @@
    "quente": false,
    "shots": 0,
    "corners": 0
-  },
-  "cmu75js5d4c8vkm081jnfbgtb": {
-   "corners": 6,
-   "dangerous": 109,
-   "target": 12,
-   "shots": 28,
-   "em": "2026-12-28T16:32:16.985168+00:00",
-   "golos": 4,
-   "quente": true
   },
   "cmu75js594c8tkm08ewnilc4j": {
    "corners": 3,
@@ -4740,7 +4737,7 @@
   },
   "cmu75jrlz4c2bkm08sw9gsgc1": {
    "corners": 4,
-   "dangerous": 51,
+   "dangerous": 54,
    "target": 5,
    "faltas": 17,
    "amarelos": 3,
@@ -4748,7 +4745,7 @@
    "lados": [
     {
      "corners": 1,
-     "dangerous": 24,
+     "dangerous": 27,
      "target": 2,
      "faltas": 10,
      "amarelos": 2,
@@ -4764,29 +4761,29 @@
     }
    ],
    "cartoes": 3,
-   "em": "2026-12-29T16:31:23.974880+00:00",
+   "em": "2026-12-29T16:33:58.013923+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jrjy4c1lkm081xtj5h8n": {
    "corners": 2,
-   "dangerous": 71,
+   "dangerous": 76,
    "target": 5,
    "faltas": 13,
    "amarelos": 2,
-   "shots": 8,
+   "shots": 9,
    "lados": [
     {
      "corners": 2,
-     "dangerous": 40,
+     "dangerous": 43,
      "target": 2,
      "faltas": 6,
      "amarelos": 2,
-     "shots": 3
+     "shots": 4
     },
     {
      "corners": 0,
-     "dangerous": 31,
+     "dangerous": 33,
      "target": 3,
      "faltas": 7,
      "amarelos": 0,
@@ -4794,19 +4791,19 @@
     }
    ],
    "cartoes": 2,
-   "em": "2026-12-29T16:31:24.190930+00:00",
+   "em": "2026-12-29T16:33:58.486104+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jr8p4bywkm08z1ndi70v": {
    "corners": 10,
-   "dangerous": 60,
+   "dangerous": 61,
    "target": 3,
    "shots": 4,
    "lados": [
     {
      "corners": 6,
-     "dangerous": 33,
+     "dangerous": 34,
      "target": 2,
      "shots": 2
     },
@@ -4817,14 +4814,14 @@
      "shots": 2
     }
    ],
-   "em": "2026-12-29T16:31:23.540637+00:00",
+   "em": "2026-12-29T16:33:57.822596+00:00",
    "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 641
+  "n": 650
  },
  "over15_lido": {
   "cmxqv44m344uxmw07itayo2aa": "2026-12-28T17:23:09.224554+00:00",
@@ -4863,7 +4860,7 @@
   "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T15:55:48.561858+00:00",
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T16:31:24.636023+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T16:23:45.445276+00:00",
-  "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:28:52.172191+00:00"
+  "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:33:58.938388+00:00"
  },
  "cantos8_visto": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:08:32.839899+00:00",
@@ -4908,9 +4905,10 @@
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:09:17.199304+00:00",
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:48:12.054516+00:00",
   "cmu75jrjy4c1lkm081xtj5h8n": "2026-12-29T15:45:40.120523+00:00",
-  "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T16:28:52.576095+00:00",
+  "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T16:33:59.382062+00:00",
   "cmu75jnau4anekm08wnnltvr4": "2026-12-29T16:13:31.789197+00:00",
-  "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T16:26:20.050176+00:00"
+  "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T16:31:26.961876+00:00",
+  "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T16:33:59.209817+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
@@ -4932,7 +4930,7 @@
   "cmu75jrjy4c1lkm081xtj5h8n": "2026-12-29T16:13:32.432060+00:00",
   "cmu75jnau4anekm08wnnltvr4": "2026-12-29T16:11:00.431909+00:00",
   "cmy786pw6ckz0lj061z8gbh1d": "2026-12-29T16:13:32.215598+00:00",
-  "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T16:26:20.253830+00:00",
+  "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T16:31:27.143843+00:00",
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T16:28:52.758783+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T16:28:52.932456+00:00"
  },
