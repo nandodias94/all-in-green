@@ -3861,6 +3861,18 @@
    "fator": 0.81,
    "resultado": null,
    "em": "2026-12-29T13:40:46.972804+00:00"
+  },
+  "cmxv5fk7o4tjam4072uk6k1lv:over15": {
+   "mercado": "over15",
+   "fid": "cmxv5fk7o4tjam4072uk6k1lv",
+   "jogo": "ASM Oran vs WA Tlemcen",
+   "minuto": 36,
+   "golos": 1,
+   "prob": 0.823,
+   "odd_min": 1.29,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-29T13:40:49.428794+00:00"
   }
  },
  "snapshots": {
@@ -4211,7 +4223,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 255
+  "n": 256
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4273,7 +4285,7 @@
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:15:13.878298+00:00",
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00",
-  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:15:16.061897+00:00",
+  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:40:48.998842+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:15:16.254429+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:40:46.542575+00:00"
  },
