@@ -3711,7 +3711,7 @@
    "golos": 0,
    "prob": 0.718,
    "odd_min": 1.24,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:04:44.354951+00:00"
   },
   "cmu75jrk14c1nkm08qcq4j7j3:cantos8": {
@@ -3801,7 +3801,7 @@
    "prob": 0.706,
    "odd_min": 1.5,
    "fator": 0.96,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:12:38.640361+00:00"
   },
   "cmxv5fka74tjsm40714fjbabp:cantos8": {
@@ -3871,7 +3871,7 @@
    "prob": 0.823,
    "odd_min": 1.29,
    "fator": 0.93,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:40:49.428794+00:00"
   },
   "cmxv5fk9z4tjkm407kwmaczyn:over15": {
@@ -3897,6 +3897,18 @@
    "fator": 0.75,
    "resultado": null,
    "em": "2026-12-29T13:43:27.514788+00:00"
+  },
+  "cmy786pypckz2lj06ljc7eex2:over15": {
+   "mercado": "over15",
+   "fid": "cmy786pypckz2lj06ljc7eex2",
+   "jogo": "Al Nasr vs Smail",
+   "minuto": 34,
+   "golos": 1,
+   "prob": 0.841,
+   "odd_min": 1.26,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-29T13:48:39.149498+00:00"
   }
  },
  "snapshots": {
@@ -4216,30 +4228,30 @@
    "quente": true
   },
   "cmu75jmzh4akhkm08hkdedbgk": {
-   "corners": 2,
-   "dangerous": 85,
+   "corners": 4,
+   "dangerous": 98,
    "target": 4,
-   "shots": 12,
+   "shots": 14,
    "lados": [
     {
      "corners": 0,
-     "dangerous": 29,
+     "dangerous": 31,
      "target": 3,
-     "shots": 7
+     "shots": 8
     },
     {
-     "corners": 2,
-     "dangerous": 56,
+     "corners": 4,
+     "dangerous": 67,
      "target": 1,
-     "shots": 5
+     "shots": 6
     }
    ],
-   "em": "2026-12-29T13:43:26.268477+00:00",
+   "em": "2026-12-29T13:48:38.459260+00:00",
    "golos": 2,
    "quente": false
   },
   "cmwbf9bohsm71s107cosyikhp": {
-   "em": "2026-12-29T13:43:26.501597+00:00",
+   "em": "2026-12-29T13:46:05.261457+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -4247,7 +4259,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 267
+  "n": 284
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4312,7 +4324,9 @@
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:40:48.998842+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:40:51.441067+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:40:46.542575+00:00",
-  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:43:27.048558+00:00"
+  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:43:27.048558+00:00",
+  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:48:38.693101+00:00",
+  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:43:30.472366+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
@@ -4357,15 +4371,21 @@
  "btts_lido": {
   "cmwbf9bohsm71s107cosyikhp": "2026-12-29T12:52:05.374363+00:00",
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:12:40.243008+00:00",
-  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:40:53.888932+00:00",
+  "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:46:06.027102+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:15:16.901068+00:00",
-  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:40:54.124594+00:00"
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:40:54.124594+00:00",
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:43:31.008978+00:00",
+  "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:43:31.251309+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:46:05.783099+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:12:40.595033+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:12:40.420168+00:00",
-  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:40:54.359298+00:00",
-  "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T13:40:54.578123+00:00"
+  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:46:06.294954+00:00",
+  "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T13:40:54.578123+00:00",
+  "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T13:43:31.776242+00:00",
+  "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:43:32.011682+00:00",
+  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:46:06.863812+00:00"
  }
 }
