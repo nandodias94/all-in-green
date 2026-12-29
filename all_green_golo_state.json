@@ -4175,8 +4175,24 @@
    "prob": 0.561,
    "odd_min": 1.89,
    "fator": 1.13,
+   "resultado": "RED",
+   "em": "2026-12-29T17:29:59.839475+00:00",
+   "verificado": "2026-12-29T17:55:17.991348+00:00"
+  },
+  "cmu74iiqeor2aqu07frz9m96p:cantos8_2p": {
+   "mercado": "cantos8_2p",
+   "fid": "cmu74iiqeor2aqu07frz9m96p",
+   "jogo": "Témouchent vs USM Alger",
+   "minuto": 53,
+   "golos": 0,
+   "cantos_ht": 3,
+   "remates": 3,
+   "perigosos": 12,
+   "fator": 1.06,
+   "prob": 0.84,
+   "odd_min": 1.14,
    "resultado": null,
-   "em": "2026-12-29T17:29:59.839475+00:00"
+   "em": "2026-12-29T17:55:19.737735+00:00"
   }
  },
  "snapshots": {
@@ -4810,7 +4826,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 825
+  "n": 833
  },
  "over15_lido": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:11:06.414222+00:00",
@@ -4846,8 +4862,8 @@
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T16:23:45.445276+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:44:13.125608+00:00",
   "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:19:48.552517+00:00",
-  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:47:42.689088+00:00",
-  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:47:42.237605+00:00"
+  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:52:47.174793+00:00",
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:52:47.367894+00:00"
  },
  "cantos8_visto": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:08:32.839899+00:00",
@@ -4923,7 +4939,7 @@
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:07:06.253099+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:17:16.638776+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:56.174756+00:00",
-  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:47:43.105939+00:00"
+  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:52:47.766668+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
@@ -5005,6 +5021,7 @@
   "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T17:01:59.337952+00:00",
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:09:38.874444+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:17:15.001793+00:00",
-  "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:55.315369+00:00"
+  "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:55.315369+00:00",
+  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:55:19.737698+00:00"
  }
 }
