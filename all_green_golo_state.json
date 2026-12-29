@@ -3814,6 +3814,18 @@
    "odd_min": 1.24,
    "resultado": null,
    "em": "2026-12-29T13:15:12.147574+00:00"
+  },
+  "cmum9q4pmg6plqq078hjmdso4:over15": {
+   "mercado": "over15",
+   "fid": "cmum9q4pmg6plqq078hjmdso4",
+   "jogo": "Sharjah vs Al Nasr",
+   "minuto": 20,
+   "golos": 1,
+   "prob": 0.904,
+   "odd_min": 1.17,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2026-12-29T13:15:14.212751+00:00"
   }
  },
  "snapshots": {
@@ -4135,7 +4147,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 241
+  "n": 242
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4194,7 +4206,7 @@
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:12:38.125650+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:09:54.997157+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:07:16.876789+00:00",
-  "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:07:17.049928+00:00",
+  "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:15:13.878298+00:00",
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00"
  },
