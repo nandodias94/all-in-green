@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T15:05:09.699311+00:00"
+     "verificado": "2026-12-29T15:25:21.108346+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T15:05:09.898345+00:00"
+     "verificado": "2026-12-29T15:25:21.546973+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -4052,6 +4052,18 @@
    "fator": 0.96,
    "resultado": null,
    "em": "2026-12-29T15:10:12.819954+00:00"
+  },
+  "cmu75jrjy4c1lkm081xtj5h8n:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jrjy4c1lkm081xtj5h8n",
+   "jogo": "Wadi Degla vs Asyut Petrol",
+   "minuto": 31,
+   "golos": 1,
+   "prob": 0.845,
+   "odd_min": 1.25,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-29T15:32:55.238795+00:00"
   }
  },
  "snapshots": {
@@ -4709,20 +4721,15 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 498
+  "n": 518
  },
  "over15_lido": {
   "cmu75jqsf4buckm080ss9i7xt": "2026-12-28T16:03:46.437345+00:00",
-  "cmu75jr3h4bx4km08xkpqlfiu": "2026-12-28T15:17:57.378508+00:00",
-  "cmu75jr394bwykm087oyn0j57": "2026-12-28T15:20:29.437303+00:00",
   "cmu75jr5i4bxokm088mi13033": "2026-12-28T16:19:22.868773+00:00",
   "cmu75jqrn4btskm08xf7n8ko8": "2026-12-28T15:43:23.562917+00:00",
-  "cmu75js594c8tkm08ewnilc4j": "2026-12-28T15:17:54.744536+00:00",
   "cmu75jr644by6km08xreuos3j": "2026-12-28T16:06:18.119320+00:00",
-  "cmu75js4b4c8pkm08yik2sldq": "2026-12-28T15:30:35.537717+00:00",
   "cmu75jr5y4by2km082dwpexp4": "2026-12-28T16:19:23.109444+00:00",
   "cmu75jr5t4bxykm08xeisidxo": "2026-12-28T15:35:41.271277+00:00",
-  "cmu75jqs64bu6km08p3cu8tim": "2026-12-28T15:28:03.876864+00:00",
   "cmu75jr5r4bxwkm08wf036inm": "2026-12-28T15:33:09.162038+00:00",
   "cmu75jr3e4bx2km08awdcosh7": "2026-12-28T15:45:55.602851+00:00",
   "cmu75js5d4c8vkm081jnfbgtb": "2026-12-28T15:38:12.727718+00:00",
@@ -4773,8 +4780,8 @@
   "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:43:30.472366+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:51:14.439751+00:00",
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
-  "cmu75jrlz4c2bkm08sw9gsgc1": "2026-12-29T15:15:16.511665+00:00",
-  "cmu75jrjy4c1lkm081xtj5h8n": "2026-12-29T15:17:47.001364+00:00"
+  "cmu75jrlz4c2bkm08sw9gsgc1": "2026-12-29T15:30:23.569139+00:00",
+  "cmu75jrjy4c1lkm081xtj5h8n": "2026-12-29T15:32:54.854821+00:00"
  },
  "cantos8_visto": {
   "cmu75jysm4eiukm08qa5xqyp4": "2026-12-28T15:40:46.625989+00:00",
@@ -4821,7 +4828,7 @@
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:35:08.091387+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:53:55.281968+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:09:17.199304+00:00",
-  "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:17:47.184981+00:00"
+  "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:27:52.641964+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
@@ -4837,7 +4844,10 @@
   "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:45:23.634327+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00",
   "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00",
-  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:40:15.478170+00:00"
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:40:15.478170+00:00",
+  "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:30:23.958634+00:00",
+  "cmu75jrlz4c2bkm08sw9gsgc1": "2026-12-29T15:27:52.845448+00:00",
+  "cmu75jrjy4c1lkm081xtj5h8n": "2026-12-29T15:30:23.752238+00:00"
  },
  "cantos_ht": {},
  "cantos8_2p_visto": {}
