@@ -4282,6 +4282,18 @@
    "odd_min": 1.14,
    "resultado": null,
    "em": "2026-12-29T18:43:46.149955+00:00"
+  },
+  "cmu75jrki4c1zkm087zp5bg8a:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jrki4c1zkm087zp5bg8a",
+   "jogo": "Ironi Tiberias vs Maccabi Petah Tikva",
+   "minuto": 56,
+   "golos": 1,
+   "prob": 0.726,
+   "odd_min": 1.46,
+   "fator": 1.03,
+   "resultado": null,
+   "em": "2026-12-29T18:43:48.209838+00:00"
   }
  },
  "snapshots": {
@@ -4928,11 +4940,34 @@
    "em": "2026-12-29T18:20:53.098594+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jrki4c1zkm087zp5bg8a": {
+   "corners": 9,
+   "dangerous": 136,
+   "target": 3,
+   "shots": 12,
+   "lados": [
+    {
+     "corners": 2,
+     "dangerous": 31,
+     "target": 1,
+     "shots": 4
+    },
+    {
+     "corners": 7,
+     "dangerous": 105,
+     "target": 2,
+     "shots": 8
+    }
+   ],
+   "em": "2026-12-29T18:43:47.865653+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 945
+  "n": 946
  },
  "over15_lido": {
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
