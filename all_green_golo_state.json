@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T13:40:54.578311+00:00"
+     "verificado": "2026-12-29T14:01:36.715112+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T13:40:54.805600+00:00"
+     "verificado": "2026-12-29T14:01:36.948244+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -3835,7 +3835,7 @@
    "golos": 0,
    "prob": 0.734,
    "odd_min": 1.23,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:17:47.857526+00:00"
   },
   "cmu75jmzi4akjkm08iv9mqpbi:over15": {
@@ -3847,7 +3847,7 @@
    "prob": 0.811,
    "odd_min": 1.31,
    "fator": 0.84,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T13:17:50.043387+00:00"
   },
   "cmxv5fka74tjsm40714fjbabp:over15": {
@@ -3921,6 +3921,18 @@
    "fator": 1.05,
    "resultado": null,
    "em": "2026-12-29T13:51:14.901694+00:00"
+  },
+  "cmum9okykeqpzqq0727zzrjvy:over15": {
+   "mercado": "over15",
+   "fid": "cmum9okykeqpzqq0727zzrjvy",
+   "jogo": "Dubai United vs Khorfakkan",
+   "minuto": 53,
+   "golos": 1,
+   "prob": 0.728,
+   "odd_min": 1.46,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-29T14:09:15.007111+00:00"
   }
  },
  "snapshots": {
@@ -4241,24 +4253,24 @@
   },
   "cmu75jmzh4akhkm08hkdedbgk": {
    "corners": 4,
-   "dangerous": 105,
+   "dangerous": 113,
    "target": 4,
    "shots": 15,
    "lados": [
     {
      "corners": 0,
-     "dangerous": 32,
+     "dangerous": 34,
      "target": 3,
      "shots": 8
     },
     {
      "corners": 4,
-     "dangerous": 73,
+     "dangerous": 79,
      "target": 1,
      "shots": 7
     }
    ],
-   "em": "2026-12-29T13:56:27.592677+00:00",
+   "em": "2026-12-29T14:01:36.471926+00:00",
    "golos": 2,
    "quente": false
   },
@@ -4269,32 +4281,61 @@
    "corners": 0
   },
   "cmu75js394c83km08nlytv61m": {
-   "corners": 5,
-   "dangerous": 50,
-   "target": 5,
-   "shots": 12,
+   "corners": 7,
+   "dangerous": 65,
+   "target": 9,
+   "shots": 17,
    "lados": [
     {
      "corners": 5,
-     "dangerous": 30,
-     "target": 4,
-     "shots": 8
+     "dangerous": 37,
+     "target": 5,
+     "shots": 10
     },
     {
-     "corners": 0,
-     "dangerous": 20,
-     "target": 1,
-     "shots": 4
+     "corners": 2,
+     "dangerous": 28,
+     "target": 4,
+     "shots": 7
     }
    ],
-   "em": "2026-12-29T13:56:27.068443+00:00",
+   "em": "2026-12-29T14:09:14.314253+00:00",
    "golos": 1,
+   "quente": true
+  },
+  "cmu75jmzi4akjkm08iv9mqpbi": {
+   "corners": 8,
+   "dangerous": 69,
+   "target": 3,
+   "shots": 14,
+   "lados": [
+    {
+     "corners": 0,
+     "dangerous": 23,
+     "target": 1,
+     "shots": 4
+    },
+    {
+     "corners": 8,
+     "dangerous": 46,
+     "target": 2,
+     "shots": 10
+    }
+   ],
+   "em": "2026-12-29T14:09:13.748894+00:00",
+   "golos": 2,
    "quente": false
+  },
+  "cmwbf9bopsm77s107patj6psq": {
+   "em": "2026-12-29T14:09:13.234169+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 317
+  "n": 347
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4350,9 +4391,9 @@
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
-  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:53:54.825678+00:00",
+  "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:59:03.242094+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:17:49.729089+00:00",
-  "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:07:16.876789+00:00",
+  "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:09:14.540358+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:15:13.878298+00:00",
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00",
@@ -4413,20 +4454,21 @@
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:53:55.050507+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:48:41.273092+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:46:05.783099+00:00",
-  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:56:28.147919+00:00",
+  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:01:36.714921+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:53:55.281968+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:12:40.595033+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:56:29.465755+00:00",
-  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:53:55.555744+00:00",
-  "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T13:40:54.578123+00:00",
+  "cmy786pypckz2lj06ljc7eex2": "2026-12-29T13:59:03.485805+00:00",
+  "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T14:04:09.708488+00:00",
   "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T13:43:31.776242+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:43:32.011682+00:00",
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:51:17.988706+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:48:42.037749+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T13:48:42.553593+00:00",
-  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:56:29.224233+00:00"
+  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:56:29.224233+00:00",
+  "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00"
  }
 }
