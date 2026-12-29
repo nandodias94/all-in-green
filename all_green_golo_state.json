@@ -3660,7 +3660,7 @@
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T18:08:05.559474+00:00"
+     "verificado": "2026-12-29T18:28:33.242749+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3670,7 +3670,7 @@
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T18:08:05.741163+00:00"
+     "verificado": "2026-12-29T18:28:33.414867+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -4269,12 +4269,6 @@
   }
  },
  "snapshots": {
-  "cmxqv44kj44urmw0730odq0zl": {
-   "em": "2026-12-28T18:28:48.090355+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75jqp54bsokm08nzu6vke2": {
    "em": "2026-12-28T19:24:32.750506+00:00",
    "quente": false,
@@ -4922,7 +4916,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 905
+  "n": 932
  },
  "over15_lido": {
   "cmu75jrlx4c29km08ds2kjaqi": "2026-12-28T18:49:01.106252+00:00",
@@ -4961,10 +4955,10 @@
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T17:57:53.172125+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:10:38.680223+00:00",
   "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:25:58.289166+00:00",
-  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:20:53.743381+00:00",
+  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:36:08.298501+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:13:13.697881+00:00",
-  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:23:27.146881+00:00",
-  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:20:53.310278+00:00"
+  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:33:36.002011+00:00",
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:36:07.883652+00:00"
  },
  "cantos8_visto": {
   "cmxzs9w6g2e2hpb0736tu8o1n": "2026-12-28T18:38:52.045172+00:00",
@@ -5017,7 +5011,7 @@
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:04:32.667154+00:00",
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:05:29.567224+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:18:20.248806+00:00",
-  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:23:27.561380+00:00"
+  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:33:36.203149+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
@@ -5046,7 +5040,12 @@
   "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:52:47.766668+00:00",
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T18:13:17.023204+00:00",
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T18:20:54.345350+00:00",
-  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:20:54.151444+00:00"
+  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:26:01.337992+00:00",
+  "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:33:36.474433+00:00",
+  "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:33:36.701241+00:00",
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:28:33.242600+00:00",
+  "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:36:08.939382+00:00",
+  "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:36:08.741107+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
@@ -5132,6 +5131,13 @@
    "target": 2,
    "dangerous": 53,
    "em": "2026-12-29T18:23:26.744398+00:00"
+  },
+  "cmu75jrkc4c1vkm08t8ungk59": {
+   "corners": 6,
+   "shots": 18,
+   "target": 7,
+   "dangerous": 65,
+   "em": "2026-12-29T18:36:07.621442+00:00"
   }
  },
  "cantos8_2p_visto": {
