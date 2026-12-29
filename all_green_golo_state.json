@@ -3873,6 +3873,18 @@
    "fator": 0.93,
    "resultado": null,
    "em": "2026-12-29T13:40:49.428794+00:00"
+  },
+  "cmxv5fk9z4tjkm407kwmaczyn:over15": {
+   "mercado": "over15",
+   "fid": "cmxv5fk9z4tjkm407kwmaczyn",
+   "jogo": "Tiaret vs NA Hussein Dey",
+   "minuto": 37,
+   "golos": 1,
+   "prob": 0.825,
+   "odd_min": 1.28,
+   "fator": 0.95,
+   "resultado": null,
+   "em": "2026-12-29T13:40:51.891693+00:00"
   }
  },
  "snapshots": {
@@ -4223,7 +4235,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 256
+  "n": 257
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4286,7 +4298,7 @@
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:12:38.306903+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T13:40:48.998842+00:00",
-  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:15:16.254429+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:40:51.441067+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:40:46.542575+00:00"
  },
  "cantos8_visto": {
