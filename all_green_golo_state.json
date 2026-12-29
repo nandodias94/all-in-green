@@ -3837,6 +3837,18 @@
    "odd_min": 1.23,
    "resultado": null,
    "em": "2026-12-29T13:17:47.857526+00:00"
+  },
+  "cmu75jmzi4akjkm08iv9mqpbi:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jmzi4akjkm08iv9mqpbi",
+   "jogo": "Al Okhdood vs Al Orobah",
+   "minuto": 32,
+   "golos": 1,
+   "prob": 0.811,
+   "odd_min": 1.31,
+   "fator": 0.84,
+   "resultado": null,
+   "em": "2026-12-29T13:17:50.043387+00:00"
   }
  },
  "snapshots": {
@@ -4158,7 +4170,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 248
+  "n": 249
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4215,7 +4227,7 @@
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:12:38.125650+00:00",
-  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:09:54.997157+00:00",
+  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:17:49.729089+00:00",
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:07:16.876789+00:00",
   "cmum9q4pmg6plqq078hjmdso4": "2026-12-29T13:15:13.878298+00:00",
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T13:12:36.034100+00:00",
