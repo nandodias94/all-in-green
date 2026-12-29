@@ -4124,8 +4124,9 @@
    "prob": 0.857,
    "odd_min": 1.24,
    "fator": 0.87,
-   "resultado": null,
-   "em": "2026-12-29T16:23:45.773353+00:00"
+   "resultado": "RED",
+   "em": "2026-12-29T16:23:45.773353+00:00",
+   "verificado": "2026-12-29T17:57:52.016382+00:00"
   },
   "cmwbfcasmtjjls107nmppgvoi:over15": {
    "mercado": "over15",
@@ -4193,6 +4194,18 @@
    "odd_min": 1.14,
    "resultado": null,
    "em": "2026-12-29T17:55:19.737735+00:00"
+  },
+  "cmu75jrkc4c1vkm08t8ungk59:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jrkc4c1vkm08t8ungk59",
+   "jogo": "Hapoel Petah Tikva vs Maccabi Haifa",
+   "minuto": 12,
+   "golos": 1,
+   "prob": 0.926,
+   "odd_min": 1.14,
+   "fator": 1.04,
+   "resultado": null,
+   "em": "2026-12-29T17:57:53.528824+00:00"
   }
  },
  "snapshots": {
@@ -4822,11 +4835,34 @@
    "em": "2026-12-29T17:50:14.722405+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu74iiqeor2aqu07frz9m96p": {
+   "corners": 3,
+   "dangerous": 62,
+   "target": 5,
+   "shots": 10,
+   "lados": [
+    {
+     "corners": 0,
+     "dangerous": 32,
+     "target": 3,
+     "shots": 4
+    },
+    {
+     "corners": 3,
+     "dangerous": 30,
+     "target": 2,
+     "shots": 6
+    }
+   ],
+   "em": "2026-12-29T17:57:52.776163+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 833
+  "n": 839
  },
  "over15_lido": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:11:06.414222+00:00",
@@ -4863,7 +4899,8 @@
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:44:13.125608+00:00",
   "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:19:48.552517+00:00",
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:52:47.174793+00:00",
-  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:52:47.367894+00:00"
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:52:47.367894+00:00",
+  "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T17:57:53.172125+00:00"
  },
  "cantos8_visto": {
   "cmu75jqp54bsokm08nzu6vke2": "2026-12-28T18:08:32.839899+00:00",
@@ -4939,7 +4976,9 @@
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:07:06.253099+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:17:16.638776+00:00",
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T17:24:56.174756+00:00",
-  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:52:47.766668+00:00"
+  "cmu74iiqeor2aqu07frz9m96p": "2026-12-29T17:52:47.766668+00:00",
+  "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:55:21.421189+00:00",
+  "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:55:21.596032+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
