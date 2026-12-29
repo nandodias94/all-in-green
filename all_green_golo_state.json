@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T02:16:14.078765+00:00"
+     "verificado": "2026-12-29T02:36:25.958176+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3624,6 +3624,18 @@
    "fator": 0.97,
    "resultado": "GREEN",
    "em": "2026-12-29T01:40:58.325208+00:00"
+  },
+  "cmy5ogfxtlc6hrw075c4abh26": {
+   "mercado": "golos",
+   "jogo": "Arnett Gardens vs Cavalier",
+   "minuto": 55,
+   "golos": 2,
+   "cantos": 12,
+   "prob": 0.776,
+   "odd_min": 1.37,
+   "fator": 1.16,
+   "resultado": null,
+   "em": "2026-12-29T02:38:58.248487+00:00"
   }
  },
  "snapshots": {
@@ -3958,18 +3970,18 @@
    "corners": 0
   },
   "cmy5ogfxtlc6hrw075c4abh26": {
-   "corners": 10,
-   "dangerous": 77,
-   "target": 5,
-   "shots": 9,
-   "em": "2026-12-29T02:26:19.399204+00:00",
+   "corners": 11,
+   "dangerous": 91,
+   "target": 6,
+   "shots": 11,
+   "em": "2026-12-29T02:36:25.958094+00:00",
    "golos": 2,
-   "quente": false
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 82
+  "n": 93
  },
  "over15_lido": {
   "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:47:00.520076+00:00",
