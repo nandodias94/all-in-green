@@ -3933,6 +3933,35 @@
    "fator": 0.96,
    "resultado": null,
    "em": "2026-12-29T14:09:15.007111+00:00"
+  },
+  "dupla_live:cmwbf9bopsm77s107patj6psq:cmu75js394c83km08nlytv61m": {
+   "mercado": "dupla_live",
+   "pernas": [
+    {
+     "fid": "cmwbf9bopsm77s107patj6psq",
+     "tipo": "fora",
+     "linha": null,
+     "p": 0.752,
+     "jogo": "Mes Shahr-e Babak vs Tractor",
+     "texto": "Vence Tractor",
+     "res": null
+    },
+    {
+     "fid": "cmu75js394c83km08nlytv61m",
+     "tipo": "casa",
+     "linha": null,
+     "p": 0.808,
+     "jogo": "WE vs El Entag El Harby",
+     "texto": "Vence WE",
+     "res": null
+    }
+   ],
+   "jogo": "Mes Shahr-e Babak vs Tractor | WE vs El Entag El Harby",
+   "minuto": 0,
+   "prob": 0.608,
+   "odd_min": 1.74,
+   "resultado": null,
+   "em": "2026-12-29T14:14:28.486037+00:00"
   }
  },
  "snapshots": {
@@ -4282,24 +4311,24 @@
   },
   "cmu75js394c83km08nlytv61m": {
    "corners": 7,
-   "dangerous": 68,
+   "dangerous": 71,
    "target": 9,
    "shots": 17,
    "lados": [
     {
      "corners": 5,
-     "dangerous": 37,
+     "dangerous": 38,
      "target": 5,
      "shots": 10
     },
     {
      "corners": 2,
-     "dangerous": 31,
+     "dangerous": 33,
      "target": 4,
      "shots": 7
     }
    ],
-   "em": "2026-12-29T14:11:49.233320+00:00",
+   "em": "2026-12-29T14:14:25.528427+00:00",
    "golos": 1,
    "quente": false
   },
@@ -4327,7 +4356,7 @@
    "quente": false
   },
   "cmwbf9bopsm77s107patj6psq": {
-   "em": "2026-12-29T14:11:49.997428+00:00",
+   "em": "2026-12-29T14:14:26.276833+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -4351,14 +4380,20 @@
      "shots": 4
     }
    ],
-   "em": "2026-12-29T14:11:49.463220+00:00",
+   "em": "2026-12-29T14:14:26.040808+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jrk44c1pkm08g0n9o0s3": {
+   "em": "2026-12-29T14:14:24.984090+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 359
+  "n": 368
  },
  "over15_lido": {
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4474,9 +4509,9 @@
   "cmxv5fk9m4tjgm407og8im028": "2026-12-29T14:09:17.522302+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:56:28.678481+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T13:40:54.124594+00:00",
-  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T13:53:55.050507+00:00",
+  "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:14:27.020731+00:00",
   "cmxv5fk7o4tjam4072uk6k1lv": "2026-12-29T14:11:51.031832+00:00",
-  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:46:05.783099+00:00",
+  "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:14:26.788873+00:00",
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:01:36.714921+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:53:55.281968+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:09:17.199304+00:00"
@@ -4489,10 +4524,11 @@
   "cmu75jrk44c1pkm08g0n9o0s3": "2026-12-29T14:04:09.708488+00:00",
   "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T14:11:51.830749+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T14:09:18.374794+00:00",
-  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:09:18.083516+00:00",
+  "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:14:27.531086+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T13:48:42.037749+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:11:51.592065+00:00",
   "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T13:56:29.224233+00:00",
-  "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00"
+  "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T14:04:09.936404+00:00",
+  "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00"
  }
 }
