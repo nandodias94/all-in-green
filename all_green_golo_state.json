@@ -3030,7 +3030,7 @@
      "jogo": "Nairn County vs Inverurie Loco Works",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-29T01:35:56.039258+00:00"
+     "verificado": "2026-12-29T01:56:04.969088+00:00"
     },
     {
      "fid": "cmu75jpg34bcpkm08ortcpcre",
@@ -3627,24 +3627,6 @@
   }
  },
  "snapshots": {
-  "cmxyj9xew76ompp07ilnj41u2": {
-   "corners": 7,
-   "dangerous": 59,
-   "target": 5,
-   "shots": 9,
-   "em": "2026-12-28T01:46:57.331680+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmy5ogf1blc3crw07800o7m6q": {
-   "corners": 7,
-   "dangerous": 31,
-   "target": 9,
-   "shots": 10,
-   "em": "2026-12-28T01:46:56.733302+00:00",
-   "golos": 4,
-   "quente": false
-  },
   "cmu75jqr64btckm085y5ki0j7": {
    "corners": 9,
    "dangerous": 81,
@@ -3978,7 +3960,7 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 58
+  "n": 65
  },
  "over15_lido": {
   "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:47:00.520076+00:00",
