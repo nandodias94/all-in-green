@@ -3637,33 +3637,20 @@
    "resultado": "RED",
    "em": "2026-12-29T02:38:58.248487+00:00",
    "verificado": "2026-12-29T02:59:08.512112+00:00"
+  },
+  "cmu75js394c83km08nlytv61m:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75js394c83km08nlytv61m",
+   "jogo": "WE vs El Entag El Harby",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-29T12:45:33.264892+00:00"
   }
  },
  "snapshots": {
-  "cmu75jqr64btckm085y5ki0j7": {
-   "corners": 9,
-   "dangerous": 81,
-   "target": 4,
-   "shots": 25,
-   "em": "2026-12-28T09:37:25.393022+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jq684bn3km08hc6j4a37": {
-   "corners": 6,
-   "dangerous": 112,
-   "target": 4,
-   "shots": 22,
-   "em": "2026-12-28T10:07:55.656276+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmv6c5ueggvu7o207di54buwu": {
-   "em": "2026-12-28T12:38:52.110724+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75jysc4eikkm08nhyqefsp": {
    "corners": 5,
    "dangerous": 107,
@@ -3982,14 +3969,9 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 121
+  "n": 123
  },
  "over15_lido": {
-  "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:47:00.520076+00:00",
-  "cmu75jq684bn3km08hc6j4a37": "2026-12-28T09:07:11.735953+00:00",
-  "cmv6c5ueggvu7o207di54buwu": "2026-12-28T11:38:24.090966+00:00",
-  "cmu75jq6a4bn5km08fe0gsnmv": "2026-12-28T12:11:02.858145+00:00",
-  "cmu75jmwh4aivkm08ujuif1sb": "2026-12-28T12:41:22.808413+00:00",
   "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:46:27.382229+00:00",
   "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:46:27.866868+00:00",
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
@@ -4045,12 +4027,6 @@
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00"
  },
  "cantos8_visto": {
-  "cmu75jqr64btckm085y5ki0j7": "2026-12-28T08:09:17.826824+00:00",
-  "cmu75jq684bn3km08hc6j4a37": "2026-12-28T08:39:28.478828+00:00",
-  "cmu75jq6a4bn5km08fe0gsnmv": "2026-12-28T12:08:32.260476+00:00",
-  "cmu75jmwh4aivkm08ujuif1sb": "2026-12-28T12:38:47.122039+00:00",
-  "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:38:47.748006+00:00",
-  "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:38:49.936071+00:00",
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
   "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:07:27.716615+00:00",
   "cmu75jqb44bp3km08s6zpb4qv": "2026-12-28T15:07:30.270196+00:00",
@@ -4073,7 +4049,8 @@
   "cmu75jo564ax6km08sipm08hl": "2026-12-28T18:43:56.330269+00:00",
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00",
-  "cmu75jnr84at7km082275mdjw": "2026-12-28T18:56:45.170275+00:00"
+  "cmu75jnr84at7km082275mdjw": "2026-12-28T18:56:45.170275+00:00",
+  "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00"
  },
  "dupla_pre_dia": "2026-12-28"
 }
