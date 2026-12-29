@@ -3659,7 +3659,8 @@
      "p": 0.908,
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
-     "res": null
+     "res": null,
+     "verificado": "2026-12-29T12:52:05.374485+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3668,7 +3669,8 @@
      "p": 0.851,
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
-     "res": null
+     "res": null,
+     "verificado": "2026-12-29T12:52:05.561739+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
@@ -3677,6 +3679,17 @@
    "odd_min": 1.37,
    "resultado": null,
    "em": "2026-12-29T12:45:54.598790+00:00"
+  },
+  "cmu75jmzi4akjkm08iv9mqpbi:cantos8": {
+   "mercado": "cantos8",
+   "fid": "cmu75jmzi4akjkm08iv9mqpbi",
+   "jogo": "Al Okhdood vs Al Orobah",
+   "minuto": 9,
+   "golos": 0,
+   "prob": 0.718,
+   "odd_min": 1.24,
+   "resultado": null,
+   "em": "2026-12-29T12:54:37.144381+00:00"
   }
  },
  "snapshots": {
@@ -3998,11 +4011,9 @@
  },
  "uso": {
   "dia": "2026-12-29",
-  "n": 186
+  "n": 195
  },
  "over15_lido": {
-  "cmu75jmwj4aixkm08as0vwgyz": "2026-12-28T12:46:27.382229+00:00",
-  "cmueus872pjn2l607ni91jnq4": "2026-12-28T12:46:27.866868+00:00",
   "cmu75js3t4c8fkm08z0tpkhfa": "2026-12-28T14:54:50.574924+00:00",
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T15:02:23.716965+00:00",
   "cmu75js534c8rkm08fowzfrwf": "2026-12-28T15:10:09.223951+00:00",
@@ -4054,7 +4065,8 @@
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T19:01:47.894648+00:00",
   "cmu75jnr84at7km082275mdjw": "2026-12-28T19:24:32.750666+00:00",
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
-  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:45:35.824492+00:00"
+  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:52:04.928610+00:00",
+  "cmu75js394c83km08nlytv61m": "2026-12-29T12:52:04.507311+00:00"
  },
  "cantos8_visto": {
   "cmu75jmwl4aizkm0893p8r8ou": "2026-12-28T14:59:51.758411+00:00",
@@ -4080,7 +4092,12 @@
   "cmu75jnr64at5km08sucza0tw": "2026-12-28T18:51:36.027924+00:00",
   "cmu75jqp34bsmkm08x7vx1ery": "2026-12-28T18:56:42.856878+00:00",
   "cmu75jnr84at7km082275mdjw": "2026-12-28T18:56:45.170275+00:00",
-  "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00"
+  "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00",
+  "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T12:54:37.144349+00:00"
  },
- "dupla_pre_dia": "2026-12-29"
+ "dupla_pre_dia": "2026-12-29",
+ "btts_lido": {
+  "cmwbf9bohsm71s107cosyikhp": "2026-12-29T12:52:05.374363+00:00"
+ },
+ "cartoes_lido": {}
 }
