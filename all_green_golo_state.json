@@ -4469,7 +4469,8 @@
      "p": 0.752,
      "jogo": "Chiangrai United vs Port",
      "texto": "Vence Chiangrai United",
-     "res": null
+     "res": "GREEN",
+     "verificado": "2026-12-30T12:59:48.596889+00:00"
     },
     {
      "fid": "cmu75js0s4c7fkm0828ngsr3j",
@@ -5339,7 +5340,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 382
+  "n": 385
  },
  "over15_lido": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
@@ -5492,7 +5493,9 @@
   "cmu75js0q4c7dkm087exp26i0": "2026-12-30T12:11:22.963897+00:00",
   "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:52:07.930812+00:00",
   "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:57:13.615504+00:00",
-  "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:57:13.418018+00:00"
+  "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:57:13.418018+00:00",
+  "cmu75js2t4c7vkm087pqw3unf": "2026-12-30T12:59:48.401762+00:00",
+  "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T12:59:48.596765+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
