@@ -4383,7 +4383,8 @@
      "p": 0.909,
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
-     "res": null
+     "res": null,
+     "verificado": "2026-12-30T10:15:21.217395+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4392,7 +4393,8 @@
      "p": 0.878,
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
-     "res": null
+     "res": null,
+     "verificado": "2026-12-30T10:15:21.420641+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -5074,39 +5076,45 @@
    "quente": true
   },
   "cmu75js0o4c7bkm08xdhwj9m4": {
-   "corners": 5,
-   "dangerous": 47,
+   "corners": 6,
+   "dangerous": 60,
    "target": 10,
-   "faltas": 18,
-   "amarelos": 1,
-   "shots": 26,
+   "faltas": 22,
+   "amarelos": 2,
+   "shots": 27,
    "lados": [
     {
-     "corners": 5,
-     "dangerous": 33,
+     "corners": 6,
+     "dangerous": 41,
      "target": 3,
-     "faltas": 9,
+     "faltas": 11,
      "amarelos": 0,
-     "shots": 13
+     "shots": 14
     },
     {
      "corners": 0,
-     "dangerous": 14,
+     "dangerous": 19,
      "target": 7,
-     "faltas": 9,
-     "amarelos": 1,
+     "faltas": 11,
+     "amarelos": 2,
      "shots": 13
     }
    ],
-   "cartoes": 1,
-   "em": "2026-12-30T10:12:28.268612+00:00",
+   "cartoes": 2,
+   "em": "2026-12-30T10:27:57.543643+00:00",
    "golos": 4,
    "quente": true
+  },
+  "cmy5i1078gzqzrw0732hvbcxr": {
+   "em": "2026-12-30T10:27:57.747320+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 151
+  "n": 171
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5193,7 +5201,8 @@
   "cmu75jrkc4c1vkm08t8ungk59": "2026-12-29T18:05:29.567224+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:18:20.248806+00:00",
   "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:33:36.203149+00:00",
-  "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:29:58.732631+00:00"
+  "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:29:58.732631+00:00",
+  "cmy5i1078gzqzrw0732hvbcxr": "2026-12-30T10:15:21.217287+00:00"
  },
  "cartoes_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T13:09:55.887291+00:00",
