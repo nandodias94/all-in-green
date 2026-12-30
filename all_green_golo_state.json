@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T12:36:46.175531+00:00"
+     "verificado": "2026-12-30T12:57:13.615592+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T12:36:46.368968+00:00"
+     "verificado": "2026-12-30T12:57:13.825264+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -4431,8 +4431,9 @@
    "prob": 0.773,
    "odd_min": 1.37,
    "fator": 1.1,
-   "resultado": null,
-   "em": "2026-12-30T11:10:48.567169+00:00"
+   "resultado": "RED",
+   "em": "2026-12-30T11:10:48.567169+00:00",
+   "verificado": "2026-12-30T12:59:44.549945+00:00"
   },
   "cmu75js0s4c7fkm0828ngsr3j:over15": {
    "mercado": "over15",
@@ -4546,6 +4547,18 @@
    "fator": 1.06,
    "resultado": null,
    "em": "2026-12-30T12:54:40.172837+00:00"
+  },
+  "cmu75jnbg4ao2km088lnd64b6:over15": {
+   "mercado": "over15",
+   "fid": "cmu75jnbg4ao2km088lnd64b6",
+   "jogo": "Al Saqer vs Hajer",
+   "minuto": 39,
+   "golos": 1,
+   "prob": 0.776,
+   "odd_min": 1.37,
+   "fator": 0.84,
+   "resultado": null,
+   "em": "2026-12-30T12:59:46.533965+00:00"
   }
  },
  "snapshots": {
@@ -5326,10 +5339,9 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 367
+  "n": 382
  },
  "over15_lido": {
-  "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:59:03.242094+00:00",
   "cmu75jmzi4akjkm08iv9mqpbi": "2026-12-29T13:17:49.729089+00:00",
@@ -5368,15 +5380,16 @@
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00",
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:50.395833+00:00",
   "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:33.397552+00:00",
-  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:54:39.555544+00:00",
+  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:59:46.125132+00:00",
   "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:41:49.376792+00:00",
-  "cmu75js2k4c7pkm089cykyjl4": "2026-12-30T12:54:39.354487+00:00",
+  "cmu75js2k4c7pkm089cykyjl4": "2026-12-30T12:59:45.911746+00:00",
   "cmu75js2t4c7vkm087pqw3unf": "2026-12-30T12:52:06.930315+00:00",
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T12:46:56.697684+00:00",
-  "cmu75js2n4c7rkm08yhus0yf6": "2026-12-30T12:54:39.160756+00:00",
+  "cmu75js2n4c7rkm08yhus0yf6": "2026-12-30T12:59:45.717730+00:00",
   "cmu75js2c4c7lkm08888ipehp": "2026-12-30T12:49:33.104222+00:00",
-  "cmu75js2g4c7nkm08845t7cbe": "2026-12-30T12:52:06.513545+00:00",
-  "cmu75js354c81km080k650940": "2026-12-30T12:52:06.717526+00:00"
+  "cmu75js2g4c7nkm08845t7cbe": "2026-12-30T12:57:12.610303+00:00",
+  "cmu75js354c81km080k650940": "2026-12-30T12:57:12.805400+00:00",
+  "cmy786r4hcl9xlj066b9k8pzm": "2026-12-30T12:57:12.397898+00:00"
  },
  "cantos8_visto": {
   "cmum9okykeqpzqq0727zzrjvy": "2026-12-29T13:04:43.793609+00:00",
@@ -5434,9 +5447,9 @@
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:29:58.732631+00:00",
   "cmy5i1078gzqzrw0732hvbcxr": "2026-12-30T10:15:21.217287+00:00",
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:18:26.602919+00:00",
-  "cmu75js2k4c7pkm089cykyjl4": "2026-12-30T12:52:07.704696+00:00",
+  "cmu75js2k4c7pkm089cykyjl4": "2026-12-30T12:57:13.219216+00:00",
   "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:46:58.943670+00:00",
-  "cmu75js2n4c7rkm08yhus0yf6": "2026-12-30T12:52:07.467058+00:00",
+  "cmu75js2n4c7rkm08yhus0yf6": "2026-12-30T12:57:13.011571+00:00",
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T12:54:39.756849+00:00"
  },
  "cartoes_lido": {
@@ -5478,7 +5491,8 @@
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T12:13:54.071614+00:00",
   "cmu75js0q4c7dkm087exp26i0": "2026-12-30T12:11:22.963897+00:00",
   "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:52:07.930812+00:00",
-  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:49:35.700719+00:00"
+  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:57:13.615504+00:00",
+  "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:57:13.418018+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
