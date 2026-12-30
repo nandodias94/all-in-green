@@ -3659,8 +3659,8 @@
      "p": 0.908,
      "jogo": "Benfica vs Sporting CP",
      "texto": "Over 1.5 golos",
-     "res": null,
-     "verificado": "2026-12-29T23:49:41.174856+00:00"
+     "res": "GREEN",
+     "verificado": "2026-12-30T00:09:48.351131+00:00"
     },
     {
      "fid": "cmu74hwvhoklkqu076posf3xv",
@@ -3669,15 +3669,15 @@
      "p": 0.851,
      "jogo": "Leek Town vs Alfreton Town",
      "texto": "Over 1.5 golos",
-     "res": null,
-     "verificado": "2026-12-29T23:49:41.174924+00:00"
+     "res": "GREEN",
+     "verificado": "2026-12-30T00:09:48.827776+00:00"
     }
    ],
    "jogo": "Benfica vs Sporting CP | Leek Town vs Alfreton Town",
    "minuto": 0,
    "prob": 0.773,
    "odd_min": 1.37,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T12:45:54.598790+00:00"
   },
   "cmu75jmzi4akjkm08iv9mqpbi:cantos8": {
@@ -4229,9 +4229,9 @@
    "prob": 0.916,
    "odd_min": 1.16,
    "fator": 0.96,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T18:10:39.153069+00:00",
-   "verificado": "2026-12-29T23:49:41.174345+00:00"
+   "verificado": "2026-12-30T00:04:43.761203+00:00"
   },
   "cmu75jqpk4bt4km082nyu14r9:over15": {
    "mercado": "over15",
@@ -4242,9 +4242,9 @@
    "prob": 0.819,
    "odd_min": 1.29,
    "fator": 1.22,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-29T18:13:14.116096+00:00",
-   "verificado": "2026-12-29T23:49:41.174434+00:00"
+   "verificado": "2026-12-30T00:04:44.387492+00:00"
   },
   "cmy8jc4xv1k7fo807cjkpyfxl:btts": {
    "mercado": "btts",
@@ -4255,9 +4255,9 @@
    "prob": 0.732,
    "odd_min": 1.45,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T18:18:20.686183+00:00",
-   "verificado": "2026-12-29T23:49:41.174508+00:00"
+   "verificado": "2026-12-30T00:04:45.259454+00:00"
   },
   "cmu75jqop4bs8km0811hdqh0y:over15": {
    "mercado": "over15",
@@ -4283,9 +4283,9 @@
    "fator": 1.03,
    "prob": 0.829,
    "odd_min": 1.14,
-   "resultado": null,
+   "resultado": "DEVOLVIDO",
    "em": "2026-12-29T18:43:46.149955+00:00",
-   "verificado": "2026-12-29T23:54:41.186719+00:00"
+   "verificado": "2026-12-30T00:09:47.549901+00:00"
   },
   "cmu75jrki4c1zkm087zp5bg8a:over15": {
    "mercado": "over15",
@@ -4296,9 +4296,9 @@
    "prob": 0.726,
    "odd_min": 1.46,
    "fator": 1.03,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-29T18:43:48.209838+00:00",
-   "verificado": "2026-12-29T23:49:41.174575+00:00"
+   "verificado": "2026-12-30T00:04:45.862705+00:00"
   }
  },
  "snapshots": {
@@ -4960,7 +4960,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 1
+  "n": 15
  },
  "over15_lido": {
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
