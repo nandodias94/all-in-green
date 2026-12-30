@@ -4349,7 +4349,8 @@
    "prob": 0.742,
    "odd_min": 1.43,
    "resultado": null,
-   "em": "2026-12-30T10:12:41.785591+00:00"
+   "em": "2026-12-30T10:12:41.785591+00:00",
+   "verificado": "2026-12-30T10:33:00.839917+00:00"
   },
   "cmu75juml4d8hkm08ivuqsesz:btts_pre": {
    "mercado": "btts_pre",
@@ -4360,7 +4361,8 @@
    "prob": 0.695,
    "odd_min": 1.53,
    "resultado": null,
-   "em": "2026-12-30T10:12:43.923993+00:00"
+   "em": "2026-12-30T10:12:43.923993+00:00",
+   "verificado": "2026-12-30T10:33:01.325089+00:00"
   },
   "cmu75jseu4cc0km08zuebyxtf:btts_pre": {
    "mercado": "btts_pre",
@@ -4371,7 +4373,8 @@
    "prob": 0.694,
    "odd_min": 1.53,
    "resultado": null,
-   "em": "2026-12-30T10:12:46.008246+00:00"
+   "em": "2026-12-30T10:12:46.008246+00:00",
+   "verificado": "2026-12-30T10:33:01.562030+00:00"
   },
   "dupla_pre:cmy9yrwth9sefo807xsjyub9m:cmu75juml4d8hkm08ivuqsesz": {
    "mercado": "dupla_pre",
@@ -4384,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T10:15:21.217395+00:00"
+     "verificado": "2026-12-30T10:35:32.967382+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4394,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T10:15:21.420641+00:00"
+     "verificado": "2026-12-30T10:35:33.154927+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -5106,7 +5109,7 @@
    "quente": true
   },
   "cmy5i1078gzqzrw0732hvbcxr": {
-   "em": "2026-12-30T10:27:57.747320+00:00",
+   "em": "2026-12-30T10:38:04.032413+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -5114,7 +5117,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 171
+  "n": 186
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
