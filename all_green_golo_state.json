@@ -4815,6 +4815,18 @@
    "fator": 0.75,
    "resultado": null,
    "em": "2026-12-30T15:59:19.756471+00:00"
+  },
+  "cmu75jnde4aookm088j40rcj6:under": {
+   "mercado": "under",
+   "fid": "cmu75jnde4aookm088j40rcj6",
+   "jogo": "Al Adalah vs Al Zulfi",
+   "minuto": 68,
+   "golos": 1,
+   "prob": 0.778,
+   "odd_min": 1.36,
+   "fator": 0.93,
+   "resultado": null,
+   "em": "2026-12-30T16:09:31.391417+00:00"
   }
  },
  "snapshots": {
@@ -5575,78 +5587,78 @@
    "quente": false
   },
   "cmv6d1rsjlzhgo2075021ipch": {
-   "corners": 4,
+   "corners": 7,
    "dangerous": 0,
-   "target": 1,
-   "shots": 1,
+   "target": 2,
+   "shots": 2,
    "lados": [
     {
      "corners": 2,
      "dangerous": 0,
-     "target": 1,
-     "shots": 1
+     "target": 2,
+     "shots": 2
     },
     {
-     "corners": 2,
+     "corners": 5,
      "dangerous": 0,
      "target": 0,
      "shots": 0
     }
    ],
-   "em": "2026-12-30T15:59:18.494430+00:00",
-   "golos": 1,
+   "em": "2026-12-30T16:09:30.617463+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmv8q0q5hts76nv07eaevkiwe": {
-   "corners": 5,
-   "dangerous": 93,
+   "corners": 7,
+   "dangerous": 113,
    "target": 4,
-   "shots": 20,
+   "shots": 23,
    "lados": [
     {
-     "corners": 2,
-     "dangerous": 58,
+     "corners": 4,
+     "dangerous": 73,
      "target": 3,
-     "shots": 12
+     "shots": 14
     },
     {
      "corners": 3,
-     "dangerous": 35,
+     "dangerous": 40,
      "target": 1,
-     "shots": 8
+     "shots": 9
     }
    ],
-   "em": "2026-12-30T15:59:18.243182+00:00",
+   "em": "2026-12-30T16:09:30.383375+00:00",
    "golos": 4,
    "quente": false
   },
   "cmu75jnde4aookm088j40rcj6": {
-   "corners": 3,
-   "dangerous": 69,
-   "target": 2,
-   "shots": 13,
+   "corners": 6,
+   "dangerous": 81,
+   "target": 4,
+   "shots": 16,
    "lados": [
     {
-     "corners": 0,
-     "dangerous": 27,
-     "target": 0,
-     "shots": 3
+     "corners": 1,
+     "dangerous": 32,
+     "target": 2,
+     "shots": 5
     },
     {
-     "corners": 3,
-     "dangerous": 42,
+     "corners": 5,
+     "dangerous": 49,
      "target": 2,
-     "shots": 10
+     "shots": 11
     }
    ],
-   "em": "2026-12-30T15:59:17.970644+00:00",
-   "golos": 0,
+   "em": "2026-12-30T16:09:30.136442+00:00",
+   "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 660
+  "n": 684
  },
  "cantos8_visto": {
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:18:37.661050+00:00",
@@ -5669,7 +5681,8 @@
   "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T13:07:33.081855+00:00",
   "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T14:43:27.397823+00:00",
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:11:02.184449+00:00",
-  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:26:16.560741+00:00"
+  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:26:16.560741+00:00",
+  "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:09:29.024264+00:00"
  },
  "dupla_pre_dia": "2026-12-30",
  "btts_lido": {
@@ -5736,7 +5749,7 @@
   "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T15:18:41.362568+00:00",
   "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:38:54.684797+00:00",
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:49:03.664444+00:00",
-  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:54:12.390568+00:00"
+  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T16:04:25.865125+00:00"
  },
  "cantos_ht": {
   "cmu75jnau4anekm08wnnltvr4": {
@@ -5885,6 +5898,13 @@
    "target": 3,
    "dangerous": 79,
    "em": "2026-12-30T15:54:11.272550+00:00"
+  },
+  "cmy786r7ccla1lj06u3eajy7r": {
+   "corners": 4,
+   "shots": 4,
+   "target": 1,
+   "dangerous": 20,
+   "em": "2026-12-30T16:06:56.971014+00:00"
   }
  },
  "cantos8_2p_visto": {
@@ -5908,7 +5928,7 @@
   "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T14:53:39.901808+00:00",
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:16:06.987899+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:41:27.504486+00:00",
-  "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T15:59:19.152911+00:00"
+  "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:09:30.849089+00:00"
  },
  "under_snaps": {
   "cmu75jr8a4byskm08eim0701u": {
@@ -5953,6 +5973,28 @@
     }
    ],
    "em": "2026-12-30T15:59:19.153017+00:00",
+   "golos": 1
+  },
+  "cmu75jnde4aookm088j40rcj6": {
+   "corners": 6,
+   "dangerous": 81,
+   "target": 4,
+   "shots": 16,
+   "lados": [
+    {
+     "corners": 1,
+     "dangerous": 32,
+     "target": 2,
+     "shots": 5
+    },
+    {
+     "corners": 5,
+     "dangerous": 49,
+     "target": 2,
+     "shots": 11
+    }
+   ],
+   "em": "2026-12-30T16:09:30.849222+00:00",
    "golos": 1
   }
  },
