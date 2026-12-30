@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T15:36:21.947744+00:00"
+     "verificado": "2026-12-30T15:56:45.904440+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T15:36:22.180711+00:00"
+     "verificado": "2026-12-30T15:56:46.150478+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -4698,7 +4698,7 @@
    "fator": 1.18,
    "resultado": null,
    "em": "2026-12-30T14:15:20.725459+00:00",
-   "verificado": "2026-12-30T15:43:58.058975+00:00"
+   "verificado": "2026-12-30T15:59:17.085337+00:00"
   },
   "dupla_live:cmxv5fkaf4tjym407y80osaxn:cmu75js2k4c7pkm089cykyjl4": {
    "mercado": "dupla_live",
@@ -4803,6 +4803,18 @@
    "fator": 1.11,
    "resultado": "RED",
    "em": "2026-12-30T15:16:07.781476+00:00"
+  },
+  "cmv6d1rsjlzhgo2075021ipch:under": {
+   "mercado": "under",
+   "fid": "cmv6d1rsjlzhgo2075021ipch",
+   "jogo": "Stade Renard vs Aigle Royal de Moungo",
+   "minuto": 69,
+   "golos": 1,
+   "prob": 0.85,
+   "odd_min": 1.25,
+   "fator": 0.75,
+   "resultado": null,
+   "em": "2026-12-30T15:59:19.756471+00:00"
   }
  },
  "snapshots": {
@@ -5581,37 +5593,60 @@
      "shots": 0
     }
    ],
-   "em": "2026-12-30T15:54:12.141419+00:00",
+   "em": "2026-12-30T15:59:18.494430+00:00",
    "golos": 1,
    "quente": false
   },
   "cmv8q0q5hts76nv07eaevkiwe": {
-   "corners": 4,
-   "dangerous": 82,
+   "corners": 5,
+   "dangerous": 93,
    "target": 4,
    "shots": 20,
    "lados": [
     {
      "corners": 2,
-     "dangerous": 51,
+     "dangerous": 58,
      "target": 3,
      "shots": 12
     },
     {
-     "corners": 2,
-     "dangerous": 31,
+     "corners": 3,
+     "dangerous": 35,
      "target": 1,
      "shots": 8
     }
    ],
-   "em": "2026-12-30T15:54:11.902877+00:00",
+   "em": "2026-12-30T15:59:18.243182+00:00",
    "golos": 4,
+   "quente": false
+  },
+  "cmu75jnde4aookm088j40rcj6": {
+   "corners": 3,
+   "dangerous": 69,
+   "target": 2,
+   "shots": 13,
+   "lados": [
+    {
+     "corners": 0,
+     "dangerous": 27,
+     "target": 0,
+     "shots": 3
+    },
+    {
+     "corners": 3,
+     "dangerous": 42,
+     "target": 2,
+     "shots": 10
+    }
+   ],
+   "em": "2026-12-30T15:59:17.970644+00:00",
+   "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 648
+  "n": 660
  },
  "cantos8_visto": {
   "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:18:37.661050+00:00",
@@ -5872,7 +5907,8 @@
   "cmu75jnde4aookm088j40rcj6": "2026-12-30T14:58:45.315076+00:00",
   "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T14:53:39.901808+00:00",
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:16:06.987899+00:00",
-  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:41:27.504486+00:00"
+  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:41:27.504486+00:00",
+  "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T15:59:19.152911+00:00"
  },
  "under_snaps": {
   "cmu75jr8a4byskm08eim0701u": {
@@ -5896,6 +5932,28 @@
    ],
    "em": "2026-12-30T15:13:35.738910+00:00",
    "golos": 2
+  },
+  "cmv6d1rsjlzhgo2075021ipch": {
+   "corners": 4,
+   "dangerous": 0,
+   "target": 1,
+   "shots": 1,
+   "lados": [
+    {
+     "corners": 2,
+     "dangerous": 0,
+     "target": 1,
+     "shots": 1
+    },
+    {
+     "corners": 2,
+     "dangerous": 0,
+     "target": 0,
+     "shots": 0
+    }
+   ],
+   "em": "2026-12-30T15:59:19.153017+00:00",
+   "golos": 1
   }
  },
  "under_lido": {}
