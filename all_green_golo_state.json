@@ -4350,7 +4350,7 @@
    "odd_min": 1.43,
    "resultado": null,
    "em": "2026-12-30T10:12:41.785591+00:00",
-   "verificado": "2026-12-30T11:33:34.143554+00:00"
+   "verificado": "2026-12-30T12:34:13.137697+00:00"
   },
   "cmu75juml4d8hkm08ivuqsesz:btts_pre": {
    "mercado": "btts_pre",
@@ -4362,7 +4362,7 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:43.923993+00:00",
-   "verificado": "2026-12-30T11:33:34.606367+00:00"
+   "verificado": "2026-12-30T12:34:13.611002+00:00"
   },
   "cmu75jseu4cc0km08zuebyxtf:btts_pre": {
    "mercado": "btts_pre",
@@ -4374,7 +4374,7 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:46.008246+00:00",
-   "verificado": "2026-12-30T11:33:34.798138+00:00"
+   "verificado": "2026-12-30T12:34:13.819172+00:00"
   },
   "dupla_pre:cmy9yrwth9sefo807xsjyub9m:cmu75juml4d8hkm08ivuqsesz": {
    "mercado": "dupla_pre",
@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T12:16:27.326710+00:00"
+     "verificado": "2026-12-30T12:36:46.175531+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T12:16:27.526486+00:00"
+     "verificado": "2026-12-30T12:36:46.368968+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -4486,6 +4486,18 @@
    "odd_min": 1.86,
    "resultado": null,
    "em": "2026-12-30T12:31:40.836352+00:00"
+  },
+  "cmu75js2r4c7tkm08d86vomds:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js2r4c7tkm08d86vomds",
+   "jogo": "Masar vs Haras El Hodood",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.717,
+   "odd_min": 1.48,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-30T12:41:49.758125+00:00"
   }
  },
  "snapshots": {
@@ -5196,77 +5208,77 @@
   },
   "cmu75js0q4c7dkm087exp26i0": {
    "corners": 7,
-   "dangerous": 73,
-   "target": 5,
-   "shots": 25,
+   "dangerous": 77,
+   "target": 6,
+   "shots": 27,
    "lados": [
     {
      "corners": 5,
-     "dangerous": 46,
+     "dangerous": 47,
      "target": 2,
-     "shots": 15
+     "shots": 16
     },
     {
      "corners": 2,
-     "dangerous": 27,
-     "target": 3,
-     "shots": 10
+     "dangerous": 30,
+     "target": 4,
+     "shots": 11
     }
    ],
-   "em": "2026-12-30T12:31:40.241102+00:00",
+   "em": "2026-12-30T12:36:45.966982+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75js0v4c7hkm08ylhuuwx0": {
-   "corners": 6,
-   "dangerous": 64,
-   "target": 7,
-   "shots": 22,
-   "lados": [
-    {
-     "corners": 2,
-     "dangerous": 30,
-     "target": 5,
-     "shots": 10
-    },
-    {
-     "corners": 4,
-     "dangerous": 34,
-     "target": 2,
-     "shots": 12
-    }
-   ],
-   "em": "2026-12-30T12:31:39.528937+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75js0s4c7fkm0828ngsr3j": {
-   "corners": 4,
-   "dangerous": 64,
-   "target": 7,
-   "shots": 14,
+   "corners": 8,
+   "dangerous": 77,
+   "target": 8,
+   "shots": 29,
    "lados": [
     {
      "corners": 3,
-     "dangerous": 45,
+     "dangerous": 35,
+     "target": 5,
+     "shots": 13
+    },
+    {
+     "corners": 5,
+     "dangerous": 42,
+     "target": 3,
+     "shots": 16
+    }
+   ],
+   "em": "2026-12-30T12:41:48.934177+00:00",
+   "golos": 1,
+   "quente": true
+  },
+  "cmu75js0s4c7fkm0828ngsr3j": {
+   "corners": 5,
+   "dangerous": 72,
+   "target": 7,
+   "shots": 16,
+   "lados": [
+    {
+     "corners": 4,
+     "dangerous": 50,
      "target": 6,
      "shots": 10
     },
     {
      "corners": 1,
-     "dangerous": 19,
+     "dangerous": 22,
      "target": 1,
-     "shots": 4
+     "shots": 6
     }
    ],
-   "em": "2026-12-30T12:31:40.030668+00:00",
+   "em": "2026-12-30T12:41:49.143898+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 309
+  "n": 331
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5308,7 +5320,8 @@
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00",
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:50.395833+00:00",
   "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:33.397552+00:00",
-  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:31:40.426713+00:00"
+  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:36:46.175345+00:00",
+  "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:41:49.376792+00:00"
  },
  "cantos8_visto": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00",
@@ -5337,7 +5350,8 @@
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:19:53.251482+00:00",
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:47.433196+00:00",
-  "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:32.631957+00:00"
+  "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:32.631957+00:00",
+  "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:39:17.574015+00:00"
  },
  "dupla_pre_dia": "2026-12-30",
  "btts_lido": {
