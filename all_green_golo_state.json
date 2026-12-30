@@ -4457,6 +4457,35 @@
    "fator": 0.99,
    "resultado": null,
    "em": "2026-12-30T12:26:33.823425+00:00"
+  },
+  "dupla_live:cmu75js0v4c7hkm08ylhuuwx0:cmu75js0s4c7fkm0828ngsr3j": {
+   "mercado": "dupla_live",
+   "pernas": [
+    {
+     "fid": "cmu75js0v4c7hkm08ylhuuwx0",
+     "tipo": "casa",
+     "linha": null,
+     "p": 0.752,
+     "jogo": "Chiangrai United vs Port",
+     "texto": "Vence Chiangrai United",
+     "res": null
+    },
+    {
+     "fid": "cmu75js0s4c7fkm0828ngsr3j",
+     "tipo": "fora",
+     "linha": null,
+     "p": 0.758,
+     "jogo": "Svay Rieng vs Phnom Penh Crown FC",
+     "texto": "Vence Phnom Penh Crown FC",
+     "res": null
+    }
+   ],
+   "jogo": "Chiangrai United vs Port | Svay Rieng vs Phnom Penh Crown FC",
+   "minuto": 0,
+   "prob": 0.57,
+   "odd_min": 1.86,
+   "resultado": null,
+   "em": "2026-12-30T12:31:40.836352+00:00"
   }
  },
  "snapshots": {
@@ -5166,16 +5195,16 @@
    "corners": 0
   },
   "cmu75js0q4c7dkm087exp26i0": {
-   "corners": 6,
-   "dangerous": 72,
-   "target": 4,
-   "shots": 24,
+   "corners": 7,
+   "dangerous": 73,
+   "target": 5,
+   "shots": 25,
    "lados": [
     {
-     "corners": 4,
-     "dangerous": 45,
-     "target": 1,
-     "shots": 14
+     "corners": 5,
+     "dangerous": 46,
+     "target": 2,
+     "shots": 15
     },
     {
      "corners": 2,
@@ -5184,7 +5213,7 @@
      "shots": 10
     }
    ],
-   "em": "2026-12-30T12:29:06.961307+00:00",
+   "em": "2026-12-30T12:31:40.241102+00:00",
    "golos": 0,
    "quente": false
   },
@@ -5207,15 +5236,15 @@
      "shots": 12
     }
    ],
-   "em": "2026-12-30T12:29:06.564622+00:00",
+   "em": "2026-12-30T12:31:39.528937+00:00",
    "golos": 1,
-   "quente": true
+   "quente": false
   },
   "cmu75js0s4c7fkm0828ngsr3j": {
    "corners": 4,
-   "dangerous": 63,
+   "dangerous": 64,
    "target": 7,
-   "shots": 13,
+   "shots": 14,
    "lados": [
     {
      "corners": 3,
@@ -5225,19 +5254,19 @@
     },
     {
      "corners": 1,
-     "dangerous": 18,
+     "dangerous": 19,
      "target": 1,
-     "shots": 3
+     "shots": 4
     }
    ],
-   "em": "2026-12-30T12:29:06.767618+00:00",
+   "em": "2026-12-30T12:31:40.030668+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 304
+  "n": 309
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5278,7 +5307,8 @@
   "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:36:06.124040+00:00",
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00",
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:50.395833+00:00",
-  "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:33.397552+00:00"
+  "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:33.397552+00:00",
+  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T12:31:40.426713+00:00"
  },
  "cantos8_visto": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00",
