@@ -4372,6 +4372,35 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:46.008246+00:00"
+  },
+  "dupla_pre:cmy9yrwth9sefo807xsjyub9m:cmu75juml4d8hkm08ivuqsesz": {
+   "mercado": "dupla_pre",
+   "pernas": [
+    {
+     "fid": "cmy9yrwth9sefo807xsjyub9m",
+     "tipo": "over",
+     "linha": 1.5,
+     "p": 0.909,
+     "jogo": "Humble Lions vs Treasure Beach",
+     "texto": "Over 1.5 golos",
+     "res": null
+    },
+    {
+     "fid": "cmu75juml4d8hkm08ivuqsesz",
+     "tipo": "over",
+     "linha": 1.5,
+     "p": 0.878,
+     "jogo": "Renfrew vs Johnstone Burgh",
+     "texto": "Over 1.5 golos",
+     "res": null
+    }
+   ],
+   "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
+   "minuto": 0,
+   "prob": 0.798,
+   "odd_min": 1.33,
+   "resultado": null,
+   "em": "2026-12-30T10:12:48.234022+00:00"
   }
  },
  "snapshots": {
