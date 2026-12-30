@@ -5544,20 +5544,20 @@
    "quente": true
   },
   "cmu75jqof4brykm08pei170ki": {
-   "corners": 13,
-   "dangerous": 86,
+   "corners": 14,
+   "dangerous": 88,
    "target": 12,
    "amarelos": 3,
    "vermelhos": 0,
-   "shots": 26,
+   "shots": 27,
    "lados": [
     {
-     "corners": 11,
-     "dangerous": 53,
+     "corners": 12,
+     "dangerous": 55,
      "target": 6,
      "amarelos": 1,
      "vermelhos": 0,
-     "shots": 13
+     "shots": 14
     },
     {
      "corners": 2,
@@ -5569,7 +5569,7 @@
     }
    ],
    "cartoes": 3,
-   "em": "2026-12-30T19:28:28.957312+00:00",
+   "em": "2026-12-30T19:31:08.120909+00:00",
    "golos": 2,
    "quente": true
   },
@@ -5622,13 +5622,13 @@
      "shots": 3
     }
    ],
-   "em": "2026-12-30T19:28:29.217379+00:00",
+   "em": "2026-12-30T19:31:08.355798+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jrkg4c1xkm08dn609obd": {
    "corners": 7,
-   "dangerous": 95,
+   "dangerous": 96,
    "target": 0,
    "shots": 11,
    "lados": [
@@ -5640,19 +5640,19 @@
     },
     {
      "corners": 4,
-     "dangerous": 60,
+     "dangerous": 61,
      "target": 0,
      "shots": 7
     }
    ],
-   "em": "2026-12-30T19:28:29.830818+00:00",
+   "em": "2026-12-30T19:31:08.601567+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 916
+  "n": 920
  },
  "cantos8_visto": {
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:19:53.251482+00:00",
@@ -5744,8 +5744,8 @@
   "cmu75jqof4brykm08pei170ki": "2026-12-30T19:10:35.154351+00:00",
   "cmxpfoc6ujrwgs107877qcwuy": "2026-12-30T19:15:41.776450+00:00",
   "cmu74hdafoe53qu07fcywku6y": "2026-12-30T19:28:30.086174+00:00",
-  "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:25:57.848565+00:00",
-  "cmy2gpuy6090ald074z9wtc2i": "2026-12-30T19:25:58.073107+00:00"
+  "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:31:08.845100+00:00",
+  "cmy2gpuy6090ald074z9wtc2i": "2026-12-30T19:31:09.474877+00:00"
  },
  "cantos_ht": {
   "cmxyj9xei76oipp07wjetv7uf": {
@@ -6101,8 +6101,30 @@
      "shots": 3
     }
    ],
-   "em": "2026-12-30T19:28:29.831024+00:00",
+   "em": "2026-12-30T19:31:08.601726+00:00",
    "golos": 1
+  },
+  "cmu75jrkg4c1xkm08dn609obd": {
+   "corners": 7,
+   "dangerous": 96,
+   "target": 0,
+   "shots": 11,
+   "lados": [
+    {
+     "corners": 3,
+     "dangerous": 35,
+     "target": 0,
+     "shots": 4
+    },
+    {
+     "corners": 4,
+     "dangerous": 61,
+     "target": 0,
+     "shots": 7
+    }
+   ],
+   "em": "2026-12-30T19:31:08.601737+00:00",
+   "golos": 0
   }
  },
  "under_lido": {}
