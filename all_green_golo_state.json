@@ -4601,6 +4601,18 @@
    "fator": 1.0,
    "resultado": null,
    "em": "2026-12-30T13:07:35.968123+00:00"
+  },
+  "cmum9olf2equfqq072ecig2k2:btts": {
+   "mercado": "btts",
+   "fid": "cmum9olf2equfqq072ecig2k2",
+   "jogo": "Shabab Al Ahli vs Kalba",
+   "minuto": 12,
+   "golos": 1,
+   "prob": 0.735,
+   "odd_min": 1.44,
+   "fator": 1.06,
+   "resultado": null,
+   "em": "2026-12-30T13:07:38.184473+00:00"
   }
  },
  "snapshots": {
@@ -5381,7 +5393,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 410
+  "n": 411
  },
  "over15_lido": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
@@ -5431,7 +5443,7 @@
   "cmu75js2c4c7lkm08888ipehp": "2026-12-30T12:49:33.104222+00:00",
   "cmu75js2g4c7nkm08845t7cbe": "2026-12-30T13:02:22.094551+00:00",
   "cmu75js354c81km080k650940": "2026-12-30T13:02:22.303934+00:00",
-  "cmy786r4hcl9xlj066b9k8pzm": "2026-12-30T13:02:21.901345+00:00",
+  "cmy786r4hcl9xlj066b9k8pzm": "2026-12-30T13:07:37.767098+00:00",
   "cmum9olf2equfqq072ecig2k2": "2026-12-30T13:07:33.287733+00:00",
   "cmum9pvhjfw7bqq07cb3je9mb": "2026-12-30T13:07:35.581992+00:00"
  },
