@@ -4350,7 +4350,7 @@
    "odd_min": 1.43,
    "resultado": null,
    "em": "2026-12-30T10:12:41.785591+00:00",
-   "verificado": "2026-12-30T19:00:16.422937+00:00"
+   "verificado": "2026-12-30T20:01:26.121734+00:00"
   },
   "cmu75juml4d8hkm08ivuqsesz:btts_pre": {
    "mercado": "btts_pre",
@@ -4362,7 +4362,7 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:43.923993+00:00",
-   "verificado": "2026-12-30T19:00:16.686988+00:00"
+   "verificado": "2026-12-30T20:01:26.121778+00:00"
   },
   "cmu75jseu4cc0km08zuebyxtf:btts_pre": {
    "mercado": "btts_pre",
@@ -4374,7 +4374,7 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:46.008246+00:00",
-   "verificado": "2026-12-30T19:00:17.098743+00:00"
+   "verificado": "2026-12-30T20:01:26.121808+00:00"
   },
   "dupla_pre:cmy9yrwth9sefo807xsjyub9m:cmu75juml4d8hkm08ivuqsesz": {
    "mercado": "dupla_pre",
@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T19:41:23.246794+00:00"
+     "verificado": "2026-12-30T20:01:26.122098+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T19:41:23.482702+00:00"
+     "verificado": "2026-12-30T20:01:26.122128+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -4882,7 +4882,7 @@
    "fator": 1.07,
    "resultado": null,
    "em": "2026-12-30T19:05:27.981698+00:00",
-   "verificado": "2026-12-30T19:46:24.456423+00:00"
+   "verificado": "2026-12-30T20:01:26.121985+00:00"
   },
   "cmu75jqof4brykm08pei170ki:btts": {
    "mercado": "btts",
@@ -4895,7 +4895,7 @@
    "fator": 1.23,
    "resultado": null,
    "em": "2026-12-30T19:08:01.402024+00:00",
-   "verificado": "2026-12-30T19:46:24.456277+00:00"
+   "verificado": "2026-12-30T20:01:26.121860+00:00"
   },
   "cmu75jqoj4bs2km08z5i77lk2": {
    "mercado": "golos",
@@ -4908,7 +4908,7 @@
    "fator": 1.16,
    "resultado": null,
    "em": "2026-12-30T19:20:49.791425+00:00",
-   "verificado": "2026-12-30T19:46:24.456326+00:00"
+   "verificado": "2026-12-30T20:01:26.121892+00:00"
   },
   "cmu75jqof4brykm08pei170ki": {
    "mercado": "golos",
@@ -4920,7 +4920,8 @@
    "odd_min": 1.6,
    "fator": 1.31,
    "resultado": null,
-   "em": "2026-12-30T19:31:06.679806+00:00"
+   "em": "2026-12-30T19:31:06.679806+00:00",
+   "verificado": "2026-12-30T19:51:26.099636+00:00"
   },
   "cmu75jrkg4c1xkm08dn609obd:under": {
    "mercado": "under",
@@ -4932,7 +4933,8 @@
    "odd_min": 1.29,
    "fator": 0.81,
    "resultado": null,
-   "em": "2026-12-30T19:33:44.264410+00:00"
+   "em": "2026-12-30T19:33:44.264410+00:00",
+   "verificado": "2026-12-30T19:53:56.105120+00:00"
   }
  },
  "snapshots": {
