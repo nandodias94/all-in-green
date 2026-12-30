@@ -4326,6 +4326,18 @@
    "odd_min": 1.15,
    "resultado": null,
    "em": "2026-12-30T01:25:21.073223+00:00"
+  },
+  "cmxyj9xei76oipp07wjetv7uf": {
+   "mercado": "golos",
+   "jogo": "Point Fortin Civic vs Eagles",
+   "minuto": 63,
+   "golos": 5,
+   "cantos": 7,
+   "prob": 0.684,
+   "odd_min": 1.55,
+   "fator": 1.12,
+   "resultado": null,
+   "em": "2026-12-30T01:35:28.549712+00:00"
   }
  },
  "snapshots": {
@@ -5010,7 +5022,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 60
+  "n": 62
  },
  "over15_lido": {
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
