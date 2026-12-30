@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T15:56:45.904440+00:00"
+     "verificado": "2026-12-30T16:17:20.817058+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T15:56:46.150478+00:00"
+     "verificado": "2026-12-30T16:17:21.422604+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -4813,7 +4813,7 @@
    "prob": 0.85,
    "odd_min": 1.25,
    "fator": 0.75,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-30T15:59:19.756471+00:00"
   },
   "cmu75jnde4aookm088j40rcj6:under": {
@@ -4842,6 +4842,18 @@
    "odd_min": 1.12,
    "resultado": null,
    "em": "2026-12-30T16:17:16.255430+00:00"
+  },
+  "cmu75js3q4c8dkm08omym8woq": {
+   "mercado": "golos",
+   "jogo": "Entebbe UPPC vs SC Villa",
+   "minuto": 58,
+   "golos": 1,
+   "cantos": 7,
+   "prob": 0.73,
+   "odd_min": 1.45,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-30T16:22:30.510370+00:00"
   }
  },
  "snapshots": {
@@ -5626,7 +5638,7 @@
   },
   "cmv8q0q5hts76nv07eaevkiwe": {
    "corners": 8,
-   "dangerous": 117,
+   "dangerous": 118,
    "target": 4,
    "shots": 23,
    "lados": [
@@ -5638,45 +5650,67 @@
     },
     {
      "corners": 3,
-     "dangerous": 40,
+     "dangerous": 41,
      "target": 1,
      "shots": 9
     }
    ],
-   "em": "2026-12-30T16:14:40.526732+00:00",
+   "em": "2026-12-30T16:17:19.053320+00:00",
    "golos": 4,
    "quente": false
   },
   "cmu75jnde4aookm088j40rcj6": {
    "corners": 7,
-   "dangerous": 95,
+   "dangerous": 104,
    "target": 8,
-   "shots": 21,
+   "shots": 22,
    "lados": [
     {
      "corners": 1,
-     "dangerous": 34,
+     "dangerous": 39,
      "target": 2,
      "shots": 5
     },
     {
      "corners": 6,
-     "dangerous": 61,
+     "dangerous": 65,
      "target": 6,
-     "shots": 16
+     "shots": 17
     }
    ],
-   "em": "2026-12-30T16:14:40.298718+00:00",
+   "em": "2026-12-30T16:19:52.595456+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75js3q4c8dkm08omym8woq": {
+   "corners": 6,
+   "dangerous": 96,
+   "target": 5,
+   "shots": 16,
+   "lados": [
+    {
+     "corners": 1,
+     "dangerous": 44,
+     "target": 1,
+     "shots": 4
+    },
+    {
+     "corners": 5,
+     "dangerous": 52,
+     "target": 4,
+     "shots": 12
+    }
+   ],
+   "em": "2026-12-30T16:19:52.849049+00:00",
    "golos": 1,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 707
+  "n": 726
  },
  "cantos8_visto": {
-  "cmxqv44oq44v3mw07smfjkqk0": "2026-12-29T16:18:37.661050+00:00",
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:40:08.488623+00:00",
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:40:08.757186+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:08:04.991263+00:00",
@@ -5724,7 +5758,9 @@
   "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T14:20:30.150272+00:00",
   "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T14:53:40.087676+00:00",
   "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:41:27.731552+00:00",
-  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:14:41.258578+00:00"
+  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:14:41.258578+00:00",
+  "cmu75jr8k4byukm08tohfqykc": "2026-12-30T16:17:20.357993+00:00",
+  "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:19:54.337238+00:00"
  },
  "cartoes_lido": {
   "cmu75jnau4anekm08wnnltvr4": "2026-12-29T16:34:02.200324+00:00",
@@ -5764,9 +5800,9 @@
   "cmu75jnde4aookm088j40rcj6": "2026-12-30T15:51:35.076417+00:00",
   "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T15:18:41.362568+00:00",
   "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:38:54.684797+00:00",
-  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:09:33.883801+00:00",
+  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:17:20.816962+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T16:04:25.865125+00:00",
-  "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:12:08.231261+00:00"
+  "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:17:20.585957+00:00"
  },
  "cantos_ht": {
   "cmum9ok41eqgyqq07sr6clca2": {
@@ -5911,7 +5947,6 @@
   }
  },
  "cantos8_2p_visto": {
-  "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T16:18:38.073221+00:00",
   "cmu75jnau4anekm08wnnltvr4": "2026-12-29T16:39:07.692622+00:00",
   "cmy786pw6ckz0lj061z8gbh1d": "2026-12-29T16:41:40.006887+00:00",
   "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T17:01:59.337952+00:00",
@@ -5932,10 +5967,12 @@
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:16:06.987899+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:41:27.504486+00:00",
   "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:09:30.849089+00:00",
-  "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:12:07.724441+00:00",
+  "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:17:19.792752+00:00",
   "cmu75jr8k4byukm08tohfqykc": "2026-12-30T16:12:07.970273+00:00",
-  "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:14:40.758458+00:00",
-  "cmu75js5r4c91km08cybsd6kj": "2026-12-30T16:14:41.018709+00:00"
+  "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:19:53.094893+00:00",
+  "cmu75js5r4c91km08cybsd6kj": "2026-12-30T16:19:53.738839+00:00",
+  "cmu75jl6049z3km08efogu7as": "2026-12-30T16:17:19.291537+00:00",
+  "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:17:19.522765+00:00"
  },
  "under_snaps": {
   "cmu75jr8a4byskm08eim0701u": {
