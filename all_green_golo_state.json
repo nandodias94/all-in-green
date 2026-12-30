@@ -4299,6 +4299,18 @@
    "resultado": "GREEN",
    "em": "2026-12-29T18:43:48.209838+00:00",
    "verificado": "2026-12-30T00:04:45.862705+00:00"
+  },
+  "cmxyj9xei76oipp07wjetv7uf:over15": {
+   "mercado": "over15",
+   "fid": "cmxyj9xei76oipp07wjetv7uf",
+   "jogo": "Point Fortin Civic vs Eagles",
+   "minuto": 12,
+   "golos": 1,
+   "prob": 0.909,
+   "odd_min": 1.17,
+   "fator": 0.96,
+   "resultado": null,
+   "em": "2026-12-30T00:22:24.723723+00:00"
   }
  },
  "snapshots": {
@@ -4960,7 +4972,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 15
+  "n": 19
  },
  "over15_lido": {
   "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
@@ -4996,7 +5008,8 @@
   "cmu75jrlt4c25km08iiht8ag2": "2026-12-29T18:36:08.298501+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:13:13.697881+00:00",
   "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:38:42.549923+00:00",
-  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:41:14.093404+00:00"
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:41:14.093404+00:00",
+  "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:22:24.331839+00:00"
  },
  "cantos8_visto": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00",
@@ -5021,7 +5034,8 @@
   "cmu75jrlo4c21km08c50oco5k": "2026-12-29T17:40:08.757186+00:00",
   "cmy8jc4xv1k7fo807cjkpyfxl": "2026-12-29T18:08:04.991263+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:10:37.201542+00:00",
-  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:13:13.235082+00:00"
+  "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:13:13.235082+00:00",
+  "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:19:53.251482+00:00"
  },
  "dupla_pre_dia": "2026-12-29",
  "btts_lido": {
