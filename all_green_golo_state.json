@@ -4433,6 +4433,18 @@
    "fator": 1.1,
    "resultado": null,
    "em": "2026-12-30T11:10:48.567169+00:00"
+  },
+  "cmu75js0s4c7fkm0828ngsr3j:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js0s4c7fkm0828ngsr3j",
+   "jogo": "Svay Rieng vs Phnom Penh Crown FC",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.761,
+   "odd_min": 1.39,
+   "fator": 1.07,
+   "resultado": null,
+   "em": "2026-12-30T11:10:50.774553+00:00"
   }
  },
  "snapshots": {
@@ -5144,7 +5156,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 204
+  "n": 205
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5183,7 +5195,8 @@
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:22:24.331839+00:00",
   "cmy5i1078gzqzrw0732hvbcxr": "2026-12-30T10:12:28.452806+00:00",
   "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:10:47.661815+00:00",
-  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00"
+  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00",
+  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:50.395833+00:00"
  },
  "cantos8_visto": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00",
