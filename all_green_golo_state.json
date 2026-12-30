@@ -4350,7 +4350,7 @@
    "odd_min": 1.43,
    "resultado": null,
    "em": "2026-12-30T10:12:41.785591+00:00",
-   "verificado": "2026-12-30T10:33:00.839917+00:00"
+   "verificado": "2026-12-30T11:33:34.143554+00:00"
   },
   "cmu75juml4d8hkm08ivuqsesz:btts_pre": {
    "mercado": "btts_pre",
@@ -4362,7 +4362,7 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:43.923993+00:00",
-   "verificado": "2026-12-30T10:33:01.325089+00:00"
+   "verificado": "2026-12-30T11:33:34.606367+00:00"
   },
   "cmu75jseu4cc0km08zuebyxtf:btts_pre": {
    "mercado": "btts_pre",
@@ -4374,7 +4374,7 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:46.008246+00:00",
-   "verificado": "2026-12-30T10:33:01.562030+00:00"
+   "verificado": "2026-12-30T11:33:34.798138+00:00"
   },
   "dupla_pre:cmy9yrwth9sefo807xsjyub9m:cmu75juml4d8hkm08ivuqsesz": {
    "mercado": "dupla_pre",
@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T11:15:55.455642+00:00"
+     "verificado": "2026-12-30T11:36:06.493916+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T11:15:55.658758+00:00"
+     "verificado": "2026-12-30T11:36:06.669107+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -5156,7 +5156,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 221
+  "n": 243
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5194,7 +5194,7 @@
   "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:41:14.093404+00:00",
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:22:24.331839+00:00",
   "cmy5i1078gzqzrw0732hvbcxr": "2026-12-30T10:12:28.452806+00:00",
-  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:25:58.765221+00:00",
+  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:36:06.124040+00:00",
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00",
   "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:50.395833+00:00"
  },
@@ -5287,9 +5287,9 @@
   "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:41:14.528207+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:46:20.949070+00:00",
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T01:38:01.054144+00:00",
-  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:25:59.265913+00:00",
-  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:25:59.480577+00:00",
-  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:28:30.160101+00:00"
+  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:41:08.520583+00:00",
+  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:41:08.318536+00:00",
+  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:43:39.245050+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
