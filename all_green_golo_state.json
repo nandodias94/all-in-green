@@ -4696,9 +4696,9 @@
    "prob": 0.809,
    "odd_min": 1.31,
    "fator": 1.18,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-30T14:15:20.725459+00:00",
-   "verificado": "2026-12-30T16:30:12.951762+00:00"
+   "verificado": "2026-12-30T16:45:30.641310+00:00"
   },
   "dupla_live:cmxv5fkaf4tjym407y80osaxn:cmu75js2k4c7pkm089cykyjl4": {
    "mercado": "dupla_live",
@@ -4855,92 +4855,21 @@
    "fator": 1.1,
    "resultado": "GREEN",
    "em": "2026-12-30T16:22:30.510370+00:00"
+  },
+  "cmy786r7ccla1lj06u3eajy7r:under": {
+   "mercado": "under",
+   "fid": "cmy786r7ccla1lj06u3eajy7r",
+   "jogo": "Al Seeb vs Al Shabab",
+   "minuto": 68,
+   "golos": 1,
+   "prob": 0.827,
+   "odd_min": 1.28,
+   "fator": 0.79,
+   "resultado": null,
+   "em": "2026-12-30T16:48:07.045419+00:00"
   }
  },
  "snapshots": {
-  "cmu75jrlz4c2bkm08sw9gsgc1": {
-   "corners": 4,
-   "dangerous": 67,
-   "target": 6,
-   "faltas": 21,
-   "amarelos": 3,
-   "shots": 20,
-   "lados": [
-    {
-     "corners": 1,
-     "dangerous": 33,
-     "target": 2,
-     "faltas": 10,
-     "amarelos": 2,
-     "shots": 7
-    },
-    {
-     "corners": 3,
-     "dangerous": 34,
-     "target": 4,
-     "faltas": 11,
-     "amarelos": 1,
-     "shots": 13
-    }
-   ],
-   "cartoes": 3,
-   "em": "2026-12-29T16:41:40.837547+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jrjy4c1lkm081xtj5h8n": {
-   "corners": 3,
-   "dangerous": 86,
-   "target": 5,
-   "faltas": 13,
-   "amarelos": 2,
-   "shots": 10,
-   "lados": [
-    {
-     "corners": 3,
-     "dangerous": 51,
-     "target": 2,
-     "faltas": 6,
-     "amarelos": 2,
-     "shots": 5
-    },
-    {
-     "corners": 0,
-     "dangerous": 35,
-     "target": 3,
-     "faltas": 7,
-     "amarelos": 0,
-     "shots": 5
-    }
-   ],
-   "cartoes": 2,
-   "em": "2026-12-29T16:41:41.043588+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jr8p4bywkm08z1ndi70v": {
-   "corners": 10,
-   "dangerous": 69,
-   "target": 3,
-   "shots": 7,
-   "lados": [
-    {
-     "corners": 6,
-     "dangerous": 37,
-     "target": 2,
-     "shots": 2
-    },
-    {
-     "corners": 4,
-     "dangerous": 32,
-     "target": 1,
-     "shots": 5
-    }
-   ],
-   "em": "2026-12-29T16:44:12.921455+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu75jnau4anekm08wnnltvr4": {
    "corners": 8,
    "dangerous": 84,
@@ -5707,39 +5636,39 @@
    "quente": true
   },
   "cmy786r7ccla1lj06u3eajy7r": {
-   "corners": 5,
-   "dangerous": 26,
+   "corners": 6,
+   "dangerous": 34,
    "target": 2,
    "faltas": 12,
    "amarelos": 1,
-   "shots": 6,
+   "shots": 10,
    "lados": [
     {
-     "corners": 3,
-     "dangerous": 15,
+     "corners": 4,
+     "dangerous": 18,
      "target": 1,
      "faltas": 6,
      "amarelos": 1,
-     "shots": 3
+     "shots": 5
     },
     {
      "corners": 2,
-     "dangerous": 11,
+     "dangerous": 16,
      "target": 1,
      "faltas": 6,
      "amarelos": 0,
-     "shots": 3
+     "shots": 5
     }
    ],
    "cartoes": 1,
-   "em": "2026-12-30T16:40:24.867634+00:00",
+   "em": "2026-12-30T16:48:06.329538+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 778
+  "n": 793
  },
  "cantos8_visto": {
   "cmu75jrki4c1zkm087zp5bg8a": "2026-12-29T17:40:08.488623+00:00",
@@ -5788,10 +5717,10 @@
   "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T14:53:40.087676+00:00",
   "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:41:27.731552+00:00",
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:14:41.258578+00:00",
-  "cmu75jr8k4byukm08tohfqykc": "2026-12-30T16:40:25.465207+00:00",
+  "cmu75jr8k4byukm08tohfqykc": "2026-12-30T16:45:34.638193+00:00",
   "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:32:47.234587+00:00",
-  "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:22:33.243442+00:00",
-  "cmu75js5r4c91km08cybsd6kj": "2026-12-30T16:37:52.904010+00:00",
+  "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:45:34.413756+00:00",
+  "cmu75js5r4c91km08cybsd6kj": "2026-12-30T16:42:59.475330+00:00",
   "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:35:20.263639+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T16:30:14.699245+00:00"
  },
@@ -5834,13 +5763,13 @@
   "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:17:20.816962+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T16:04:25.865125+00:00",
   "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:22:33.719302+00:00",
-  "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:30:15.520675+00:00",
+  "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:45:35.105908+00:00",
   "cmu75js5r4c91km08cybsd6kj": "2026-12-30T16:35:21.418626+00:00",
-  "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:37:53.159630+00:00",
+  "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:43:00.007780+00:00",
   "cmu75jr8k4byukm08tohfqykc": "2026-12-30T16:37:53.804693+00:00",
   "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:40:26.468074+00:00",
-  "cmu75jl6049z3km08efogu7as": "2026-12-30T16:32:48.061498+00:00",
-  "cmxqv44na44uzmw076e0bdy9t": "2026-12-30T16:40:26.101758+00:00"
+  "cmu75jl6049z3km08efogu7as": "2026-12-30T16:42:59.724354+00:00",
+  "cmxqv44na44uzmw076e0bdy9t": "2026-12-30T16:45:34.871383+00:00"
  },
  "cantos_ht": {
   "cmxqv44nf44v1mw07yusiam3e": {
@@ -5978,7 +5907,6 @@
   }
  },
  "cantos8_2p_visto": {
-  "cmy786pw6ckz0lj061z8gbh1d": "2026-12-29T16:41:40.006887+00:00",
   "cmum9ok41eqgyqq07sr6clca2": "2026-12-29T17:01:59.337952+00:00",
   "cmwbfcasmtjjls107nmppgvoi": "2026-12-29T17:09:38.874444+00:00",
   "cmxqv44nf44v1mw07yusiam3e": "2026-12-29T17:17:15.001793+00:00",
@@ -6070,6 +5998,35 @@
     }
    ],
    "em": "2026-12-30T16:09:30.849222+00:00",
+   "golos": 1
+  },
+  "cmy786r7ccla1lj06u3eajy7r": {
+   "corners": 6,
+   "dangerous": 34,
+   "target": 2,
+   "faltas": 12,
+   "amarelos": 1,
+   "shots": 10,
+   "lados": [
+    {
+     "corners": 4,
+     "dangerous": 18,
+     "target": 1,
+     "faltas": 6,
+     "amarelos": 1,
+     "shots": 5
+    },
+    {
+     "corners": 2,
+     "dangerous": 16,
+     "target": 1,
+     "faltas": 6,
+     "amarelos": 0,
+     "shots": 5
+    }
+   ],
+   "cartoes": 1,
+   "em": "2026-12-30T16:48:06.329783+00:00",
    "golos": 1
   }
  },
