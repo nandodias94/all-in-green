@@ -1,6 +1,7 @@
 """
 ALL GREEN GOLO V4:
   GOLOS:  Over golos atuais + 0.5  (55'-80')
+  OVER05HT: Over 0.5 golos na 1.ª parte, com 0-0 entre os 12' e os 24'
   OVER15: Over 1.5 golos no jogo, com 0-0, 1-0 ou 0-1 e probabilidade >= 70%
   CANTOS8: sem cantos entre os 8' e os 10', mas com ataque -> Mais de 2 cantos
            asiáticos 1.ª parte
@@ -64,6 +65,13 @@ DIF_GOLOS_MAX = 2
 PROB_MIN, PROB_MAX = 0.40, 0.82
 FATOR_MIN = 1.10          # pressão pelo menos 10% acima da média
 MARGEM = 0.06             # valor exigido acima da odd justa
+
+# Mercado OVER 0.5 HT (golo até ao intervalo, com 0-0)
+HT05_MIN_INI, HT05_MIN_FIM = 12, 24   # depois dos 24' já não chega aos 55%
+HT05_PROB_MIN = 0.55        # estimativa, não calibrada
+HT05_FATOR_MIN = 1.10       # pressão pelo menos 10% acima da média
+HT05_REMATES_BALIZA_MIN = 1
+HT05_STATS_POR_CICLO = 3
 
 # Mercado OVER 1.5 (total do jogo)
 O15_MARCADORES = {(0, 0), (1, 0), (0, 1)}
@@ -343,6 +351,8 @@ def linha(s):
         return "Mais de 2 cantos asiáticos 1.ª parte"
     if s.get("mercado") == "cantos8_2p":
         return "Mais de 2 cantos asiáticos 2.ª parte"
+    if s.get("mercado") == "over05ht":
+        return "Over 0.5 golos 1.ª parte"
     if s.get("mercado") == "over15":
         return "Over 1.5 golos"
     if s.get("mercado") in ("btts", "btts_pre"):
@@ -436,6 +446,97 @@ def alerta(j, t, minuto, golos, p, fator):
         f"✅ OVER {h + a + 0.5} GOLOS (90 min)\n"
         f"💰 ODD MÍNIMA: {odd_minima(p):.2f}\n"
         f"⛔ Abaixo disso, ou se já houve golo: não entrar.")
+
+
+# ---------------------------------------------------------------- Over 0.5 HT
+def prob_over05ht(minuto, fator):
+    """Probabilidade de haver pelo menos 1 golo até ao intervalo."""
+    # 45% dos golos na 1.ª parte; 47' para contar a compensação
+    lam = GOLOS_MEDIA * 0.45 * max(47 - minuto, 0) / 47 * fator
+    return 1 - math.exp(-lam)
+
+
+def alerta_over05ht(j, t, minuto, p, fator):
+    return (
+        f"🟤 OVER 0.5 HT\n"
+        f"⚽ {nome(j, 'home')} 0-0 {nome(j, 'away')}\n"
+        f"🏆 {(j.get('league') or {}).get('name', '')}\n"
+        f"⏱️ {minuto}' ({agora():%H:%M:%S})\n\n"
+        f"Remates {t['shots']} | À baliza {t['target']} | "
+        f"Cantos {t['corners']}\n"
+        f"Pressão: {fator:.2f}x | Probabilidade estimada: {p:.0%}\n\n"
+        f"✅ OVER 0.5 GOLOS (1.ª parte)\n"
+        f"💰 ODD MÍNIMA: {odd_minima(p):.2f}\n"
+        f"⛔ Abaixo disso, ou se já houve golo: não entrar.")
+
+
+def ciclo_over05ht(estado, ao_vivo, cache):
+    lidos = estado.setdefault("over05ht_lido", {})
+    candidatos = []
+    for fid, j in ao_vivo.items():
+        minuto, golos = minuto_jogo(j), marcador(j)
+        if (golos != (0, 0) or minuto is None
+                or not HT05_MIN_INI <= minuto <= HT05_MIN_FIM
+                or estado_jogo(j) in PARADOS
+                or f"{fid}:over05ht" in estado["sinais"]):
+            continue
+        # nem com a pressão máxima chega ao mínimo: não gastar pedidos
+        if prob_over05ht(minuto, 1.35) >= HT05_PROB_MIN:
+            candidatos.append((minuto, fid, j))
+
+    pedidos = 0
+    # primeiro os minutos mais cedo: maior probabilidade e melhor margem
+    for minuto, fid, j in sorted(candidatos, key=lambda c: c[0]):
+        t, pedidos = stats_partilhadas(estado, fid, cache, lidos, pedidos,
+                                       HT05_STATS_POR_CICLO)
+        if not t or t["target"] < HT05_REMATES_BALIZA_MIN:
+            continue
+        fator = fator_pressao(t, minuto)
+        p = prob_over05ht(minuto, fator)
+        if fator < HT05_FATOR_MIN or p < HT05_PROB_MIN:
+            continue
+        if enviar_telegram(alerta_over05ht(j, t, minuto, p, fator)):
+            estado["sinais"][f"{fid}:over05ht"] = {
+                "mercado": "over05ht", "fid": fid,
+                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
+                "minuto": minuto, "golos": 0,
+                "prob": round(p, 3), "odd_min": round(odd_minima(p), 2),
+                "fator": round(fator, 2), "resultado": None,
+                "em": agora().isoformat()}
+            guardar_estado(estado)
+
+
+def verificar_over05ht(estado, ao_vivo):
+    for s in estado["sinais"].values():
+        if s["resultado"] or s.get("mercado") != "over05ht":
+            continue
+        fid, j = s["fid"], ao_vivo.get(s["fid"])
+        idade = agora() - datetime.fromisoformat(s["em"])
+        if j is None:
+            ultima = s.get("verificado")
+            if idade < timedelta(minutes=20) or (
+                    ultima and agora() - datetime.fromisoformat(ultima)
+                    < timedelta(minutes=15)):
+                continue
+            s["verificado"] = agora().isoformat()
+            j = api_get(estado, f"/fixtures/{fid}").get("data")
+            if not isinstance(j, dict):
+                continue
+        st, m, minuto = estado_jogo(j), marcador(j), minuto_jogo(j)
+        intervalo = st in ("ht", "halftime")
+        na_1p = intervalo or (minuto is not None and minuto <= 45
+                              and st not in FINAIS | FINAIS_PROLONGAMENTO
+                              | {"2h", "secondhalf"})
+        if st in ("postponed", "cancelled", "abandoned"):
+            s["resultado"] = "VERIFICAR"
+        elif na_1p and m and sum(m) >= 1:
+            fechar(estado, s, "GREEN")
+        elif m == (0, 0) and (intervalo or not na_1p):
+            fechar(estado, s, "RED")  # 0-0 agora = 0-0 ao intervalo
+        elif (m and not na_1p) or idade > timedelta(hours=3):
+            # intervalo não apanhado: não se sabe quando foi o golo
+            s["resultado"] = "VERIFICAR"
+            enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
 
 
 # ---------------------------------------------------------------- Over 1.5
@@ -956,6 +1057,7 @@ def ciclo(estado):
         jogos = jogos.get("fixtures") or jogos.get("matches") or []
     ao_vivo = {str(j["id"]): j for j in jogos if j.get("id")}
     verificar_pendentes(estado, ao_vivo)
+    verificar_over05ht(estado, ao_vivo)
     verificar_cantos8(estado, ao_vivo)
     verificar_cartoes(estado, ao_vivo)
     verificar_cantos_2p(estado, ao_vivo)
@@ -1026,6 +1128,7 @@ def ciclo(estado):
         snaps[fid] = {**t, "em": agora().isoformat(), "golos": sum(golos),
                       "quente": quente}
 
+    ciclo_over05ht(estado, ao_vivo, cache)  # partilha a cache com o over 1.5
     ciclo_over15(estado, ao_vivo, cache)
     ciclo_btts(estado, ao_vivo, cache)
     ciclo_cartoes(estado, ao_vivo, cache)
@@ -1257,7 +1360,7 @@ def limpar(estado):
                            if v["em"] > limite}
     estado["over15_lido"] = {k: v for k, v in
                              estado.get("over15_lido", {}).items() if v > limite}
-    for chave in ("btts_lido", "cartoes_lido"):
+    for chave in ("btts_lido", "cartoes_lido", "over05ht_lido"):
         estado[chave] = {k: v for k, v in estado.get(chave, {}).items()
                          if v > limite}
     estado["cantos8_visto"] = {k: v for k, v in
@@ -1277,6 +1380,7 @@ def main():
     estado = carregar_estado()
     if "--relatorio" in sys.argv:
         print(relatorio(estado, "golos"))
+        print(relatorio(estado, "over05ht"))
         print(relatorio(estado, "over15"))
         print(relatorio(estado, "cantos8"))
         print(relatorio(estado, "cantos8_2p"))
