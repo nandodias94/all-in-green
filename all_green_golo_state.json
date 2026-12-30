@@ -4679,32 +4679,22 @@
    "odd_min": 1.65,
    "resultado": null,
    "em": "2026-12-30T14:12:46.708726+00:00"
+  },
+  "cmy786r4qcl9zlj06xvfusk8d:cartoes": {
+   "mercado": "cartoes",
+   "fid": "cmy786r4qcl9zlj06xvfusk8d",
+   "jogo": "Al Nahda vs Fanja",
+   "minuto": 51,
+   "golos": 1,
+   "cartoes": 3,
+   "prob": 0.809,
+   "odd_min": 1.31,
+   "fator": 1.18,
+   "resultado": null,
+   "em": "2026-12-30T14:15:20.725459+00:00"
   }
  },
  "snapshots": {
-  "cmu75js394c83km08nlytv61m": {
-   "corners": 7,
-   "dangerous": 71,
-   "target": 9,
-   "shots": 17,
-   "lados": [
-    {
-     "corners": 5,
-     "dangerous": 38,
-     "target": 5,
-     "shots": 10
-    },
-    {
-     "corners": 2,
-     "dangerous": 33,
-     "target": 4,
-     "shots": 7
-    }
-   ],
-   "em": "2026-12-29T14:14:25.528427+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmu75jmzi4akjkm08iv9mqpbi": {
    "corners": 9,
    "dangerous": 81,
@@ -5452,24 +5442,24 @@
   },
   "cmum9olf2equfqq072ecig2k2": {
    "corners": 8,
-   "dangerous": 45,
-   "target": 7,
-   "shots": 15,
+   "dangerous": 48,
+   "target": 8,
+   "shots": 17,
    "lados": [
     {
      "corners": 4,
-     "dangerous": 25,
+     "dangerous": 26,
      "target": 3,
      "shots": 5
     },
     {
      "corners": 4,
-     "dangerous": 20,
-     "target": 4,
-     "shots": 10
+     "dangerous": 22,
+     "target": 5,
+     "shots": 12
     }
    ],
-   "em": "2026-12-30T14:12:38.572988+00:00",
+   "em": "2026-12-30T14:15:18.806476+00:00",
    "golos": 2,
    "quente": true
   },
@@ -5525,11 +5515,63 @@
    "em": "2026-12-30T14:12:39.179007+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmxv5fkaf4tjym407y80osaxn": {
+   "corners": 13,
+   "dangerous": 63,
+   "target": 12,
+   "shots": 16,
+   "lados": [
+    {
+     "corners": 9,
+     "dangerous": 33,
+     "target": 8,
+     "shots": 10
+    },
+    {
+     "corners": 4,
+     "dangerous": 30,
+     "target": 4,
+     "shots": 6
+    }
+   ],
+   "em": "2026-12-30T14:15:19.028330+00:00",
+   "golos": 2,
+   "quente": true
+  },
+  "cmu74ivijovgoqu07k3rv9rh7": {
+   "em": "2026-12-30T14:15:19.257094+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75js2c4c7lkm08888ipehp": {
+   "corners": 12,
+   "dangerous": 84,
+   "target": 6,
+   "shots": 15,
+   "lados": [
+    {
+     "corners": 3,
+     "dangerous": 34,
+     "target": 1,
+     "shots": 3
+    },
+    {
+     "corners": 9,
+     "dangerous": 50,
+     "target": 5,
+     "shots": 12
+    }
+   ],
+   "em": "2026-12-30T14:15:19.675376+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 429
+  "n": 438
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
@@ -5618,7 +5660,9 @@
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T12:54:39.756849+00:00",
   "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T13:04:59.269647+00:00",
   "cmu74jkizp36cqu07rmoosaua": "2026-12-30T14:12:43.668049+00:00",
-  "cmxv5fkaf4tjym407y80osaxn": "2026-12-30T14:12:43.835516+00:00"
+  "cmxv5fkaf4tjym407y80osaxn": "2026-12-30T14:12:43.835516+00:00",
+  "cmu75jr854byqkm08nm585zwb": "2026-12-30T14:15:19.843668+00:00",
+  "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T14:15:20.008269+00:00"
  },
  "cartoes_lido": {
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:42:47.320533+00:00",
@@ -5628,7 +5672,6 @@
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:37:42.634883+00:00",
   "cmxv5fk774tj8m407vyfokc2n": "2026-12-29T14:24:48.378800+00:00",
   "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:45:23.634327+00:00",
-  "cmxv5fk9s4tjim407bttmn5s9": "2026-12-29T14:14:28.040102+00:00",
   "cmxv5fka74tjsm40714fjbabp": "2026-12-29T14:40:15.478170+00:00",
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T16:16:07.247919+00:00",
   "cmu75jrlz4c2bkm08sw9gsgc1": "2026-12-29T15:43:06.356370+00:00",
@@ -5660,7 +5703,9 @@
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T13:04:59.700764+00:00",
   "cmu75js354c81km080k650940": "2026-12-30T13:04:59.508645+00:00",
   "cmu75jr8a4byskm08eim0701u": "2026-12-30T14:12:45.886330+00:00",
-  "cmxv5fkab4tjum407tt6udnoh": "2026-12-30T14:12:46.051327+00:00"
+  "cmxv5fkab4tjum407tt6udnoh": "2026-12-30T14:12:46.051327+00:00",
+  "cmu75js3k4c89km08w7anobs0": "2026-12-30T14:15:20.174454+00:00",
+  "cmwbfcbkktjsds107h6s7wn9x": "2026-12-30T14:15:20.361222+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
