@@ -4734,6 +4734,18 @@
    "fator": 1.05,
    "resultado": null,
    "em": "2026-12-30T14:20:27.806185+00:00"
+  },
+  "cmxv5fkaf4tjym407y80osaxn": {
+   "mercado": "golos",
+   "jogo": "WA Mostaganem vs USM El Harrach",
+   "minuto": 70,
+   "golos": 2,
+   "cantos": 14,
+   "prob": 0.653,
+   "odd_min": 1.62,
+   "fator": 1.33,
+   "resultado": null,
+   "em": "2026-12-30T14:30:39.558265+00:00"
   }
  },
  "snapshots": {
@@ -5449,7 +5461,7 @@
      "shots": 17
     }
    ],
-   "em": "2026-12-30T14:28:06.241061+00:00",
+   "em": "2026-12-30T14:30:38.867354+00:00",
    "golos": 3,
    "quente": true
   },
@@ -5712,7 +5724,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 480
+  "n": 483
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
