@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T14:53:40.087829+00:00"
+     "verificado": "2026-12-30T15:16:09.814022+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T14:53:40.492734+00:00"
+     "verificado": "2026-12-30T15:16:10.053120+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -5565,7 +5565,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 593
+  "n": 605
  },
  "cantos8_visto": {
   "cmy786pw6ckz0lj061z8gbh1d": "2026-12-29T15:35:29.722038+00:00",
@@ -5616,7 +5616,7 @@
   "cmu75jr854byqkm08nm585zwb": "2026-12-30T14:40:56.574288+00:00",
   "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T14:20:30.150272+00:00",
   "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T14:53:40.087676+00:00",
-  "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:13:36.003169+00:00"
+  "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:18:40.883717+00:00"
  },
  "cartoes_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T16:16:07.247919+00:00",
@@ -5656,9 +5656,9 @@
   "cmu75jnoz4as9km08aviiceuz": "2026-12-30T14:35:51.079948+00:00",
   "cmu75jnox4as7km08sgjwwuk7": "2026-12-30T14:33:18.469966+00:00",
   "cmu75jr854byqkm08nm585zwb": "2026-12-30T14:43:28.920119+00:00",
-  "cmu75jnde4aookm088j40rcj6": "2026-12-30T15:13:36.229737+00:00",
-  "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T15:13:36.464607+00:00",
-  "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:11:02.677536+00:00"
+  "cmu75jnde4aookm088j40rcj6": "2026-12-30T15:23:44.079906+00:00",
+  "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T15:18:41.362568+00:00",
+  "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:21:12.583929+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
@@ -5807,6 +5807,13 @@
    "target": 2,
    "dangerous": 24,
    "em": "2026-12-30T14:25:34.442238+00:00"
+  },
+  "cmv6d1rsjlzhgo2075021ipch": {
+   "corners": 2,
+   "shots": 1,
+   "target": 1,
+   "dangerous": 0,
+   "em": "2026-12-30T15:23:43.853832+00:00"
   }
  },
  "cantos8_2p_visto": {
