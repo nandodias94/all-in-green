@@ -4387,7 +4387,7 @@
      "jogo": "Humble Lions vs Treasure Beach",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T12:57:13.615592+00:00"
+     "verificado": "2026-12-30T14:12:46.051529+00:00"
     },
     {
      "fid": "cmu75juml4d8hkm08ivuqsesz",
@@ -4397,7 +4397,7 @@
      "jogo": "Renfrew vs Johnstone Burgh",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2026-12-30T12:57:13.825264+00:00"
+     "verificado": "2026-12-30T14:12:46.220245+00:00"
     }
    ],
    "jogo": "Humble Lions vs Treasure Beach | Renfrew vs Johnstone Burgh",
@@ -4650,6 +4650,35 @@
    "fator": 1.35,
    "resultado": null,
    "em": "2026-12-30T14:12:44.213428+00:00"
+  },
+  "dupla_live:cmu75js2w4c7xkm085c0pvzy0:cmu75js2r4c7tkm08d86vomds": {
+   "mercado": "dupla_live",
+   "pernas": [
+    {
+     "fid": "cmu75js2w4c7xkm085c0pvzy0",
+     "tipo": "casa",
+     "linha": null,
+     "p": 0.793,
+     "jogo": "Pharco vs La Viena FC",
+     "texto": "Vence Pharco",
+     "res": null
+    },
+    {
+     "fid": "cmu75js2r4c7tkm08d86vomds",
+     "tipo": "casa",
+     "linha": null,
+     "p": 0.808,
+     "jogo": "Masar vs Haras El Hodood",
+     "texto": "Vence Masar",
+     "res": null
+    }
+   ],
+   "jogo": "Pharco vs La Viena FC | Masar vs Haras El Hodood",
+   "minuto": 0,
+   "prob": 0.641,
+   "odd_min": 1.65,
+   "resultado": null,
+   "em": "2026-12-30T14:12:46.708726+00:00"
   }
  },
  "snapshots": {
@@ -5500,7 +5529,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 425
+  "n": 429
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
@@ -5629,7 +5658,9 @@
   "cmu75js2r4c7tkm08d86vomds": "2026-12-30T13:02:22.886147+00:00",
   "cmu75js2t4c7vkm087pqw3unf": "2026-12-30T12:59:48.401762+00:00",
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T13:04:59.700764+00:00",
-  "cmu75js354c81km080k650940": "2026-12-30T13:04:59.508645+00:00"
+  "cmu75js354c81km080k650940": "2026-12-30T13:04:59.508645+00:00",
+  "cmu75jr8a4byskm08eim0701u": "2026-12-30T14:12:45.886330+00:00",
+  "cmxv5fkab4tjum407tt6udnoh": "2026-12-30T14:12:46.051327+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
