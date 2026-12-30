@@ -4758,6 +4758,18 @@
    "fator": 1.11,
    "resultado": null,
    "em": "2026-12-30T14:30:41.790275+00:00"
+  },
+  "cmum9olf2equfqq072ecig2k2": {
+   "mercado": "golos",
+   "jogo": "Shabab Al Ahli vs Kalba",
+   "minuto": 79,
+   "golos": 3,
+   "cantos": 8,
+   "prob": 0.436,
+   "odd_min": 2.43,
+   "fator": 1.15,
+   "resultado": null,
+   "em": "2026-12-30T14:33:16.083638+00:00"
   }
  },
  "snapshots": {
@@ -5583,27 +5595,27 @@
    "quente": false
   },
   "cmu75js3k4c89km08w7anobs0": {
-   "corners": 3,
-   "dangerous": 103,
+   "corners": 9,
+   "dangerous": 128,
    "target": 4,
-   "shots": 21,
+   "shots": 26,
    "lados": [
     {
-     "corners": 2,
-     "dangerous": 59,
+     "corners": 3,
+     "dangerous": 66,
      "target": 4,
-     "shots": 13
+     "shots": 15
     },
     {
-     "corners": 1,
-     "dangerous": 44,
+     "corners": 6,
+     "dangerous": 62,
      "target": 0,
-     "shots": 8
+     "shots": 11
     }
    ],
-   "em": "2026-12-30T14:17:54.480909+00:00",
+   "em": "2026-12-30T14:30:43.468716+00:00",
    "golos": 0,
-   "quente": false
+   "quente": true
   },
   "cmu75js2n4c7rkm08yhus0yf6": {
    "em": "2026-12-30T14:17:54.657733+00:00",
@@ -5613,24 +5625,24 @@
   },
   "cmu74jkizp36cqu07rmoosaua": {
    "corners": 9,
-   "dangerous": 59,
-   "target": 8,
-   "shots": 15,
+   "dangerous": 65,
+   "target": 9,
+   "shots": 17,
    "lados": [
     {
      "corners": 0,
-     "dangerous": 31,
-     "target": 6,
-     "shots": 9
+     "dangerous": 33,
+     "target": 7,
+     "shots": 10
     },
     {
      "corners": 9,
-     "dangerous": 28,
+     "dangerous": 32,
      "target": 2,
-     "shots": 6
+     "shots": 7
     }
    ],
-   "em": "2026-12-30T14:28:06.584457+00:00",
+   "em": "2026-12-30T14:30:43.288386+00:00",
    "golos": 4,
    "quente": true
   },
@@ -5736,7 +5748,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 484
+  "n": 489
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
@@ -5829,7 +5841,6 @@
  },
  "cartoes_lido": {
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:42:47.320533+00:00",
-  "cmv6c6ha4h0hho2072lhhyyp6": "2026-12-29T14:32:34.868551+00:00",
   "cmxv5fka14tjmm407xi7qpeys": "2026-12-29T14:35:09.129525+00:00",
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T14:35:08.610757+00:00",
   "cmxv5fk9z4tjkm407kwmaczyn": "2026-12-29T14:37:42.634883+00:00",
@@ -5865,9 +5876,9 @@
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T13:04:59.700764+00:00",
   "cmu75js354c81km080k650940": "2026-12-30T13:04:59.508645+00:00",
   "cmu75jr8a4byskm08eim0701u": "2026-12-30T14:23:03.740541+00:00",
-  "cmxv5fkab4tjum407tt6udnoh": "2026-12-30T14:25:35.642737+00:00",
+  "cmxv5fkab4tjum407tt6udnoh": "2026-12-30T14:30:44.037012+00:00",
   "cmu75js3k4c89km08w7anobs0": "2026-12-30T14:28:07.123523+00:00",
-  "cmwbfcbkktjsds107h6s7wn9x": "2026-12-30T14:15:20.361222+00:00",
+  "cmwbfcbkktjsds107h6s7wn9x": "2026-12-30T14:30:43.626670+00:00",
   "cmu74ivijovgoqu07k3rv9rh7": "2026-12-30T14:25:35.819815+00:00",
   "cmu75jnoz4as9km08aviiceuz": "2026-12-30T14:28:06.942869+00:00"
  },
