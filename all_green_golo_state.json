@@ -4882,7 +4882,7 @@
    "fator": 1.07,
    "resultado": null,
    "em": "2026-12-30T19:05:27.981698+00:00",
-   "verificado": "2026-12-30T20:01:26.121985+00:00"
+   "verificado": "2026-12-30T20:16:27.676809+00:00"
   },
   "cmu75jqof4brykm08pei170ki:btts": {
    "mercado": "btts",
@@ -4895,7 +4895,7 @@
    "fator": 1.23,
    "resultado": null,
    "em": "2026-12-30T19:08:01.402024+00:00",
-   "verificado": "2026-12-30T20:01:26.121860+00:00"
+   "verificado": "2026-12-30T20:16:27.676667+00:00"
   },
   "cmu75jqoj4bs2km08z5i77lk2": {
    "mercado": "golos",
@@ -4908,7 +4908,7 @@
    "fator": 1.16,
    "resultado": null,
    "em": "2026-12-30T19:20:49.791425+00:00",
-   "verificado": "2026-12-30T20:01:26.121892+00:00"
+   "verificado": "2026-12-30T20:16:27.676717+00:00"
   },
   "cmu75jqof4brykm08pei170ki": {
    "mercado": "golos",
@@ -4921,7 +4921,7 @@
    "fator": 1.31,
    "resultado": null,
    "em": "2026-12-30T19:31:06.679806+00:00",
-   "verificado": "2026-12-30T19:51:26.099636+00:00"
+   "verificado": "2026-12-30T20:06:27.654498+00:00"
   },
   "cmu75jrkg4c1xkm08dn609obd:under": {
    "mercado": "under",
@@ -4934,7 +4934,7 @@
    "fator": 0.81,
    "resultado": null,
    "em": "2026-12-30T19:33:44.264410+00:00",
-   "verificado": "2026-12-30T19:53:56.105120+00:00"
+   "verificado": "2026-12-30T20:08:57.660070+00:00"
   }
  },
  "snapshots": {
