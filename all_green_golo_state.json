@@ -4350,6 +4350,17 @@
    "odd_min": 1.43,
    "resultado": null,
    "em": "2026-12-30T10:12:41.785591+00:00"
+  },
+  "cmu75juml4d8hkm08ivuqsesz:btts_pre": {
+   "mercado": "btts_pre",
+   "fid": "cmu75juml4d8hkm08ivuqsesz",
+   "jogo": "Renfrew vs Johnstone Burgh",
+   "minuto": 0,
+   "golos": 0,
+   "prob": 0.695,
+   "odd_min": 1.53,
+   "resultado": null,
+   "em": "2026-12-30T10:12:43.923993+00:00"
   }
  },
  "snapshots": {
