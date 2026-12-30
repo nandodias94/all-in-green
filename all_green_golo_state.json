@@ -4361,6 +4361,17 @@
    "odd_min": 1.53,
    "resultado": null,
    "em": "2026-12-30T10:12:43.923993+00:00"
+  },
+  "cmu75jseu4cc0km08zuebyxtf:btts_pre": {
+   "mercado": "btts_pre",
+   "fid": "cmu75jseu4cc0km08zuebyxtf",
+   "jogo": "St. Johnstone vs Hearts",
+   "minuto": 0,
+   "golos": 0,
+   "prob": 0.694,
+   "odd_min": 1.53,
+   "resultado": null,
+   "em": "2026-12-30T10:12:46.008246+00:00"
   }
  },
  "snapshots": {
