@@ -5152,11 +5152,34 @@
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75js0q4c7dkm087exp26i0": {
+   "corners": 5,
+   "dangerous": 48,
+   "target": 3,
+   "shots": 19,
+   "lados": [
+    {
+     "corners": 4,
+     "dangerous": 28,
+     "target": 1,
+     "shots": 11
+    },
+    {
+     "corners": 1,
+     "dangerous": 20,
+     "target": 2,
+     "shots": 8
+    }
+   ],
+   "em": "2026-12-30T12:13:53.699559+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 258
+  "n": 272
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5287,9 +5310,9 @@
   "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:41:14.528207+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:46:20.949070+00:00",
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T01:38:01.054144+00:00",
-  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:51:14.374424+00:00",
-  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:46:12.435526+00:00",
-  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:43:39.245050+00:00"
+  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T12:13:53.884132+00:00",
+  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T12:13:54.071614+00:00",
+  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T12:11:22.963897+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
