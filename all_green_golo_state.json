@@ -4626,6 +4626,18 @@
    "fator": 0.97,
    "resultado": null,
    "em": "2026-12-30T14:12:39.878852+00:00"
+  },
+  "cmy786r4qcl9zlj06xvfusk8d:over15": {
+   "mercado": "over15",
+   "fid": "cmy786r4qcl9zlj06xvfusk8d",
+   "jogo": "Al Nahda vs Fanja",
+   "minuto": 49,
+   "golos": 1,
+   "prob": 0.766,
+   "odd_min": 1.38,
+   "fator": 0.98,
+   "resultado": null,
+   "em": "2026-12-30T14:12:41.988358+00:00"
   }
  },
  "snapshots": {
@@ -5476,7 +5488,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 422
+  "n": 423
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
@@ -5515,7 +5527,8 @@
   "cmy786r4hcl9xlj066b9k8pzm": "2026-12-30T13:07:37.767098+00:00",
   "cmum9olf2equfqq072ecig2k2": "2026-12-30T13:07:33.287733+00:00",
   "cmum9pvhjfw7bqq07cb3je9mb": "2026-12-30T13:07:35.581992+00:00",
-  "cmu75jr854byqkm08nm585zwb": "2026-12-30T14:12:39.565314+00:00"
+  "cmu75jr854byqkm08nm585zwb": "2026-12-30T14:12:39.565314+00:00",
+  "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T14:12:41.639958+00:00"
  },
  "cantos8_visto": {
   "cmy786pw6ckz0lj061z8gbh1d": "2026-12-29T15:35:29.722038+00:00",
