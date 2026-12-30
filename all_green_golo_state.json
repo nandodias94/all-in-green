@@ -4882,6 +4882,18 @@
    "fator": 1.07,
    "resultado": null,
    "em": "2026-12-30T19:05:27.981698+00:00"
+  },
+  "cmu75jqof4brykm08pei170ki:btts": {
+   "mercado": "btts",
+   "fid": "cmu75jqof4brykm08pei170ki",
+   "jogo": "Benfica II vs Sporting CP II",
+   "minuto": 47,
+   "golos": 1,
+   "prob": 0.615,
+   "odd_min": 1.72,
+   "fator": 1.23,
+   "resultado": null,
+   "em": "2026-12-30T19:08:01.402024+00:00"
   }
  },
  "snapshots": {
@@ -5485,31 +5497,31 @@
   },
   "cmu75jrka4c1tkm08pv5cm7f8": {
    "corners": 5,
-   "dangerous": 118,
+   "dangerous": 126,
    "target": 5,
    "shots": 13,
    "lados": [
     {
      "corners": 4,
-     "dangerous": 68,
+     "dangerous": 73,
      "target": 4,
      "shots": 9
     },
     {
      "corners": 1,
-     "dangerous": 50,
+     "dangerous": 53,
      "target": 1,
      "shots": 4
     }
    ],
-   "em": "2026-12-30T19:05:26.404778+00:00",
+   "em": "2026-12-30T19:08:00.536040+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 840
+  "n": 844
  },
  "cantos8_visto": {
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:19:53.251482+00:00",
@@ -5529,7 +5541,8 @@
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:26:16.560741+00:00",
   "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:09:29.024264+00:00",
   "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:12:06.791068+00:00",
-  "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:12:07.025489+00:00"
+  "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:12:07.025489+00:00",
+  "cmu74hdafoe53qu07fcywku6y": "2026-12-30T19:08:00.277445+00:00"
  },
  "dupla_pre_dia": "2026-12-30",
  "btts_lido": {
@@ -5555,7 +5568,8 @@
   "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:35:20.263639+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T16:30:14.699245+00:00",
   "cmu75jrlq4c23km08jpjq3sod": "2026-12-30T19:05:26.669314+00:00",
-  "cmy9lx07s6x57o807ym9gslwg": "2026-12-30T19:05:26.893410+00:00"
+  "cmy9lx07s6x57o807ym9gslwg": "2026-12-30T19:05:26.893410+00:00",
+  "cmu75jqof4brykm08pei170ki": "2026-12-30T19:08:00.787750+00:00"
  },
  "cartoes_lido": {
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T01:38:01.054144+00:00",
