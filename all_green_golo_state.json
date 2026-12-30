@@ -4589,6 +4589,18 @@
    "fator": 1.14,
    "resultado": null,
    "em": "2026-12-30T13:07:33.667849+00:00"
+  },
+  "cmum9pvhjfw7bqq07cb3je9mb:over15": {
+   "mercado": "over15",
+   "fid": "cmum9pvhjfw7bqq07cb3je9mb",
+   "jogo": "Al Wahda vs Hatta",
+   "minuto": 12,
+   "golos": 0,
+   "prob": 0.713,
+   "odd_min": 1.49,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-30T13:07:35.968123+00:00"
   }
  },
  "snapshots": {
@@ -5369,7 +5381,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 409
+  "n": 410
  },
  "over15_lido": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
@@ -5420,7 +5432,8 @@
   "cmu75js2g4c7nkm08845t7cbe": "2026-12-30T13:02:22.094551+00:00",
   "cmu75js354c81km080k650940": "2026-12-30T13:02:22.303934+00:00",
   "cmy786r4hcl9xlj066b9k8pzm": "2026-12-30T13:02:21.901345+00:00",
-  "cmum9olf2equfqq072ecig2k2": "2026-12-30T13:07:33.287733+00:00"
+  "cmum9olf2equfqq072ecig2k2": "2026-12-30T13:07:33.287733+00:00",
+  "cmum9pvhjfw7bqq07cb3je9mb": "2026-12-30T13:07:35.581992+00:00"
  },
  "cantos8_visto": {
   "cmu75jrk14c1nkm08qcq4j7j3": "2026-12-29T13:09:50.322732+00:00",
