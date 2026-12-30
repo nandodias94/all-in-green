@@ -4336,7 +4336,7 @@
    "prob": 0.684,
    "odd_min": 1.55,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-30T01:35:28.549712+00:00"
   }
  },
@@ -4997,16 +4997,16 @@
    "quente": false
   },
   "cmxyj9xei76oipp07wjetv7uf": {
-   "corners": 5,
-   "dangerous": 54,
+   "corners": 7,
+   "dangerous": 55,
    "target": 10,
-   "shots": 14,
+   "shots": 15,
    "lados": [
     {
-     "corners": 3,
-     "dangerous": 26,
+     "corners": 5,
+     "dangerous": 27,
      "target": 4,
-     "shots": 5
+     "shots": 6
     },
     {
      "corners": 2,
@@ -5015,17 +5015,16 @@
      "shots": 9
     }
    ],
-   "em": "2026-12-30T01:32:55.460332+00:00",
+   "em": "2026-12-30T01:35:30.036893+00:00",
    "golos": 5,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 62
+  "n": 68
  },
  "over15_lido": {
-  "cmy5ogfxtlc6hrw075c4abh26": "2026-12-29T01:40:57.800376+00:00",
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
   "cmu75js394c83km08nlytv61m": "2026-12-29T13:09:55.453847+00:00",
   "cmwbf9bopsm77s107patj6psq": "2026-12-29T13:59:03.242094+00:00",
@@ -5145,7 +5144,7 @@
   "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:46:20.949027+00:00",
   "cmu75jqop4bs8km0811hdqh0y": "2026-12-29T18:41:14.528207+00:00",
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:46:20.949070+00:00",
-  "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T01:25:22.616365+00:00"
+  "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T01:38:01.054144+00:00"
  },
  "cantos_ht": {
   "cmu75jrlz4c2bkm08sw9gsgc1": {
