@@ -4638,6 +4638,18 @@
    "fator": 0.98,
    "resultado": null,
    "em": "2026-12-30T14:12:41.988358+00:00"
+  },
+  "cmxv5fkaf4tjym407y80osaxn:btts": {
+   "mercado": "btts",
+   "fid": "cmxv5fkaf4tjym407y80osaxn",
+   "jogo": "WA Mostaganem vs USM El Harrach",
+   "minuto": 52,
+   "golos": 2,
+   "prob": 0.608,
+   "odd_min": 1.74,
+   "fator": 1.35,
+   "resultado": null,
+   "em": "2026-12-30T14:12:44.213428+00:00"
   }
  },
  "snapshots": {
@@ -5488,7 +5500,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 423
+  "n": 425
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
@@ -5575,7 +5587,9 @@
   "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:46:58.943670+00:00",
   "cmu75js2n4c7rkm08yhus0yf6": "2026-12-30T13:02:22.484937+00:00",
   "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T12:54:39.756849+00:00",
-  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T13:04:59.269647+00:00"
+  "cmu75jnbg4ao2km088lnd64b6": "2026-12-30T13:04:59.269647+00:00",
+  "cmu74jkizp36cqu07rmoosaua": "2026-12-30T14:12:43.668049+00:00",
+  "cmxv5fkaf4tjym407y80osaxn": "2026-12-30T14:12:43.835516+00:00"
  },
  "cartoes_lido": {
   "cmy786pypckz2lj06ljc7eex2": "2026-12-29T14:42:47.320533+00:00",
