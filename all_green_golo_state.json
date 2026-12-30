@@ -4776,78 +4776,21 @@
    "fator": 1.15,
    "resultado": "GREEN",
    "em": "2026-12-30T14:33:16.083638+00:00"
+  },
+  "cmv8q0q5hts76nv07eaevkiwe:over15": {
+   "mercado": "over15",
+   "fid": "cmv8q0q5hts76nv07eaevkiwe",
+   "jogo": "PWD vs Victoria United",
+   "minuto": 10,
+   "golos": 1,
+   "prob": 0.924,
+   "odd_min": 1.15,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-30T14:46:02.193716+00:00"
   }
  },
  "snapshots": {
-  "cmxv5fk9z4tjkm407kwmaczyn": {
-   "corners": 9,
-   "dangerous": 86,
-   "target": 8,
-   "shots": 18,
-   "lados": [
-    {
-     "corners": 6,
-     "dangerous": 52,
-     "target": 3,
-     "shots": 13
-    },
-    {
-     "corners": 3,
-     "dangerous": 34,
-     "target": 5,
-     "shots": 5
-    }
-   ],
-   "em": "2026-12-29T14:45:21.796085+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmxv5fka74tjsm40714fjbabp": {
-   "corners": 8,
-   "dangerous": 86,
-   "target": 3,
-   "shots": 10,
-   "lados": [
-    {
-     "corners": 5,
-     "dangerous": 62,
-     "target": 1,
-     "shots": 6
-    },
-    {
-     "corners": 3,
-     "dangerous": 24,
-     "target": 2,
-     "shots": 4
-    }
-   ],
-   "em": "2026-12-29T14:45:22.588124+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmxv5fk7o4tjam4072uk6k1lv": {
-   "corners": 10,
-   "dangerous": 90,
-   "target": 8,
-   "shots": 16,
-   "lados": [
-    {
-     "corners": 6,
-     "dangerous": 46,
-     "target": 7,
-     "shots": 11
-    },
-    {
-     "corners": 4,
-     "dangerous": 44,
-     "target": 1,
-     "shots": 5
-    }
-   ],
-   "em": "2026-12-29T14:45:23.108327+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmxv5fk4d4tj4m407hqe7objd": {
    "corners": 6,
    "dangerous": 87,
@@ -5555,25 +5498,25 @@
    "quente": false
   },
   "cmu75jnox4as7km08sgjwwuk7": {
-   "corners": 7,
-   "dangerous": 115,
+   "corners": 9,
+   "dangerous": 123,
    "target": 5,
    "shots": 18,
    "lados": [
     {
-     "corners": 4,
-     "dangerous": 58,
+     "corners": 6,
+     "dangerous": 63,
      "target": 4,
      "shots": 10
     },
     {
      "corners": 3,
-     "dangerous": 57,
+     "dangerous": 60,
      "target": 1,
      "shots": 8
     }
    ],
-   "em": "2026-12-30T14:43:28.296720+00:00",
+   "em": "2026-12-30T14:46:01.416960+00:00",
    "golos": 0,
    "quente": false
   },
@@ -5606,11 +5549,34 @@
    "em": "2026-12-30T14:43:28.513070+00:00",
    "golos": 3,
    "quente": false
+  },
+  "cmu75jr854byqkm08nm585zwb": {
+   "corners": 4,
+   "dangerous": 93,
+   "target": 5,
+   "shots": 8,
+   "lados": [
+    {
+     "corners": 2,
+     "dangerous": 49,
+     "target": 2,
+     "shots": 5
+    },
+    {
+     "corners": 2,
+     "dangerous": 44,
+     "target": 3,
+     "shots": 3
+    }
+   ],
+   "em": "2026-12-30T14:46:01.218694+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 531
+  "n": 536
  },
  "over15_lido": {
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T15:10:12.369670+00:00",
@@ -5651,7 +5617,8 @@
   "cmum9pvhjfw7bqq07cb3je9mb": "2026-12-30T13:07:35.581992+00:00",
   "cmu75jr854byqkm08nm585zwb": "2026-12-30T14:12:39.565314+00:00",
   "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T14:12:41.639958+00:00",
-  "cmwbfcbkktjsds107h6s7wn9x": "2026-12-30T14:20:29.742091+00:00"
+  "cmwbfcbkktjsds107h6s7wn9x": "2026-12-30T14:20:29.742091+00:00",
+  "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T14:46:01.813891+00:00"
  },
  "cantos8_visto": {
   "cmy786pw6ckz0lj061z8gbh1d": "2026-12-29T15:35:29.722038+00:00",
@@ -5702,7 +5669,6 @@
   "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T14:20:30.150272+00:00"
  },
  "cartoes_lido": {
-  "cmxv5fk4d4tj4m407hqe7objd": "2026-12-29T14:45:23.634327+00:00",
   "cmu75jr8p4bywkm08z1ndi70v": "2026-12-29T16:16:07.247919+00:00",
   "cmu75jrlz4c2bkm08sw9gsgc1": "2026-12-29T15:43:06.356370+00:00",
   "cmu75jrjy4c1lkm081xtj5h8n": "2026-12-29T16:13:32.432060+00:00",
