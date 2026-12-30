@@ -4324,8 +4324,9 @@
    "fator": 1.04,
    "prob": 0.82,
    "odd_min": 1.15,
-   "resultado": null,
-   "em": "2026-12-30T01:25:21.073223+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-30T01:25:21.073223+00:00",
+   "verificado": "2026-12-30T02:08:11.250489+00:00"
   },
   "cmxyj9xei76oipp07wjetv7uf": {
    "mercado": "golos",
@@ -5022,7 +5023,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 74
+  "n": 82
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
