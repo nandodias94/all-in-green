@@ -4421,6 +4421,18 @@
    "odd_min": 1.18,
    "resultado": null,
    "em": "2026-12-30T11:10:45.442527+00:00"
+  },
+  "cmu75js0v4c7hkm08ylhuuwx0:over15": {
+   "mercado": "over15",
+   "fid": "cmu75js0v4c7hkm08ylhuuwx0",
+   "jogo": "Chiangrai United vs Port",
+   "minuto": 10,
+   "golos": 0,
+   "prob": 0.773,
+   "odd_min": 1.37,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-30T11:10:48.567169+00:00"
   }
  },
  "snapshots": {
@@ -5132,7 +5144,7 @@
  },
  "uso": {
   "dia": "2026-12-30",
-  "n": 201
+  "n": 204
  },
  "over15_lido": {
   "cmu75jmzh4akhkm08hkdedbgk": "2026-12-29T12:59:40.062051+00:00",
@@ -5169,7 +5181,9 @@
   "cmu75jrk74c1rkm08l30ptd2o": "2026-12-29T18:38:42.549923+00:00",
   "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:41:14.093404+00:00",
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:22:24.331839+00:00",
-  "cmy5i1078gzqzrw0732hvbcxr": "2026-12-30T10:12:28.452806+00:00"
+  "cmy5i1078gzqzrw0732hvbcxr": "2026-12-30T10:12:28.452806+00:00",
+  "cmu75js0q4c7dkm087exp26i0": "2026-12-30T11:10:47.661815+00:00",
+  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:48.157839+00:00"
  },
  "cantos8_visto": {
   "cmu75js394c83km08nlytv61m": "2026-12-29T12:45:33.264864+00:00",
@@ -5196,7 +5210,8 @@
   "cmu75jqpk4bt4km082nyu14r9": "2026-12-29T18:10:37.201542+00:00",
   "cmu75jr6l4byikm08uqt0f6cs": "2026-12-29T18:13:13.235082+00:00",
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:19:53.251482+00:00",
-  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00"
+  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
+  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:47.433196+00:00"
  },
  "dupla_pre_dia": "2026-12-30",
  "btts_lido": {
