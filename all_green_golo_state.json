@@ -5061,6 +5061,19 @@
    "fator": 1.0,
    "resultado": null,
    "em": "2026-12-31T16:36:31.489892+00:00"
+  },
+  "cmu74jz97p7wyqu07kjr18bwd:canto2p": {
+   "mercado": "canto2p",
+   "fid": "cmu74jz97p7wyqu07kjr18bwd",
+   "jogo": "Al Kholood vs Al Hazem",
+   "minuto": 79,
+   "golos": 3,
+   "cantos": 6,
+   "prob": 0.843,
+   "odd_min": 1.26,
+   "fator": 1.11,
+   "resultado": null,
+   "em": "2026-12-31T16:51:58.606736+00:00"
   }
  },
  "snapshots": {
@@ -5411,26 +5424,26 @@
   },
   "cmu74jz97p7wyqu07kjr18bwd": {
    "corners": 6,
-   "dangerous": 70,
-   "target": 11,
-   "shots": 19,
-   "em": "2026-12-31T16:44:16.122140+00:00",
+   "dangerous": 79,
+   "target": 12,
+   "shots": 20,
+   "em": "2026-12-31T16:51:57.500381+00:00",
    "golos": 3,
    "quente": true
   },
   "cmy786shlcltllj06443gdj7a": {
    "corners": 9,
-   "dangerous": 82,
+   "dangerous": 95,
    "target": 5,
    "shots": 11,
-   "em": "2026-12-31T16:44:16.781939+00:00",
+   "em": "2026-12-31T16:51:58.069204+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 570
+  "n": 583
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5481,7 +5494,8 @@
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:36:28.138689+00:00",
   "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:33:53.924997+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:33:54.156014+00:00",
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00"
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00",
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:46:52.322584+00:00"
  },
  "gestao": {
   "saldo": 5.42,
@@ -5498,7 +5512,8 @@
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:44:17.322562+00:00",
-  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:41:43.707914+00:00",
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:41:43.964560+00:00"
+  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:46:52.568652+00:00",
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:46:53.153574+00:00",
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:49:25.783489+00:00"
  }
 }
