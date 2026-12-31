@@ -5172,6 +5172,18 @@
    "fator": 1.05,
    "resultado": null,
    "em": "2026-12-31T20:48:31.195738+00:00"
+  },
+  "cmy9yrxyu9swxo807ds77v68g:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmy9yrxyu9swxo807ds77v68g",
+   "jogo": "Tivoli Gardens vs Tru-Juice",
+   "minuto": 47,
+   "golos": 2,
+   "prob": 0.818,
+   "odd_min": 1.3,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2026-12-31T21:08:53.286017+00:00"
   }
  },
  "snapshots": {
@@ -5435,11 +5447,20 @@
    "em": "2026-12-31T18:39:25.055699+00:00",
    "golos": 3,
    "quente": false
+  },
+  "cmxy0ba9hr8hfpp071syhe4w9": {
+   "corners": 7,
+   "dangerous": 50,
+   "target": 4,
+   "shots": 11,
+   "em": "2026-12-31T21:08:52.164035+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 806
+  "n": 810
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
@@ -5528,7 +5549,7 @@
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T18:18:55.438445+00:00",
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T21:03:47.863973+00:00",
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T20:45:58.240391+00:00",
-  "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T20:45:58.838969+00:00",
+  "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T21:08:52.766798+00:00",
   "cmy9yry249sx2o8071cihdun2": "2026-12-31T20:48:30.664749+00:00"
  }
 }
