@@ -4996,58 +4996,12 @@
    "prob": 0.841,
    "odd_min": 1.26,
    "fator": 1.1,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T15:03:24.888727+00:00",
-   "verificado": "2026-12-31T15:06:04.698209+00:00"
+   "verificado": "2026-12-31T15:11:10.255331+00:00"
   }
  },
  "snapshots": {
-  "cmu75jr854byqkm08nm585zwb": {
-   "corners": 6,
-   "dangerous": 129,
-   "target": 6,
-   "shots": 11,
-   "lados": [
-    {
-     "corners": 2,
-     "dangerous": 71,
-     "target": 3,
-     "shots": 6
-    },
-    {
-     "corners": 4,
-     "dangerous": 58,
-     "target": 3,
-     "shots": 5
-    }
-   ],
-   "em": "2026-12-30T15:08:27.473747+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jr8a4byskm08eim0701u": {
-   "corners": 6,
-   "dangerous": 62,
-   "target": 2,
-   "shots": 7,
-   "lados": [
-    {
-     "corners": 0,
-     "dangerous": 28,
-     "target": 1,
-     "shots": 2
-    },
-    {
-     "corners": 6,
-     "dangerous": 34,
-     "target": 1,
-     "shots": 5
-    }
-   ],
-   "em": "2026-12-30T15:13:35.738713+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmv6d1rsjlzhgo2075021ipch": {
    "corners": 7,
    "dangerous": 0,
@@ -5459,21 +5413,20 @@
    "quente": false
   },
   "cmu75jr7y4bymkm08jk2se563": {
-   "corners": 3,
-   "dangerous": 163,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-31T15:06:05.209754+00:00",
+   "corners": 4,
+   "dangerous": 177,
+   "target": 7,
+   "shots": 18,
+   "em": "2026-12-31T15:13:43.784881+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 456
+  "n": 467
  },
  "over05ht_lido": {
-  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:16:06.987899+00:00",
   "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:41:27.504486+00:00",
   "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:09:30.849089+00:00",
   "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:22:33.016477+00:00",
@@ -5517,19 +5470,13 @@
   "cmwea8h05g0bxs107em9p3hze": "2026-12-31T14:40:33.097484+00:00",
   "cmu74jz92p7wsqu077xdcmh0e": "2026-12-31T13:41:48.514381+00:00",
   "cmu75jt5b4cmokm080ctah7k9": "2026-12-31T13:46:52.153219+00:00",
-  "cmu75jr7y4bymkm08jk2se563": "2026-12-31T14:07:18.265553+00:00",
+  "cmu75jr7y4bymkm08jk2se563": "2026-12-31T15:16:15.176955+00:00",
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T15:06:05.795628+00:00",
   "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T15:03:24.405245+00:00"
  },
  "gestao": {
-  "saldo": 5.0,
-  "abertas": {
-   "cmu75jt5d4cmqkm08qlvd7mmw:canto1p": {
-    "valor": 0.3,
-    "id": "Ammanford vs Trefelin | Mais 1 canto na 1.ª parte (Over 8.5 cantos no marcador de cantos da 1.ª parte)",
-    "desde": 1798729406
-   }
-  },
+  "saldo": 5.07,
+  "abertas": {},
   "offset": 0
  }
 }
