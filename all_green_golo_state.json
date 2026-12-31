@@ -5520,36 +5520,36 @@
    "quente": false
   },
   "cmu75ju3z4cxdkm086vvzk3lq": {
-   "corners": 4,
-   "dangerous": 69,
+   "corners": 6,
+   "dangerous": 80,
    "target": 5,
-   "shots": 18,
-   "em": "2026-12-31T18:21:27.240886+00:00",
+   "shots": 21,
+   "em": "2026-12-31T18:31:44.023676+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu74jz95p7wwqu07a5sltbnq": {
-   "corners": 3,
-   "dangerous": 61,
+   "corners": 4,
+   "dangerous": 64,
    "target": 4,
-   "shots": 14,
-   "em": "2026-12-31T18:21:27.850719+00:00",
+   "shots": 15,
+   "em": "2026-12-31T18:31:44.636841+00:00",
    "golos": 2,
    "quente": false
   },
   "cmxy0ba9er8hdpp07eb6bzq2t": {
    "corners": 2,
-   "dangerous": 47,
+   "dangerous": 52,
    "target": 8,
-   "shots": 13,
-   "em": "2026-12-31T18:21:28.446987+00:00",
+   "shots": 16,
+   "em": "2026-12-31T18:31:45.187222+00:00",
    "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 681
+  "n": 697
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
