@@ -5510,7 +5510,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 670
+  "n": 671
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5570,7 +5570,13 @@
  },
  "gestao": {
   "saldo": 5.81,
-  "abertas": {},
+  "abertas": {
+   "cmxy0ba9er8hdpp07eb6bzq2t:agressivo": {
+    "valor": 0.2,
+    "id": "Nouakchott Academy vs AS Douanes | Over 4.5 golos",
+    "desde": 1798740672
+   }
+  },
   "offset": 152226912
  },
  "agressivo_lido": {
@@ -5581,7 +5587,7 @@
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:15:09.105572+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:22:54.124527+00:00",
   "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:11:13.367850+00:00",
-  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:45:55.028485+00:00",
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:11:16.684172+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:48:28.927710+00:00"
  }
 }
