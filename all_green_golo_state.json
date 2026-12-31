@@ -5657,193 +5657,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 182
- },
- "cantos8_visto": {
-  "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
-  "cmu75js0s4c7fkm0828ngsr3j": "2026-12-30T11:10:47.433196+00:00",
-  "cmu75js2a4c7jkm088tku3b55": "2026-12-30T12:26:32.631957+00:00",
-  "cmu75js2r4c7tkm08d86vomds": "2026-12-30T12:39:17.574015+00:00",
-  "cmu75js2w4c7xkm085c0pvzy0": "2026-12-30T12:44:22.926234+00:00",
-  "cmu75js354c81km080k650940": "2026-12-30T12:46:55.821431+00:00",
-  "cmu75js2c4c7lkm08888ipehp": "2026-12-30T12:49:32.058031+00:00",
-  "cmy786r4hcl9xlj066b9k8pzm": "2026-12-30T12:54:38.974074+00:00",
-  "cmum9olf2equfqq072ecig2k2": "2026-12-30T13:04:58.249797+00:00",
-  "cmu75js3k4c89km08w7anobs0": "2026-12-30T13:07:31.063412+00:00",
-  "cmy786r4qcl9zlj06xvfusk8d": "2026-12-30T13:07:33.081855+00:00",
-  "cmv8q0q5hts76nv07eaevkiwe": "2026-12-30T14:43:27.397823+00:00",
-  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T15:11:02.184449+00:00",
-  "cmy786r7ccla1lj06u3eajy7r": "2026-12-30T15:26:16.560741+00:00",
-  "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:09:29.024264+00:00",
-  "cmu75jr984bz4km08yt5jkbpn": "2026-12-30T16:12:06.791068+00:00",
-  "cmxpfobssjrqps107jjc87z32": "2026-12-30T16:12:07.025489+00:00",
-  "cmu74hdafoe53qu07fcywku6y": "2026-12-30T19:08:00.277445+00:00",
-  "cmu75jsei4cbokm08dfxqtrkz": "2026-12-30T19:41:21.721237+00:00",
-  "cmu75jt3s4cmkkm08imb5cgg2": "2026-12-31T08:10:51.796287+00:00"
- },
- "cantos_ht": {
-  "cmu75js0q4c7dkm087exp26i0": {
-   "corners": 5,
-   "shots": 17,
-   "target": 3,
-   "dangerous": 40,
-   "em": "2026-12-30T11:48:43.484861+00:00"
-  },
-  "cmu75js0s4c7fkm0828ngsr3j": {
-   "corners": 2,
-   "shots": 8,
-   "target": 5,
-   "dangerous": 43,
-   "em": "2026-12-30T11:51:14.166562+00:00"
-  },
-  "cmu75js0v4c7hkm08ylhuuwx0": {
-   "corners": 5,
-   "shots": 16,
-   "target": 5,
-   "dangerous": 44,
-   "em": "2026-12-30T11:53:46.049138+00:00"
-  },
-  "cmu75js2a4c7jkm088tku3b55": {
-   "corners": 5,
-   "shots": 6,
-   "target": 3,
-   "dangerous": 63,
-   "em": "2026-12-30T13:04:58.456112+00:00"
-  },
-  "cmu75jnox4as7km08sgjwwuk7": {
-   "corners": 3,
-   "shots": 11,
-   "target": 2,
-   "dangerous": 73,
-   "em": "2026-12-30T14:12:38.245757+00:00"
-  },
-  "cmu75jr854byqkm08nm585zwb": {
-   "corners": 4,
-   "shots": 7,
-   "target": 5,
-   "dangerous": 73,
-   "em": "2026-12-30T14:17:53.489864+00:00"
-  },
-  "cmu75jr8a4byskm08eim0701u": {
-   "corners": 4,
-   "shots": 4,
-   "target": 2,
-   "dangerous": 24,
-   "em": "2026-12-30T14:25:34.442238+00:00"
-  },
-  "cmv6d1rsjlzhgo2075021ipch": {
-   "corners": 2,
-   "shots": 1,
-   "target": 1,
-   "dangerous": 0,
-   "em": "2026-12-30T15:23:43.853832+00:00"
-  },
-  "cmu75jnde4aookm088j40rcj6": {
-   "corners": 3,
-   "shots": 9,
-   "target": 1,
-   "dangerous": 52,
-   "em": "2026-12-30T15:28:48.107060+00:00"
-  },
-  "cmu75js3q4c8dkm08omym8woq": {
-   "corners": 5,
-   "shots": 13,
-   "target": 3,
-   "dangerous": 79,
-   "em": "2026-12-30T15:54:11.272550+00:00"
-  },
-  "cmy786r7ccla1lj06u3eajy7r": {
-   "corners": 4,
-   "shots": 4,
-   "target": 1,
-   "dangerous": 20,
-   "em": "2026-12-30T16:06:56.971014+00:00"
-  },
-  "cmu75jr984bz4km08yt5jkbpn": {
-   "corners": 4,
-   "shots": 8,
-   "target": 3,
-   "dangerous": 63,
-   "em": "2026-12-30T16:50:41.510788+00:00"
-  },
-  "cmu75jr8k4byukm08tohfqykc": {
-   "corners": 6,
-   "shots": 10,
-   "target": 4,
-   "dangerous": 57,
-   "em": "2026-12-30T16:50:41.773085+00:00"
-  },
-  "cmv6byja9fo4lo207g75egngs": {
-   "corners": 3,
-   "shots": 8,
-   "target": 3,
-   "dangerous": 58,
-   "em": "2026-12-30T16:50:42.030870+00:00"
-  },
-  "cmxpfobssjrqps107jjc87z32": {
-   "corners": 2,
-   "shots": 9,
-   "target": 5,
-   "dangerous": 42,
-   "em": "2026-12-30T16:50:42.261434+00:00"
-  },
-  "cmu75js5r4c91km08cybsd6kj": {
-   "corners": 4,
-   "shots": 10,
-   "target": 4,
-   "dangerous": 61,
-   "em": "2026-12-30T16:53:16.853222+00:00"
-  },
-  "cmu75jqof4brykm08pei170ki": {
-   "corners": 8,
-   "shots": 20,
-   "target": 8,
-   "dangerous": 62,
-   "em": "2026-12-30T19:00:20.657602+00:00"
-  },
-  "cmxpfoc6ujrwgs107877qcwuy": {
-   "corners": 4,
-   "shots": 6,
-   "target": 5,
-   "dangerous": 66,
-   "em": "2026-12-30T19:00:20.947188+00:00"
-  },
-  "cmu75jqoj4bs2km08z5i77lk2": {
-   "corners": 9,
-   "shots": 14,
-   "target": 7,
-   "dangerous": 50,
-   "em": "2026-12-30T19:00:21.650679+00:00"
-  },
-  "cmu75jrkg4c1xkm08dn609obd": {
-   "corners": 4,
-   "shots": 5,
-   "target": 0,
-   "dangerous": 66,
-   "em": "2026-12-30T19:00:22.072167+00:00"
-  },
-  "cmy9lx07s6x57o807ym9gslwg": {
-   "corners": 2,
-   "shots": 4,
-   "target": 1,
-   "dangerous": 41,
-   "em": "2026-12-30T19:13:06.634095+00:00"
-  },
-  "cmu75jrlq4c23km08jpjq3sod": {
-   "corners": 3,
-   "shots": 12,
-   "target": 6,
-   "dangerous": 53,
-   "em": "2026-12-30T19:23:23.535754+00:00"
-  }
- },
- "cantos8_2p_visto": {
-  "cmu75jnox4as7km08sgjwwuk7": "2026-12-30T14:23:01.973847+00:00",
-  "cmv6d1rsjlzhgo2075021ipch": "2026-12-30T15:43:58.936690+00:00",
-  "cmu75js3q4c8dkm08omym8woq": "2026-12-30T16:17:16.255403+00:00",
-  "cmu75jqoj4bs2km08z5i77lk2": "2026-12-30T19:13:06.391285+00:00",
-  "cmu75jrkg4c1xkm08dn609obd": "2026-12-30T19:18:14.029182+00:00",
-  "cmy9lx07s6x57o807ym9gslwg": "2026-12-30T19:38:48.979228+00:00"
+  "n": 195
  },
  "over05ht_lido": {
   "cmu75jnde4aookm088j40rcj6": "2026-12-30T14:58:45.315076+00:00",
@@ -5861,6 +5675,12 @@
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
   "cmy2gpuy6090ald074z9wtc2i": "2026-12-30T19:23:25.767034+00:00",
   "cmu74hdafoe53qu07fcywku6y": "2026-12-30T19:18:16.297913+00:00",
-  "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00"
+  "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
+  "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
+  "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:25:47.590837+00:00"
+ },
+ "cantos_lido": {
+  "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
+  "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:35:51.392487+00:00"
  }
 }
