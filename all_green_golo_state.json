@@ -4906,9 +4906,9 @@
    "prob": 0.706,
    "odd_min": 1.5,
    "fator": 1.16,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-30T19:20:49.791425+00:00",
-   "verificado": "2026-12-30T23:48:48.538751+00:00"
+   "verificado": "2026-12-31T00:03:50.664865+00:00"
   },
   "cmu75jqof4brykm08pei170ki": {
    "mercado": "golos",
@@ -4919,9 +4919,9 @@
    "prob": 0.661,
    "odd_min": 1.6,
    "fator": 1.31,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-30T19:31:06.679806+00:00",
-   "verificado": "2026-12-30T23:53:48.546526+00:00"
+   "verificado": "2026-12-31T00:08:52.876835+00:00"
   },
   "cmu75jrkg4c1xkm08dn609obd:under": {
    "mercado": "under",
@@ -5670,11 +5670,20 @@
    "em": "2026-12-30T19:43:54.222258+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmxzlukly4k5fn807o6iu222c": {
+   "corners": 0,
+   "dangerous": 35,
+   "target": 2,
+   "shots": 9,
+   "em": "2026-12-31T00:08:54.011154+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
-  "dia": "2026-12-30",
-  "n": 950
+  "dia": "2026-12-31",
+  "n": 9
  },
  "cantos8_visto": {
   "cmxyj9xei76oipp07wjetv7uf": "2026-12-30T00:19:53.251482+00:00",
