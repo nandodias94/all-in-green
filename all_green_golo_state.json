@@ -5665,11 +5665,26 @@
    "em": "2026-12-31T09:28:43.975858+00:00",
    "golos": 4,
    "quente": true
+  },
+  "cmv7fpj54udusnv065rm7i9q2": {
+   "em": "2026-12-31T12:21:14.039255+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmwnc7p55bd3bod08nq9w86yg": {
+   "corners": 6,
+   "dangerous": 51,
+   "target": 4,
+   "shots": 13,
+   "em": "2026-12-31T12:21:14.259856+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 220
+  "n": 223
  },
  "over05ht_lido": {
   "cmu75jnde4aookm088j40rcj6": "2026-12-30T14:58:45.315076+00:00",
