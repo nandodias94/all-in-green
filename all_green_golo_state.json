@@ -5072,41 +5072,12 @@
    "prob": 0.843,
    "odd_min": 1.26,
    "fator": 1.11,
-   "resultado": null,
-   "em": "2026-12-31T16:51:58.606736+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-31T16:51:58.606736+00:00",
+   "verificado": "2026-12-31T16:54:33.184622+00:00"
   }
  },
  "snapshots": {
-  "cmy786r7ccla1lj06u3eajy7r": {
-   "corners": 6,
-   "dangerous": 39,
-   "target": 2,
-   "faltas": 12,
-   "amarelos": 1,
-   "shots": 12,
-   "lados": [
-    {
-     "corners": 4,
-     "dangerous": 21,
-     "target": 1,
-     "faltas": 6,
-     "amarelos": 1,
-     "shots": 6
-    },
-    {
-     "corners": 2,
-     "dangerous": 18,
-     "target": 1,
-     "faltas": 6,
-     "amarelos": 0,
-     "shots": 6
-    }
-   ],
-   "cartoes": 1,
-   "em": "2026-12-30T16:55:47.884341+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmu75jrka4c1tkm08pv5cm7f8": {
    "corners": 8,
    "dangerous": 171,
@@ -5433,17 +5404,17 @@
   },
   "cmy786shlcltllj06443gdj7a": {
    "corners": 9,
-   "dangerous": 95,
-   "target": 5,
-   "shots": 11,
-   "em": "2026-12-31T16:51:58.069204+00:00",
+   "dangerous": 105,
+   "target": 6,
+   "shots": 16,
+   "em": "2026-12-31T16:59:39.430462+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 583
+  "n": 592
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5498,17 +5469,12 @@
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:46:52.322584+00:00"
  },
  "gestao": {
-  "saldo": 5.42,
+  "saldo": 5.49,
   "abertas": {
    "cmy786shlcltllj06443gdj7a:agressivo": {
     "valor": 0.2,
     "id": "Sohar vs Saham | Over 1.5 golos",
     "desde": 1798734990
-   },
-   "cmu74jz97p7wyqu07kjr18bwd:canto2p": {
-    "valor": 0.3,
-    "id": "Al Kholood vs Al Hazem | Mais 1 canto na 2.ª parte (Over 6.5 cantos no marcador de cantos do jogo)",
-    "desde": 1798735915
    }
   },
   "offset": 152226911
@@ -5519,6 +5485,6 @@
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:44:17.322562+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:46:52.568652+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:46:53.153574+00:00",
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:49:25.783489+00:00"
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:59:40.037809+00:00"
  }
 }
