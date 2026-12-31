@@ -5461,54 +5461,54 @@
    "quente": false
   },
   "cmxy0ba9hr8hfpp071syhe4w9": {
-   "corners": 8,
-   "dangerous": 65,
-   "target": 5,
-   "shots": 12,
-   "em": "2026-12-31T21:21:40.706629+00:00",
-   "golos": 0,
+   "corners": 9,
+   "dangerous": 72,
+   "target": 6,
+   "shots": 14,
+   "em": "2026-12-31T21:29:22.674542+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmy9yrxyu9swxo807ds77v68g": {
    "corners": 5,
-   "dangerous": 84,
-   "target": 6,
-   "shots": 15,
-   "em": "2026-12-31T21:24:12.599206+00:00",
+   "dangerous": 94,
+   "target": 7,
+   "shots": 18,
+   "em": "2026-12-31T21:34:28.384747+00:00",
    "golos": 2,
    "quente": false
   },
   "cmy9yrxyq9swvo807vg5k2wwm": {
-   "corners": 11,
-   "dangerous": 64,
-   "target": 7,
-   "shots": 11,
-   "em": "2026-12-31T21:24:12.849926+00:00",
+   "corners": 12,
+   "dangerous": 73,
+   "target": 8,
+   "shots": 13,
+   "em": "2026-12-31T21:34:27.785387+00:00",
    "golos": 1,
    "quente": true
   },
   "cmy9yry249sx2o8071cihdun2": {
-   "corners": 6,
-   "dangerous": 106,
+   "corners": 7,
+   "dangerous": 123,
    "target": 5,
    "shots": 11,
-   "em": "2026-12-31T21:24:13.455336+00:00",
+   "em": "2026-12-31T21:34:28.612523+00:00",
    "golos": 1,
    "quente": false
   },
   "cmy9yry239sx0o807s79prns5": {
-   "corners": 3,
-   "dangerous": 41,
-   "target": 5,
-   "shots": 14,
-   "em": "2026-12-31T21:24:12.063960+00:00",
+   "corners": 6,
+   "dangerous": 48,
+   "target": 6,
+   "shots": 16,
+   "em": "2026-12-31T21:34:28.846528+00:00",
    "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 834
+  "n": 855
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
@@ -5568,7 +5568,7 @@
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:33:08.436351+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:49:33.494694+00:00",
   "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:41:57.981621+00:00",
-  "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T20:25:39.522072+00:00",
+  "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T21:31:56.020922+00:00",
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T20:38:20.420325+00:00",
   "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T20:38:21.013779+00:00",
   "cmy9yry249sx2o8071cihdun2": "2026-12-31T20:38:21.565831+00:00",
