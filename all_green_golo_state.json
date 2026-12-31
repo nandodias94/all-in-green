@@ -5145,7 +5145,7 @@
    "prob": 0.701,
    "odd_min": 1.51,
    "fator": 1.01,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T18:21:30.164482+00:00"
   }
  },
@@ -5520,36 +5520,36 @@
    "quente": false
   },
   "cmu75ju3z4cxdkm086vvzk3lq": {
-   "corners": 6,
-   "dangerous": 80,
-   "target": 5,
-   "shots": 21,
-   "em": "2026-12-31T18:31:44.023676+00:00",
-   "golos": 1,
+   "corners": 8,
+   "dangerous": 90,
+   "target": 6,
+   "shots": 24,
+   "em": "2026-12-31T18:41:56.748845+00:00",
+   "golos": 2,
    "quente": false
   },
   "cmu74jz95p7wwqu07a5sltbnq": {
    "corners": 4,
-   "dangerous": 64,
-   "target": 4,
-   "shots": 15,
-   "em": "2026-12-31T18:31:44.636841+00:00",
+   "dangerous": 74,
+   "target": 5,
+   "shots": 19,
+   "em": "2026-12-31T18:41:57.377148+00:00",
    "golos": 2,
    "quente": false
   },
   "cmxy0ba9er8hdpp07eb6bzq2t": {
    "corners": 2,
-   "dangerous": 52,
+   "dangerous": 56,
    "target": 8,
-   "shots": 16,
-   "em": "2026-12-31T18:31:45.187222+00:00",
+   "shots": 18,
+   "em": "2026-12-31T18:39:25.055699+00:00",
    "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 697
+  "n": 716
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5605,20 +5605,16 @@
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:53:32.579457+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:33:08.436351+00:00",
-  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:38:12.542851+00:00"
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:44:29.348195+00:00",
+  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:41:57.981621+00:00"
  },
  "gestao": {
-  "saldo": 5.81,
+  "saldo": 5.91,
   "abertas": {
    "cmxy0ba9er8hdpp07eb6bzq2t:agressivo": {
     "valor": 0.2,
     "id": "Nouakchott Academy vs AS Douanes | Over 4.5 golos",
     "desde": 1798740672
-   },
-   "cmu75ju3z4cxdkm086vvzk3lq:agressivo": {
-    "valor": 0.2,
-    "id": "Beitar Nahariya vs Maccabi Nujeidat Ahmed | Over 1.5 golos",
-    "desde": 1798741287
    }
   },
   "offset": 152226912
