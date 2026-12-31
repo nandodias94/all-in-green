@@ -4947,6 +4947,18 @@
    "fator": 1.18,
    "resultado": "GREEN",
    "em": "2026-12-31T00:29:03.095465+00:00"
+  },
+  "cmu75jt3s4cmkkm08imb5cgg2": {
+   "mercado": "golos",
+   "jogo": "Central Coast Mariners vs Melbourne City FC",
+   "minuto": 67,
+   "golos": 4,
+   "cantos": 7,
+   "prob": 0.635,
+   "odd_min": 1.67,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2026-12-31T09:28:42.557162+00:00"
   }
  },
  "snapshots": {
@@ -5668,11 +5680,20 @@
    "em": "2026-12-31T00:29:05.248455+00:00",
    "golos": 2,
    "quente": true
+  },
+  "cmu75jt3s4cmkkm08imb5cgg2": {
+   "corners": 7,
+   "dangerous": 58,
+   "target": 9,
+   "shots": 21,
+   "em": "2026-12-31T09:26:11.244556+00:00",
+   "golos": 4,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 137
+  "n": 143
  },
  "cantos8_visto": {
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
