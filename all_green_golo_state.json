@@ -5484,7 +5484,13 @@
  },
  "gestao": {
   "saldo": 5.42,
-  "abertas": {},
+  "abertas": {
+   "cmu75ju3h4cx7km08hlyxihs1:canto1p": {
+    "valor": 0.25,
+    "id": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek | Mais 1 canto na 1.ª parte (Over 3.5 cantos no marcador de cantos da 1.ª parte)",
+    "desde": 1798734988
+   }
+  },
   "offset": 0
  },
  "agressivo_lido": {
