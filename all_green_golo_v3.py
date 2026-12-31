@@ -1,9 +1,11 @@
 """
-ALL GREEN GOLO V5 (3 bots):
+ALL GREEN GOLO V5 (4 bots):
   1. OVER05HT: Over 0.5 golos na 1.ª parte, com 0-0 entre os 12' e os 24'
   2. CANTOS:   pelo menos mais 1 canto até ao fim da parte, com ataque:
                30'-36' (1.ª parte) e 78'-84' (2.ª parte)
   3. GOLOS:    Over golos atuais + 0.5  (55'-80')
+  4. AGRESSIVO: Over golos atuais + 0.5 (30'-75'), filtros mais largos,
+               sempre 0.20€, até 10 por dia
 
 Estratégia do bot GOLOS
   1. Janela 55'-80', diferença no marcador <= 2.
@@ -77,6 +79,13 @@ CANTO_STATS_POR_CICLO = 3
 
 REVER_SEG = 300               # over 0.5 HT e cantos: não repetir o jogo antes de 5 min
 
+
+# Bot agressivo: mais entradas, filtros mais largos, sempre a aposta mínima
+AGR_MIN_INI, AGR_MIN_FIM = 30, 75
+AGR_PROB_MIN, AGR_PROB_MAX = 0.55, 0.82
+AGR_FATOR_MIN = 1.0           # basta pressão na média
+AGR_STATS_POR_CICLO = 2       # cada jogo verificado gasta 1 pedido
+AGR_MAX_DIA = 10              # trava de segurança: 10 x 0.20 = 2 euros
 
 # Gestão da banca: quanto apostar conforme o risco
 BANCA_INICIAL = 5.00          # euros
@@ -326,7 +335,7 @@ def verificar_pendentes(estado, ao_vivo):
     """Liquida os sinais do bot de golos."""
     for chave, s in estado["sinais"].items():
         # sinais de mercados retirados ficam no histórico, sem serem tratados
-        if s["resultado"] or s.get("mercado", "golos") != "golos":
+        if s["resultado"] or s.get("mercado", "golos") not in ("golos", "agressivo"):
             continue
         fid = s.get("fid", chave)
         j = ao_vivo.get(fid)
@@ -668,6 +677,8 @@ def apostar_banca(estado, antes):
             continue
         livre = b["saldo"] - sum(a["valor"] for a in b["abertas"].values())
         nivel, valor = valor_aposta(b["saldo"], s["prob"])
+        if s.get("mercado") == "agressivo":
+            nivel, valor = "🔥 Agressivo", APOSTA_MIN
         ident = f"{s['jogo']} | {linha(s)}"
         if livre + 1e-6 < valor:
             enviar_telegram(f"⛔ Sem saldo livre para apostar\n{ident}")
@@ -679,6 +690,54 @@ def apostar_banca(estado, antes):
                 f"Se não entraste, responde a esta mensagem: não"):
             b["abertas"][chave] = {"valor": valor, "id": ident,
                                    "desde": int(time.time()) - 5}
+            guardar_estado(estado)
+
+
+# ---------------------------------------------------------------- Agressivo
+def ciclo_agressivo(estado, ao_vivo, cache):
+    """Over golos atuais + 0.5, sem exigir pressão recente."""
+    lidos = estado.setdefault("agressivo_lido", {})
+    hoje = agora().date().isoformat()
+    feitos = sum(s.get("mercado") == "agressivo" and s["em"][:10] == hoje
+                 for s in estado["sinais"].values())
+    pedidos = 0
+    for fid, j in ao_vivo.items():
+        if feitos >= AGR_MAX_DIA:
+            break
+        minuto, golos = minuto_jogo(j), marcador(j)
+        if (not golos or minuto is None or estado_jogo(j) in PARADOS
+                or not AGR_MIN_INI <= minuto <= AGR_MIN_FIM
+                or abs(golos[0] - golos[1]) > DIF_GOLOS_MAX
+                # não repetir um jogo que já tem um sinal de golos
+                or any(f"{fid}{x}" in estado["sinais"]
+                       for x in ("", ":agressivo", ":over05ht"))):
+            continue
+        t, pedidos = stats_partilhadas(estado, fid, cache, lidos, pedidos,
+                                       AGR_STATS_POR_CICLO)
+        if not t:
+            continue
+        p, fator = prob_mais_um_golo(t, minuto)
+        if fator < AGR_FATOR_MIN or not AGR_PROB_MIN <= p <= AGR_PROB_MAX:
+            continue
+        h, a = golos
+        if enviar_telegram(
+                f"🔥 AGRESSIVO\n⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
+                f"🏆 {(j.get('league') or {}).get('name', '')}\n"
+                f"⏱️ {minuto}' ({agora():%H:%M:%S})\n\n"
+                f"Remates {t['shots']} | À baliza {t['target']} | "
+                f"Cantos {t['corners']}\n"
+                f"Pressão: {fator:.2f}x | Probabilidade estimada: {p:.0%}\n\n"
+                f"✅ OVER {h + a + 0.5} GOLOS (90 min)\n"
+                f"💰 ODD MÍNIMA: {odd_minima(p):.2f}\n"
+                f"⛔ Abaixo disso, ou se já houve golo: não entrar."):
+            feitos += 1
+            estado["sinais"][f"{fid}:agressivo"] = {
+                "mercado": "agressivo", "fid": fid,
+                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
+                "minuto": minuto, "golos": h + a,
+                "prob": round(p, 3), "odd_min": round(odd_minima(p), 2),
+                "fator": round(fator, 2), "resultado": None,
+                "em": agora().isoformat()}
             guardar_estado(estado)
 
 
@@ -760,6 +819,7 @@ def ciclo(estado):
 
     ciclo_over05ht(estado, ao_vivo, cache)
     ciclo_cantos(estado, ao_vivo, cache)
+    ciclo_agressivo(estado, ao_vivo, cache)
     apostar_banca(estado, antes)
 
 
@@ -768,7 +828,7 @@ def limpar(estado):
     for chave in ("snapshots",):
         estado[chave] = {k: v for k, v in estado.get(chave, {}).items()
                          if v["em"] > limite}
-    for chave in ("over05ht_lido", "cantos_lido"):
+    for chave in ("over05ht_lido", "cantos_lido", "agressivo_lido"):
         estado[chave] = {k: v for k, v in estado.get(chave, {}).items()
                          if v > limite}
     # restos dos mercados retirados
@@ -781,7 +841,7 @@ def limpar(estado):
 def main():
     estado = carregar_estado()
     if "--relatorio" in sys.argv:
-        for mercado in ("over05ht", "canto1p", "canto2p", "golos"):
+        for mercado in ("over05ht", "canto1p", "canto2p", "golos", "agressivo"):
             print(relatorio(estado, mercado))
         return
     if not API_KEY:
