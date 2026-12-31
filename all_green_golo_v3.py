@@ -1,8 +1,8 @@
 """
 ALL GREEN GOLO V5 (3 bots):
   1. OVER05HT: Over 0.5 golos na 1.ª parte, com 0-0 entre os 12' e os 24'
-  2. CANTOS:   sem cantos (8'-10' na 1.ª parte, 53'-55' na 2.ª), mas com ataque
-               -> Mais de 2 cantos asiáticos nessa parte
+  2. CANTOS:   pelo menos mais 1 canto até ao fim da parte, com ataque:
+               30'-36' (1.ª parte) e 78'-84' (2.ª parte)
   3. GOLOS:    Over golos atuais + 0.5  (55'-80')
 
 Estratégia do bot GOLOS
@@ -64,23 +64,15 @@ HT05_REMATES_BALIZA_MIN = 1
 HT05_STATS_POR_CICLO = 3
 
 
-# Sem cantos entre os 8' e os 10': Mais de 2 cantos asiáticos (1.ª parte)
-# 3+ cantos = GREEN, 2 = devolvido, 0 ou 1 = RED
-C8_MIN_INI, C8_MIN_FIM = 8, 10
-C8_STATS_POR_CICLO = 8    # cada jogo verificado gasta 1 pedido
-C8_CANTOS_1P = 4.6        # média na 1.ª parte (estimativa, não calibrada)
-C8_DIF_MAX = 1            # jogo equilibrado no marcador
-C8_REMATES_MIN = 2        # remates totais até ao momento
-C8_PERIGOSOS_POR_MIN = 1.0  # ataques perigosos por minuto
-C8_PROB_MIN = 0.72        # probabilidade mínima de 3+ cantos
+# Cantos: pelo menos mais 1 canto até ao fim da parte
+CANTO_JANELAS = {"canto1p": (30, 36), "canto2p": (78, 84)}
+CANTOS_1P = 4.6               # média na 1.ª parte (estimativa, não calibrada)
+CANTOS_2P = 5.2               # média na 2.ª parte (estimativa, não calibrada)
+CANTO_PROB_MIN, CANTO_PROB_MAX = 0.65, 0.85  # acima: odd inútil
+CANTO_FATOR_MIN = 1.10        # ataque pelo menos 10% acima da média
+CANTO_STATS_POR_CICLO = 3
 
-# O mesmo na 2.ª parte: os valores ao intervalo são o ponto de partida
-C8_2P_MIN_INI, C8_2P_MIN_FIM = 53, 55
-C8_CANTOS_2P = 5.2        # média na 2.ª parte (estimativa, não calibrada)
-C8_BASE_POR_CICLO = 6     # leituras ao intervalo (1 pedido cada)
-
-
-REVER_SEG = 300               # over 0.5 HT: não repetir o jogo antes de 5 min
+REVER_SEG = 300               # over 0.5 HT e cantos: não repetir o jogo antes de 5 min
 
 
 # Modelo
@@ -299,10 +291,11 @@ def pressao_recente(atual, anterior):
 
 # ---------------------------------------------------------------- Sinais
 def linha(s):
-    if s.get("mercado") == "cantos8":
-        return "Mais de 2 cantos asiáticos 1.ª parte"
-    if s.get("mercado") == "cantos8_2p":
-        return "Mais de 2 cantos asiáticos 2.ª parte"
+    if s.get("mercado") in CANTO_JANELAS:
+        parte = "1.ª" if s["mercado"] == "canto1p" else "2.ª"
+        return (f"Mais 1 canto na {parte} parte "
+                f"(Over {s['cantos'] + 0.5} cantos no marcador de cantos"
+                f"{' da 1.ª parte' if s['mercado'] == 'canto1p' else ' do jogo'})")
     if s.get("mercado") == "over05ht":
         return "Over 0.5 golos 1.ª parte"
     return f"Over {s['golos'] + 0.5} golos"
@@ -350,9 +343,7 @@ def verificar_pendentes(estado, ao_vivo):
 def relatorio(estado, mercado="golos"):
     decididos = [s for s in estado["sinais"].values()
                  if s.get("mercado", "golos") == mercado
-                 and s["resultado"] in ("GREEN", "RED")
-                 # cantos: só conta os sinais já com os filtros novos
-                 and (mercado != "cantos8" or s.get("versao") == 2)]
+                 and s["resultado"] in ("GREEN", "RED")]
     n = len(decididos)
     if not n:
         return "Ainda sem sinais liquidados."
@@ -475,249 +466,31 @@ def verificar_over05ht(estado, ao_vivo):
             enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
 
 
-# ---------------------------------------------------------------- Sem cantos
-def total_cantos(resposta):
-    """Total de cantos, ou None se a API não os indicar."""
-    dados = resposta.get("data") if isinstance(resposta, dict) else None
-    if not isinstance(dados, dict):
-        return None
-    for item in (dados.get("match") or {}).get("fullTime") or []:
-        if normalizar(item.get("type")) == "corners":
-            h, a = numero(item.get("home")), numero(item.get("away"))
-            if h is not None and a is not None:
-                return h + a
-    return None
+# ---------------------------------------------------------------- Cantos
+def prob_canto(mercado, minuto, fator):
+    """Probabilidade de pelo menos mais 1 canto até ao fim da parte."""
+    if mercado == "canto1p":
+        lam = CANTOS_1P * fator * (47 - minuto) / 47  # 47' com compensação
+    else:
+        lam = CANTOS_2P * fator * (95 - minuto) / 50  # 95' com compensação
+    return 1 - math.exp(-lam)
 
 
-def prob_cantos8(minuto, fator=1.0):
-    """(prob. de 3+ cantos, prob. de 0 ou 1) até ao intervalo."""
-    lam = C8_CANTOS_1P * fator * (47 - minuto) / 47  # 47' com compensação
-    p0 = math.exp(-lam)
-    p1, p2 = p0 * lam, p0 * lam ** 2 / 2
-    return 1 - p0 - p1 - p2, p0 + p1
-
-
-def filtro_cantos8(t, minuto):
-    """Fator de ritmo se o jogo tem ataque suficiente; senão None."""
-    if t["shots"] < C8_REMATES_MIN:
-        return None
-    if "dangerous" in t:
-        if t["dangerous"] < C8_PERIGOSOS_POR_MIN * minuto:
-            return None
-    elif t["shots"] < C8_REMATES_MIN + 1:  # sem ataques perigosos: mais remates
-        return None
-    # os cantos ficam fora do fator: são zero por definição
-    fator = fator_pressao({k: v for k, v in t.items() if k != "corners"}, minuto)
-    return fator if fator >= 1.0 else None
-
-
-def alerta_sem_cantos(j, t, minuto, golos, ganha, odd):
+def alerta_canto(mercado, j, t, minuto, golos, p, fator):
     h, a = golos
+    parte = "1.ª" if mercado == "canto1p" else "2.ª"
+    onde = "cantos da 1.ª parte" if mercado == "canto1p" else "cantos do jogo"
     return (
-        f"🟡 CANTOS 1.ª PARTE\n"
+        f"🟡 CANTO {parte} PARTE\n"
         f"⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
         f"🏆 {(j.get('league') or {}).get('name', '')}\n"
-        f"⏱️ {minuto}' ({agora():%H:%M:%S}) | 🚩 0 cantos\n\n"
+        f"⏱️ {minuto}' ({agora():%H:%M:%S}) | 🚩 Cantos: {t['corners']}\n\n"
         f"Remates {t['shots']} | À baliza {t['target']} | "
-        f"Ataques perigosos {t.get('dangerous', 's/d')}\n\n"
-        f"✅ MAIS DE 2 CANTOS ASIÁTICOS (1.ª parte)\n"
-        f"Probabilidade estimada de 3+: {ganha:.0%} (2 = devolvido)\n"
-        f"💰 ODD MÍNIMA: {odd:.2f}\n"
-        f"⛔ Abaixo disso, ou se já houve canto: não entrar.")
-
-
-def verificar_cantos8(estado, ao_vivo):
-    """Liquida ao intervalo, com o total de cantos desse momento."""
-    for s in estado["sinais"].values():
-        if s["resultado"] or s.get("mercado") != "cantos8":
-            continue
-        fid = s["fid"]
-        j = ao_vivo.get(fid)
-        idade = agora() - datetime.fromisoformat(s["em"])
-        if j is None:
-            if idade < timedelta(minutes=30):
-                continue
-            j = api_get(estado, f"/fixtures/{fid}").get("data")
-            if not isinstance(j, dict):
-                continue
-        st = estado_jogo(j)
-        if st in ("ht", "halftime"):
-            n = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
-            if n is not None:
-                fechar(estado, s, "GREEN" if n >= 3
-                       else "DEVOLVIDO" if n == 2 else "RED")
-        elif (st in FINAIS | FINAIS_PROLONGAMENTO | {"2h", "secondhalf"}
-              or (minuto_jogo(j) or 0) > 50
-              or idade > timedelta(hours=2)):
-            # intervalo não apanhado: o total já não é o da 1.ª parte
-            s["resultado"] = "VERIFICAR"
-            enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
-
-
-def ciclo_sem_cantos(estado, ao_vivo):
-    vistos = estado.setdefault("cantos8_visto", {})
-    pedidos = 0
-    for fid, j in ao_vivo.items():
-        minuto, golos = minuto_jogo(j), marcador(j)
-        if (fid in vistos or not golos or minuto is None
-                or not C8_MIN_INI <= minuto <= C8_MIN_FIM
-                or abs(golos[0] - golos[1]) > C8_DIF_MAX
-                or estado_jogo(j) in PARADOS):
-            continue
-        if pedidos >= C8_STATS_POR_CICLO:
-            break
-        pedidos += 1
-        resposta = api_get(estado, f"/fixtures/{fid}/statistics")
-        cantos = total_cantos(resposta)
-        if cantos is None:
-            continue  # sem dados não é o mesmo que zero
-        if cantos > 0:  # já há cantos: não voltar a pedir
-            vistos[fid] = agora().isoformat()
-            continue
-        # sem ritmo agora: não marcar como visto, pode melhorar até aos 10'
-        t = ler_estatisticas(resposta)
-        fator = filtro_cantos8(t, minuto) if t else None
-        if fator is None:
-            continue
-        ganha, perde = prob_cantos8(minuto, fator)
-        if ganha < C8_PROB_MIN:
-            continue
-        odd = 1 + (perde + MARGEM) / ganha  # a devolução não conta
-        if enviar_telegram(alerta_sem_cantos(j, t, minuto, golos, ganha, odd)):
-            vistos[fid] = agora().isoformat()
-            estado["sinais"][f"{fid}:cantos8"] = {
-                "mercado": "cantos8", "fid": fid, "versao": 2,
-                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
-                "minuto": minuto, "golos": sum(golos),
-                "remates": t["shots"], "perigosos": t.get("dangerous"),
-                "fator": round(fator, 2),
-                "prob": round(ganha, 3), "odd_min": round(odd, 2),
-                "resultado": None, "em": agora().isoformat()}
-            guardar_estado(estado)
-
-
-# ---------------------------------------------------------------- Cantos 2.ª parte
-def guardar_intervalo(estado, ao_vivo):
-    """Guarda as estatísticas ao intervalo dos jogos equilibrados."""
-    bases = estado.setdefault("cantos_ht", {})
-    pedidos = 0
-    for fid, j in ao_vivo.items():
-        golos = marcador(j)
-        if (fid in bases or estado_jogo(j) not in ("ht", "halftime")
-                or not golos or abs(golos[0] - golos[1]) > C8_DIF_MAX):
-            continue
-        if pedidos >= C8_BASE_POR_CICLO:
-            break
-        pedidos += 1
-        t = ler_estatisticas(api_get(estado, f"/fixtures/{fid}/statistics"))
-        if t:
-            bases[fid] = {k: t[k] for k in ("corners", "shots", "target",
-                                            "dangerous") if k in t}
-            bases[fid]["em"] = agora().isoformat()
-
-
-def prob_cantos8_2p(minuto, fator):
-    """(prob. de 3+ cantos, prob. de 0 ou 1) até ao fim da 2.ª parte."""
-    lam = C8_CANTOS_2P * fator * (95 - minuto) / 50  # 95' com compensação
-    p0 = math.exp(-lam)
-    p1, p2 = p0 * lam, p0 * lam ** 2 / 2
-    return 1 - p0 - p1 - p2, p0 + p1
-
-
-def alerta_cantos_2p(j, d, minuto, golos, ganha, odd):
-    h, a = golos
-    return (
-        f"🟡 CANTOS 2.ª PARTE\n"
-        f"⚽ {nome(j, 'home')} {h}-{a} {nome(j, 'away')}\n"
-        f"🏆 {(j.get('league') or {}).get('name', '')}\n"
-        f"⏱️ {minuto}' ({agora():%H:%M:%S}) | 🚩 0 cantos na 2.ª parte\n\n"
-        f"Desde o intervalo: remates {d['shots']} | à baliza {d['target']} | "
-        f"ataques perigosos {d.get('dangerous', 's/d')}\n\n"
-        f"✅ MAIS DE 2 CANTOS ASIÁTICOS (2.ª parte)\n"
-        f"Probabilidade estimada de 3+: {ganha:.0%} (2 = devolvido)\n"
-        f"💰 ODD MÍNIMA: {odd:.2f}\n"
-        f"⛔ Abaixo disso, ou se já houve canto: não entrar.")
-
-
-def ciclo_cantos_2p(estado, ao_vivo):
-    bases = estado.setdefault("cantos_ht", {})
-    vistos = estado.setdefault("cantos8_2p_visto", {})
-    pedidos = 0
-    for fid, j in ao_vivo.items():
-        minuto, golos = minuto_jogo(j), marcador(j)
-        base = bases.get(fid)
-        if (not base or fid in vistos or not golos or minuto is None
-                or not C8_2P_MIN_INI <= minuto <= C8_2P_MIN_FIM
-                or abs(golos[0] - golos[1]) > C8_DIF_MAX
-                or estado_jogo(j) in PARADOS):
-            continue
-        if pedidos >= C8_STATS_POR_CICLO:
-            break
-        pedidos += 1
-        t = ler_estatisticas(api_get(estado, f"/fixtures/{fid}/statistics"))
-        if not t:
-            continue
-        # só o que aconteceu desde o intervalo
-        d = {k: t[k] - base[k] for k in ("corners", "shots", "target",
-                                         "dangerous") if k in t and k in base}
-        if d["corners"] > 0:
-            vistos[fid] = agora().isoformat()
-            continue
-        fator = filtro_cantos8(d, minuto - 45)
-        if fator is None:
-            continue
-        ganha, perde = prob_cantos8_2p(minuto, fator)
-        if ganha < C8_PROB_MIN:
-            continue
-        odd = 1 + (perde + MARGEM) / ganha
-        if enviar_telegram(alerta_cantos_2p(j, d, minuto, golos, ganha, odd)):
-            vistos[fid] = agora().isoformat()
-            estado["sinais"][f"{fid}:cantos8_2p"] = {
-                "mercado": "cantos8_2p", "fid": fid,
-                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
-                "minuto": minuto, "golos": sum(golos),
-                "cantos_ht": base["corners"],
-                "remates": d["shots"], "perigosos": d.get("dangerous"),
-                "fator": round(fator, 2),
-                "prob": round(ganha, 3), "odd_min": round(odd, 2),
-                "resultado": None, "em": agora().isoformat()}
-            guardar_estado(estado)
-
-
-def verificar_cantos_2p(estado, ao_vivo):
-    """Liquida no fim: total de cantos menos os do intervalo."""
-    for s in estado["sinais"].values():
-        if s["resultado"] or s.get("mercado") != "cantos8_2p":
-            continue
-        fid, j = s["fid"], ao_vivo.get(s["fid"])
-        idade = agora() - datetime.fromisoformat(s["em"])
-        if j is None:
-            ultima = s.get("verificado")
-            if idade < timedelta(minutes=40) or (
-                    ultima and agora() - datetime.fromisoformat(ultima)
-                    < timedelta(minutes=15)):
-                continue
-            s["verificado"] = agora().isoformat()
-            j = api_get(estado, f"/fixtures/{fid}").get("data")
-            if not isinstance(j, dict):
-                continue
-        st = estado_jogo(j)
-        if st in FINAIS:
-            n = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
-            if n is not None:
-                n -= s["cantos_ht"]
-                fechar(estado, s, "GREEN" if n >= 3
-                       else "DEVOLVIDO" if n == 2 else "RED")
-                continue
-        # no prolongamento o total já não serve
-        if (st in FINAIS_PROLONGAMENTO | {"postponed", "cancelled", "abandoned",
-                                          "extratime", "penalties"}
-                or idade > timedelta(hours=3)):
-            s["resultado"] = "VERIFICAR"
-            enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
-
-
-# ---------------------------------------------------------------- Ambas marcam
+        f"Ataques perigosos {t.get('dangerous', 's/d')}\n"
+        f"Pressão: {fator:.2f}x | Probabilidade estimada: {p:.0%}\n\n"
+        f"✅ OVER {t['corners'] + 0.5} ({onde})\n"
+        f"💰 ODD MÍNIMA: {odd_minima(p):.2f}\n"
+        f"⛔ Abaixo disso, ou se já houve outro canto: não entrar.")
 
 
 def stats_partilhadas(estado, fid, cache, lidos, pedidos, limite):
@@ -733,6 +506,94 @@ def stats_partilhadas(estado, fid, cache, lidos, pedidos, limite):
     return cache[fid], pedidos + 1
 
 
+def total_cantos(resposta):
+    """Total de cantos, ou None se a API não os indicar."""
+    dados = resposta.get("data") if isinstance(resposta, dict) else None
+    if not isinstance(dados, dict):
+        return None
+    for item in (dados.get("match") or {}).get("fullTime") or []:
+        if normalizar(item.get("type")) == "corners":
+            h, a = numero(item.get("home")), numero(item.get("away"))
+            if h is not None and a is not None:
+                return h + a
+    return None
+
+
+def ciclo_cantos(estado, ao_vivo, cache):
+    lidos = estado.setdefault("cantos_lido", {})
+    pedidos = 0
+    for fid, j in ao_vivo.items():
+        minuto, golos = minuto_jogo(j), marcador(j)
+        if (not golos or minuto is None or estado_jogo(j) in PARADOS
+                or abs(golos[0] - golos[1]) > 1):  # jogo equilibrado
+            continue
+        mercado = next((m for m, (ini, fim) in CANTO_JANELAS.items()
+                        if ini <= minuto <= fim), None)
+        if not mercado or f"{fid}:{mercado}" in estado["sinais"]:
+            continue
+        t, pedidos = stats_partilhadas(estado, fid, cache, lidos, pedidos,
+                                       CANTO_STATS_POR_CICLO)
+        if not t:
+            continue
+        fator = fator_pressao(t, minuto)
+        p = prob_canto(mercado, minuto, fator)
+        if fator < CANTO_FATOR_MIN or not CANTO_PROB_MIN <= p <= CANTO_PROB_MAX:
+            continue
+        if enviar_telegram(alerta_canto(mercado, j, t, minuto, golos, p, fator)):
+            estado["sinais"][f"{fid}:{mercado}"] = {
+                "mercado": mercado, "fid": fid,
+                "jogo": f"{nome(j, 'home')} vs {nome(j, 'away')}",
+                "minuto": minuto, "golos": sum(golos), "cantos": t["corners"],
+                "prob": round(p, 3), "odd_min": round(odd_minima(p), 2),
+                "fator": round(fator, 2), "resultado": None,
+                "em": agora().isoformat()}
+            guardar_estado(estado)
+
+
+def verificar_cantos(estado, ao_vivo):
+    """GREEN assim que há mais 1 canto; RED no intervalo ou no fim."""
+    for s in estado["sinais"].values():
+        if s["resultado"] or s.get("mercado") not in CANTO_JANELAS:
+            continue
+        fid, j = s["fid"], ao_vivo.get(s["fid"])
+        idade = agora() - datetime.fromisoformat(s["em"])
+        ultima = s.get("verificado")
+        parou = j is not None and estado_jogo(j) in FINAIS | {"ht", "halftime"}
+        if not parou and ultima and (
+                agora() - datetime.fromisoformat(ultima) < timedelta(minutes=5)):
+            continue
+        if j is None:
+            if idade < timedelta(minutes=10):
+                continue
+            s["verificado"] = agora().isoformat()
+            j = api_get(estado, f"/fixtures/{fid}").get("data")
+            if not isinstance(j, dict):
+                continue
+        s["verificado"] = agora().isoformat()
+        st, minuto = estado_jogo(j), minuto_jogo(j)
+        if s["mercado"] == "canto1p":
+            acabou = st in ("ht", "halftime")
+            # depois do intervalo o total já não é o da 1.ª parte
+            tarde = (st in FINAIS | FINAIS_PROLONGAMENTO | {"2h", "secondhalf"}
+                     or (minuto or 0) > 50)
+        else:
+            acabou = st in FINAIS
+            tarde = st in FINAIS_PROLONGAMENTO | {"extratime", "penalties"}
+        anulado = st in ("postponed", "cancelled", "abandoned")
+        if not (tarde or anulado):
+            n = total_cantos(api_get(estado, f"/fixtures/{fid}/statistics"))
+            if n is not None and n > s["cantos"]:
+                fechar(estado, s, "GREEN")
+                continue
+            if n is not None and acabou:
+                fechar(estado, s, "RED")
+                continue
+            if idade < timedelta(hours=3):
+                continue
+        s["resultado"] = "VERIFICAR"
+        enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
+
+
 def ciclo(estado):
     resposta = api_get(estado, "/fixtures/live")
     jogos = resposta.get("data") or []
@@ -741,11 +602,7 @@ def ciclo(estado):
     ao_vivo = {str(j["id"]): j for j in jogos if j.get("id")}
     verificar_pendentes(estado, ao_vivo)
     verificar_over05ht(estado, ao_vivo)
-    verificar_cantos8(estado, ao_vivo)
-    verificar_cantos_2p(estado, ao_vivo)
-    ciclo_sem_cantos(estado, ao_vivo)  # primeiro: a janela é curta
-    ciclo_cantos_2p(estado, ao_vivo)
-    guardar_intervalo(estado, ao_vivo)
+    verificar_cantos(estado, ao_vivo)
 
     candidatos = []
     for fid, j in ao_vivo.items():
@@ -811,18 +668,19 @@ def ciclo(estado):
                       "quente": quente}
 
     ciclo_over05ht(estado, ao_vivo, cache)
+    ciclo_cantos(estado, ao_vivo, cache)
 
 
 def limpar(estado):
     limite = (agora() - timedelta(days=1)).isoformat()
-    for chave in ("snapshots", "cantos_ht"):
+    for chave in ("snapshots",):
         estado[chave] = {k: v for k, v in estado.get(chave, {}).items()
                          if v["em"] > limite}
-    for chave in ("over05ht_lido", "cantos8_visto", "cantos8_2p_visto"):
+    for chave in ("over05ht_lido", "cantos_lido"):
         estado[chave] = {k: v for k, v in estado.get(chave, {}).items()
                          if v > limite}
     # restos dos mercados retirados
-    for chave in ("obs", "over15_lido", "under_lido", "under_snaps",
+    for chave in ("obs", "cantos_ht", "cantos8_visto", "cantos8_2p_visto", "over15_lido", "under_lido", "under_snaps",
                   "btts_lido", "cartoes_lido", "dupla_pre_dia"):
         estado.pop(chave, None)
     # os sinais ficam todos: são o histórico para calibrar
@@ -831,7 +689,7 @@ def limpar(estado):
 def main():
     estado = carregar_estado()
     if "--relatorio" in sys.argv:
-        for mercado in ("over05ht", "cantos8", "cantos8_2p", "golos"):
+        for mercado in ("over05ht", "canto1p", "canto2p", "golos"):
             print(relatorio(estado, mercado))
         return
     if not API_KEY:
