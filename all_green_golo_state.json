@@ -5085,7 +5085,7 @@
    "prob": 0.796,
    "odd_min": 1.33,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T17:09:55.319920+00:00"
   },
   "cmu75ju3h4cx7km08hlyxihs1:agressivo": {
@@ -5434,11 +5434,20 @@
    "em": "2026-12-31T16:59:39.430462+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75ju3h4cx7km08hlyxihs1": {
+   "corners": 6,
+   "dangerous": 70,
+   "target": 10,
+   "shots": 20,
+   "em": "2026-12-31T17:15:07.566778+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 603
+  "n": 608
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5463,7 +5472,9 @@
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:23:37.055966+00:00",
   "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:18:29.150365+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:23:37.288760+00:00",
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00"
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
+  "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:15:08.232313+00:00",
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:15:08.876580+00:00"
  },
  "cantos_lido": {
   "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
@@ -5493,13 +5504,8 @@
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:46:52.322584+00:00"
  },
  "gestao": {
-  "saldo": 5.58,
+  "saldo": 5.64,
   "abertas": {
-   "cmu75jt894co0km084vhfoe9p:agressivo": {
-    "valor": 0.2,
-    "id": "Dimona vs Maccabi Ashdod | Over 2.5 golos",
-    "desde": 1798736992
-   },
    "cmu75ju3h4cx7km08hlyxihs1:agressivo": {
     "valor": 0.2,
     "id": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek | Over 2.5 golos",
@@ -5513,7 +5519,7 @@
   "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T17:12:30.719159+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:09:54.072699+00:00",
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:15:09.105572+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:59:40.037809+00:00"
  }
 }
