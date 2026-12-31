@@ -4982,9 +4982,9 @@
    "prob": 0.821,
    "odd_min": 1.29,
    "fator": 1.17,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T13:01:41.210090+00:00",
-   "verificado": "2026-12-31T13:04:16.370254+00:00"
+   "verificado": "2026-12-31T13:18:51.151811+00:00"
   }
  },
  "snapshots": {
@@ -5643,11 +5643,29 @@
    "em": "2026-12-31T12:54:07.369753+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmy6xgwik7n41lj06b1fqwmj2": {
+   "corners": 4,
+   "dangerous": 84,
+   "target": 2,
+   "shots": 5,
+   "em": "2026-12-31T13:34:09.985454+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmv6c6ha2h0hfo207pst54uff": {
+   "corners": 9,
+   "dangerous": 114,
+   "target": 8,
+   "shots": 19,
+   "em": "2026-12-31T13:34:09.386465+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 277
+  "n": 307
  },
  "over05ht_lido": {
   "cmu75jnde4aookm088j40rcj6": "2026-12-30T14:58:45.315076+00:00",
@@ -5673,7 +5691,9 @@
   "cmu75jt8l4coakm087gxqi2o6": "2026-12-31T12:41:28.870170+00:00",
   "cmu75jt8b4co2km088rn5cpds": "2026-12-31T12:49:03.627610+00:00",
   "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T12:59:09.596871+00:00",
-  "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T13:04:16.747722+00:00"
+  "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T13:04:16.747722+00:00",
+  "cmwea8h05g0bxs107em9p3hze": "2026-12-31T13:23:58.998188+00:00",
+  "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T13:23:59.581016+00:00"
  },
  "cantos_lido": {
   "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
@@ -5685,14 +5705,14 @@
   "cmu75jt8l4coakm087gxqi2o6": "2026-12-31T13:01:40.906503+00:00",
   "cmu75jt8b4co2km088rn5cpds": "2026-12-31T13:04:16.906875+00:00",
   "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T13:06:47.591163+00:00",
-  "cmu75jt3v4cmmkm08wlgaoc16": "2026-12-31T13:06:47.754827+00:00"
+  "cmu75jt3v4cmmkm08wlgaoc16": "2026-12-31T13:06:47.754827+00:00",
+  "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T13:18:54.574268+00:00",
+  "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T13:34:10.222814+00:00",
+  "cmwea8h05g0bxs107em9p3hze": "2026-12-31T13:31:37.486222+00:00"
  },
- "banca": {
+ "gestao": {
   "saldo": 5.0,
-  "nivel": 1,
-  "valor": 0.2,
-  "aberta": "cmu75jt8l4coakm087gxqi2o6:canto1p",
-  "offset": 0,
-  "desde": 1798722098
+  "abertas": {},
+  "offset": 0
  }
 }
