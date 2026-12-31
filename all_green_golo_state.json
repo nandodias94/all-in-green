@@ -5479,26 +5479,26 @@
   },
   "cmu75jr964bz2km08vl8s5qom": {
    "corners": 10,
-   "dangerous": 68,
+   "dangerous": 74,
    "target": 11,
-   "shots": 26,
-   "em": "2026-12-31T17:27:57.601499+00:00",
+   "shots": 27,
+   "em": "2026-12-31T17:30:31.853049+00:00",
    "golos": 3,
    "quente": true
   },
   "cmu75ju5h4cxvkm08kk5q2byg": {
-   "corners": 4,
-   "dangerous": 88,
+   "corners": 5,
+   "dangerous": 91,
    "target": 2,
    "shots": 10,
-   "em": "2026-12-31T17:27:57.839993+00:00",
+   "em": "2026-12-31T17:30:32.089757+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 628
+  "n": 630
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5556,7 +5556,13 @@
  },
  "gestao": {
   "saldo": 5.7,
-  "abertas": {},
+  "abertas": {
+   "cmu75jr964bz2km08vl8s5qom": {
+    "valor": 0.2,
+    "id": "Naft Maysan vs Karbala | Over 3.5 golos",
+    "desde": 1798738227
+   }
+  },
   "offset": 152226912
  },
  "agressivo_lido": {
@@ -5565,6 +5571,7 @@
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T17:12:30.719159+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:15:09.105572+00:00",
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:22:54.124527+00:00"
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:22:54.124527+00:00",
+  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T17:30:32.356249+00:00"
  }
 }
