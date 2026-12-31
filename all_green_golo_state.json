@@ -4962,12 +4962,6 @@
   }
  },
  "snapshots": {
-  "cmy5i1078gzqzrw0732hvbcxr": {
-   "em": "2026-12-30T10:38:04.032413+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75js0q4c7dkm087exp26i0": {
    "corners": 7,
    "dangerous": 77,
@@ -5663,7 +5657,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 170
+  "n": 176
  },
  "cantos8_visto": {
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
