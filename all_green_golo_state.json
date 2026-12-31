@@ -5449,26 +5449,35 @@
   },
   "cmu75ju3h4cx7km08hlyxihs1": {
    "corners": 6,
-   "dangerous": 72,
+   "dangerous": 78,
    "target": 10,
-   "shots": 20,
-   "em": "2026-12-31T17:17:42.179423+00:00",
+   "shots": 21,
+   "em": "2026-12-31T17:20:16.844036+00:00",
    "golos": 2,
    "quente": true
   },
   "cmu75ju5b4cxpkm08hreu209w": {
    "corners": 7,
-   "dangerous": 41,
-   "target": 4,
-   "shots": 10,
-   "em": "2026-12-31T17:17:42.781054+00:00",
-   "golos": 1,
+   "dangerous": 44,
+   "target": 5,
+   "shots": 11,
+   "em": "2026-12-31T17:20:17.693139+00:00",
+   "golos": 2,
    "quente": false
+  },
+  "cmu75jr964bz2km08vl8s5qom": {
+   "corners": 10,
+   "dangerous": 62,
+   "target": 9,
+   "shots": 24,
+   "em": "2026-12-31T17:20:17.439160+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 614
+  "n": 617
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5495,7 +5504,7 @@
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:23:37.288760+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:15:08.232313+00:00",
-  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:15:08.876580+00:00"
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:20:17.940383+00:00"
  },
  "cantos_lido": {
   "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
@@ -5531,6 +5540,11 @@
     "valor": 0.2,
     "id": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek | Over 2.5 golos",
     "desde": 1798737148
+   },
+   "cmu75ju3h4cx7km08hlyxihs1": {
+    "valor": 0.25,
+    "id": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek | Over 2.5 golos",
+    "desde": 1798737613
    }
   },
   "offset": 152226911
