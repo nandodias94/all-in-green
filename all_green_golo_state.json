@@ -5121,7 +5121,7 @@
    "prob": 0.673,
    "odd_min": 1.58,
    "fator": 1.25,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T17:30:30.325805+00:00"
   }
  },
@@ -5487,18 +5487,18 @@
    "quente": true
   },
   "cmu75ju5h4cxvkm08kk5q2byg": {
-   "corners": 5,
-   "dangerous": 91,
-   "target": 2,
-   "shots": 10,
-   "em": "2026-12-31T17:30:32.089757+00:00",
+   "corners": 8,
+   "dangerous": 111,
+   "target": 3,
+   "shots": 16,
+   "em": "2026-12-31T17:45:54.204901+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 630
+  "n": 654
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5549,20 +5549,16 @@
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:49:12.294601+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T17:02:14.420935+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:36:28.138689+00:00",
-  "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:33:53.924997+00:00",
+  "cmu75jr964bz2km08vl8s5qom": "2026-12-31T17:43:22.014475+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:33:54.156014+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00",
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:46:52.322584+00:00"
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:46:52.322584+00:00",
+  "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:33:08.436351+00:00",
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:38:12.542851+00:00"
  },
  "gestao": {
-  "saldo": 5.7,
-  "abertas": {
-   "cmu75jr964bz2km08vl8s5qom": {
-    "valor": 0.2,
-    "id": "Naft Maysan vs Karbala | Over 3.5 golos",
-    "desde": 1798738227
-   }
-  },
+  "saldo": 5.81,
+  "abertas": {},
   "offset": 152226912
  },
  "agressivo_lido": {
@@ -5572,6 +5568,8 @@
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:15:09.105572+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:22:54.124527+00:00",
-  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T17:30:32.356249+00:00"
+  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T17:45:54.433057+00:00",
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:45:55.028485+00:00",
+  "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:43:22.263045+00:00"
  }
 }
