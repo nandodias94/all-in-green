@@ -5151,58 +5151,6 @@
   }
  },
  "snapshots": {
-  "cmxpfoc6ujrwgs107877qcwuy": {
-   "corners": 7,
-   "dangerous": 114,
-   "target": 7,
-   "shots": 13,
-   "lados": [
-    {
-     "corners": 2,
-     "dangerous": 41,
-     "target": 4,
-     "shots": 7
-    },
-    {
-     "corners": 5,
-     "dangerous": 73,
-     "target": 3,
-     "shots": 6
-    }
-   ],
-   "em": "2026-12-30T19:43:54.450287+00:00",
-   "golos": 1,
-   "quente": false
-  },
-  "cmu75jrkg4c1xkm08dn609obd": {
-   "em": "2026-12-30T19:43:54.450361+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmy9lx07s6x57o807ym9gslwg": {
-   "corners": 3,
-   "dangerous": 50,
-   "target": 2,
-   "shots": 6,
-   "lados": [
-    {
-     "corners": 2,
-     "dangerous": 28,
-     "target": 1,
-     "shots": 5
-    },
-    {
-     "corners": 1,
-     "dangerous": 22,
-     "target": 1,
-     "shots": 1
-    }
-   ],
-   "em": "2026-12-30T19:43:54.222258+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmxzlukly4k5fn807o6iu222c": {
    "corners": 5,
    "dangerous": 64,
@@ -5467,7 +5415,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 736
+  "n": 742
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
