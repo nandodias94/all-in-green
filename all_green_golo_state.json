@@ -4959,6 +4959,18 @@
    "fator": 1.13,
    "resultado": "GREEN",
    "em": "2026-12-31T09:28:42.557162+00:00"
+  },
+  "cmv6c6ha2h0hfo207pst54uff:over05ht": {
+   "mercado": "over05ht",
+   "fid": "cmv6c6ha2h0hfo207pst54uff",
+   "jogo": "Doqarah vs Al Ramtha",
+   "minuto": 14,
+   "golos": 0,
+   "prob": 0.644,
+   "odd_min": 1.65,
+   "fator": 1.21,
+   "resultado": null,
+   "em": "2026-12-31T12:18:41.405904+00:00"
   }
  },
  "snapshots": {
@@ -5657,7 +5669,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 211
+  "n": 220
  },
  "over05ht_lido": {
   "cmu75jnde4aookm088j40rcj6": "2026-12-30T14:58:45.315076+00:00",
@@ -5677,7 +5689,9 @@
   "cmu74hdafoe53qu07fcywku6y": "2026-12-30T19:18:16.297913+00:00",
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
-  "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:25:47.590837+00:00"
+  "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:25:47.590837+00:00",
+  "cmy6xgwik7n41lj06b1fqwmj2": "2026-12-31T12:18:40.334807+00:00",
+  "cmv6c6ha2h0hfo207pst54uff": "2026-12-31T12:18:40.904685+00:00"
  },
  "cantos_lido": {
   "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
