@@ -5522,7 +5522,13 @@
  },
  "gestao": {
   "saldo": 5.0,
-  "abertas": {},
+  "abertas": {
+   "cmu75jt5d4cmqkm08qlvd7mmw:canto1p": {
+    "valor": 0.3,
+    "id": "Ammanford vs Trefelin | Mais 1 canto na 1.ª parte (Over 8.5 cantos no marcador de cantos da 1.ª parte)",
+    "desde": 1798729406
+   }
+  },
   "offset": 0
  }
 }
