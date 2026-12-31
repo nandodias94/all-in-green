@@ -5133,8 +5133,9 @@
    "prob": 0.778,
    "odd_min": 1.36,
    "fator": 1.01,
-   "resultado": null,
-   "em": "2026-12-31T18:11:14.202544+00:00"
+   "resultado": "RED",
+   "em": "2026-12-31T18:11:14.202544+00:00",
+   "verificado": "2026-12-31T18:57:06.948102+00:00"
   },
   "cmu75ju3z4cxdkm086vvzk3lq:agressivo": {
    "mercado": "agressivo",
@@ -5549,7 +5550,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 716
+  "n": 724
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5605,18 +5606,12 @@
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:53:32.579457+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:33:08.436351+00:00",
-  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:44:29.348195+00:00",
+  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:49:33.494694+00:00",
   "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:41:57.981621+00:00"
  },
  "gestao": {
-  "saldo": 5.91,
-  "abertas": {
-   "cmxy0ba9er8hdpp07eb6bzq2t:agressivo": {
-    "valor": 0.2,
-    "id": "Nouakchott Academy vs AS Douanes | Over 4.5 golos",
-    "desde": 1798740672
-   }
-  },
+  "saldo": 5.71,
+  "abertas": {},
   "offset": 152226912
  },
  "agressivo_lido": {
