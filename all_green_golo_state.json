@@ -5427,7 +5427,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 764
+  "n": 765
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
@@ -5486,11 +5486,18 @@
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:53:32.579457+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:33:08.436351+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:49:33.494694+00:00",
-  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:41:57.981621+00:00"
+  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:41:57.981621+00:00",
+  "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T20:20:32.705053+00:00"
  },
  "gestao": {
   "saldo": 5.71,
-  "abertas": {},
+  "abertas": {
+   "cmy9yry239sx0o807s79prns5:over05ht": {
+    "valor": 0.2,
+    "id": "Cavalier vs Mount Pleasant Academy | Over 0.5 golos 1.ª parte",
+    "desde": 1798748428
+   }
+  },
   "offset": 152226912
  },
  "agressivo_lido": {
