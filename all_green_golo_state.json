@@ -5158,7 +5158,7 @@
    "prob": 0.637,
    "odd_min": 1.67,
    "fator": 1.12,
-   "resultado": null,
+   "resultado": "RED",
    "em": "2026-12-31T20:20:31.114131+00:00"
   },
   "cmy9yry249sx2o8071cihdun2:agressivo": {
@@ -5439,7 +5439,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 798
+  "n": 806
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
@@ -5506,13 +5506,8 @@
   "cmy9yry239sx0o807s79prns5": "2026-12-31T20:40:53.805436+00:00"
  },
  "gestao": {
-  "saldo": 5.71,
+  "saldo": 5.51,
   "abertas": {
-   "cmy9yry239sx0o807s79prns5:over05ht": {
-    "valor": 0.2,
-    "id": "Cavalier vs Mount Pleasant Academy | Over 0.5 golos 1.ª parte",
-    "desde": 1798748428
-   },
    "cmy9yry249sx2o8071cihdun2:agressivo": {
     "valor": 0.2,
     "id": "Racing United vs Molynes United | Over 1.5 golos",
@@ -5531,7 +5526,7 @@
   "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:11:13.367850+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:16:22.241096+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T18:18:55.438445+00:00",
-  "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T20:38:22.113763+00:00",
+  "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T21:03:47.863973+00:00",
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T20:45:58.240391+00:00",
   "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T20:45:58.838969+00:00",
   "cmy9yry249sx2o8071cihdun2": "2026-12-31T20:48:30.664749+00:00"
