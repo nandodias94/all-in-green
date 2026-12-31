@@ -5482,7 +5482,13 @@
  },
  "gestao": {
   "saldo": 5.58,
-  "abertas": {},
+  "abertas": {
+   "cmu75jt894co0km084vhfoe9p:agressivo": {
+    "valor": 0.2,
+    "id": "Dimona vs Maccabi Ashdod | Over 2.5 golos",
+    "desde": 1798736992
+   }
+  },
   "offset": 152226911
  },
  "agressivo_lido": {
