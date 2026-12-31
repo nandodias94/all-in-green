@@ -5509,7 +5509,13 @@
  },
  "gestao": {
   "saldo": 5.07,
-  "abertas": {},
+  "abertas": {
+   "cmu75jt5d4cmqkm08qlvd7mmw:agressivo": {
+    "valor": 0.2,
+    "id": "Ammanford vs Trefelin | Over 2.5 golos",
+    "desde": 1798732671
+   }
+  },
   "offset": 0
  },
  "agressivo_lido": {
