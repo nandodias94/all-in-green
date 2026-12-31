@@ -5011,32 +5011,21 @@
    "fator": 1.09,
    "resultado": "GREEN",
    "em": "2026-12-31T15:57:54.537572+00:00"
+  },
+  "cmu75jr964bz2km08vl8s5qom:over05ht": {
+   "mercado": "over05ht",
+   "fid": "cmu75jr964bz2km08vl8s5qom",
+   "jogo": "Naft Maysan vs Karbala",
+   "minuto": 17,
+   "golos": 0,
+   "prob": 0.601,
+   "odd_min": 1.76,
+   "fator": 1.19,
+   "resultado": null,
+   "em": "2026-12-31T16:18:29.720125+00:00"
   }
  },
  "snapshots": {
-  "cmv8q0q5hts76nv07eaevkiwe": {
-   "corners": 8,
-   "dangerous": 118,
-   "target": 4,
-   "shots": 23,
-   "lados": [
-    {
-     "corners": 5,
-     "dangerous": 77,
-     "target": 3,
-     "shots": 14
-    },
-    {
-     "corners": 3,
-     "dangerous": 41,
-     "target": 1,
-     "shots": 9
-    }
-   ],
-   "em": "2026-12-30T16:17:19.053320+00:00",
-   "golos": 4,
-   "quente": false
-  },
   "cmu75jnde4aookm088j40rcj6": {
    "corners": 7,
    "dangerous": 104,
@@ -5431,7 +5420,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 521
+  "n": 525
  },
  "over05ht_lido": {
   "cmv6byja9fo4lo207g75egngs": "2026-12-30T16:22:33.016477+00:00",
@@ -5460,8 +5449,8 @@
   "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T14:45:38.565337+00:00",
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:36:30.954840+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T15:46:39.636899+00:00",
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:13:24.057295+00:00",
-  "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:13:24.288703+00:00",
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:18:28.908875+00:00",
+  "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:18:29.150365+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:13:24.515271+00:00"
  },
  "cantos_lido": {
