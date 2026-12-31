@@ -4962,36 +4962,6 @@
   }
  },
  "snapshots": {
-  "cmu75js0o4c7bkm08xdhwj9m4": {
-   "corners": 6,
-   "dangerous": 60,
-   "target": 10,
-   "faltas": 22,
-   "amarelos": 2,
-   "shots": 27,
-   "lados": [
-    {
-     "corners": 6,
-     "dangerous": 41,
-     "target": 3,
-     "faltas": 11,
-     "amarelos": 0,
-     "shots": 14
-    },
-    {
-     "corners": 0,
-     "dangerous": 19,
-     "target": 7,
-     "faltas": 11,
-     "amarelos": 2,
-     "shots": 13
-    }
-   ],
-   "cartoes": 2,
-   "em": "2026-12-30T10:27:57.543643+00:00",
-   "golos": 4,
-   "quente": true
-  },
   "cmy5i1078gzqzrw0732hvbcxr": {
    "em": "2026-12-30T10:38:04.032413+00:00",
    "quente": false,
@@ -5693,7 +5663,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 164
+  "n": 170
  },
  "cantos8_visto": {
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
