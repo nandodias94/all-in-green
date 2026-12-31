@@ -4999,6 +4999,18 @@
    "resultado": "GREEN",
    "em": "2026-12-31T15:03:24.888727+00:00",
    "verificado": "2026-12-31T15:11:10.255331+00:00"
+  },
+  "cmu75jt5d4cmqkm08qlvd7mmw:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jt5d4cmqkm08qlvd7mmw",
+   "jogo": "Ammanford vs Trefelin",
+   "minuto": 66,
+   "golos": 2,
+   "prob": 0.636,
+   "odd_min": 1.67,
+   "fator": 1.09,
+   "resultado": null,
+   "em": "2026-12-31T15:57:54.537572+00:00"
   }
  },
  "snapshots": {
@@ -5423,26 +5435,26 @@
   },
   "cmu75ju5f4cxtkm08xcus09tn": {
    "corners": 6,
-   "dangerous": 46,
-   "target": 2,
-   "shots": 9,
-   "em": "2026-12-31T15:51:44.344971+00:00",
-   "golos": 0,
+   "dangerous": 51,
+   "target": 5,
+   "shots": 13,
+   "em": "2026-12-31T15:57:53.576644+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmu75jt5d4cmqkm08qlvd7mmw": {
    "corners": 11,
-   "dangerous": 76,
-   "target": 5,
-   "shots": 20,
-   "em": "2026-12-31T15:51:44.111229+00:00",
+   "dangerous": 81,
+   "target": 6,
+   "shots": 22,
+   "em": "2026-12-31T15:57:52.962679+00:00",
    "golos": 2,
    "quente": true
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 495
+  "n": 500
  },
  "over05ht_lido": {
   "cmum9q4o1g6pjqq07x8ed4sae": "2026-12-30T16:09:30.849089+00:00",
@@ -5492,11 +5504,15 @@
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T15:16:15.176955+00:00",
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T15:06:05.795628+00:00",
   "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T15:03:24.405245+00:00",
-  "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:49:12.294601+00:00"
+  "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:49:12.294601+00:00",
+  "cmy786shlcltllj06443gdj7a": "2026-12-31T15:57:53.813221+00:00"
  },
  "gestao": {
   "saldo": 5.07,
   "abertas": {},
   "offset": 0
+ },
+ "agressivo_lido": {
+  "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:57:54.052124+00:00"
  }
 }
