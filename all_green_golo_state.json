@@ -5123,6 +5123,18 @@
    "fator": 1.25,
    "resultado": "GREEN",
    "em": "2026-12-31T17:30:30.325805+00:00"
+  },
+  "cmxy0ba9er8hdpp07eb6bzq2t:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmxy0ba9er8hdpp07eb6bzq2t",
+   "jogo": "Nouakchott Academy vs AS Douanes",
+   "minuto": 49,
+   "golos": 4,
+   "prob": 0.778,
+   "odd_min": 1.36,
+   "fator": 1.01,
+   "resultado": null,
+   "em": "2026-12-31T18:11:14.202544+00:00"
   }
  },
  "snapshots": {
@@ -5498,7 +5510,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 664
+  "n": 670
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5568,7 +5580,7 @@
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:15:09.105572+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:22:54.124527+00:00",
-  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T17:45:54.433057+00:00",
+  "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:11:13.367850+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:45:55.028485+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:48:28.927710+00:00"
  }
