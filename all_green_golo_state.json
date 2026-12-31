@@ -5021,7 +5021,7 @@
    "prob": 0.601,
    "odd_min": 1.76,
    "fator": 1.19,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T16:18:29.720125+00:00"
   },
   "cmu74jz97p7wyqu07kjr18bwd:agressivo": {
@@ -5033,8 +5033,21 @@
    "prob": 0.786,
    "odd_min": 1.35,
    "fator": 1.08,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2026-12-31T16:23:38.210397+00:00"
+  },
+  "cmu75ju3h4cx7km08hlyxihs1:canto1p": {
+   "mercado": "canto1p",
+   "fid": "cmu75ju3h4cx7km08hlyxihs1",
+   "jogo": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek",
+   "minuto": 36,
+   "golos": 1,
+   "cantos": 3,
+   "prob": 0.708,
+   "odd_min": 1.5,
+   "fator": 1.14,
+   "resultado": null,
+   "em": "2026-12-31T16:36:28.623716+00:00"
   }
  },
  "snapshots": {
@@ -5385,20 +5398,28 @@
   },
   "cmu74jz97p7wyqu07kjr18bwd": {
    "corners": 6,
-   "dangerous": 61,
-   "target": 7,
-   "shots": 14,
-   "em": "2026-12-31T16:28:45.063722+00:00",
-   "golos": 1,
+   "dangerous": 65,
+   "target": 9,
+   "shots": 16,
+   "em": "2026-12-31T16:36:26.833295+00:00",
+   "golos": 2,
    "quente": true
+  },
+  "cmy786shlcltllj06443gdj7a": {
+   "corners": 8,
+   "dangerous": 71,
+   "target": 5,
+   "shots": 10,
+   "em": "2026-12-31T16:36:27.523364+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 537
+  "n": 552
  },
  "over05ht_lido": {
-  "cmxqv44na44uzmw076e0bdy9t": "2026-12-30T16:35:20.033653+00:00",
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
   "cmy2gpuy6090ald074z9wtc2i": "2026-12-30T19:23:25.767034+00:00",
   "cmu74hdafoe53qu07fcywku6y": "2026-12-30T19:18:16.297913+00:00",
@@ -5421,7 +5442,7 @@
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:23:37.055966+00:00",
   "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:18:29.150365+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:23:37.288760+00:00",
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:28:45.280516+00:00"
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:33:53.331102+00:00"
  },
  "cantos_lido": {
   "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
@@ -5443,26 +5464,20 @@
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T16:08:14.197378+00:00",
   "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T16:13:24.766497+00:00",
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:49:12.294601+00:00",
-  "cmy786shlcltllj06443gdj7a": "2026-12-31T15:57:53.813221+00:00"
+  "cmy786shlcltllj06443gdj7a": "2026-12-31T15:57:53.813221+00:00",
+  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:36:28.138689+00:00",
+  "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:33:53.924997+00:00",
+  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:33:54.156014+00:00",
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00"
  },
  "gestao": {
-  "saldo": 5.2,
-  "abertas": {
-   "cmu75jr964bz2km08vl8s5qom:over05ht": {
-    "valor": 0.2,
-    "id": "Naft Maysan vs Karbala | Over 0.5 golos 1.ª parte",
-    "desde": 1798733907
-   },
-   "cmu74jz97p7wyqu07kjr18bwd:agressivo": {
-    "valor": 0.2,
-    "id": "Al Kholood vs Al Hazem | Over 1.5 golos",
-    "desde": 1798734215
-   }
-  },
+  "saldo": 5.42,
+  "abertas": {},
   "offset": 0
  },
  "agressivo_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
-  "cmy786shlcltllj06443gdj7a": "2026-12-31T16:26:13.677187+00:00"
+  "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
+  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:33:55.003961+00:00"
  }
 }
