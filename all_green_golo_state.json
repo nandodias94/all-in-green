@@ -5046,8 +5046,9 @@
    "prob": 0.708,
    "odd_min": 1.5,
    "fator": 1.14,
-   "resultado": null,
-   "em": "2026-12-31T16:36:28.623716+00:00"
+   "resultado": "GREEN",
+   "em": "2026-12-31T16:36:28.623716+00:00",
+   "verificado": "2026-12-31T16:44:15.075425+00:00"
   },
   "cmy786shlcltllj06443gdj7a:agressivo": {
    "mercado": "agressivo",
@@ -5410,26 +5411,26 @@
   },
   "cmu74jz97p7wyqu07kjr18bwd": {
    "corners": 6,
-   "dangerous": 65,
-   "target": 9,
-   "shots": 16,
-   "em": "2026-12-31T16:36:26.833295+00:00",
-   "golos": 2,
+   "dangerous": 70,
+   "target": 11,
+   "shots": 19,
+   "em": "2026-12-31T16:44:16.122140+00:00",
+   "golos": 3,
    "quente": true
   },
   "cmy786shlcltllj06443gdj7a": {
-   "corners": 8,
-   "dangerous": 71,
+   "corners": 9,
+   "dangerous": 82,
    "target": 5,
-   "shots": 10,
-   "em": "2026-12-31T16:36:27.523364+00:00",
+   "shots": 11,
+   "em": "2026-12-31T16:44:16.781939+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 554
+  "n": 570
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5454,7 +5455,7 @@
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:23:37.055966+00:00",
   "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:18:29.150365+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:23:37.288760+00:00",
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:33:53.331102+00:00"
+  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00"
  },
  "cantos_lido": {
   "cmwnc7p55bd3bod08nq9w86yg": "2026-12-31T11:35:51.619651+00:00",
@@ -5485,24 +5486,19 @@
  "gestao": {
   "saldo": 5.42,
   "abertas": {
-   "cmu75ju3h4cx7km08hlyxihs1:canto1p": {
-    "valor": 0.25,
-    "id": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek | Mais 1 canto na 1.ª parte (Over 3.5 cantos no marcador de cantos da 1.ª parte)",
-    "desde": 1798734988
-   },
    "cmy786shlcltllj06443gdj7a:agressivo": {
     "valor": 0.2,
     "id": "Sohar vs Saham | Over 1.5 golos",
     "desde": 1798734990
    }
   },
-  "offset": 0
+  "offset": 152226911
  },
  "agressivo_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
-  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:33:55.003961+00:00",
-  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:36:30.683507+00:00",
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:36:30.941559+00:00"
+  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:44:17.322562+00:00",
+  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:41:43.707914+00:00",
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:41:43.964560+00:00"
  }
 }
