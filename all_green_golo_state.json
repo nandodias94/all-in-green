@@ -5087,6 +5087,18 @@
    "fator": 1.12,
    "resultado": null,
    "em": "2026-12-31T17:09:55.319920+00:00"
+  },
+  "cmu75ju3h4cx7km08hlyxihs1:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75ju3h4cx7km08hlyxihs1",
+   "jogo": "Hapoel Tirat HaCarmel vs Hapoel Migdal HaEmek",
+   "minuto": 53,
+   "golos": 2,
+   "prob": 0.816,
+   "odd_min": 1.3,
+   "fator": 1.25,
+   "resultado": null,
+   "em": "2026-12-31T17:12:31.254820+00:00"
   }
  },
  "snapshots": {
@@ -5426,7 +5438,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 601
+  "n": 603
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5494,7 +5506,7 @@
  "agressivo_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
-  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T17:07:17.981745+00:00",
+  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T17:12:30.719159+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:09:54.072699+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:59:40.037809+00:00"
