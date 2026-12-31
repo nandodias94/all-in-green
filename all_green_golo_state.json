@@ -5184,6 +5184,18 @@
    "fator": 1.1,
    "resultado": null,
    "em": "2026-12-31T21:08:53.286017+00:00"
+  },
+  "cmy9yrxyq9swvo807vg5k2wwm:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmy9yrxyq9swvo807vg5k2wwm",
+   "jogo": "Portmore United vs Arnett Gardens",
+   "minuto": 60,
+   "golos": 1,
+   "prob": 0.699,
+   "odd_min": 1.52,
+   "fator": 1.07,
+   "resultado": null,
+   "em": "2026-12-31T21:24:14.034137+00:00"
   }
  },
  "snapshots": {
@@ -5449,45 +5461,54 @@
    "quente": false
   },
   "cmxy0ba9hr8hfpp071syhe4w9": {
-   "corners": 7,
-   "dangerous": 62,
+   "corners": 8,
+   "dangerous": 65,
    "target": 5,
    "shots": 12,
-   "em": "2026-12-31T21:19:06.074898+00:00",
+   "em": "2026-12-31T21:21:40.706629+00:00",
    "golos": 0,
    "quente": false
   },
   "cmy9yrxyu9swxo807ds77v68g": {
    "corners": 5,
-   "dangerous": 76,
+   "dangerous": 84,
    "target": 6,
    "shots": 15,
-   "em": "2026-12-31T21:19:04.906781+00:00",
+   "em": "2026-12-31T21:24:12.599206+00:00",
    "golos": 2,
    "quente": false
   },
   "cmy9yrxyq9swvo807vg5k2wwm": {
-   "corners": 9,
-   "dangerous": 55,
-   "target": 5,
-   "shots": 8,
-   "em": "2026-12-31T21:19:05.548312+00:00",
+   "corners": 11,
+   "dangerous": 64,
+   "target": 7,
+   "shots": 11,
+   "em": "2026-12-31T21:24:12.849926+00:00",
    "golos": 1,
-   "quente": false
+   "quente": true
   },
   "cmy9yry249sx2o8071cihdun2": {
    "corners": 6,
-   "dangerous": 101,
+   "dangerous": 106,
    "target": 5,
-   "shots": 10,
-   "em": "2026-12-31T21:19:05.803953+00:00",
+   "shots": 11,
+   "em": "2026-12-31T21:24:13.455336+00:00",
    "golos": 1,
+   "quente": false
+  },
+  "cmy9yry239sx0o807s79prns5": {
+   "corners": 3,
+   "dangerous": 41,
+   "target": 5,
+   "shots": 14,
+   "em": "2026-12-31T21:24:12.063960+00:00",
+   "golos": 0,
    "quente": false
   }
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 824
+  "n": 834
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
