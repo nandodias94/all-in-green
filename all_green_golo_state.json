@@ -5695,7 +5695,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 37
+  "n": 43
  },
  "cantos8_visto": {
   "cmu75js0v4c7hkm08ylhuuwx0": "2026-12-30T11:10:45.442482+00:00",
@@ -5719,13 +5719,6 @@
   "cmu75jsei4cbokm08dfxqtrkz": "2026-12-30T19:41:21.721237+00:00"
  },
  "cantos_ht": {
-  "cmxyj9xei76oipp07wjetv7uf": {
-   "corners": 5,
-   "shots": 8,
-   "target": 6,
-   "dangerous": 36,
-   "em": "2026-12-30T01:02:42.040495+00:00"
-  },
   "cmu75js0q4c7dkm087exp26i0": {
    "corners": 5,
    "shots": 17,
