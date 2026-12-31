@@ -5048,6 +5048,18 @@
    "fator": 1.14,
    "resultado": null,
    "em": "2026-12-31T16:36:28.623716+00:00"
+  },
+  "cmy786shlcltllj06443gdj7a:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmy786shlcltllj06443gdj7a",
+   "jogo": "Sohar vs Saham",
+   "minuto": 56,
+   "golos": 1,
+   "prob": 0.717,
+   "odd_min": 1.48,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2026-12-31T16:36:31.489892+00:00"
   }
  },
  "snapshots": {
@@ -5417,7 +5429,7 @@
  },
  "uso": {
   "dia": "2026-12-31",
-  "n": 552
+  "n": 554
  },
  "over05ht_lido": {
   "cmu75jlrp4a6jkm08nump7f7s": "2026-12-30T19:23:25.511090+00:00",
@@ -5478,6 +5490,8 @@
  "agressivo_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
-  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:33:55.003961+00:00"
+  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:33:55.003961+00:00",
+  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:36:30.683507+00:00",
+  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:36:30.941559+00:00"
  }
 }
