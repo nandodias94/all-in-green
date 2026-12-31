@@ -12,8 +12,8 @@ Estratégia do bot GOLOS
   4. O alerta indica a ODD MÍNIMA. Abaixo dela não se aposta.
   5. Cada sinal é registado e liquidado (green/red) automaticamente.
 
-Banca: 5€, entrada de 0.20€, 5 níveis, uma aposta de cada vez.
-  Se não entrares numa aposta, responde "não" ao bot no Telegram.
+Banca: cada sinal indica quanto apostar conforme o risco (mínimo 0.20€).
+  Se não entrares, responde "não" à mensagem da aposta no Telegram.
 
 Os coeficientes do modelo são estimativas iniciais, NÃO calibradas.
 Usar em papel até haver pelo menos 200 sinais liquidados.
@@ -78,10 +78,14 @@ CANTO_STATS_POR_CICLO = 3
 REVER_SEG = 300               # over 0.5 HT e cantos: não repetir o jogo antes de 5 min
 
 
-# Alavancagem da banca: reinveste a cada green, um red recomeça
+# Gestão da banca: quanto apostar conforme o risco
 BANCA_INICIAL = 5.00          # euros
-ENTRADA = 0.20                # 1.º nível (mínimo da casa)
-NIVEIS = 5                    # greens seguidos para fechar o ciclo
+APOSTA_MIN = 0.20             # mínimo da casa
+RISCOS = (                    # probabilidade mínima, nível, % da banca
+    (0.80, "🟢 Risco baixo", 0.06),
+    (0.70, "🟡 Risco médio", 0.05),
+    (0.00, "🔴 Risco alto", 0.04),
+)
 
 # Modelo
 GOLOS_MEDIA = 2.7
@@ -604,13 +608,19 @@ def verificar_cantos(estado, ao_vivo):
 
 # ---------------------------------------------------------------- Banca
 def dados_banca(estado):
-    return estado.setdefault("banca", {
-        "saldo": BANCA_INICIAL, "nivel": 1, "valor": ENTRADA,
-        "aberta": None, "offset": 0})
+    return estado.setdefault("gestao", {
+        "saldo": BANCA_INICIAL, "abertas": {}, "offset": 0})
+
+
+def valor_aposta(saldo, prob):
+    nivel, pct = next((n, p) for minimo, n, p in RISCOS if prob >= minimo)
+    # arredonda para baixo a 5 cêntimos, sem descer do mínimo
+    valor = math.floor(saldo * pct * 20 + 1e-6) / 20
+    return nivel, max(valor, APOSTA_MIN)
 
 
 def ler_respostas(estado):
-    """Responder "não" no Telegram anula a aposta em aberto."""
+    """"não" anula a última aposta, ou aquela a que se responde."""
     b = dados_banca(estado)
     if not (TELEGRAM_TOKEN and TELEGRAM_CHAT):
         return
@@ -619,58 +629,57 @@ def ler_respostas(estado):
     for u in r.get("result") or []:
         b["offset"] = u["update_id"] + 1
         m = u.get("message") or {}
-        texto = str(m.get("text", "")).strip().lower()
-        if (str((m.get("chat") or {}).get("id")) == TELEGRAM_CHAT
-                and texto in ("nao", "não") and b["aberta"]
-                # só vale para uma resposta posterior à aposta atual
-                and m.get("date", 0) >= b.get("desde", 0)):
-            b["aberta"] = None
-            enviar_telegram(f"↩️ Aposta anulada. Continuas no nível "
-                            f"{b['nivel']} com {b['valor']:.2f}€.")
+        if (str((m.get("chat") or {}).get("id")) != TELEGRAM_CHAT
+                or str(m.get("text", "")).strip().lower() not in ("nao", "não")):
+            continue
+        citada = (m.get("reply_to_message") or {}).get("text", "")
+        chaves = [k for k, a in b["abertas"].items()
+                  if a["desde"] <= m.get("date", 0)
+                  and (not citada or a["id"] in citada)]
+        if chaves:
+            a = b["abertas"].pop(chaves[-1])
+            enviar_telegram(f"↩️ Aposta anulada: {a['id']}")
 
 
 def liquidar_banca(estado):
     b = dados_banca(estado)
-    s = estado["sinais"].get(b["aberta"]) if b["aberta"] else None
-    if not s or not s["resultado"]:
-        return
-    b["aberta"] = None
-    if s["resultado"] == "GREEN":
-        # arredonda para baixo ao cêntimo, à odd mínima
-        retorno = math.floor(b["valor"] * s["odd_min"] * 100 + 1e-6) / 100
-        if b["nivel"] < NIVEIS:
-            b.update(nivel=b["nivel"] + 1, valor=retorno)
-            texto = f"✅ Subiste para o nível {b['nivel']}: {retorno:.2f}€"
-        else:
-            b["saldo"] = round(b["saldo"] + retorno - ENTRADA, 2)
-            b.update(nivel=1, valor=ENTRADA)
-            texto = f"🏆 Ciclo completo: {retorno:.2f}€. Guarda o lucro."
-    elif s["resultado"] == "RED":
-        b["saldo"] = round(b["saldo"] - ENTRADA, 2)
-        b.update(nivel=1, valor=ENTRADA)
-        texto = "❌ Ciclo perdido. Recomeça no nível 1."
-    else:  # DEVOLVIDO ou VERIFICAR
-        texto = (f"↩️ {s['resultado']}: a banca não mexe, "
-                 f"ficas no nível {b['nivel']}.")
-    enviar_telegram(f"💶 {texto}\nBanca: {b['saldo']:.2f}€")
+    for chave, a in list(b["abertas"].items()):
+        s = estado["sinais"].get(chave)
+        if not s or not s["resultado"]:
+            continue
+        del b["abertas"][chave]
+        if s["resultado"] == "GREEN":
+            ganho = math.floor(a["valor"] * (s["odd_min"] - 1) * 100 + 1e-6) / 100
+            b["saldo"] = round(b["saldo"] + ganho, 2)
+            texto = f"✅ +{ganho:.2f}€"
+        elif s["resultado"] == "RED":
+            b["saldo"] = round(b["saldo"] - a["valor"], 2)
+            texto = f"❌ -{a['valor']:.2f}€"
+        else:  # DEVOLVIDO ou VERIFICAR
+            texto = f"↩️ {s['resultado']}: a banca não mexe"
+        enviar_telegram(f"💶 {texto}\n{a['id']}\nBanca: {b['saldo']:.2f}€")
 
 
 def apostar_banca(estado, antes):
-    """Uma aposta de cada vez: o sinal novo com maior probabilidade."""
+    """Diz quanto apostar em cada sinal novo."""
     b = dados_banca(estado)
-    novos = [k for k, s in estado["sinais"].items()
-             if k not in antes and not s["resultado"]]
-    if b["aberta"] or not novos or b["saldo"] < ENTRADA:
-        return
-    chave = max(novos, key=lambda k: estado["sinais"][k]["prob"])
-    s = estado["sinais"][chave]
-    if enviar_telegram(
-            f"💶 APOSTA {b['valor']:.2f}€ (nível {b['nivel']}/{NIVEIS})\n"
-            f"{s['jogo']}\n{linha(s)}\n"
-            f"Odd mínima: {s['odd_min']:.2f} | Banca: {b['saldo']:.2f}€\n\n"
-            f"Se não entraste, responde: não"):
-        b.update(aberta=chave, desde=int(time.time()) - 5)
-        guardar_estado(estado)
+    for chave, s in estado["sinais"].items():
+        if chave in antes or s["resultado"]:
+            continue
+        livre = b["saldo"] - sum(a["valor"] for a in b["abertas"].values())
+        nivel, valor = valor_aposta(b["saldo"], s["prob"])
+        ident = f"{s['jogo']} | {linha(s)}"
+        if livre + 1e-6 < valor:
+            enviar_telegram(f"⛔ Sem saldo livre para apostar\n{ident}")
+            continue
+        if enviar_telegram(
+                f"💶 APOSTA {valor:.2f}€\n{nivel} ({s['prob']:.0%})\n"
+                f"{ident}\n"
+                f"Odd mínima: {s['odd_min']:.2f} | Banca: {b['saldo']:.2f}€\n\n"
+                f"Se não entraste, responde a esta mensagem: não"):
+            b["abertas"][chave] = {"valor": valor, "id": ident,
+                                   "desde": int(time.time()) - 5}
+            guardar_estado(estado)
 
 
 def ciclo(estado):
@@ -763,7 +772,7 @@ def limpar(estado):
         estado[chave] = {k: v for k, v in estado.get(chave, {}).items()
                          if v > limite}
     # restos dos mercados retirados
-    for chave in ("obs", "cantos_ht", "cantos8_visto", "cantos8_2p_visto", "over15_lido", "under_lido", "under_snaps",
+    for chave in ("banca", "obs", "cantos_ht", "cantos8_visto", "cantos8_2p_visto", "over15_lido", "under_lido", "under_snaps",
                   "btts_lido", "cartoes_lido", "dupla_pre_dia"):
         estado.pop(chave, None)
     # os sinais ficam todos: são o histórico para calibrar
