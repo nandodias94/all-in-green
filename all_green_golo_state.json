@@ -5666,11 +5666,11 @@
    "quente": true
   },
   "cmu75jt7z4cnukm08ssndppla": {
-   "corners": 7,
-   "dangerous": 57,
-   "target": 9,
-   "shots": 18,
-   "em": "2027-01-01T11:17:51.522998+00:00",
+   "corners": 8,
+   "dangerous": 60,
+   "target": 10,
+   "shots": 19,
+   "em": "2027-01-01T11:20:25.008779+00:00",
    "golos": 1,
    "quente": true
   }
@@ -5775,6 +5775,11 @@
     "valor": 0.2,
     "id": "Tzeirey Tamra vs Maccabi Neve Sha'anan | Over 0.5 golos 1.ª parte",
     "desde": 1798801962
+   },
+   "cmu75jt7z4cnukm08ssndppla": {
+    "valor": 0.25,
+    "id": "Hapoel Azor vs Nordia Jerusalem | Over 1.5 golos",
+    "desde": 1798802420
    }
   },
   "offset": 152226914
