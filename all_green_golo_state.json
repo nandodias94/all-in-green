@@ -5260,7 +5260,7 @@
      "jogo": "Norwich City vs Lincoln City",
      "texto": "Dupla hipótese: Norwich City ou empate",
      "res": null,
-     "verificado": "2027-01-01T13:00:25.738075+00:00"
+     "verificado": "2027-01-01T13:30:49.890833+00:00"
     },
     {
      "fid": "cmu75jtji4cr9km08cy4rnrve",
@@ -5269,7 +5269,7 @@
      "jogo": "Birmingham City vs Portsmouth",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T13:00:25.915347+00:00"
+     "verificado": "2027-01-01T13:30:50.039834+00:00"
     },
     {
      "fid": "cmu75jtp24ctjkm080xhdz8q0",
@@ -5278,7 +5278,7 @@
      "jogo": "Burnley vs Sheffield United",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T13:00:26.160310+00:00"
+     "verificado": "2027-01-01T13:30:50.205400+00:00"
     }
    ],
    "jogo": "TRIPLA pré-jogo",
@@ -5676,34 +5676,44 @@
    "quente": false
   },
   "cmv7fpnh3ughunv06i6sppfmh": {
-   "em": "2027-01-01T13:15:34.842385+00:00",
+   "em": "2027-01-01T13:28:19.209278+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmv7fpngvughqnv06i7tn2yo9": {
-   "em": "2027-01-01T13:15:35.237663+00:00",
+   "em": "2027-01-01T13:30:50.547115+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmv7fpneauggknv06i3tpdj2b": {
-   "corners": 4,
-   "dangerous": 79,
+   "corners": 9,
+   "dangerous": 102,
    "target": 0,
-   "shots": 17,
-   "em": "2027-01-01T13:15:35.411944+00:00",
+   "shots": 23,
+   "em": "2027-01-01T13:30:50.713268+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmv7fpj4yuduqnv06sbpcotvv": {
+   "em": "2027-01-01T13:30:51.018628+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmv7fpj5auduunv06ic0e4cv4": {
+   "em": "2027-01-01T13:30:50.862772+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 305
+  "n": 362
  },
  "over05ht_lido": {
-  "cmwea8h05g0bxs107em9p3hze": "2026-12-31T13:23:58.998188+00:00",
-  "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T13:23:59.581016+00:00",
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T13:54:32.609988+00:00",
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
   "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T14:45:38.565337+00:00",
@@ -5724,10 +5734,13 @@
   "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T10:49:50.754080+00:00",
   "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T10:54:53.053166+00:00",
   "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:12:44.770984+00:00",
-  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:13:03.574885+00:00",
-  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:15:35.581089+00:00",
-  "cmu75jt654cnakm083labhd36": "2027-01-01T13:15:35.752607+00:00",
-  "cmu75jtne4ct1km08r5s5arop": "2027-01-01T13:15:35.918992+00:00"
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:23:14.240423+00:00",
+  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:25:47.122579+00:00",
+  "cmu75jt654cnakm083labhd36": "2027-01-01T13:25:47.444853+00:00",
+  "cmu75jtne4ct1km08r5s5arop": "2027-01-01T13:25:47.273346+00:00",
+  "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:23:14.406225+00:00",
+  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:23:14.556777+00:00",
+  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:30:51.457837+00:00"
  },
  "cantos_lido": {
   "cmy6xgwik7n41lj06b1fqwmj2": "2026-12-31T13:41:48.751737+00:00",
@@ -5765,7 +5778,10 @@
   "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:07:30.900462+00:00",
   "cmu75ju3c4cx5km08m3gjeg9k": "2027-01-01T11:35:36.114419+00:00",
   "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:38:08.423077+00:00",
-  "cmueutzwcrjiyl607shrfun4q": "2027-01-01T13:02:58.481744+00:00"
+  "cmueutzwcrjiyl607shrfun4q": "2027-01-01T13:02:58.481744+00:00",
+  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:30:51.637604+00:00",
+  "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:30:51.818187+00:00",
+  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:30:51.986650+00:00"
  },
  "gestao": {
   "saldo": 5.23,
@@ -5805,8 +5821,11 @@
   "cmu75jt6u4cnskm08jzn7v1ji": "2027-01-01T13:15:36.282211+00:00",
   "cmueutzwcrjiyl607shrfun4q": "2027-01-01T13:15:36.081080+00:00",
   "cmv7fpj4yuduqnv06sbpcotvv": "2027-01-01T13:13:03.753978+00:00",
-  "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:08:01.359812+00:00",
-  "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:13:03.925287+00:00"
+  "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:28:19.392474+00:00",
+  "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:25:48.008016+00:00",
+  "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:23:14.718802+00:00",
+  "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T13:30:52.306658+00:00",
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:30:52.140003+00:00"
  },
  "pre_dia": "2027-01-01"
 }
