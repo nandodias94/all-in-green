@@ -5284,6 +5284,18 @@
    "odd_min": 2.19,
    "resultado": null,
    "em": "2027-01-01T10:39:40.302131+00:00"
+  },
+  "cmu75ju4j4cxnkm0820g3tld0:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75ju4j4cxnkm0820g3tld0",
+   "jogo": "Hapoel Hadera vs Holon Yermiyahu",
+   "minuto": 45,
+   "golos": 2,
+   "prob": 0.809,
+   "odd_min": 1.31,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2027-01-01T11:07:31.716132+00:00"
   }
  },
  "snapshots": {
@@ -5617,7 +5629,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 206
+  "n": 221
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5688,7 +5700,9 @@
   "cmu75jt6q4cnokm08y83g8v0z": "2027-01-01T10:13:12.991672+00:00",
   "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T10:15:44.083153+00:00",
   "cmu75jt7z4cnukm08ssndppla": "2027-01-01T10:33:23.906139+00:00",
-  "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T10:52:22.132460+00:00"
+  "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T10:57:26.372339+00:00",
+  "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:02:28.707496+00:00",
+  "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:07:30.900462+00:00"
  },
  "gestao": {
   "saldo": 5.14,
@@ -5720,7 +5734,9 @@
   "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T09:40:03.432108+00:00",
   "cmu75jt6s4cnqkm08y1bdnlzt": "2027-01-01T09:50:12.913394+00:00",
   "cmu75jt7z4cnukm08ssndppla": "2027-01-01T10:47:18.734732+00:00",
-  "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T10:54:53.285312+00:00"
+  "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T11:07:31.152517+00:00",
+  "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:04:59.899923+00:00",
+  "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:04:59.666943+00:00"
  },
  "pre_dia": "2027-01-01"
 }
