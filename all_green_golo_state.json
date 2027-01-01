@@ -5260,7 +5260,7 @@
      "jogo": "Norwich City vs Lincoln City",
      "texto": "Dupla hipótese: Norwich City ou empate",
      "res": null,
-     "verificado": "2027-01-01T14:01:31.328873+00:00"
+     "verificado": "2027-01-01T14:32:15.350954+00:00"
     },
     {
      "fid": "cmu75jtji4cr9km08cy4rnrve",
@@ -5269,7 +5269,7 @@
      "jogo": "Birmingham City vs Portsmouth",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T14:01:31.482293+00:00"
+     "verificado": "2027-01-01T14:32:15.745417+00:00"
     },
     {
      "fid": "cmu75jtp24ctjkm080xhdz8q0",
@@ -5278,7 +5278,7 @@
      "jogo": "Burnley vs Sheffield United",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T14:01:31.666156+00:00"
+     "verificado": "2027-01-01T14:32:16.153712+00:00"
     }
    ],
    "jogo": "TRIPLA pré-jogo",
@@ -5385,8 +5385,9 @@
    "prob": 0.697,
    "odd_min": 1.52,
    "fator": 1.0,
-   "resultado": null,
-   "em": "2027-01-01T13:48:51.992433+00:00"
+   "resultado": "RED",
+   "em": "2027-01-01T13:48:51.992433+00:00",
+   "verificado": "2027-01-01T14:29:42.647596+00:00"
   },
   "cmxwkvg78g03im40744a6eb70:agressivo": {
    "mercado": "agressivo",
@@ -5450,15 +5451,6 @@
   }
  },
  "snapshots": {
-  "cmy786sf1cltjlj06d4m1u3ca": {
-   "corners": 9,
-   "dangerous": 100,
-   "target": 6,
-   "shots": 10,
-   "em": "2026-12-31T14:25:14.419116+00:00",
-   "golos": 0,
-   "quente": false
-  },
   "cmwea8h05g0bxs107em9p3hze": {
    "corners": 10,
    "dangerous": 23,
@@ -5767,28 +5759,28 @@
   },
   "cmu74jz8yp7woqu07yhtn1l4x": {
    "corners": 7,
-   "dangerous": 83,
+   "dangerous": 93,
    "target": 4,
    "shots": 4,
-   "em": "2027-01-01T14:19:29.213296+00:00",
+   "em": "2027-01-01T14:27:11.764765+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jtnj4ct3km081lwh4tz3": {
-   "corners": 4,
-   "dangerous": 76,
+   "corners": 5,
+   "dangerous": 95,
    "target": 5,
-   "shots": 14,
-   "em": "2027-01-01T14:16:55.237068+00:00",
+   "shots": 16,
+   "em": "2027-01-01T14:29:44.823294+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jtne4ct1km08r5s5arop": {
-   "corners": 7,
-   "dangerous": 80,
+   "corners": 8,
+   "dangerous": 87,
    "target": 7,
-   "shots": 22,
-   "em": "2027-01-01T14:24:35.663271+00:00",
+   "shots": 23,
+   "em": "2027-01-01T14:32:16.506318+00:00",
    "golos": 3,
    "quente": true
   },
@@ -5802,29 +5794,29 @@
    "quente": true
   },
   "cmu75jtno4ct5km08ozqvinze": {
-   "corners": 5,
-   "dangerous": 69,
+   "corners": 6,
+   "dangerous": 76,
    "target": 6,
-   "shots": 17,
-   "em": "2027-01-01T14:22:03.278275+00:00",
+   "shots": 19,
+   "em": "2027-01-01T14:32:16.907673+00:00",
    "golos": 0,
    "quente": false
   },
   "cmu75jtoo4ctbkm08evi9ctfy": {
-   "corners": 3,
-   "dangerous": 94,
+   "corners": 5,
+   "dangerous": 105,
    "target": 6,
-   "shots": 13,
-   "em": "2027-01-01T14:24:38.144906+00:00",
+   "shots": 17,
+   "em": "2027-01-01T14:32:17.074916+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jtnr4ct7km08wiklz3vh": {
-   "corners": 4,
-   "dangerous": 66,
-   "target": 3,
-   "shots": 14,
-   "em": "2027-01-01T14:24:38.537539+00:00",
+   "corners": 5,
+   "dangerous": 78,
+   "target": 4,
+   "shots": 16,
+   "em": "2027-01-01T14:32:17.261413+00:00",
    "golos": 1,
    "quente": false
   },
@@ -5840,7 +5832,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 491
+  "n": 511
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
@@ -5872,8 +5864,6 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:53:58.183631+00:00"
  },
  "cantos_lido": {
-  "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T14:25:15.634531+00:00",
-  "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T14:27:48.577106+00:00",
   "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T14:43:05.858999+00:00",
   "cmwea8h05g0bxs107em9p3hze": "2026-12-31T14:40:33.097484+00:00",
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T15:16:15.176955+00:00",
@@ -5916,20 +5906,16 @@
   "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:41:04.461541+00:00",
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:51:27.007145+00:00",
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:51:27.183734+00:00",
-  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00"
+  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00",
+  "cmu74jz9cp7x4qu074w4ycg67": "2027-01-01T14:32:17.422691+00:00"
  },
  "gestao": {
-  "saldo": 5.48,
+  "saldo": 5.28,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
     "id": "TRIPLA pré-jogo | Norwich City vs Lincoln City: Dupla hipótese: Norwich City ou empate + Birmingham City vs Portsmouth: Over 1.5 golos + Burnley vs Sheffield United: Over 1.5 golos",
     "desde": 1798799977
-   },
-   "cmueutzwcrjiyl607shrfun4q:agressivo": {
-    "valor": 0.2,
-    "id": "Mekelakeya vs Adama Kenema | Over 2.5 golos",
-    "desde": 1798811328
    },
    "cmueutzw3rjiwl607opg9xlxk:agressivo": {
     "valor": 0.2,
