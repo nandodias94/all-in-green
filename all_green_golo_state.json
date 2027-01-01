@@ -5210,6 +5210,18 @@
    "fator": 1.05,
    "resultado": null,
    "em": "2027-01-01T09:40:03.971859+00:00"
+  },
+  "cmu75jt6s4cnqkm08y1bdnlzt:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jt6s4cnqkm08y1bdnlzt",
+   "jogo": "Mohammedan Dhaka vs Brothers Union FC",
+   "minuto": 57,
+   "golos": 2,
+   "prob": 0.797,
+   "odd_min": 1.33,
+   "fator": 1.3,
+   "resultado": null,
+   "em": "2027-01-01T09:52:47.189618+00:00"
   }
  },
  "snapshots": {
@@ -5511,30 +5523,39 @@
    "quente": true
   },
   "cmu75jt6q4cnokm08y83g8v0z": {
-   "em": "2027-01-01T09:50:12.447696+00:00",
+   "em": "2027-01-01T09:52:46.269234+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6m4cnkkm08vesqzbvx": {
-   "em": "2027-01-01T09:50:12.676750+00:00",
+   "em": "2027-01-01T09:52:46.514472+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6p4cnmkm089hlakpbl": {
    "corners": 4,
-   "dangerous": 81,
+   "dangerous": 83,
    "target": 6,
-   "shots": 10,
-   "em": "2027-01-01T09:50:12.207225+00:00",
+   "shots": 11,
+   "em": "2027-01-01T09:52:46.042105+00:00",
    "golos": 1,
    "quente": false
+  },
+  "cmu75jt6s4cnqkm08y1bdnlzt": {
+   "corners": 5,
+   "dangerous": 76,
+   "target": 11,
+   "shots": 27,
+   "em": "2027-01-01T09:52:45.812332+00:00",
+   "golos": 2,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 105
+  "n": 110
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
