@@ -5485,8 +5485,9 @@
    "prob": 0.648,
    "odd_min": 1.64,
    "fator": 1.21,
-   "resultado": null,
-   "em": "2027-01-01T16:29:02.811295+00:00"
+   "resultado": "RED",
+   "em": "2027-01-01T16:29:02.811295+00:00",
+   "verificado": "2027-01-01T16:57:17.975515+00:00"
   },
   "cmu75jtk94crrkm089b5bje61": {
    "mercado": "golos",
@@ -5497,8 +5498,9 @@
    "prob": 0.545,
    "odd_min": 1.95,
    "fator": 1.13,
-   "resultado": null,
-   "em": "2027-01-01T16:34:12.343930+00:00"
+   "resultado": "RED",
+   "em": "2027-01-01T16:34:12.343930+00:00",
+   "verificado": "2027-01-01T16:57:19.080590+00:00"
   },
   "cmu75jtk94crrkm089b5bje61:canto2p": {
    "mercado": "canto2p",
@@ -5510,8 +5512,9 @@
    "prob": 0.761,
    "odd_min": 1.39,
    "fator": 1.15,
-   "resultado": null,
-   "em": "2027-01-01T16:44:28.012294+00:00"
+   "resultado": "GREEN",
+   "em": "2027-01-01T16:44:28.012294+00:00",
+   "verificado": "2027-01-01T16:47:10.369383+00:00"
   },
   "cmu75jtji4cr9km08cy4rnrve:canto2p": {
    "mercado": "canto2p",
@@ -5523,29 +5526,12 @@
    "prob": 0.777,
    "odd_min": 1.36,
    "fator": 1.11,
-   "resultado": null,
-   "em": "2027-01-01T16:44:30.383524+00:00"
+   "resultado": "GREEN",
+   "em": "2027-01-01T16:44:30.383524+00:00",
+   "verificado": "2027-01-01T16:47:11.144610+00:00"
   }
  },
  "snapshots": {
-  "cmu74jz97p7wyqu07kjr18bwd": {
-   "corners": 6,
-   "dangerous": 79,
-   "target": 12,
-   "shots": 20,
-   "em": "2026-12-31T16:51:57.500381+00:00",
-   "golos": 3,
-   "quente": true
-  },
-  "cmy786shlcltllj06443gdj7a": {
-   "corners": 9,
-   "dangerous": 105,
-   "target": 6,
-   "shots": 16,
-   "em": "2026-12-31T16:59:39.430462+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmu75ju3h4cx7km08hlyxihs1": {
    "corners": 6,
    "dangerous": 78,
@@ -5972,7 +5958,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 693
+  "n": 703
  },
  "over05ht_lido": {
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:15:08.232313+00:00",
@@ -6061,29 +6047,8 @@
   "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T16:44:29.812300+00:00"
  },
  "gestao": {
-  "saldo": 5.4,
-  "abertas": {
-   "cmu75jtk34crlkm08wxv5s4xm": {
-    "valor": 0.2,
-    "id": "Swansea City vs Charlton Athletic | Over 4.5 golos",
-    "desde": 1798820940
-   },
-   "cmu75jtk94crrkm089b5bje61": {
-    "valor": 0.2,
-    "id": "Wrexham vs Bolton Wanderers | Over 3.5 golos",
-    "desde": 1798821250
-   },
-   "cmu75jtk94crrkm089b5bje61:canto2p": {
-    "valor": 0.25,
-    "id": "Wrexham vs Bolton Wanderers | Mais 1 canto na 2.ª parte (Over 12.5 cantos no marcador de cantos do jogo)",
-    "desde": 1798821867
-   },
-   "cmu75jtji4cr9km08cy4rnrve:canto2p": {
-    "valor": 0.25,
-    "id": "Birmingham City vs Portsmouth | Mais 1 canto na 2.ª parte (Over 7.5 cantos no marcador de cantos do jogo)",
-    "desde": 1798821871
-   }
-  },
+  "saldo": 5.18,
+  "abertas": {},
   "offset": 152226914
  },
  "agressivo_lido": {
