@@ -5411,6 +5411,18 @@
    "fator": 1.02,
    "resultado": null,
    "em": "2027-01-01T14:06:42.910967+00:00"
+  },
+  "cmueutzw3rjiwl607opg9xlxk:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmueutzw3rjiwl607opg9xlxk",
+   "jogo": "Halaba Ketema vs Awassa Kenema",
+   "minuto": 51,
+   "golos": 1,
+   "prob": 0.792,
+   "odd_min": 1.34,
+   "fator": 1.1,
+   "resultado": null,
+   "em": "2027-01-01T14:11:49.052464+00:00"
   }
  },
  "snapshots": {
@@ -5746,26 +5758,35 @@
   },
   "cmueutzwcrjiyl607shrfun4q": {
    "corners": 8,
-   "dangerous": 86,
+   "dangerous": 89,
    "target": 7,
    "shots": 10,
-   "em": "2027-01-01T14:06:41.814890+00:00",
+   "em": "2027-01-01T14:09:16.773174+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu74jz8yp7woqu07yhtn1l4x": {
-   "corners": 4,
-   "dangerous": 67,
+   "corners": 5,
+   "dangerous": 76,
    "target": 4,
    "shots": 4,
-   "em": "2027-01-01T14:06:41.435473+00:00",
+   "em": "2027-01-01T14:11:48.507738+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jtnj4ct3km081lwh4tz3": {
+   "corners": 4,
+   "dangerous": 70,
+   "target": 5,
+   "shots": 14,
+   "em": "2027-01-01T14:11:48.087404+00:00",
    "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 457
+  "n": 466
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
@@ -5900,14 +5921,14 @@
   "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:25:48.008016+00:00",
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:23:14.718802+00:00",
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T14:01:32.510809+00:00",
-  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:06:42.434512+00:00",
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:11:48.675854+00:00",
   "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:46:10.668605+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:41:04.626258+00:00",
   "cmu75jt654cnakm083labhd36": "2027-01-01T13:46:08.896675+00:00",
   "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:43:37.136440+00:00",
-  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:43:37.313788+00:00",
+  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T14:09:17.334519+00:00",
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T14:04:06.344832+00:00",
-  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:04:05.949562+00:00",
+  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:09:16.941713+00:00",
   "cmu75jtne4ct1km08r5s5arop": "2027-01-01T14:06:42.601915+00:00"
  },
  "pre_dia": "2027-01-01"
