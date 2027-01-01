@@ -5198,18 +5198,21 @@
    "resultado": "RED",
    "em": "2026-12-31T21:24:14.034137+00:00",
    "verificado": "2026-12-31T22:00:06.843615+00:00"
+  },
+  "cmu75jt6p4cnmkm089hlakpbl:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jt6p4cnmkm089hlakpbl",
+   "jogo": "Bangladesh Police vs Bashundhara Kings",
+   "minuto": 47,
+   "golos": 1,
+   "prob": 0.805,
+   "odd_min": 1.32,
+   "fator": 1.05,
+   "resultado": null,
+   "em": "2027-01-01T09:40:03.971859+00:00"
   }
  },
  "snapshots": {
-  "cmu75jt3s4cmkkm08imb5cgg2": {
-   "corners": 7,
-   "dangerous": 63,
-   "target": 9,
-   "shots": 23,
-   "em": "2026-12-31T09:28:43.975858+00:00",
-   "golos": 4,
-   "quente": true
-  },
   "cmv7fpj54udusnv065rm7i9q2": {
    "em": "2026-12-31T12:41:28.567717+00:00",
    "quente": false,
@@ -5497,11 +5500,20 @@
    "em": "2026-12-31T21:47:28.381787+00:00",
    "golos": 0,
    "quente": false
+  },
+  "cmu75jt6k4cnikm08sb2f6x76": {
+   "corners": 12,
+   "dangerous": 73,
+   "target": 10,
+   "shots": 20,
+   "em": "2027-01-01T09:40:03.183681+00:00",
+   "golos": 4,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 83
+  "n": 92
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5584,6 +5596,9 @@
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T21:03:47.863973+00:00",
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T21:16:33.167121+00:00",
   "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T21:08:52.766798+00:00",
-  "cmy9yry249sx2o8071cihdun2": "2026-12-31T20:48:30.664749+00:00"
+  "cmy9yry249sx2o8071cihdun2": "2026-12-31T20:48:30.664749+00:00",
+  "cmu75jt6q4cnokm08y83g8v0z": "2027-01-01T09:37:31.874738+00:00",
+  "cmu75jt6m4cnkkm08vesqzbvx": "2027-01-01T09:37:32.109615+00:00",
+  "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T09:40:03.432108+00:00"
  }
 }
