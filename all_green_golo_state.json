@@ -5812,35 +5812,35 @@
   },
   "cmu75jtoo4ctbkm08evi9ctfy": {
    "corners": 3,
-   "dangerous": 76,
-   "target": 2,
-   "shots": 9,
-   "em": "2027-01-01T14:14:23.767110+00:00",
-   "golos": 0,
+   "dangerous": 94,
+   "target": 6,
+   "shots": 13,
+   "em": "2027-01-01T14:24:38.144906+00:00",
+   "golos": 1,
    "quente": false
   },
   "cmu75jtnr4ct7km08wiklz3vh": {
    "corners": 4,
-   "dangerous": 55,
+   "dangerous": 66,
    "target": 3,
-   "shots": 12,
-   "em": "2027-01-01T14:16:54.691379+00:00",
+   "shots": 14,
+   "em": "2027-01-01T14:24:38.537539+00:00",
    "golos": 1,
    "quente": false
   },
   "cmueutzw3rjiwl607opg9xlxk": {
    "corners": 6,
-   "dangerous": 92,
-   "target": 7,
-   "shots": 17,
-   "em": "2027-01-01T14:22:00.240371+00:00",
+   "dangerous": 98,
+   "target": 8,
+   "shots": 18,
+   "em": "2027-01-01T14:24:37.729524+00:00",
    "golos": 1,
    "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 489
+  "n": 491
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
@@ -5940,6 +5940,11 @@
     "valor": 0.25,
     "id": "Coastal Union vs Mbeya City | Over 2.5 golos",
     "desde": 1798813318
+   },
+   "cmueutzw3rjiwl607opg9xlxk": {
+    "valor": 0.2,
+    "id": "Halaba Ketema vs Awassa Kenema | Over 1.5 golos",
+    "desde": 1798813473
    }
   },
   "offset": 152226914
