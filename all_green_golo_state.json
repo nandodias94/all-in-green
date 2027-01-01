@@ -5535,23 +5535,23 @@
    "quente": true
   },
   "cmu75jt6q4cnokm08y83g8v0z": {
-   "em": "2027-01-01T10:03:00.911969+00:00",
+   "em": "2027-01-01T10:05:35.279835+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6m4cnkkm08vesqzbvx": {
-   "em": "2027-01-01T10:03:01.143854+00:00",
+   "em": "2027-01-01T10:05:35.508754+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6p4cnmkm089hlakpbl": {
    "corners": 7,
-   "dangerous": 99,
+   "dangerous": 100,
    "target": 7,
-   "shots": 13,
-   "em": "2027-01-01T10:03:00.680559+00:00",
+   "shots": 14,
+   "em": "2027-01-01T10:05:35.052275+00:00",
    "golos": 1,
    "quente": false
   },
@@ -5567,7 +5567,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 130
+  "n": 134
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
