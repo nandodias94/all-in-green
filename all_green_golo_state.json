@@ -5475,6 +5475,18 @@
    "fator": 1.1,
    "resultado": "GREEN",
    "em": "2027-01-01T15:22:55.347158+00:00"
+  },
+  "cmu75jtk34crlkm08wxv5s4xm": {
+   "mercado": "golos",
+   "jogo": "Swansea City vs Charlton Athletic",
+   "minuto": 68,
+   "golos": 4,
+   "cantos": 10,
+   "prob": 0.648,
+   "odd_min": 1.64,
+   "fator": 1.21,
+   "resultado": null,
+   "em": "2027-01-01T16:29:02.811295+00:00"
   }
  },
  "snapshots": {
@@ -5922,11 +5934,9 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 658
+  "n": 660
  },
  "over05ht_lido": {
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:23:37.055966+00:00",
-  "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:23:37.288760+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:15:08.232313+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T17:25:25.924896+00:00",
@@ -6012,17 +6022,10 @@
  },
  "gestao": {
   "saldo": 5.4,
-  "abertas": {
-   "pre:2027-01-01": {
-    "valor": 0.2,
-    "id": "TRIPLA pré-jogo | Norwich City vs Lincoln City: Dupla hipótese: Norwich City ou empate + Birmingham City vs Portsmouth: Over 1.5 golos + Burnley vs Sheffield United: Over 1.5 golos",
-    "desde": 1798799977
-   }
-  },
+  "abertas": {},
   "offset": 152226914
  },
  "agressivo_lido": {
-  "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T17:12:30.719159+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
@@ -6061,6 +6064,5 @@
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T14:04:06.344832+00:00",
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:09:16.941713+00:00",
   "cmu75jtne4ct1km08r5s5arop": "2027-01-01T14:06:42.601915+00:00"
- },
- "pre_dia": "2027-01-01"
+ }
 }
