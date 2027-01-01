@@ -5878,29 +5878,29 @@
    "quente": true
   },
   "cmu75jtjl4crbkm084ejk87xf": {
-   "corners": 1,
-   "dangerous": 42,
-   "target": 7,
-   "shots": 13,
-   "em": "2027-01-01T16:18:32.026688+00:00",
+   "corners": 5,
+   "dangerous": 53,
+   "target": 8,
+   "shots": 14,
+   "em": "2027-01-01T16:29:04.576282+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jtk34crlkm08wxv5s4xm": {
    "corners": 10,
-   "dangerous": 74,
-   "target": 10,
-   "shots": 20,
-   "em": "2027-01-01T16:23:36.231014+00:00",
+   "dangerous": 80,
+   "target": 11,
+   "shots": 22,
+   "em": "2027-01-01T16:29:04.294722+00:00",
    "golos": 4,
    "quente": true
   },
   "cmu75jtk54crnkm08qr2wloky": {
    "corners": 5,
-   "dangerous": 64,
-   "target": 4,
-   "shots": 13,
-   "em": "2027-01-01T16:21:03.939128+00:00",
+   "dangerous": 70,
+   "target": 5,
+   "shots": 14,
+   "em": "2027-01-01T16:29:05.449706+00:00",
    "golos": 1,
    "quente": false
   },
@@ -5924,17 +5924,17 @@
   },
   "cmu75jtjn4crdkm08wznll29s": {
    "corners": 8,
-   "dangerous": 56,
+   "dangerous": 61,
    "target": 3,
-   "shots": 12,
-   "em": "2027-01-01T16:21:03.673607+00:00",
+   "shots": 15,
+   "em": "2027-01-01T16:29:04.824342+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 660
+  "n": 663
  },
  "over05ht_lido": {
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
@@ -6022,7 +6022,13 @@
  },
  "gestao": {
   "saldo": 5.4,
-  "abertas": {},
+  "abertas": {
+   "cmu75jtk34crlkm08wxv5s4xm": {
+    "valor": 0.2,
+    "id": "Swansea City vs Charlton Athletic | Over 4.5 golos",
+    "desde": 1798820940
+   }
+  },
   "offset": 152226914
  },
  "agressivo_lido": {
