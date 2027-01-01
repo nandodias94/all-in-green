@@ -5487,6 +5487,18 @@
    "fator": 1.21,
    "resultado": null,
    "em": "2027-01-01T16:29:02.811295+00:00"
+  },
+  "cmu75jtk94crrkm089b5bje61": {
+   "mercado": "golos",
+   "jogo": "Wrexham vs Bolton Wanderers",
+   "minuto": 73,
+   "golos": 3,
+   "cantos": 11,
+   "prob": 0.545,
+   "odd_min": 1.95,
+   "fator": 1.13,
+   "resultado": null,
+   "em": "2027-01-01T16:34:12.343930+00:00"
   }
  },
  "snapshots": {
@@ -5851,20 +5863,20 @@
    "quente": true
   },
   "cmu75jtk74crpkm08ciha95v7": {
-   "corners": 5,
-   "dangerous": 59,
-   "target": 6,
-   "shots": 14,
-   "em": "2027-01-01T16:21:04.221423+00:00",
+   "corners": 6,
+   "dangerous": 67,
+   "target": 7,
+   "shots": 20,
+   "em": "2027-01-01T16:31:38.297731+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jtk14crjkm08e0hlph0l": {
-   "corners": 5,
-   "dangerous": 79,
-   "target": 6,
-   "shots": 16,
-   "em": "2027-01-01T16:23:36.496113+00:00",
+   "corners": 6,
+   "dangerous": 92,
+   "target": 8,
+   "shots": 19,
+   "em": "2027-01-01T16:31:38.942690+00:00",
    "golos": 2,
    "quente": false
   },
@@ -5905,22 +5917,22 @@
    "quente": false
   },
   "cmu75jtji4cr9km08cy4rnrve": {
-   "corners": 5,
-   "dangerous": 54,
+   "corners": 6,
+   "dangerous": 58,
    "target": 5,
-   "shots": 25,
-   "em": "2027-01-01T16:23:37.213528+00:00",
+   "shots": 28,
+   "em": "2027-01-01T16:31:39.193362+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu75jtk94crrkm089b5bje61": {
-   "corners": 8,
-   "dangerous": 61,
-   "target": 6,
-   "shots": 14,
-   "em": "2027-01-01T16:23:37.796315+00:00",
-   "golos": 2,
-   "quente": false
+   "corners": 11,
+   "dangerous": 73,
+   "target": 8,
+   "shots": 16,
+   "em": "2027-01-01T16:31:39.748890+00:00",
+   "golos": 3,
+   "quente": true
   },
   "cmu75jtjn4crdkm08wznll29s": {
    "corners": 8,
@@ -5934,7 +5946,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 663
+  "n": 670
  },
  "over05ht_lido": {
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
@@ -5973,8 +5985,6 @@
   "cmy786shlcltllj06443gdj7a": "2026-12-31T17:02:14.420935+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:36:28.138689+00:00",
   "cmu75jr964bz2km08vl8s5qom": "2026-12-31T17:43:22.014475+00:00",
-  "cmu75jt894co0km084vhfoe9p": "2026-12-31T16:33:54.156014+00:00",
-  "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:33:54.427964+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:53:32.579457+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:33:08.436351+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:49:33.494694+00:00",
@@ -6032,7 +6042,6 @@
   "offset": 152226914
  },
  "agressivo_lido": {
-  "cmy786shlcltllj06443gdj7a": "2026-12-31T16:31:18.870184+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T17:12:30.719159+00:00",
   "cmu75jt894co0km084vhfoe9p": "2026-12-31T17:09:54.785869+00:00",
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T17:15:09.105572+00:00",
