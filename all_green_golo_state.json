@@ -6072,6 +6072,11 @@
     "valor": 0.2,
     "id": "Wrexham vs Bolton Wanderers | Over 3.5 golos",
     "desde": 1798821250
+   },
+   "cmu75jtk94crrkm089b5bje61:canto2p": {
+    "valor": 0.25,
+    "id": "Wrexham vs Bolton Wanderers | Mais 1 canto na 2.ª parte (Over 12.5 cantos no marcador de cantos do jogo)",
+    "desde": 1798821867
    }
   },
   "offset": 152226914
