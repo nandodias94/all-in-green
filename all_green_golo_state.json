@@ -5435,18 +5435,21 @@
    "fator": 1.15,
    "resultado": null,
    "em": "2027-01-01T14:22:00.775980+00:00"
+  },
+  "cmueutzw3rjiwl607opg9xlxk": {
+   "mercado": "golos",
+   "jogo": "Halaba Ketema vs Awassa Kenema",
+   "minuto": 64,
+   "golos": 1,
+   "cantos": 6,
+   "prob": 0.668,
+   "odd_min": 1.59,
+   "fator": 1.11,
+   "resultado": null,
+   "em": "2027-01-01T14:24:36.138282+00:00"
   }
  },
  "snapshots": {
-  "cmu75js2z4c7zkm08do4ze35c": {
-   "corners": 5,
-   "dangerous": 104,
-   "target": 4,
-   "shots": 8,
-   "em": "2026-12-31T14:22:41.353869+00:00",
-   "golos": 4,
-   "quente": false
-  },
   "cmy786sf1cltjlj06d4m1u3ca": {
    "corners": 9,
    "dangerous": 100,
@@ -5455,12 +5458,6 @@
    "em": "2026-12-31T14:25:14.419116+00:00",
    "golos": 0,
    "quente": false
-  },
-  "cmu74g2qlnzkoqu07fhua42t8": {
-   "em": "2026-12-31T14:22:42.175651+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
   },
   "cmwea8h05g0bxs107em9p3hze": {
    "corners": 10,
@@ -5787,11 +5784,11 @@
    "quente": false
   },
   "cmu75jtne4ct1km08r5s5arop": {
-   "corners": 6,
-   "dangerous": 75,
+   "corners": 7,
+   "dangerous": 80,
    "target": 7,
-   "shots": 20,
-   "em": "2027-01-01T14:22:00.060221+00:00",
+   "shots": 22,
+   "em": "2027-01-01T14:24:35.663271+00:00",
    "golos": 3,
    "quente": true
   },
@@ -5843,7 +5840,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 486
+  "n": 489
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
