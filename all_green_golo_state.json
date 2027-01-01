@@ -5361,7 +5361,7 @@
    "prob": 0.806,
    "odd_min": 1.31,
    "fator": 1.01,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-01T13:46:09.237219+00:00"
   },
   "cmu75jtnj4ct3km081lwh4tz3:agressivo": {
@@ -5423,6 +5423,18 @@
    "fator": 1.1,
    "resultado": null,
    "em": "2027-01-01T14:11:49.052464+00:00"
+  },
+  "cmu75jt654cnakm083labhd36": {
+   "mercado": "golos",
+   "jogo": "Coastal Union vs Mbeya City",
+   "minuto": 62,
+   "golos": 2,
+   "cantos": 10,
+   "prob": 0.705,
+   "odd_min": 1.5,
+   "fator": 1.15,
+   "resultado": null,
+   "em": "2027-01-01T14:22:00.775980+00:00"
   }
  },
  "snapshots": {
@@ -5757,11 +5769,11 @@
    "quente": false
   },
   "cmu74jz8yp7woqu07yhtn1l4x": {
-   "corners": 5,
-   "dangerous": 76,
+   "corners": 7,
+   "dangerous": 83,
    "target": 4,
    "shots": 4,
-   "em": "2027-01-01T14:11:48.507738+00:00",
+   "em": "2027-01-01T14:19:29.213296+00:00",
    "golos": 2,
    "quente": false
   },
@@ -5776,21 +5788,21 @@
   },
   "cmu75jtne4ct1km08r5s5arop": {
    "corners": 6,
-   "dangerous": 73,
+   "dangerous": 75,
    "target": 7,
    "shots": 20,
-   "em": "2027-01-01T14:16:54.521703+00:00",
+   "em": "2027-01-01T14:22:00.060221+00:00",
    "golos": 3,
    "quente": true
   },
   "cmu75jt654cnakm083labhd36": {
    "corners": 10,
-   "dangerous": 59,
-   "target": 5,
-   "shots": 11,
-   "em": "2027-01-01T14:14:23.438916+00:00",
-   "golos": 1,
-   "quente": false
+   "dangerous": 62,
+   "target": 8,
+   "shots": 15,
+   "em": "2027-01-01T14:19:29.368872+00:00",
+   "golos": 2,
+   "quente": true
   },
   "cmu75jtno4ct5km08ozqvinze": {
    "corners": 5,
@@ -5821,17 +5833,17 @@
   },
   "cmueutzw3rjiwl607opg9xlxk": {
    "corners": 6,
-   "dangerous": 88,
+   "dangerous": 92,
    "target": 7,
-   "shots": 16,
-   "em": "2027-01-01T14:16:55.070292+00:00",
+   "shots": 17,
+   "em": "2027-01-01T14:22:00.240371+00:00",
    "golos": 1,
    "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 476
+  "n": 485
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
@@ -5910,17 +5922,12 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00"
  },
  "gestao": {
-  "saldo": 5.42,
+  "saldo": 5.48,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
     "id": "TRIPLA pré-jogo | Norwich City vs Lincoln City: Dupla hipótese: Norwich City ou empate + Birmingham City vs Portsmouth: Over 1.5 golos + Burnley vs Sheffield United: Over 1.5 golos",
     "desde": 1798799977
-   },
-   "cmu75jt654cnakm083labhd36:agressivo": {
-    "valor": 0.2,
-    "id": "Coastal Union vs Mbeya City | Over 1.5 golos",
-    "desde": 1798811168
    },
    "cmueutzwcrjiyl607shrfun4q:agressivo": {
     "valor": 0.2,
