@@ -5512,6 +5512,19 @@
    "fator": 1.15,
    "resultado": null,
    "em": "2027-01-01T16:44:28.012294+00:00"
+  },
+  "cmu75jtji4cr9km08cy4rnrve:canto2p": {
+   "mercado": "canto2p",
+   "fid": "cmu75jtji4cr9km08cy4rnrve",
+   "jogo": "Birmingham City vs Portsmouth",
+   "minuto": 82,
+   "golos": 3,
+   "cantos": 7,
+   "prob": 0.777,
+   "odd_min": 1.36,
+   "fator": 1.11,
+   "resultado": null,
+   "em": "2027-01-01T16:44:30.383524+00:00"
   }
  },
  "snapshots": {
@@ -5959,7 +5972,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 692
+  "n": 693
  },
  "over05ht_lido": {
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:15:08.232313+00:00",
@@ -6044,7 +6057,8 @@
   "cmu75jtk94crrkm089b5bje61": "2027-01-01T16:44:27.429141+00:00",
   "cmu75jtk74crpkm08ciha95v7": "2027-01-01T16:39:22.607753+00:00",
   "cmu75jtk54crnkm08qr2wloky": "2027-01-01T16:41:55.142526+00:00",
-  "cmu75jtjn4crdkm08wznll29s": "2027-01-01T16:44:27.150539+00:00"
+  "cmu75jtjn4crdkm08wznll29s": "2027-01-01T16:44:27.150539+00:00",
+  "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T16:44:29.812300+00:00"
  },
  "gestao": {
   "saldo": 5.4,
