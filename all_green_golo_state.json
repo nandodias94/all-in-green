@@ -5201,15 +5201,6 @@
   }
  },
  "snapshots": {
-  "cmxzlukly4k5fn807o6iu222c": {
-   "corners": 5,
-   "dangerous": 64,
-   "target": 12,
-   "shots": 22,
-   "em": "2026-12-31T00:29:05.248455+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmu75jt3s4cmkkm08imb5cgg2": {
    "corners": 7,
    "dangerous": 63,
@@ -5510,7 +5501,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 12
+  "n": 18
  },
  "over05ht_lido": {
   "cmy6xgwh97n3zlj0638bkvnk1": "2026-12-31T02:24:33.262553+00:00",
