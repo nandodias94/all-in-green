@@ -5580,7 +5580,13 @@
  },
  "gestao": {
   "saldo": 5.17,
-  "abertas": {},
+  "abertas": {
+   "cmu75jt6p4cnmkm089hlakpbl:agressivo": {
+    "valor": 0.2,
+    "id": "Bangladesh Police vs Bashundhara Kings | Over 1.5 golos",
+    "desde": 1798796401
+   }
+  },
   "offset": 152226912
  },
  "agressivo_lido": {
