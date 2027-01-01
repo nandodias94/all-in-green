@@ -5478,15 +5478,6 @@
   }
  },
  "snapshots": {
-  "cmu75jt5d4cmqkm08qlvd7mmw": {
-   "corners": 13,
-   "dangerous": 94,
-   "target": 6,
-   "shots": 23,
-   "em": "2026-12-31T16:10:49.665069+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu74jz97p7wyqu07kjr18bwd": {
    "corners": 6,
    "dangerous": 79,
@@ -5846,15 +5837,95 @@
    "em": "2027-01-01T15:48:12.113777+00:00",
    "golos": 3,
    "quente": true
+  },
+  "cmu75jtk74crpkm08ciha95v7": {
+   "corners": 5,
+   "dangerous": 59,
+   "target": 6,
+   "shots": 14,
+   "em": "2027-01-01T16:21:04.221423+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jtk14crjkm08e0hlph0l": {
+   "corners": 5,
+   "dangerous": 79,
+   "target": 6,
+   "shots": 16,
+   "em": "2027-01-01T16:23:36.496113+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jtjz4crhkm08ggw8z6g5": {
+   "corners": 5,
+   "dangerous": 51,
+   "target": 6,
+   "shots": 19,
+   "em": "2027-01-01T16:13:25.594608+00:00",
+   "golos": 2,
+   "quente": true
+  },
+  "cmu75jtjl4crbkm084ejk87xf": {
+   "corners": 1,
+   "dangerous": 42,
+   "target": 7,
+   "shots": 13,
+   "em": "2027-01-01T16:18:32.026688+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jtk34crlkm08wxv5s4xm": {
+   "corners": 10,
+   "dangerous": 74,
+   "target": 10,
+   "shots": 20,
+   "em": "2027-01-01T16:23:36.231014+00:00",
+   "golos": 4,
+   "quente": true
+  },
+  "cmu75jtk54crnkm08qr2wloky": {
+   "corners": 5,
+   "dangerous": 64,
+   "target": 4,
+   "shots": 13,
+   "em": "2027-01-01T16:21:03.939128+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jtji4cr9km08cy4rnrve": {
+   "corners": 5,
+   "dangerous": 54,
+   "target": 5,
+   "shots": 25,
+   "em": "2027-01-01T16:23:37.213528+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jtk94crrkm089b5bje61": {
+   "corners": 8,
+   "dangerous": 61,
+   "target": 6,
+   "shots": 14,
+   "em": "2027-01-01T16:23:37.796315+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmu75jtjn4crdkm08wznll29s": {
+   "corners": 8,
+   "dangerous": 56,
+   "target": 3,
+   "shots": 12,
+   "em": "2027-01-01T16:21:03.673607+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 632
+  "n": 658
  },
  "over05ht_lido": {
   "cmu75ju5b4cxpkm08hreu209w": "2026-12-31T16:23:37.055966+00:00",
-  "cmu75jr964bz2km08vl8s5qom": "2026-12-31T16:18:29.150365+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:23:37.288760+00:00",
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
   "cmu75ju3z4cxdkm086vvzk3lq": "2026-12-31T17:15:08.232313+00:00",
@@ -5889,7 +5960,6 @@
   "cmu75jt974cowkm08ugx3g6un": "2027-01-01T15:33:04.345471+00:00"
  },
  "cantos_lido": {
-  "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T16:13:24.766497+00:00",
   "cmy786shlcltllj06443gdj7a": "2026-12-31T17:02:14.420935+00:00",
   "cmu75ju3h4cx7km08hlyxihs1": "2026-12-31T16:36:28.138689+00:00",
   "cmu75jr964bz2km08vl8s5qom": "2026-12-31T17:43:22.014475+00:00",
