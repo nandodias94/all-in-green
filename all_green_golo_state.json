@@ -5653,7 +5653,13 @@
  },
  "gestao": {
   "saldo": 5.14,
-  "abertas": {},
+  "abertas": {
+   "cmu75jt7z4cnukm08ssndppla:canto1p": {
+    "valor": 0.3,
+    "id": "Hapoel Azor vs Nordia Jerusalem | Mais 1 canto na 1.ª parte (Over 3.5 cantos no marcador de cantos da 1.ª parte)",
+    "desde": 1798799601
+   }
+  },
   "offset": 152226913
  },
  "agressivo_lido": {
