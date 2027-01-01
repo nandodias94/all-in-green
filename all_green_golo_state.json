@@ -5894,17 +5894,17 @@
   },
   "cmu75jtp24ctjkm080xhdz8q0": {
    "corners": 10,
-   "dangerous": 45,
-   "target": 6,
-   "shots": 20,
-   "em": "2027-01-01T19:01:09.437444+00:00",
-   "golos": 4,
-   "quente": false
+   "dangerous": 46,
+   "target": 9,
+   "shots": 24,
+   "em": "2027-01-01T19:06:18.484361+00:00",
+   "golos": 5,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 759
+  "n": 768
  },
  "over05ht_lido": {
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T20:17:57.338091+00:00",
@@ -5982,7 +5982,8 @@
   "cmu75jtk74crpkm08ciha95v7": "2027-01-01T16:39:22.607753+00:00",
   "cmu75jtk54crnkm08qr2wloky": "2027-01-01T16:41:55.142526+00:00",
   "cmu75jtjn4crdkm08wznll29s": "2027-01-01T16:44:27.150539+00:00",
-  "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T16:44:29.812300+00:00"
+  "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T16:44:29.812300+00:00",
+  "cmu75jtp24ctjkm080xhdz8q0": "2027-01-01T19:08:49.920015+00:00"
  },
  "gestao": {
   "saldo": 5.18,
