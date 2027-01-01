@@ -1,11 +1,13 @@
 """
-ALL GREEN GOLO V5 (4 bots):
+ALL GREEN GOLO V5 (5 bots):
   1. OVER05HT: Over 0.5 golos na 1.ª parte, com 0-0 entre os 12' e os 24'
   2. CANTOS:   pelo menos mais 1 canto até ao fim da parte, com ataque:
                30'-36' (1.ª parte) e 78'-84' (2.ª parte)
   3. GOLOS:    Over golos atuais + 0.5  (55'-80')
   4. AGRESSIVO: Over golos atuais + 0.5 (30'-75'), filtros mais largos,
                sempre 0.20€, até 10 por dia
+  5. PRÉ-JOGO: uma dupla ou tripla por dia (1.ª e 2.ª divisões europeias):
+               vencedor, dupla hipótese, golos e ambas marcam
 
 Estratégia do bot GOLOS
   1. Janela 55'-80', diferença no marcador <= 2.
@@ -24,6 +26,7 @@ Uso
   python all_green_golo_v4.py              # um ciclo
   DURACAO_MIN=350 python all_green_golo_v4.py   # ciclo contínuo
   python all_green_golo_v4.py --relatorio
+  python all_green_golo_v4.py --ligas      # confirma as ligas do pré-jogo
   python all_green_golo_v4.py --ver-stats ID_DO_JOGO  # nomes das estatísticas
   python all_green_golo_v4.py --ver-odds ID_DO_JOGO   # requer plano pago
 """
@@ -86,6 +89,30 @@ AGR_PROB_MIN, AGR_PROB_MAX = 0.55, 0.82
 AGR_FATOR_MIN = 1.0           # basta pressão na média
 AGR_STATS_POR_CICLO = 2       # cada jogo verificado gasta 1 pedido
 AGR_MAX_DIA = 10              # trava de segurança: 10 x 0.20 = 2 euros
+
+# Bot pré-jogo: uma dupla ou tripla por dia, nas principais ligas
+PRE_HORA = 10                 # só procura a partir desta hora
+PRE_MAX_JOGOS = 60            # cada jogo gasta até 2 pedidos
+PRE_MIN_HISTORICO = 6         # jogos mínimos por equipa
+PRE_PERNA_MIN, PRE_PERNA_MAX = 0.65, 0.84  # acima: odd inútil
+PRE_TRIPLA_MIN = 0.40         # probabilidade conjunta mínima para tripla
+NAO_INICIADO = {"", "scheduled", "notstarted", "ns", "timed", "fixture"}
+# país: 1.ª e 2.ª divisão (confirmar os nomes com --ligas)
+LIGAS = {
+    "portugal": ("Primeira Liga", "Liga Portugal", "Liga Portugal Betclic",
+                 "Liga Portugal 2", "Segunda Liga"),
+    "england": ("Premier League", "Championship"),
+    "spain": ("La Liga", "LaLiga", "Primera Division", "Segunda Division",
+              "La Liga 2", "LaLiga2"),
+    "italy": ("Serie A", "Serie B"),
+    "germany": ("Bundesliga", "2. Bundesliga"),
+    "france": ("Ligue 1", "Ligue 2"),
+    "netherlands": ("Eredivisie", "Eerste Divisie"),
+    "belgium": ("Jupiler Pro League", "Pro League", "First Division A",
+                "Challenger Pro League", "First Division B"),
+    "turkey": ("Super Lig", "1. Lig"),
+    "scotland": ("Premiership", "Championship"),
+}
 
 # Gestão da banca: quanto apostar conforme o risco
 BANCA_INICIAL = 5.00          # euros
@@ -312,6 +339,8 @@ def pressao_recente(atual, anterior):
 
 # ---------------------------------------------------------------- Sinais
 def linha(s):
+    if "pernas" in s:
+        return " + ".join(f"{p['jogo']}: {p['texto']}" for p in s["pernas"])
     if s.get("mercado") in CANTO_JANELAS:
         parte = "1.ª" if s["mercado"] == "canto1p" else "2.ª"
         return (f"Mais 1 canto na {parte} parte "
@@ -327,7 +356,8 @@ def fechar(estado, s, resultado):
     icone = {"GREEN": "✅", "RED": "❌"}.get(resultado, "↩️")
     enviar_telegram(
         f"{icone} {resultado}\n{s['jogo']}\n"
-        + f"{linha(s)} (sinal aos {s['minuto']}')\n\n"
+        + f"{linha(s)}"
+        + ("\n\n" if "pernas" in s else f" (sinal aos {s['minuto']}')\n\n")
         + relatorio(estado, s.get("mercado", "golos")))
 
 
@@ -615,6 +645,186 @@ def verificar_cantos(estado, ao_vivo):
         enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
 
 
+# ---------------------------------------------------------------- Pré-jogo
+def pais_e_liga(j):
+    liga = j.get("league") if isinstance(j.get("league"), dict) else {}
+    pais = (liga.get("country") or liga.get("countryName")
+            or j.get("country") or j.get("countryName") or "")
+    if isinstance(pais, dict):
+        pais = pais.get("name", "")
+    return normalizar(pais), normalizar(liga.get("name") or j.get("leagueName"))
+
+
+def liga_principal(j):
+    pais, liga = pais_e_liga(j)
+    return liga in {normalizar(n) for n in LIGAS.get(pais, ())}
+
+
+def jogos_do_dia(estado):
+    dia = agora().date().isoformat()
+    jogos = []
+    for offset in range(0, 1000, 100):
+        r = api_get(estado, f"/fixtures/date/{dia}?limit=100&offset={offset}")
+        dados = r.get("data")
+        if not isinstance(dados, list):
+            break
+        jogos += dados
+        if not (r.get("pagination") or {}).get("hasMore"):
+            break
+    return jogos
+
+
+def id_equipa(j, lado):
+    e = j.get(lado + "Team")
+    v = (e.get("id") if isinstance(e, dict) else None) or j.get(lado + "TeamId")
+    return str(v) if v else None
+
+
+def medias(estado, equipa, memo):
+    """(golos marcados, sofridos) por jogo nos últimos 10, ou None."""
+    if equipa in memo:
+        return memo[equipa]
+    hoje = agora().date()
+    r = api_get(estado, f"/results?teamId={equipa}&limit=100"
+                        f"&from={hoje - timedelta(days=240)}&to={hoje}")
+    jogos = []
+    for j in r.get("data") or []:
+        m = marcador(j)
+        if not m or estado_jogo(j) in FINAIS_PROLONGAMENTO:
+            continue
+        data = str(j.get("matchDate") or j.get("date") or "")
+        if id_equipa(j, "home") == equipa:
+            jogos.append((data, m[0], m[1]))
+        elif id_equipa(j, "away") == equipa:
+            jogos.append((data, m[1], m[0]))
+    jogos = sorted(jogos, reverse=True)[:10]
+    n = len(jogos)
+    memo[equipa] = None
+    if n >= PRE_MIN_HISTORICO:
+        # junta 5 jogos "médios" para não confiar em séries curtas
+        memo[equipa] = tuple(
+            (sum(j[i] for j in jogos) + 5 * GOLOS_MEDIA / 2) / (n + 5)
+            for i in (1, 2))
+    return memo[equipa]
+
+
+def poisson(lam, k):
+    return math.exp(-lam) * lam ** k / math.factorial(k)
+
+
+def opcoes_pre(lam_c, lam_f, casa_nome, fora_nome):
+    """[(tipo, probabilidade, texto)] de todos os mercados de um jogo."""
+    grelha = [(x, y, poisson(lam_c, x) * poisson(lam_f, y))
+              for x in range(11) for y in range(11)]
+    mercados = (
+        ("casa", f"Vence {casa_nome}", lambda x, y: x > y),
+        ("fora", f"Vence {fora_nome}", lambda x, y: y > x),
+        ("1x", f"Dupla hipótese: {casa_nome} ou empate", lambda x, y: x >= y),
+        ("x2", f"Dupla hipótese: {fora_nome} ou empate", lambda x, y: y >= x),
+        ("12", "Dupla hipótese: não há empate", lambda x, y: x != y),
+        ("over15", "Over 1.5 golos", lambda x, y: x + y >= 2),
+        ("over25", "Over 2.5 golos", lambda x, y: x + y >= 3),
+        ("under35", "Under 3.5 golos", lambda x, y: x + y <= 3),
+        ("btts", "Ambas marcam: SIM", lambda x, y: x > 0 and y > 0),
+    )
+    return [(tipo, sum(p for x, y, p in grelha if ganha(x, y)), texto)
+            for tipo, texto, ganha in mercados]
+
+
+def ciclo_pre(estado):
+    """Uma múltipla por dia: tripla se houver 3 jogos fortes, senão dupla."""
+    hoje = agora().date().isoformat()
+    if agora().hour < PRE_HORA or estado.get("pre_dia") == hoje:
+        return
+    jogos = jogos_do_dia(estado)
+    if not jogos:
+        return  # falha da API: volta a tentar no ciclo seguinte
+    estado["pre_dia"] = hoje
+    por_jogar = [j for j in jogos if j.get("id") and liga_principal(j)
+                 and estado_jogo(j) in NAO_INICIADO
+                 and id_equipa(j, "home") and id_equipa(j, "away")]
+    log.info("Pré-jogo: %s jogos hoje, %s das ligas escolhidas por começar",
+             len(jogos), len(por_jogar))
+    memo, pernas = {}, []
+    for j in por_jogar[:PRE_MAX_JOGOS]:
+        c = medias(estado, id_equipa(j, "home"), memo)
+        f = medias(estado, id_equipa(j, "away"), memo) if c else None
+        if not (c and f):
+            continue
+        lam_c = (c[0] + f[1]) / 2 * 1.10  # fator casa
+        lam_f = (f[0] + c[1]) / 2 * 0.90
+        casa, fora = nome(j, "home"), nome(j, "away")
+        boas = [o for o in opcoes_pre(lam_c, lam_f, casa, fora)
+                if PRE_PERNA_MIN <= o[1] <= PRE_PERNA_MAX]
+        if boas:
+            tipo, p, texto = max(boas, key=lambda o: o[1])
+            pernas.append({"fid": str(j["id"]), "tipo": tipo, "p": round(p, 3),
+                           "jogo": f"{casa} vs {fora}", "texto": texto,
+                           "res": None})
+    pernas = sorted(pernas, key=lambda x: x["p"], reverse=True)[:3]
+    if len(pernas) == 3 and math.prod(x["p"] for x in pernas) < PRE_TRIPLA_MIN:
+        pernas = pernas[:2]
+    if len(pernas) < 2:
+        log.info("Pré-jogo: hoje não há duas seleções fortes.")
+        return
+    p = math.prod(x["p"] for x in pernas)
+    tipo_nome = "TRIPLA" if len(pernas) == 3 else "DUPLA"
+    texto = f"🟣 {tipo_nome} PRÉ-JOGO\n\n"
+    for i, x in enumerate(pernas, 1):
+        texto += f"{i}) {x['jogo']}\n✅ {x['texto']} ({x['p']:.0%})\n\n"
+    texto += (f"Probabilidade conjunta estimada: {p:.0%}\n"
+              f"💰 ODD TOTAL MÍNIMA: {odd_minima(p):.2f}\n"
+              f"⛔ Abaixo disso, não entrar.")
+    if not enviar_telegram(texto):
+        estado.pop("pre_dia")
+        return
+    estado["sinais"][f"pre:{hoje}"] = {
+        "mercado": "pre", "pernas": pernas, "jogo": f"{tipo_nome} pré-jogo",
+        "minuto": 0, "prob": round(p, 3), "odd_min": round(odd_minima(p), 2),
+        "resultado": None, "em": agora().isoformat()}
+    guardar_estado(estado)
+
+
+def resolver_perna(tipo, m):
+    x, y = m
+    return {"casa": x > y, "fora": y > x, "1x": x >= y, "x2": y >= x,
+            "12": x != y, "over15": x + y >= 2, "over25": x + y >= 3,
+            "under35": x + y <= 3, "btts": x > 0 and y > 0}[tipo]
+
+
+def verificar_pre(estado, ao_vivo):
+    """Liquida cada perna no fim do jogo."""
+    for s in estado["sinais"].values():
+        if s["resultado"] or s.get("mercado") != "pre":
+            continue
+        for x in s["pernas"]:
+            if x["res"]:
+                continue
+            j = ao_vivo.get(x["fid"])
+            if j is None:
+                ultima = x.get("verificado") or s["em"]
+                if agora() - datetime.fromisoformat(ultima) < timedelta(minutes=30):
+                    continue
+                x["verificado"] = agora().isoformat()
+                j = api_get(estado, f"/fixtures/{x['fid']}").get("data")
+            if not isinstance(j, dict):
+                continue
+            st, m = estado_jogo(j), marcador(j)
+            if st in FINAIS_PROLONGAMENTO | {"postponed", "cancelled", "abandoned"}:
+                x["res"] = "VERIFICAR"
+            elif st in FINAIS and m:
+                x["res"] = "GREEN" if resolver_perna(x["tipo"], m) else "RED"
+        res = [x["res"] for x in s["pernas"]]
+        velho = agora() - datetime.fromisoformat(s["em"]) > timedelta(hours=36)
+        if "RED" in res:
+            fechar(estado, s, "RED")
+        elif all(r == "GREEN" for r in res):
+            fechar(estado, s, "GREEN")
+        elif None not in res or velho:
+            s["resultado"] = "VERIFICAR"
+            enviar_telegram(f"⚠️ VERIFICAR À MÃO\n{s['jogo']}\n{linha(s)}")
+
+
 # ---------------------------------------------------------------- Banca
 def dados_banca(estado):
     return estado.setdefault("gestao", {
@@ -752,6 +962,7 @@ def ciclo(estado):
     verificar_pendentes(estado, ao_vivo)
     verificar_over05ht(estado, ao_vivo)
     verificar_cantos(estado, ao_vivo)
+    verificar_pre(estado, ao_vivo)
     liquidar_banca(estado)
 
     candidatos = []
@@ -820,6 +1031,7 @@ def ciclo(estado):
     ciclo_over05ht(estado, ao_vivo, cache)
     ciclo_cantos(estado, ao_vivo, cache)
     ciclo_agressivo(estado, ao_vivo, cache)
+    ciclo_pre(estado)
     apostar_banca(estado, antes)
 
 
@@ -841,11 +1053,20 @@ def limpar(estado):
 def main():
     estado = carregar_estado()
     if "--relatorio" in sys.argv:
-        for mercado in ("over05ht", "canto1p", "canto2p", "golos", "agressivo"):
+        for mercado in ("over05ht", "canto1p", "canto2p", "golos", "agressivo",
+                        "pre"):
             print(relatorio(estado, mercado))
         return
     if not API_KEY:
         raise SystemExit("GOAL_API_KEY não configurada.")
+    if "--ligas" in sys.argv:
+        jogos = jogos_do_dia(estado)
+        for pais, liga in sorted({pais_e_liga(j) for j in jogos}):
+            print(f"{pais or '?'} | {liga}")
+        print("Jogos das ligas escolhidas:", sum(map(liga_principal, jogos)))
+        if jogos:
+            print(json.dumps(jogos[0], indent=2, ensure_ascii=False))
+        return
     if "--ver-stats" in sys.argv:
         fid = sys.argv[sys.argv.index("--ver-stats") + 1]
         print(json.dumps(api_get(estado, f"/fixtures/{fid}/statistics"),
