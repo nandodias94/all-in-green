@@ -5351,27 +5351,21 @@
    "resultado": "GREEN",
    "em": "2027-01-01T11:43:17.350906+00:00",
    "verificado": "2027-01-01T13:00:25.269156+00:00"
+  },
+  "cmu75jt654cnakm083labhd36:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jt654cnakm083labhd36",
+   "jogo": "Coastal Union vs Mbeya City",
+   "minuto": 45,
+   "golos": 1,
+   "prob": 0.806,
+   "odd_min": 1.31,
+   "fator": 1.01,
+   "resultado": null,
+   "em": "2027-01-01T13:46:09.237219+00:00"
   }
  },
  "snapshots": {
-  "cmy6xgwik7n41lj06b1fqwmj2": {
-   "corners": 4,
-   "dangerous": 91,
-   "target": 2,
-   "shots": 5,
-   "em": "2026-12-31T13:39:16.466262+00:00",
-   "golos": 0,
-   "quente": false
-  },
-  "cmv6c6ha2h0hfo207pst54uff": {
-   "corners": 9,
-   "dangerous": 120,
-   "target": 8,
-   "shots": 20,
-   "em": "2026-12-31T13:36:43.795620+00:00",
-   "golos": 2,
-   "quente": true
-  },
   "cmu75jt8l4coakm087gxqi2o6": {
    "corners": 9,
    "dangerous": 48,
@@ -5676,42 +5670,60 @@
    "quente": false
   },
   "cmv7fpnh3ughunv06i6sppfmh": {
-   "em": "2027-01-01T13:28:19.209278+00:00",
+   "em": "2027-01-01T13:38:31.133991+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmv7fpngvughqnv06i7tn2yo9": {
-   "em": "2027-01-01T13:30:50.547115+00:00",
+   "em": "2027-01-01T13:38:31.576824+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmv7fpneauggknv06i3tpdj2b": {
    "corners": 9,
-   "dangerous": 102,
+   "dangerous": 110,
    "target": 0,
    "shots": 23,
-   "em": "2027-01-01T13:30:50.713268+00:00",
+   "em": "2027-01-01T13:35:58.391878+00:00",
    "golos": 0,
    "quente": false
   },
   "cmv7fpj4yuduqnv06sbpcotvv": {
-   "em": "2027-01-01T13:30:51.018628+00:00",
+   "em": "2027-01-01T13:41:03.671119+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmv7fpj5auduunv06ic0e4cv4": {
-   "em": "2027-01-01T13:30:50.862772+00:00",
+   "em": "2027-01-01T13:46:08.359767+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
+  },
+  "cmu75jt6u4cnskm08jzn7v1ji": {
+   "corners": 5,
+   "dangerous": 50,
+   "target": 3,
+   "shots": 14,
+   "em": "2027-01-01T13:46:08.183316+00:00",
+   "golos": 2,
+   "quente": false
+  },
+  "cmueutzwcrjiyl607shrfun4q": {
+   "corners": 6,
+   "dangerous": 65,
+   "target": 5,
+   "shots": 8,
+   "em": "2027-01-01T13:46:08.022873+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 362
+  "n": 411
  },
  "over05ht_lido": {
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T13:54:32.609988+00:00",
@@ -5740,16 +5752,14 @@
   "cmu75jtne4ct1km08r5s5arop": "2027-01-01T13:25:47.273346+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:23:14.406225+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:23:14.556777+00:00",
-  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:30:51.457837+00:00"
+  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:35:58.575992+00:00",
+  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:43:36.547132+00:00"
  },
  "cantos_lido": {
-  "cmy6xgwik7n41lj06b1fqwmj2": "2026-12-31T13:41:48.751737+00:00",
-  "cmv6c6ha2h0hfo207pst54uff": "2026-12-31T13:39:17.112592+00:00",
   "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T14:25:15.634531+00:00",
   "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T14:27:48.577106+00:00",
   "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T14:43:05.858999+00:00",
   "cmwea8h05g0bxs107em9p3hze": "2026-12-31T14:40:33.097484+00:00",
-  "cmu74jz92p7wsqu077xdcmh0e": "2026-12-31T13:41:48.514381+00:00",
   "cmu75jt5b4cmokm080ctah7k9": "2026-12-31T13:46:52.153219+00:00",
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T15:16:15.176955+00:00",
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T16:08:14.197378+00:00",
@@ -5779,9 +5789,17 @@
   "cmu75ju3c4cx5km08m3gjeg9k": "2027-01-01T11:35:36.114419+00:00",
   "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:38:08.423077+00:00",
   "cmueutzwcrjiyl607shrfun4q": "2027-01-01T13:02:58.481744+00:00",
-  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:30:51.637604+00:00",
+  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:35:58.773162+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:30:51.818187+00:00",
-  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:30:51.986650+00:00"
+  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:35:58.945008+00:00",
+  "cmu75jt654cnakm083labhd36": "2027-01-01T13:33:25.857181+00:00",
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:33:26.024013+00:00",
+  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:33:26.178085+00:00",
+  "cmu75jtne4ct1km08r5s5arop": "2027-01-01T13:35:59.331197+00:00",
+  "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:43:36.713332+00:00",
+  "cmv7fpnh3ughunv06i6sppfmh": "2027-01-01T13:41:04.054363+00:00",
+  "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:41:04.461541+00:00",
+  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:46:08.519263+00:00"
  },
  "gestao": {
   "saldo": 5.23,
@@ -5825,7 +5843,12 @@
   "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:25:48.008016+00:00",
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:23:14.718802+00:00",
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T13:30:52.306658+00:00",
-  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:30:52.140003+00:00"
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:30:52.140003+00:00",
+  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:38:32.155225+00:00",
+  "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:41:04.626258+00:00",
+  "cmu75jt654cnakm083labhd36": "2027-01-01T13:46:08.896675+00:00",
+  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:43:37.136440+00:00",
+  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:43:37.313788+00:00"
  },
  "pre_dia": "2027-01-01"
 }
