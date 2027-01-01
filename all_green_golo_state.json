@@ -5323,6 +5323,18 @@
    "fator": 1.17,
    "resultado": null,
    "em": "2027-01-01T11:12:45.322209+00:00"
+  },
+  "cmu75jt7z4cnukm08ssndppla": {
+   "mercado": "golos",
+   "jogo": "Hapoel Azor vs Nordia Jerusalem",
+   "minuto": 62,
+   "golos": 1,
+   "cantos": 8,
+   "prob": 0.712,
+   "odd_min": 1.49,
+   "fator": 1.17,
+   "resultado": null,
+   "em": "2027-01-01T11:20:23.422799+00:00"
   }
  },
  "snapshots": {
@@ -5652,11 +5664,20 @@
    "em": "2027-01-01T10:03:00.461078+00:00",
    "golos": 4,
    "quente": true
+  },
+  "cmu75jt7z4cnukm08ssndppla": {
+   "corners": 7,
+   "dangerous": 57,
+   "target": 9,
+   "shots": 18,
+   "em": "2027-01-01T11:17:51.522998+00:00",
+   "golos": 1,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 230
+  "n": 237
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5779,7 +5800,7 @@
   "cmu75jt7z4cnukm08ssndppla": "2027-01-01T11:07:33.591235+00:00",
   "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T11:07:31.152517+00:00",
   "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:10:12.206210+00:00",
-  "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:10:11.986075+00:00"
+  "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:15:20.180299+00:00"
  },
  "pre_dia": "2027-01-01"
 }
