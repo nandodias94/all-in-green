@@ -5247,7 +5247,8 @@
    "odd_min": 1.27,
    "fator": 1.16,
    "resultado": null,
-   "em": "2027-01-01T10:33:24.424005+00:00"
+   "em": "2027-01-01T10:33:24.424005+00:00",
+   "verificado": "2027-01-01T10:35:59.748859+00:00"
   }
  },
  "snapshots": {
@@ -5581,7 +5582,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 158
+  "n": 161
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5653,14 +5654,8 @@
  },
  "gestao": {
   "saldo": 5.14,
-  "abertas": {
-   "cmu75jt7z4cnukm08ssndppla:canto1p": {
-    "valor": 0.3,
-    "id": "Hapoel Azor vs Nordia Jerusalem | Mais 1 canto na 1.ª parte (Over 3.5 cantos no marcador de cantos da 1.ª parte)",
-    "desde": 1798799601
-   }
-  },
-  "offset": 152226913
+  "abertas": {},
+  "offset": 152226914
  },
  "agressivo_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T16:23:37.529933+00:00",
@@ -5679,6 +5674,7 @@
   "cmu75jt6q4cnokm08y83g8v0z": "2027-01-01T09:42:38.640694+00:00",
   "cmu75jt6m4cnkkm08vesqzbvx": "2027-01-01T09:42:38.884922+00:00",
   "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T09:40:03.432108+00:00",
-  "cmu75jt6s4cnqkm08y1bdnlzt": "2027-01-01T09:50:12.913394+00:00"
+  "cmu75jt6s4cnqkm08y1bdnlzt": "2027-01-01T09:50:12.913394+00:00",
+  "cmu75jt7z4cnukm08ssndppla": "2027-01-01T10:36:00.356007+00:00"
  }
 }
