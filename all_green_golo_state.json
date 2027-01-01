@@ -5891,10 +5891,10 @@
   },
   "cmu75jtjl4crbkm084ejk87xf": {
    "corners": 5,
-   "dangerous": 53,
-   "target": 8,
-   "shots": 14,
-   "em": "2027-01-01T16:29:04.576282+00:00",
+   "dangerous": 56,
+   "target": 9,
+   "shots": 15,
+   "em": "2027-01-01T16:34:13.996982+00:00",
    "golos": 2,
    "quente": false
   },
@@ -5908,11 +5908,11 @@
    "quente": true
   },
   "cmu75jtk54crnkm08qr2wloky": {
-   "corners": 5,
-   "dangerous": 70,
+   "corners": 7,
+   "dangerous": 73,
    "target": 5,
-   "shots": 14,
-   "em": "2027-01-01T16:29:05.449706+00:00",
+   "shots": 18,
+   "em": "2027-01-01T16:34:14.478963+00:00",
    "golos": 1,
    "quente": false
   },
@@ -5927,26 +5927,26 @@
   },
   "cmu75jtk94crrkm089b5bje61": {
    "corners": 11,
-   "dangerous": 73,
-   "target": 8,
-   "shots": 16,
-   "em": "2027-01-01T16:31:39.748890+00:00",
+   "dangerous": 77,
+   "target": 10,
+   "shots": 19,
+   "em": "2027-01-01T16:34:13.762106+00:00",
    "golos": 3,
    "quente": true
   },
   "cmu75jtjn4crdkm08wznll29s": {
-   "corners": 8,
-   "dangerous": 61,
+   "corners": 10,
+   "dangerous": 69,
    "target": 3,
-   "shots": 15,
-   "em": "2027-01-01T16:29:04.824342+00:00",
+   "shots": 18,
+   "em": "2027-01-01T16:34:14.236035+00:00",
    "golos": 1,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 670
+  "n": 673
  },
  "over05ht_lido": {
   "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T16:39:10.196300+00:00",
@@ -6037,6 +6037,11 @@
     "valor": 0.2,
     "id": "Swansea City vs Charlton Athletic | Over 4.5 golos",
     "desde": 1798820940
+   },
+   "cmu75jtk94crrkm089b5bje61": {
+    "valor": 0.2,
+    "id": "Wrexham vs Bolton Wanderers | Over 3.5 golos",
+    "desde": 1798821250
    }
   },
   "offset": 152226914
