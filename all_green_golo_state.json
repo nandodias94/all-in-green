@@ -5509,11 +5509,32 @@
    "em": "2027-01-01T09:40:03.183681+00:00",
    "golos": 4,
    "quente": true
+  },
+  "cmu75jt6q4cnokm08y83g8v0z": {
+   "em": "2027-01-01T09:50:12.447696+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jt6m4cnkkm08vesqzbvx": {
+   "em": "2027-01-01T09:50:12.676750+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmu75jt6p4cnmkm089hlakpbl": {
+   "corners": 4,
+   "dangerous": 81,
+   "target": 6,
+   "shots": 10,
+   "em": "2027-01-01T09:50:12.207225+00:00",
+   "golos": 1,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 92
+  "n": 105
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5603,8 +5624,9 @@
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T21:16:33.167121+00:00",
   "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T21:08:52.766798+00:00",
   "cmy9yry249sx2o8071cihdun2": "2026-12-31T20:48:30.664749+00:00",
-  "cmu75jt6q4cnokm08y83g8v0z": "2027-01-01T09:37:31.874738+00:00",
-  "cmu75jt6m4cnkkm08vesqzbvx": "2027-01-01T09:37:32.109615+00:00",
-  "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T09:40:03.432108+00:00"
+  "cmu75jt6q4cnokm08y83g8v0z": "2027-01-01T09:42:38.640694+00:00",
+  "cmu75jt6m4cnkkm08vesqzbvx": "2027-01-01T09:42:38.884922+00:00",
+  "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T09:40:03.432108+00:00",
+  "cmu75jt6s4cnqkm08y1bdnlzt": "2027-01-01T09:50:12.913394+00:00"
  }
 }
