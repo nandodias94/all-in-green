@@ -5893,18 +5893,18 @@
    "quente": false
   },
   "cmu75jtp24ctjkm080xhdz8q0": {
-   "corners": 5,
-   "dangerous": 29,
-   "target": 5,
-   "shots": 14,
-   "em": "2027-01-01T18:45:58.425174+00:00",
+   "corners": 10,
+   "dangerous": 45,
+   "target": 6,
+   "shots": 20,
+   "em": "2027-01-01T19:01:09.437444+00:00",
    "golos": 4,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 747
+  "n": 759
  },
  "over05ht_lido": {
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T20:17:57.338091+00:00",
@@ -5937,7 +5937,6 @@
   "cmu75jt974cowkm08ugx3g6un": "2027-01-01T15:33:04.345471+00:00"
  },
  "cantos_lido": {
-  "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:49:33.494694+00:00",
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T21:31:56.020922+00:00",
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T21:47:28.806176+00:00",
   "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T21:42:10.737897+00:00",
