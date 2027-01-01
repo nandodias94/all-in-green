@@ -5278,7 +5278,7 @@
      "jogo": "Burnley vs Sheffield United",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T15:02:41.646963+00:00"
+     "verificado": "2027-01-01T15:33:04.014465+00:00"
     }
    ],
    "jogo": "TRIPLA pré-jogo",
@@ -5473,7 +5473,7 @@
    "prob": 0.653,
    "odd_min": 1.62,
    "fator": 1.1,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-01T15:22:55.347158+00:00"
   }
  },
@@ -5841,7 +5841,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 589
+  "n": 605
  },
  "over05ht_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:36:30.954840+00:00",
@@ -5871,15 +5871,15 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:53:58.183631+00:00",
   "cmu75jt8k4co8km08ugv1vun5": "2027-01-01T14:42:29.082815+00:00",
   "cmu75jt8i4co6km08pvy3y7r5": "2027-01-01T14:47:32.655717+00:00",
-  "cmwea8gyhg0bls107zbznv96u": "2027-01-01T15:20:23.873811+00:00",
+  "cmwea8gyhg0bls107zbznv96u": "2027-01-01T15:25:30.561201+00:00",
   "cmu75jtly4cs5km08h7d7qy8o": "2027-01-01T15:17:51.205153+00:00",
   "cmu75jt9b4cp0km08nbpicutl": "2027-01-01T15:22:57.723475+00:00",
-  "cmu75jtar4cp6km0864ydmopm": "2027-01-01T15:20:23.705796+00:00",
-  "cmu75jtkl4cs1km08y60wdout": "2027-01-01T15:20:24.050814+00:00",
+  "cmu75jtar4cp6km0864ydmopm": "2027-01-01T15:25:30.382687+00:00",
+  "cmu75jtkl4cs1km08y60wdout": "2027-01-01T15:25:30.741850+00:00",
   "cmu75jt9e4cp2km083zzlb2ic": "2027-01-01T15:15:20.044092+00:00",
   "cmu75jtjz4crhkm08ggw8z6g5": "2027-01-01T15:22:57.549695+00:00",
   "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T15:17:51.025991+00:00",
-  "cmu75jt974cowkm08ugx3g6un": "2027-01-01T15:22:57.159738+00:00"
+  "cmu75jt974cowkm08ugx3g6un": "2027-01-01T15:33:04.345471+00:00"
  },
  "cantos_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T16:08:14.197378+00:00",
@@ -5924,20 +5924,21 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00",
   "cmu74jz9cp7x4qu074w4ycg67": "2027-01-01T14:32:17.422691+00:00",
   "cmu75jt8i4co6km08pvy3y7r5": "2027-01-01T15:05:15.361088+00:00",
-  "cmu75jt8f4co4km084ajea6mi": "2027-01-01T15:07:46.701331+00:00"
+  "cmu75jt8f4co4km084ajea6mi": "2027-01-01T15:07:46.701331+00:00",
+  "cmu75jt9f4cp4km080nyq4t6q": "2027-01-01T15:30:33.110678+00:00",
+  "cmu75jtkh4crxkm088i6sbf14": "2027-01-01T15:30:33.267499+00:00",
+  "cmu75jtkc4crtkm088y85eaps": "2027-01-01T15:30:33.446802+00:00",
+  "cmu75jtkl4cs1km08y60wdout": "2027-01-01T15:33:04.509863+00:00",
+  "cmu75jt9b4cp0km08nbpicutl": "2027-01-01T15:33:04.663751+00:00",
+  "cmu75jtly4cs5km08h7d7qy8o": "2027-01-01T15:33:04.842387+00:00"
  },
  "gestao": {
-  "saldo": 5.28,
+  "saldo": 5.4,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
     "id": "TRIPLA pré-jogo | Norwich City vs Lincoln City: Dupla hipótese: Norwich City ou empate + Birmingham City vs Portsmouth: Over 1.5 golos + Burnley vs Sheffield United: Over 1.5 golos",
     "desde": 1798799977
-   },
-   "cmu74jz9cp7x4qu074w4ycg67": {
-    "valor": 0.2,
-    "id": "NEOM vs Al Ahli | Over 3.5 golos",
-    "desde": 1798816973
    }
   },
   "offset": 152226914
