@@ -5708,7 +5708,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 270
+  "n": 272
  },
  "over05ht_lido": {
   "cmy6xgwik7n41lj06b1fqwmj2": "2026-12-31T12:18:40.334807+00:00",
@@ -5800,6 +5800,11 @@
     "valor": 0.2,
     "id": "Tzeirey Tamra vs Maccabi Neve Sha'anan | Over 0.5 golos 1.ª parte",
     "desde": 1798801962
+   },
+   "cmu75jt7z4cnukm08ssndppla:canto2p": {
+    "valor": 0.25,
+    "id": "Hapoel Azor vs Nordia Jerusalem | Mais 1 canto na 2.ª parte (Over 9.5 cantos no marcador de cantos do jogo)",
+    "desde": 1798803794
    }
   },
   "offset": 152226914
@@ -5826,8 +5831,8 @@
   "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T11:07:31.152517+00:00",
   "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:35:36.593808+00:00",
   "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:40:43.713438+00:00",
-  "cmu75ju3c4cx5km08m3gjeg9k": "2027-01-01T11:38:09.117757+00:00",
-  "cmu75ju3j4cx9km08tjndtzl0": "2027-01-01T11:38:08.876126+00:00"
+  "cmu75ju3c4cx5km08m3gjeg9k": "2027-01-01T11:43:19.212931+00:00",
+  "cmu75ju3j4cx9km08tjndtzl0": "2027-01-01T11:43:18.967030+00:00"
  },
  "pre_dia": "2027-01-01"
 }
