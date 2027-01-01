@@ -5259,7 +5259,8 @@
      "p": 0.792,
      "jogo": "Norwich City vs Lincoln City",
      "texto": "Dupla hipótese: Norwich City ou empate",
-     "res": null
+     "res": null,
+     "verificado": "2027-01-01T11:10:11.079155+00:00"
     },
     {
      "fid": "cmu75jtji4cr9km08cy4rnrve",
@@ -5267,7 +5268,8 @@
      "p": 0.783,
      "jogo": "Birmingham City vs Portsmouth",
      "texto": "Over 1.5 golos",
-     "res": null
+     "res": null,
+     "verificado": "2027-01-01T11:10:11.305583+00:00"
     },
     {
      "fid": "cmu75jtp24ctjkm080xhdz8q0",
@@ -5275,7 +5277,8 @@
      "p": 0.78,
      "jogo": "Burnley vs Sheffield United",
      "texto": "Over 1.5 golos",
-     "res": null
+     "res": null,
+     "verificado": "2027-01-01T11:10:11.528830+00:00"
     }
    ],
    "jogo": "TRIPLA pré-jogo",
@@ -5641,7 +5644,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 222
+  "n": 228
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5757,8 +5760,8 @@
   "cmu75jt6s4cnqkm08y1bdnlzt": "2027-01-01T09:50:12.913394+00:00",
   "cmu75jt7z4cnukm08ssndppla": "2027-01-01T11:07:33.591235+00:00",
   "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T11:07:31.152517+00:00",
-  "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:04:59.899923+00:00",
-  "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:04:59.666943+00:00"
+  "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:10:12.206210+00:00",
+  "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:10:11.986075+00:00"
  },
  "pre_dia": "2027-01-01"
 }
