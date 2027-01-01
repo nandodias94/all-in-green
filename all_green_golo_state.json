@@ -5830,18 +5830,18 @@
    "quente": true
   },
   "cmu74jz9cp7x4qu074w4ycg67": {
-   "corners": 3,
+   "corners": 4,
    "dangerous": 54,
-   "target": 9,
-   "shots": 17,
-   "em": "2027-01-01T15:20:23.518816+00:00",
+   "target": 10,
+   "shots": 18,
+   "em": "2027-01-01T15:22:56.753309+00:00",
    "golos": 3,
    "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 586
+  "n": 589
  },
  "over05ht_lido": {
   "cmu74jz97p7wyqu07kjr18bwd": "2026-12-31T15:36:30.954840+00:00",
@@ -5873,12 +5873,13 @@
   "cmu75jt8i4co6km08pvy3y7r5": "2027-01-01T14:47:32.655717+00:00",
   "cmwea8gyhg0bls107zbznv96u": "2027-01-01T15:20:23.873811+00:00",
   "cmu75jtly4cs5km08h7d7qy8o": "2027-01-01T15:17:51.205153+00:00",
-  "cmu75jt9b4cp0km08nbpicutl": "2027-01-01T15:12:48.630825+00:00",
+  "cmu75jt9b4cp0km08nbpicutl": "2027-01-01T15:22:57.723475+00:00",
   "cmu75jtar4cp6km0864ydmopm": "2027-01-01T15:20:23.705796+00:00",
   "cmu75jtkl4cs1km08y60wdout": "2027-01-01T15:20:24.050814+00:00",
   "cmu75jt9e4cp2km083zzlb2ic": "2027-01-01T15:15:20.044092+00:00",
-  "cmu75jtjz4crhkm08ggw8z6g5": "2027-01-01T15:17:50.873683+00:00",
-  "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T15:17:51.025991+00:00"
+  "cmu75jtjz4crhkm08ggw8z6g5": "2027-01-01T15:22:57.549695+00:00",
+  "cmu75jtji4cr9km08cy4rnrve": "2027-01-01T15:17:51.025991+00:00",
+  "cmu75jt974cowkm08ugx3g6un": "2027-01-01T15:22:57.159738+00:00"
  },
  "cantos_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T16:08:14.197378+00:00",
@@ -5932,6 +5933,11 @@
     "valor": 0.2,
     "id": "TRIPLA pré-jogo | Norwich City vs Lincoln City: Dupla hipótese: Norwich City ou empate + Birmingham City vs Portsmouth: Over 1.5 golos + Burnley vs Sheffield United: Over 1.5 golos",
     "desde": 1798799977
+   },
+   "cmu74jz9cp7x4qu074w4ycg67": {
+    "valor": 0.2,
+    "id": "NEOM vs Al Ahli | Over 3.5 golos",
+    "desde": 1798816973
    }
   },
   "offset": 152226914
