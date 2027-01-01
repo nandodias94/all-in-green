@@ -5532,15 +5532,6 @@
   }
  },
  "snapshots": {
-  "cmu75ju5h4cxvkm08kk5q2byg": {
-   "corners": 8,
-   "dangerous": 117,
-   "target": 4,
-   "shots": 18,
-   "em": "2026-12-31T17:51:00.755538+00:00",
-   "golos": 1,
-   "quente": false
-  },
   "cmu75ju3z4cxdkm086vvzk3lq": {
    "corners": 8,
    "dangerous": 90,
@@ -5931,7 +5922,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 721
+  "n": 727
  },
  "over05ht_lido": {
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T20:17:57.338091+00:00",
@@ -5964,7 +5955,6 @@
   "cmu75jt974cowkm08ugx3g6un": "2027-01-01T15:33:04.345471+00:00"
  },
  "cantos_lido": {
-  "cmu75ju5h4cxvkm08kk5q2byg": "2026-12-31T17:53:32.579457+00:00",
   "cmu74jz95p7wwqu07a5sltbnq": "2026-12-31T18:49:33.494694+00:00",
   "cmxy0ba9er8hdpp07eb6bzq2t": "2026-12-31T18:41:57.981621+00:00",
   "cmxy0ba9hr8hfpp071syhe4w9": "2026-12-31T21:31:56.020922+00:00",
