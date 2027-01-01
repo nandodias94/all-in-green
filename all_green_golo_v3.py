@@ -114,6 +114,10 @@ LIGAS = {
     "scotland": ("Premiership", "Championship"),
 }
 
+# Betclic
+ODD_MIN_CASA = 1.20           # a casa não aceita abaixo disto
+SO_LIGAS_PRINCIPAIS = True    # sinais só das ligas em LIGAS (confirmar com --ligas)
+
 # Gestão da banca: quanto apostar conforme o risco
 BANCA_INICIAL = 5.00          # euros
 APOSTA_MIN = 0.20             # mínimo da casa
@@ -408,7 +412,7 @@ def relatorio(estado, mercado="golos"):
 
 
 def odd_minima(p):
-    return (1 + MARGEM) / p
+    return max((1 + MARGEM) / p, ODD_MIN_CASA)
 
 
 def alerta(j, t, minuto, golos, p, fator):
@@ -964,6 +968,11 @@ def ciclo(estado):
     verificar_cantos(estado, ao_vivo)
     verificar_pre(estado, ao_vivo)
     liquidar_banca(estado)
+    # os sinais em aberto já foram verificados; os novos só nas ligas escolhidas
+    if SO_LIGAS_PRINCIPAIS:
+        total = len(ao_vivo)
+        ao_vivo = {k: j for k, j in ao_vivo.items() if liga_principal(j)}
+        log.info("Ligas escolhidas: %s de %s jogos ao vivo", len(ao_vivo), total)
 
     candidatos = []
     for fid, j in ao_vivo.items():
