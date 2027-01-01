@@ -5373,8 +5373,20 @@
    "prob": 0.802,
    "odd_min": 1.32,
    "fator": 1.0,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-01T13:46:11.080730+00:00"
+  },
+  "cmueutzwcrjiyl607shrfun4q:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmueutzwcrjiyl607shrfun4q",
+   "jogo": "Mekelakeya vs Adama Kenema",
+   "minuto": 58,
+   "golos": 2,
+   "prob": 0.697,
+   "odd_min": 1.52,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2027-01-01T13:48:51.992433+00:00"
   }
  },
  "snapshots": {
@@ -5709,7 +5721,7 @@
    "corners": 0
   },
   "cmv7fpj5auduunv06ic0e4cv4": {
-   "em": "2027-01-01T13:46:08.359767+00:00",
+   "em": "2027-01-01T13:48:50.710829+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
@@ -5719,23 +5731,23 @@
    "dangerous": 50,
    "target": 3,
    "shots": 14,
-   "em": "2027-01-01T13:46:08.183316+00:00",
+   "em": "2027-01-01T13:48:50.283435+00:00",
    "golos": 2,
    "quente": false
   },
   "cmueutzwcrjiyl607shrfun4q": {
-   "corners": 6,
-   "dangerous": 65,
-   "target": 5,
-   "shots": 8,
-   "em": "2027-01-01T13:46:08.022873+00:00",
+   "corners": 7,
+   "dangerous": 69,
+   "target": 6,
+   "shots": 9,
+   "em": "2027-01-01T13:48:50.108904+00:00",
    "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 412
+  "n": 419
  },
  "over05ht_lido": {
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T13:54:32.609988+00:00",
@@ -5765,14 +5777,13 @@
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:23:14.406225+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:23:14.556777+00:00",
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:35:58.575992+00:00",
-  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:43:36.547132+00:00"
+  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:48:51.147652+00:00"
  },
  "cantos_lido": {
   "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T14:25:15.634531+00:00",
   "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T14:27:48.577106+00:00",
   "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T14:43:05.858999+00:00",
   "cmwea8h05g0bxs107em9p3hze": "2026-12-31T14:40:33.097484+00:00",
-  "cmu75jt5b4cmokm080ctah7k9": "2026-12-31T13:46:52.153219+00:00",
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T15:16:15.176955+00:00",
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T16:08:14.197378+00:00",
   "cmu75jt5d4cmqkm08qlvd7mmw": "2026-12-31T16:13:24.766497+00:00",
@@ -5814,7 +5825,7 @@
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:46:08.519263+00:00"
  },
  "gestao": {
-  "saldo": 5.23,
+  "saldo": 5.29,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
@@ -5825,11 +5836,6 @@
     "valor": 0.2,
     "id": "Coastal Union vs Mbeya City | Over 1.5 golos",
     "desde": 1798811168
-   },
-   "cmu75jtnj4ct3km081lwh4tz3:agressivo": {
-    "valor": 0.2,
-    "id": "Hapoel Kfar Saba vs Maccabi Herzliya | Over 1.5 golos",
-    "desde": 1798811170
    }
   },
   "offset": 152226914
@@ -5865,12 +5871,13 @@
   "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:25:48.008016+00:00",
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:23:14.718802+00:00",
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T13:30:52.306658+00:00",
-  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:30:52.140003+00:00",
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:48:51.693983+00:00",
   "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:46:10.668605+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:41:04.626258+00:00",
   "cmu75jt654cnakm083labhd36": "2027-01-01T13:46:08.896675+00:00",
   "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:43:37.136440+00:00",
-  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:43:37.313788+00:00"
+  "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:43:37.313788+00:00",
+  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:48:51.525891+00:00"
  },
  "pre_dia": "2027-01-01"
 }
