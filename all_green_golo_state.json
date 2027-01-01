@@ -5363,6 +5363,18 @@
    "fator": 1.01,
    "resultado": null,
    "em": "2027-01-01T13:46:09.237219+00:00"
+  },
+  "cmu75jtnj4ct3km081lwh4tz3:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jtnj4ct3km081lwh4tz3",
+   "jogo": "Hapoel Kfar Saba vs Maccabi Herzliya",
+   "minuto": 45,
+   "golos": 1,
+   "prob": 0.802,
+   "odd_min": 1.32,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2027-01-01T13:46:11.080730+00:00"
   }
  },
  "snapshots": {
@@ -5723,7 +5735,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 411
+  "n": 412
  },
  "over05ht_lido": {
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T13:54:32.609988+00:00",
@@ -5844,7 +5856,7 @@
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:23:14.718802+00:00",
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T13:30:52.306658+00:00",
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:30:52.140003+00:00",
-  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:38:32.155225+00:00",
+  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:46:10.668605+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:41:04.626258+00:00",
   "cmu75jt654cnakm083labhd36": "2027-01-01T13:46:08.896675+00:00",
   "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:43:37.136440+00:00",
