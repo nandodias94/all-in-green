@@ -5535,39 +5535,39 @@
    "quente": true
   },
   "cmu75jt6q4cnokm08y83g8v0z": {
-   "em": "2027-01-01T10:00:27.059830+00:00",
+   "em": "2027-01-01T10:03:00.911969+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6m4cnkkm08vesqzbvx": {
-   "em": "2027-01-01T10:00:27.358118+00:00",
+   "em": "2027-01-01T10:03:01.143854+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6p4cnmkm089hlakpbl": {
-   "corners": 6,
-   "dangerous": 96,
+   "corners": 7,
+   "dangerous": 99,
    "target": 7,
    "shots": 13,
-   "em": "2027-01-01T10:00:26.799877+00:00",
+   "em": "2027-01-01T10:03:00.680559+00:00",
    "golos": 1,
    "quente": false
   },
   "cmu75jt6s4cnqkm08y1bdnlzt": {
-   "corners": 6,
-   "dangerous": 80,
-   "target": 13,
-   "shots": 30,
-   "em": "2027-01-01T10:00:26.553401+00:00",
+   "corners": 7,
+   "dangerous": 85,
+   "target": 14,
+   "shots": 31,
+   "em": "2027-01-01T10:03:00.461078+00:00",
    "golos": 4,
    "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 127
+  "n": 130
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5639,6 +5639,11 @@
     "valor": 0.2,
     "id": "Bangladesh Police vs Bashundhara Kings | Over 1.5 golos",
     "desde": 1798796401
+   },
+   "cmu75jt6s4cnqkm08y1bdnlzt": {
+    "valor": 0.2,
+    "id": "Mohammedan Dhaka vs Brothers Union FC | Over 4.5 golos",
+    "desde": 1798797776
    }
   },
   "offset": 152226913
