@@ -5232,7 +5232,7 @@
    "prob": 0.685,
    "odd_min": 1.55,
    "fator": 1.34,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-01T10:02:58.861888+00:00"
   }
  },
@@ -5535,23 +5535,23 @@
    "quente": true
   },
   "cmu75jt6q4cnokm08y83g8v0z": {
-   "em": "2027-01-01T10:05:35.279835+00:00",
+   "em": "2027-01-01T10:10:40.228766+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6m4cnkkm08vesqzbvx": {
-   "em": "2027-01-01T10:05:35.508754+00:00",
+   "em": "2027-01-01T10:10:40.459528+00:00",
    "quente": false,
    "shots": 0,
    "corners": 0
   },
   "cmu75jt6p4cnmkm089hlakpbl": {
-   "corners": 7,
-   "dangerous": 100,
+   "corners": 8,
+   "dangerous": 114,
    "target": 7,
-   "shots": 14,
-   "em": "2027-01-01T10:05:35.052275+00:00",
+   "shots": 15,
+   "em": "2027-01-01T10:13:12.497379+00:00",
    "golos": 1,
    "quente": false
   },
@@ -5567,7 +5567,7 @@
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 134
+  "n": 150
  },
  "over05ht_lido": {
   "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T11:25:47.000495+00:00",
@@ -5630,20 +5630,18 @@
   "cmy9yrxyq9swvo807vg5k2wwm": "2026-12-31T21:47:28.806176+00:00",
   "cmy9yrxyu9swxo807ds77v68g": "2026-12-31T21:42:10.737897+00:00",
   "cmy9yry249sx2o8071cihdun2": "2026-12-31T21:44:57.339793+00:00",
-  "cmy9yry239sx0o807s79prns5": "2026-12-31T21:49:59.817939+00:00"
+  "cmy9yry239sx0o807s79prns5": "2026-12-31T21:49:59.817939+00:00",
+  "cmu75jt6m4cnkkm08vesqzbvx": "2027-01-01T10:13:12.738037+00:00",
+  "cmu75jt6q4cnokm08y83g8v0z": "2027-01-01T10:13:12.991672+00:00",
+  "cmu75jt6p4cnmkm089hlakpbl": "2027-01-01T10:15:44.083153+00:00"
  },
  "gestao": {
-  "saldo": 5.23,
+  "saldo": 5.34,
   "abertas": {
    "cmu75jt6p4cnmkm089hlakpbl:agressivo": {
     "valor": 0.2,
     "id": "Bangladesh Police vs Bashundhara Kings | Over 1.5 golos",
     "desde": 1798796401
-   },
-   "cmu75jt6s4cnqkm08y1bdnlzt": {
-    "valor": 0.2,
-    "id": "Mohammedan Dhaka vs Brothers Union FC | Over 4.5 golos",
-    "desde": 1798797776
    }
   },
   "offset": 152226913
