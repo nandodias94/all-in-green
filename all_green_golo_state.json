@@ -5397,8 +5397,20 @@
    "prob": 0.814,
    "odd_min": 1.3,
    "fator": 1.04,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-01T14:04:06.672201+00:00"
+  },
+  "cmu75jtne4ct1km08r5s5arop:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jtne4ct1km08r5s5arop",
+   "jogo": "Bnei Yehuda vs Hapoel Acre",
+   "minuto": 48,
+   "golos": 1,
+   "prob": 0.788,
+   "odd_min": 1.35,
+   "fator": 1.02,
+   "resultado": null,
+   "em": "2027-01-01T14:06:42.910967+00:00"
   }
  },
  "snapshots": {
@@ -5724,36 +5736,36 @@
    "corners": 0
   },
   "cmu75jt6u4cnskm08jzn7v1ji": {
-   "corners": 7,
-   "dangerous": 68,
+   "corners": 9,
+   "dangerous": 69,
    "target": 3,
    "shots": 17,
-   "em": "2027-01-01T14:04:05.540484+00:00",
+   "em": "2027-01-01T14:06:42.266983+00:00",
    "golos": 2,
    "quente": false
   },
   "cmueutzwcrjiyl607shrfun4q": {
    "corners": 8,
-   "dangerous": 85,
+   "dangerous": 86,
    "target": 7,
    "shots": 10,
-   "em": "2027-01-01T14:04:05.363112+00:00",
+   "em": "2027-01-01T14:06:41.814890+00:00",
    "golos": 2,
    "quente": false
   },
   "cmu74jz8yp7woqu07yhtn1l4x": {
    "corners": 4,
-   "dangerous": 59,
+   "dangerous": 67,
    "target": 4,
    "shots": 4,
-   "em": "2027-01-01T14:04:04.971648+00:00",
+   "em": "2027-01-01T14:06:41.435473+00:00",
    "golos": 2,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 451
+  "n": 457
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
@@ -5832,7 +5844,7 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00"
  },
  "gestao": {
-  "saldo": 5.29,
+  "saldo": 5.35,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
@@ -5848,11 +5860,6 @@
     "valor": 0.2,
     "id": "Mekelakeya vs Adama Kenema | Over 2.5 golos",
     "desde": 1798811328
-   },
-   "cmxwkvg78g03im40744a6eb70:agressivo": {
-    "valor": 0.2,
-    "id": "Muaither vs Al Mesaimeer | Over 1.5 golos",
-    "desde": 1798812243
    }
   },
   "offset": 152226914
@@ -5888,14 +5895,15 @@
   "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:25:48.008016+00:00",
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:23:14.718802+00:00",
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T14:01:32.510809+00:00",
-  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:48:51.693983+00:00",
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:06:42.434512+00:00",
   "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:46:10.668605+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T13:41:04.626258+00:00",
   "cmu75jt654cnakm083labhd36": "2027-01-01T13:46:08.896675+00:00",
   "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:43:37.136440+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T13:43:37.313788+00:00",
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T14:04:06.344832+00:00",
-  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:04:05.949562+00:00"
+  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:04:05.949562+00:00",
+  "cmu75jtne4ct1km08r5s5arop": "2027-01-01T14:06:42.601915+00:00"
  },
  "pre_dia": "2027-01-01"
 }
