@@ -5260,7 +5260,7 @@
      "jogo": "Norwich City vs Lincoln City",
      "texto": "Dupla hipótese: Norwich City ou empate",
      "res": null,
-     "verificado": "2027-01-01T11:40:40.897861+00:00"
+     "verificado": "2027-01-01T13:00:25.738075+00:00"
     },
     {
      "fid": "cmu75jtji4cr9km08cy4rnrve",
@@ -5269,7 +5269,7 @@
      "jogo": "Birmingham City vs Portsmouth",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T11:40:41.132501+00:00"
+     "verificado": "2027-01-01T13:00:25.915347+00:00"
     },
     {
      "fid": "cmu75jtp24ctjkm080xhdz8q0",
@@ -5278,7 +5278,7 @@
      "jogo": "Burnley vs Sheffield United",
      "texto": "Over 1.5 golos",
      "res": null,
-     "verificado": "2027-01-01T11:40:41.716980+00:00"
+     "verificado": "2027-01-01T13:00:26.160310+00:00"
     }
    ],
    "jogo": "TRIPLA pré-jogo",
@@ -5297,8 +5297,9 @@
    "prob": 0.809,
    "odd_min": 1.31,
    "fator": 1.02,
-   "resultado": null,
-   "em": "2027-01-01T11:07:31.716132+00:00"
+   "resultado": "RED",
+   "em": "2027-01-01T11:07:31.716132+00:00",
+   "verificado": "2027-01-01T13:00:24.113271+00:00"
   },
   "cmu75jt7z4cnukm08ssndppla:agressivo": {
    "mercado": "agressivo",
@@ -5321,8 +5322,9 @@
    "prob": 0.654,
    "odd_min": 1.62,
    "fator": 1.17,
-   "resultado": null,
-   "em": "2027-01-01T11:12:45.322209+00:00"
+   "resultado": "VERIFICAR",
+   "em": "2027-01-01T11:12:45.322209+00:00",
+   "verificado": "2027-01-01T13:00:24.623848+00:00"
   },
   "cmu75jt7z4cnukm08ssndppla": {
    "mercado": "golos",
@@ -5346,44 +5348,12 @@
    "prob": 0.727,
    "odd_min": 1.46,
    "fator": 1.13,
-   "resultado": null,
-   "em": "2027-01-01T11:43:17.350906+00:00"
+   "resultado": "GREEN",
+   "em": "2027-01-01T11:43:17.350906+00:00",
+   "verificado": "2027-01-01T13:00:25.269156+00:00"
   }
  },
  "snapshots": {
-  "cmv7fpj54udusnv065rm7i9q2": {
-   "em": "2026-12-31T12:41:28.567717+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmwnc7p55bd3bod08nq9w86yg": {
-   "corners": 7,
-   "dangerous": 67,
-   "target": 8,
-   "shots": 18,
-   "em": "2026-12-31T12:41:28.717939+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jr824byokm085km7rlg0": {
-   "corners": 10,
-   "dangerous": 67,
-   "target": 2,
-   "shots": 3,
-   "em": "2026-12-31T12:56:38.423223+00:00",
-   "golos": 2,
-   "quente": false
-  },
-  "cmu75jr904byykm08palv0fh2": {
-   "corners": 8,
-   "dangerous": 119,
-   "target": 7,
-   "shots": 9,
-   "em": "2026-12-31T12:54:07.369753+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmy6xgwik7n41lj06b1fqwmj2": {
    "corners": 4,
    "dangerous": 91,
@@ -5704,19 +5674,34 @@
    "em": "2027-01-01T11:43:16.334486+00:00",
    "golos": 3,
    "quente": false
+  },
+  "cmv7fpnh3ughunv06i6sppfmh": {
+   "em": "2027-01-01T13:15:34.842385+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmv7fpngvughqnv06i7tn2yo9": {
+   "em": "2027-01-01T13:15:35.237663+00:00",
+   "quente": false,
+   "shots": 0,
+   "corners": 0
+  },
+  "cmv7fpneauggknv06i3tpdj2b": {
+   "corners": 4,
+   "dangerous": 79,
+   "target": 0,
+   "shots": 17,
+   "em": "2027-01-01T13:15:35.411944+00:00",
+   "golos": 0,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 272
+  "n": 305
  },
  "over05ht_lido": {
-  "cmy6xgwik7n41lj06b1fqwmj2": "2026-12-31T12:18:40.334807+00:00",
-  "cmv6c6ha2h0hfo207pst54uff": "2026-12-31T12:18:40.904685+00:00",
-  "cmu75jt8l4coakm087gxqi2o6": "2026-12-31T12:41:28.870170+00:00",
-  "cmu75jt8b4co2km088rn5cpds": "2026-12-31T12:49:03.627610+00:00",
-  "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T12:59:09.596871+00:00",
-  "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T13:04:16.747722+00:00",
   "cmwea8h05g0bxs107em9p3hze": "2026-12-31T13:23:58.998188+00:00",
   "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T13:23:59.581016+00:00",
   "cmu75jr7y4bymkm08jk2se563": "2026-12-31T13:54:32.609988+00:00",
@@ -5738,18 +5723,16 @@
   "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T10:33:23.663484+00:00",
   "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T10:49:50.754080+00:00",
   "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T10:54:53.053166+00:00",
-  "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:12:44.770984+00:00"
+  "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:12:44.770984+00:00",
+  "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:13:03.574885+00:00",
+  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:15:35.581089+00:00",
+  "cmu75jt654cnakm083labhd36": "2027-01-01T13:15:35.752607+00:00",
+  "cmu75jtne4ct1km08r5s5arop": "2027-01-01T13:15:35.918992+00:00"
  },
  "cantos_lido": {
-  "cmv7fpj54udusnv065rm7i9q2": "2026-12-31T12:44:00.623772+00:00",
-  "cmu75jr904byykm08palv0fh2": "2026-12-31T12:56:38.573290+00:00",
-  "cmu75jr824byokm085km7rlg0": "2026-12-31T12:59:09.966816+00:00",
   "cmy6xgwik7n41lj06b1fqwmj2": "2026-12-31T13:41:48.751737+00:00",
   "cmv6c6ha2h0hfo207pst54uff": "2026-12-31T13:39:17.112592+00:00",
-  "cmu75jt8l4coakm087gxqi2o6": "2026-12-31T13:01:40.906503+00:00",
-  "cmu75jt8b4co2km088rn5cpds": "2026-12-31T13:04:16.906875+00:00",
   "cmu75js2z4c7zkm08do4ze35c": "2026-12-31T14:25:15.634531+00:00",
-  "cmu75jt3v4cmmkm08wlgaoc16": "2026-12-31T13:06:47.754827+00:00",
   "cmy786sf1cltjlj06d4m1u3ca": "2026-12-31T14:27:48.577106+00:00",
   "cmwea8gyrg0bvs1076nqf58lz": "2026-12-31T14:43:05.858999+00:00",
   "cmwea8h05g0bxs107em9p3hze": "2026-12-31T14:40:33.097484+00:00",
@@ -5781,30 +5764,16 @@
   "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:02:28.707496+00:00",
   "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:07:30.900462+00:00",
   "cmu75ju3c4cx5km08m3gjeg9k": "2027-01-01T11:35:36.114419+00:00",
-  "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:38:08.423077+00:00"
+  "cmu75ju4a4cxhkm08d30n0tlp": "2027-01-01T11:38:08.423077+00:00",
+  "cmueutzwcrjiyl607shrfun4q": "2027-01-01T13:02:58.481744+00:00"
  },
  "gestao": {
-  "saldo": 5.32,
+  "saldo": 5.23,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
     "id": "TRIPLA pré-jogo | Norwich City vs Lincoln City: Dupla hipótese: Norwich City ou empate + Birmingham City vs Portsmouth: Over 1.5 golos + Burnley vs Sheffield United: Over 1.5 golos",
     "desde": 1798799977
-   },
-   "cmu75ju4j4cxnkm0820g3tld0:agressivo": {
-    "valor": 0.2,
-    "id": "Hapoel Hadera vs Holon Yermiyahu | Over 2.5 golos",
-    "desde": 1798801651
-   },
-   "cmu75ju4a4cxhkm08d30n0tlp:over05ht": {
-    "valor": 0.2,
-    "id": "Tzeirey Tamra vs Maccabi Neve Sha'anan | Over 0.5 golos 1.ª parte",
-    "desde": 1798801962
-   },
-   "cmu75jt7z4cnukm08ssndppla:canto2p": {
-    "valor": 0.25,
-    "id": "Hapoel Azor vs Nordia Jerusalem | Mais 1 canto na 2.ª parte (Over 9.5 cantos no marcador de cantos do jogo)",
-    "desde": 1798803794
    }
   },
   "offset": 152226914
@@ -5832,7 +5801,12 @@
   "cmu75ju3x4cxbkm085zq51po6": "2027-01-01T11:35:36.593808+00:00",
   "cmu75ju454cxfkm08syb5yk8u": "2027-01-01T11:40:43.713438+00:00",
   "cmu75ju3c4cx5km08m3gjeg9k": "2027-01-01T11:43:19.212931+00:00",
-  "cmu75ju3j4cx9km08tjndtzl0": "2027-01-01T11:43:18.967030+00:00"
+  "cmu75ju3j4cx9km08tjndtzl0": "2027-01-01T11:43:18.967030+00:00",
+  "cmu75jt6u4cnskm08jzn7v1ji": "2027-01-01T13:15:36.282211+00:00",
+  "cmueutzwcrjiyl607shrfun4q": "2027-01-01T13:15:36.081080+00:00",
+  "cmv7fpj4yuduqnv06sbpcotvv": "2027-01-01T13:13:03.753978+00:00",
+  "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:08:01.359812+00:00",
+  "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:13:03.925287+00:00"
  },
  "pre_dia": "2027-01-01"
 }
