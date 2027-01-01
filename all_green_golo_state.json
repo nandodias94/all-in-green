@@ -5409,7 +5409,7 @@
    "prob": 0.788,
    "odd_min": 1.35,
    "fator": 1.02,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-01T14:06:42.910967+00:00"
   },
   "cmueutzw3rjiwl607opg9xlxk:agressivo": {
@@ -5426,15 +5426,6 @@
   }
  },
  "snapshots": {
-  "cmu75jt3v4cmmkm08wlgaoc16": {
-   "corners": 6,
-   "dangerous": 64,
-   "target": 7,
-   "shots": 15,
-   "em": "2026-12-31T14:12:24.919792+00:00",
-   "golos": 2,
-   "quente": false
-  },
   "cmu75js2z4c7zkm08do4ze35c": {
    "corners": 5,
    "dangerous": 104,
@@ -5776,17 +5767,71 @@
   },
   "cmu75jtnj4ct3km081lwh4tz3": {
    "corners": 4,
-   "dangerous": 70,
+   "dangerous": 76,
    "target": 5,
    "shots": 14,
-   "em": "2027-01-01T14:11:48.087404+00:00",
+   "em": "2027-01-01T14:16:55.237068+00:00",
    "golos": 2,
    "quente": false
+  },
+  "cmu75jtne4ct1km08r5s5arop": {
+   "corners": 6,
+   "dangerous": 73,
+   "target": 7,
+   "shots": 20,
+   "em": "2027-01-01T14:16:54.521703+00:00",
+   "golos": 3,
+   "quente": true
+  },
+  "cmu75jt654cnakm083labhd36": {
+   "corners": 10,
+   "dangerous": 59,
+   "target": 5,
+   "shots": 11,
+   "em": "2027-01-01T14:14:23.438916+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmu75jtno4ct5km08ozqvinze": {
+   "corners": 5,
+   "dangerous": 61,
+   "target": 5,
+   "shots": 15,
+   "em": "2027-01-01T14:14:23.607426+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jtoo4ctbkm08evi9ctfy": {
+   "corners": 3,
+   "dangerous": 76,
+   "target": 2,
+   "shots": 9,
+   "em": "2027-01-01T14:14:23.767110+00:00",
+   "golos": 0,
+   "quente": false
+  },
+  "cmu75jtnr4ct7km08wiklz3vh": {
+   "corners": 4,
+   "dangerous": 55,
+   "target": 3,
+   "shots": 12,
+   "em": "2027-01-01T14:16:54.691379+00:00",
+   "golos": 1,
+   "quente": false
+  },
+  "cmueutzw3rjiwl607opg9xlxk": {
+   "corners": 6,
+   "dangerous": 88,
+   "target": 7,
+   "shots": 16,
+   "em": "2027-01-01T14:16:55.070292+00:00",
+   "golos": 1,
+   "quente": true
   }
  },
  "uso": {
   "dia": "2027-01-01",
-  "n": 466
+  "n": 476
  },
  "over05ht_lido": {
   "cmu75ju5f4cxtkm08xcus09tn": "2026-12-31T14:53:17.624105+00:00",
@@ -5865,7 +5910,7 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00"
  },
  "gestao": {
-  "saldo": 5.35,
+  "saldo": 5.42,
   "abertas": {
    "pre:2027-01-01": {
     "valor": 0.2,
@@ -5881,11 +5926,6 @@
     "valor": 0.2,
     "id": "Mekelakeya vs Adama Kenema | Over 2.5 golos",
     "desde": 1798811328
-   },
-   "cmu75jtne4ct1km08r5s5arop:agressivo": {
-    "valor": 0.2,
-    "id": "Bnei Yehuda vs Hapoel Acre | Over 1.5 golos",
-    "desde": 1798812399
    },
    "cmueutzw3rjiwl607opg9xlxk:agressivo": {
     "valor": 0.2,
