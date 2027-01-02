@@ -5801,11 +5801,20 @@
    "em": "2027-01-01T19:06:18.484361+00:00",
    "golos": 5,
    "quente": true
+  },
+  "cmu75jxh74e6skm08c381vjc4": {
+   "corners": 4,
+   "dangerous": 43,
+   "target": 6,
+   "shots": 16,
+   "em": "2027-01-02T12:56:27.661367+00:00",
+   "golos": 3,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 155
+  "n": 165
  },
  "over05ht_lido": {
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:23:14.240423+00:00",
