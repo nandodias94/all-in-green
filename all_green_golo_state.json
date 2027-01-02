@@ -5893,7 +5893,13 @@
  },
  "gestao": {
   "saldo": 5.37,
-  "abertas": {},
+  "abertas": {
+   "cmu75jwn14dxlkm088ispxcuf:agressivo": {
+    "valor": 0.2,
+    "id": "Rayo Vallecano vs Atlético de Madrid | Over 2.5 golos",
+    "desde": 1798897637
+   }
+  },
   "offset": 152226914
  },
  "agressivo_lido": {
