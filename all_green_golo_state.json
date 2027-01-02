@@ -5864,7 +5864,13 @@
  },
  "gestao": {
   "saldo": 5.3,
-  "abertas": {},
+  "abertas": {
+   "cmu75ju1d4cwgkm08pw4blkfd:agressivo": {
+    "valor": 0.2,
+    "id": "Dundee vs Dundee United | Over 2.5 golos",
+    "desde": 1798897327
+   }
+  },
   "offset": 152226914
  },
  "agressivo_lido": {
