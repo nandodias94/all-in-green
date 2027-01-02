@@ -5541,30 +5541,21 @@
    "fator": 1.0,
    "resultado": "GREEN",
    "em": "2027-01-02T12:16:01.163394+00:00"
+  },
+  "cmu75ju1f4cwikm083wmf3uth:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75ju1f4cwikm083wmf3uth",
+   "jogo": "Brighton & Hove Albion vs Manchester United",
+   "minuto": 49,
+   "golos": 3,
+   "prob": 0.816,
+   "odd_min": 1.3,
+   "fator": 1.14,
+   "resultado": null,
+   "em": "2027-01-02T13:39:32.331949+00:00"
   }
  },
  "snapshots": {
-  "cmv7fpnh3ughunv06i6sppfmh": {
-   "em": "2027-01-01T13:38:31.133991+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmv7fpngvughqnv06i7tn2yo9": {
-   "em": "2027-01-01T13:38:31.576824+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
-  "cmv7fpneauggknv06i3tpdj2b": {
-   "corners": 9,
-   "dangerous": 110,
-   "target": 0,
-   "shots": 23,
-   "em": "2027-01-01T13:35:58.391878+00:00",
-   "golos": 0,
-   "quente": false
-  },
   "cmv7fpj4yuduqnv06sbpcotvv": {
    "em": "2027-01-01T13:41:03.671119+00:00",
    "quente": false,
@@ -5814,10 +5805,9 @@
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 195
+  "n": 205
  },
  "over05ht_lido": {
-  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:35:58.575992+00:00",
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:53:58.183631+00:00",
   "cmu75jt8k4co8km08ugv1vun5": "2027-01-01T14:42:29.082815+00:00",
   "cmu75jt8i4co6km08pvy3y7r5": "2027-01-01T14:47:32.655717+00:00",
@@ -5837,10 +5827,7 @@
   "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T14:39:54.132877+00:00",
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T14:37:22.288289+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T14:39:54.513741+00:00",
-  "cmu75jt654cnakm083labhd36": "2027-01-01T13:33:25.857181+00:00",
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:39:53.982305+00:00",
-  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:33:26.178085+00:00",
-  "cmu75jtne4ct1km08r5s5arop": "2027-01-01T13:35:59.331197+00:00",
   "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:43:36.713332+00:00",
   "cmv7fpnh3ughunv06i6sppfmh": "2027-01-01T13:41:04.054363+00:00",
   "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:41:04.461541+00:00",
@@ -5868,7 +5855,8 @@
   "cmu75jtp24ctjkm080xhdz8q0": "2027-01-01T19:08:49.920015+00:00",
   "cmu75jxh74e6skm08c381vjc4": "2027-01-02T13:14:14.327885+00:00",
   "cmu75ju1f4cwikm083wmf3uth": "2027-01-02T13:06:35.971649+00:00",
-  "cmu75ju1d4cwgkm08pw4blkfd": "2027-01-02T13:04:04.009830+00:00"
+  "cmu75ju1d4cwgkm08pw4blkfd": "2027-01-02T13:04:04.009830+00:00",
+  "cmu75jwn14dxlkm088ispxcuf": "2027-01-02T13:34:27.357948+00:00"
  },
  "gestao": {
   "saldo": 5.24,
@@ -5876,7 +5864,6 @@
   "offset": 152226914
  },
  "agressivo_lido": {
-  "cmv7fpngvughqnv06i7tn2yo9": "2027-01-01T13:28:19.392474+00:00",
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T14:01:32.510809+00:00",
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:11:48.675854+00:00",
   "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:46:10.668605+00:00",
@@ -5888,7 +5875,8 @@
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:09:16.941713+00:00",
   "cmu75jtne4ct1km08r5s5arop": "2027-01-01T14:06:42.601915+00:00",
   "cmu75jxh74e6skm08c381vjc4": "2027-01-02T12:16:00.646279+00:00",
-  "cmu75ju1f4cwikm083wmf3uth": "2027-01-02T13:14:14.576401+00:00",
-  "cmu75ju1d4cwgkm08pw4blkfd": "2027-01-02T13:16:46.543256+00:00"
+  "cmu75ju1f4cwikm083wmf3uth": "2027-01-02T13:39:31.755786+00:00",
+  "cmu75ju1d4cwgkm08pw4blkfd": "2027-01-02T13:36:59.853255+00:00",
+  "cmu75jwn14dxlkm088ispxcuf": "2027-01-02T13:36:59.618167+00:00"
  }
 }
