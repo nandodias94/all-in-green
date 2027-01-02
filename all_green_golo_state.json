@@ -5563,8 +5563,20 @@
    "prob": 0.768,
    "odd_min": 1.38,
    "fator": 1.0,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-02T13:42:09.631324+00:00"
+  },
+  "cmu75jwn14dxlkm088ispxcuf:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jwn14dxlkm088ispxcuf",
+   "jogo": "Rayo Vallecano vs Atlético de Madrid",
+   "minuto": 45,
+   "golos": 2,
+   "prob": 0.804,
+   "odd_min": 1.32,
+   "fator": 1.01,
+   "resultado": null,
+   "em": "2027-01-02T13:47:20.543180+00:00"
   }
  },
  "snapshots": {
@@ -5807,11 +5819,29 @@
    "em": "2027-01-02T13:11:40.375136+00:00",
    "golos": 3,
    "quente": false
+  },
+  "cmu75ju1f4cwikm083wmf3uth": {
+   "corners": 7,
+   "dangerous": 61,
+   "target": 8,
+   "shots": 22,
+   "em": "2027-01-02T13:47:19.538386+00:00",
+   "golos": 4,
+   "quente": true
+  },
+  "cmu75ju1d4cwgkm08pw4blkfd": {
+   "corners": 3,
+   "dangerous": 55,
+   "target": 5,
+   "shots": 13,
+   "em": "2027-01-02T13:47:19.794916+00:00",
+   "golos": 2,
+   "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 208
+  "n": 214
  },
  "over05ht_lido": {
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:53:58.183631+00:00",
@@ -5834,7 +5864,6 @@
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T14:37:22.288289+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T14:39:54.513741+00:00",
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:39:53.982305+00:00",
-  "cmv7fpneauggknv06i3tpdj2b": "2027-01-01T13:43:36.713332+00:00",
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:51:27.007145+00:00",
   "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:51:27.183734+00:00",
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00",
@@ -5863,22 +5892,13 @@
   "cmu75jwn14dxlkm088ispxcuf": "2027-01-02T13:34:27.357948+00:00"
  },
  "gestao": {
-  "saldo": 5.3,
-  "abertas": {
-   "cmu75ju1d4cwgkm08pw4blkfd:agressivo": {
-    "valor": 0.2,
-    "id": "Dundee vs Dundee United | Over 2.5 golos",
-    "desde": 1798897327
-   }
-  },
+  "saldo": 5.37,
+  "abertas": {},
   "offset": 152226914
  },
  "agressivo_lido": {
   "cmu74jz8yp7woqu07yhtn1l4x": "2027-01-01T14:01:32.510809+00:00",
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:11:48.675854+00:00",
-  "cmu75jtnj4ct3km081lwh4tz3": "2027-01-01T13:46:10.668605+00:00",
-  "cmu75jt654cnakm083labhd36": "2027-01-01T13:46:08.896675+00:00",
-  "cmu75jtnr4ct7km08wiklz3vh": "2027-01-01T13:43:37.136440+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T14:09:17.334519+00:00",
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T14:04:06.344832+00:00",
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:09:16.941713+00:00",
@@ -5886,6 +5906,6 @@
   "cmu75jxh74e6skm08c381vjc4": "2027-01-02T12:16:00.646279+00:00",
   "cmu75ju1f4cwikm083wmf3uth": "2027-01-02T13:39:31.755786+00:00",
   "cmu75ju1d4cwgkm08pw4blkfd": "2027-01-02T13:42:09.141105+00:00",
-  "cmu75jwn14dxlkm088ispxcuf": "2027-01-02T13:42:08.863933+00:00"
+  "cmu75jwn14dxlkm088ispxcuf": "2027-01-02T13:47:20.038921+00:00"
  }
 }
