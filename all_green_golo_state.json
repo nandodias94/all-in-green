@@ -5539,7 +5539,7 @@
    "prob": 0.81,
    "odd_min": 1.31,
    "fator": 1.0,
-   "resultado": null,
+   "resultado": "GREEN",
    "em": "2027-01-02T12:16:01.163394+00:00"
   }
  },
@@ -5805,7 +5805,7 @@
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 149
+  "n": 155
  },
  "over05ht_lido": {
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:23:14.240423+00:00",
@@ -5866,14 +5866,8 @@
   "cmu75jxh74e6skm08c381vjc4": "2027-01-02T12:03:22.428985+00:00"
  },
  "gestao": {
-  "saldo": 5.18,
-  "abertas": {
-   "cmu75jxh74e6skm08c381vjc4:agressivo": {
-    "valor": 0.2,
-    "id": "Cagliari vs Genoa | Over 2.5 golos",
-    "desde": 1798892158
-   }
-  },
+  "saldo": 5.24,
+  "abertas": {},
   "offset": 152226914
  },
  "agressivo_lido": {
