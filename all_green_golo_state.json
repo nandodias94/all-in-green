@@ -5529,6 +5529,18 @@
    "resultado": "GREEN",
    "em": "2027-01-01T16:44:30.383524+00:00",
    "verificado": "2027-01-01T16:47:11.144610+00:00"
+  },
+  "cmu75jxh74e6skm08c381vjc4:agressivo": {
+   "mercado": "agressivo",
+   "fid": "cmu75jxh74e6skm08c381vjc4",
+   "jogo": "Cagliari vs Genoa",
+   "minuto": 44,
+   "golos": 2,
+   "prob": 0.81,
+   "odd_min": 1.31,
+   "fator": 1.0,
+   "resultado": null,
+   "em": "2027-01-02T12:16:01.163394+00:00"
   }
  },
  "snapshots": {
@@ -5793,7 +5805,7 @@
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 142
+  "n": 145
  },
  "over05ht_lido": {
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T13:23:14.240423+00:00",
@@ -5875,6 +5887,6 @@
   "cmxwkvg78g03im40744a6eb70": "2027-01-01T14:04:06.344832+00:00",
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:09:16.941713+00:00",
   "cmu75jtne4ct1km08r5s5arop": "2027-01-01T14:06:42.601915+00:00",
-  "cmu75jxh74e6skm08c381vjc4": "2027-01-02T12:10:56.688066+00:00"
+  "cmu75jxh74e6skm08c381vjc4": "2027-01-02T12:16:00.646279+00:00"
  }
 }
