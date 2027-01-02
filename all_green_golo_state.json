@@ -5553,15 +5553,6 @@
    "golos": 1,
    "quente": false
   },
-  "cmu75jt6s4cnqkm08y1bdnlzt": {
-   "corners": 7,
-   "dangerous": 85,
-   "target": 14,
-   "shots": 31,
-   "em": "2027-01-01T10:03:00.461078+00:00",
-   "golos": 4,
-   "quente": true
-  },
   "cmu75jt7z4cnukm08ssndppla": {
    "corners": 8,
    "dangerous": 60,
@@ -5850,7 +5841,7 @@
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 82
+  "n": 88
  },
  "over05ht_lido": {
   "cmu75ju4j4cxnkm0820g3tld0": "2027-01-01T10:33:23.663484+00:00",
