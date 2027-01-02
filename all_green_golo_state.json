@@ -5867,7 +5867,13 @@
  },
  "gestao": {
   "saldo": 5.18,
-  "abertas": {},
+  "abertas": {
+   "cmu75jxh74e6skm08c381vjc4:agressivo": {
+    "valor": 0.2,
+    "id": "Cagliari vs Genoa | Over 2.5 golos",
+    "desde": 1798892158
+   }
+  },
   "offset": 152226914
  },
  "agressivo_lido": {
