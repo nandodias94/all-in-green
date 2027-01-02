@@ -5580,12 +5580,6 @@
   }
  },
  "snapshots": {
-  "cmv7fpj5auduunv06ic0e4cv4": {
-   "em": "2027-01-01T13:48:50.710829+00:00",
-   "quente": false,
-   "shots": 0,
-   "corners": 0
-  },
   "cmu75jt6u4cnskm08jzn7v1ji": {
    "corners": 9,
    "dangerous": 69,
@@ -5822,29 +5816,28 @@
   },
   "cmu75ju1f4cwikm083wmf3uth": {
    "corners": 7,
-   "dangerous": 61,
+   "dangerous": 71,
    "target": 8,
-   "shots": 22,
-   "em": "2027-01-02T13:47:19.538386+00:00",
-   "golos": 4,
+   "shots": 23,
+   "em": "2027-01-02T13:57:31.722567+00:00",
+   "golos": 5,
    "quente": true
   },
   "cmu75ju1d4cwgkm08pw4blkfd": {
-   "corners": 3,
-   "dangerous": 55,
-   "target": 5,
-   "shots": 13,
-   "em": "2027-01-02T13:47:19.794916+00:00",
-   "golos": 2,
+   "corners": 5,
+   "dangerous": 64,
+   "target": 7,
+   "shots": 19,
+   "em": "2027-01-02T13:57:31.969982+00:00",
+   "golos": 3,
    "quente": false
   }
  },
  "uso": {
   "dia": "2027-01-02",
-  "n": 214
+  "n": 226
  },
  "over05ht_lido": {
-  "cmu75jr934bz0km08kryqb8zx": "2027-01-01T13:53:58.183631+00:00",
   "cmu75jt8k4co8km08ugv1vun5": "2027-01-01T14:42:29.082815+00:00",
   "cmu75jt8i4co6km08pvy3y7r5": "2027-01-01T14:47:32.655717+00:00",
   "cmwea8gyhg0bls107zbznv96u": "2027-01-01T15:25:30.561201+00:00",
@@ -5864,8 +5857,6 @@
   "cmu75jtoo4ctbkm08evi9ctfy": "2027-01-01T14:37:22.288289+00:00",
   "cmu75jtno4ct5km08ozqvinze": "2027-01-01T14:39:54.513741+00:00",
   "cmueutzw3rjiwl607opg9xlxk": "2027-01-01T14:39:53.982305+00:00",
-  "cmxwkvg78g03im40744a6eb70": "2027-01-01T13:51:27.007145+00:00",
-  "cmv7fpj5auduunv06ic0e4cv4": "2027-01-01T13:51:27.183734+00:00",
   "cmu75jr934bz0km08kryqb8zx": "2027-01-01T14:01:32.338514+00:00",
   "cmu74jz9cp7x4qu074w4ycg67": "2027-01-01T15:38:08.581318+00:00",
   "cmu75jt8i4co6km08pvy3y7r5": "2027-01-01T15:05:15.361088+00:00",
