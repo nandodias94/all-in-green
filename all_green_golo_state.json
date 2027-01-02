@@ -5860,7 +5860,13 @@
  },
  "gestao": {
   "saldo": 5.24,
-  "abertas": {},
+  "abertas": {
+   "cmu75ju1f4cwikm083wmf3uth:agressivo": {
+    "valor": 0.2,
+    "id": "Brighton & Hove Albion vs Manchester United | Over 3.5 golos",
+    "desde": 1798897169
+   }
+  },
   "offset": 152226914
  },
  "agressivo_lido": {
